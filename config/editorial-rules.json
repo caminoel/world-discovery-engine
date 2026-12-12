@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "claimStates": ["unverified", "hypothesis", "interpretation", "disputed", "verified"],
+  "evidenceGate": {
+    "mandatory": true,
+    "minimumMaterialClaims": 1,
+    "requiredMaterialClaimState": "verified",
+    "requiredSourceRating": "reliable",
+    "requireIndependentCheck": true,
+    "minimumIndependentOriginsPerMaterialClaim": 2,
+    "blockPendingCredibilityFlags": true,
+    "requireClaimLocator": true,
+    "allowUnresolvedMaterialConflict": false,
+    "allowWikipediaAsSoleEvidence": false,
+    "allowDemo": false,
+    "allowScoreOverride": false,
+    "onFailure": "research_only"
+  },
+  "handoff": {
+    "requireEvidenceGate": true,
+    "requireHumanApproval": true,
+    "expertReviewRequiredFor": ["medical", "scientific"],
+    "requireRightsClearance": true,
+    "requireAttributionReview": true
+  },
+  "visuals": {
+    "mapsRequireRealGeodata": true,
+    "fictionalDestinationPhotography": false,
+    "aiIllustrationRequiresLabel": true
+  },
+  "prohibitedFabrications": ["sources", "citations", "coordinates", "historical events", "scientific facts", "causation", "founder experiences"],
+  "byBrand": {
+    "connected-world": { "requirePersonalTravel": false, "language": "th", "avoid": ["clickbait", "generic trivia", "personal diary"] },
+    "patourlogy": { "requireAuthenticDestinationPhotosIfUsed": true, "avoid": ["tour advertising", "guaranteed sightings"] }
+  }
+}

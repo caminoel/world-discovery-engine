@@ -1,0 +1,42 @@
+# Decision log
+
+**Confirmed** comes from the founder's Task 01 brief. **Proposed** is a working design choice, subject to review. **Open** needs evidence or a decision before the indicated step. No implementation follows automatically from this document.
+
+## Confirmed constraints
+
+| ID | Direction | Implication |
+| --- | --- | --- |
+| C1 | Discovery before Content | The founder may stop at a question. No posting or personal travel requirement. |
+| C2 | One factual base, two perspectives | Independent scoring and assignments. Both, either or neither brand may apply. |
+| C3 | Evidence outranks interest | Preserve uncertainty and provenance. No ranking override. Expert review for medical and scientific work. |
+| C4 | Cloud-first within Codex Cloud, GitHub and Cloudflare | No extra SaaS without founder approval. No paid AI for the prototype. Configurable providers. |
+| C5 | Separate planner | Only upstream research and editorial packages belong here. |
+| C6 | M0 only | Documentation and configuration on a review branch. No Cloudflare connection, deployment or merge. |
+
+## Proposed technical decisions
+
+| ID | Choice and rationale | Tradeoff and revisit trigger |
+| --- | --- | --- |
+| D1 | Use the preferred React, TypeScript, Vite, Tailwind CSS and npm stack with in-memory fixtures in M1. Validate exploration before persistence. | Reload loses changes. Introduce private storage in M3. |
+| D2 | One modular Worker and Static Assets behind Access from M2. Minimize deployment and security boundaries. | Shared release cycle. Reconsider job execution only after runtime limits are measured. |
+| D3 | Cloudflare D1 relational joins for evidence and edges. Keep external graph infrastructure out of scope. | Bound traversal depth and profile queries at M8. Add optional Cloudflare capabilities only with measured need. |
+| D4 | Versioned JSON and deterministic scoring before learning. Keep the mandatory gate independent. | Explicit weights need calibration with founder feedback. Retain baseline runs. |
+| D5 | Require independent evidence origins for material facts, human approval and expert checks before export. | Sparse archives may leave good leads unresolved. Preserve them for research and review the threshold at M6. |
+| D6 | One immutable handoff per brand and story revision. Validate manually before transport. | Corrections need explicit reconciliation with the planner. Resolve before M10. |
+
+## Open decisions
+
+| When | Decision owner and question | Working default |
+| --- | --- | --- |
+| M1 walkthrough | Founder — Does the Thai-first question trail feel rewarding? Which desktop or mobile flow deserves priority? | Thai examples and responsive parity |
+| Before external brand use | Founder — Which spelling is official, Patourlogy or PATOURLLOGY? | Patourlogy in internal material |
+| Before M2 | Founder and engineering — Which domain, identities, preview policy and cost ceiling are authorized? | No deployment until defined |
+| Before M3 | Founder and engineering — Is single-founder access sufficient? How long should notes, feedback and backups persist? | Design for one private owner with explicit ownership |
+| M4–M6 | Founder and research reviewer — Which ranking changes help, what independent evidence is sufficient, and who qualifies for expert review? | Proposed weights, two independent origins for material claims, hold unresolved work |
+| Before any provider use | Engineering and founder — Which models, map sources, data terms and spending limits are acceptable? | Disabled pending cost and security review |
+| Before M10 | Planner owner and engineering — How will transport, versioning and withdrawals work? | Manual package review only |
+| Before M11 | Founder — What quality and interest gains justify automation? | No automated rollout without benchmark review |
+
+## Risks to track
+
+A persuasive false link can travel through multiple stories. Recheck every dependent revision after a dispute. Repetitive ranking can narrow exploration. Compare against unfamiliar seeds and preserve manual browsing. Stock rights and imagery costs can block maps or handoff. Record licenses early and retain a text path. Public repositories can expose private research. Commit only safe fixtures and test access before storing personal data. Scope creep toward production tooling competes with exploration. Use the founder walkthrough as the first product test.

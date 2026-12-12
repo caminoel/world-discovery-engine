@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "status": "research_seeds_only",
+  "verified": false,
+  "seeds": [
+    { "id": "madagascar", "topic": "Madagascar", "prompt": "Which linguistic comparisons would help test a migration hypothesis?" },
+    { "id": "tambora", "topic": "Tambora", "prompt": "How could we test a link between an eruption and a distant harvest?" },
+    { "id": "potosi", "topic": "Potosí", "prompt": "Which records could trace a commodity from its origin to a distant market?" },
+    { "id": "wallace-line", "topic": "Wallace Line", "prompt": "What could a species distribution map hide about exceptions?" },
+    { "id": "aral-sea", "topic": "Aral Sea", "prompt": "How could dated imagery and water records distinguish competing explanations?" },
+    { "id": "singapore", "topic": "Singapore", "prompt": "How much can location alone explain about a port's role?" },
+    { "id": "samarkand", "topic": "Samarkand", "prompt": "What would distinguish cultural exchange from similar local inventions?" },
+    { "id": "suez-canal", "topic": "Suez Canal", "prompt": "Which routes would be useful to compare before and after an opening?" },
+    { "id": "andes", "topic": "Andes", "prompt": "How might elevation constrain routes, and what could a traveler observe?" },
+    { "id": "patagonia", "topic": "Patagonia", "prompt": "Which observations depend on season and what limits access?" }
+  ],
+  "dimensions": ["discoveryQuality", "connectionQuality", "researchDepth", "factualAccuracy", "visualPotential", "founderInterest"]
+}
