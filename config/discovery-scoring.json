@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "range": [0, 5],
+  "missingInput": "unscored",
+  "weightUnit": "percent",
+  "mandatoryGate": "evidenceGate",
+  "engines": {
+    "curiosity": {
+      "weightStatus": "confirmed",
+      "weights": {
+        "curiosity": 20,
+        "connection": 25,
+        "surprise": 15,
+        "educationalValue": 15,
+        "visualPotential": 15,
+        "sourceReliability": 10
+      }
+    },
+    "experience": {
+      "weightStatus": "proposed",
+      "weights": {
+        "experientialUniqueness": 25,
+        "destinationAppeal": 20,
+        "seasonality": 10,
+        "brandAlignment": 20,
+        "visualPotential": 15,
+        "commercialRelevance": 10
+      }
+    }
+  }
+}

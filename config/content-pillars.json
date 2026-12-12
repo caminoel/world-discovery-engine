@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "unit": "percent",
+  "byBrand": {
+    "connected-world": [
+      { "id": "connections", "name": "The Connected World", "facebook": 30, "instagram": 20 },
+      { "id": "geography", "name": "Geography Explained", "facebook": 20, "instagram": 20 },
+      { "id": "maps", "name": "Map Stories", "facebook": 15, "instagram": 25 },
+      { "id": "history", "name": "History and Civilization", "facebook": 20, "instagram": 10 },
+      { "id": "above", "name": "Earth from Above", "facebook": 5, "instagram": 15 },
+      { "id": "human-nature", "name": "Human and Natural World", "facebook": 5, "instagram": 5 },
+      { "id": "travel-science", "name": "Science of Travel", "facebook": 5, "instagram": 5 }
+    ],
+    "patourlogy": [
+      { "id": "destinations", "name": "Extraordinary Destinations", "facebook": 20, "instagram": 25 },
+      { "id": "experiences", "name": "Extraordinary Experiences", "facebook": 20, "instagram": 30 },
+      { "id": "nature-culture", "name": "Nature, Wildlife and Culture", "facebook": 15, "instagram": 15 },
+      { "id": "art", "name": "The Art of Travel", "facebook": 15, "instagram": 10 },
+      { "id": "stays-transport", "name": "Extraordinary Stays and Transport", "facebook": 10, "instagram": 10 },
+      { "id": "intelligence", "name": "Travel Intelligence", "facebook": 10, "instagram": 5 },
+      { "id": "journeys", "name": "Journey Collection and Products", "facebook": 10, "instagram": 5 }
+    ]
+  }
+}

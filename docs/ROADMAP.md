@@ -1,0 +1,24 @@
+# Development roadmap
+
+Milestone names and sequence are **confirmed**. The detailed acceptance tests and the M3 MVP checkpoint are **proposed**. Each phase extends a usable path. Verify earlier paths still work. An unmet safety check blocks the affected capability.
+
+| Milestone | Deliverable | Acceptance test |
+| --- | --- | --- |
+| M0 — Product Foundation | Product, architecture, policy, machine-readable settings and review plan | All 15 requested Markdown paths exist, links resolve, JSON parses, distributions and weights total correctly, ten seeds remain unverified. Record decisions, next task and review status. No runtime or deployment. |
+| M1 — Interactive UI Prototype | [Session-only exploration](UX-UI-DESIGN.md) | Build and type checks pass. On desktop, tablet and mobile, follow a related question and return, inspect evidence gaps, save, give feedback and route independently. Reload resets with warning. No external integration. |
+| M2 — Cloudflare deployment and private access | Approved private Worker and Static Assets deployment behind Access | Authorized founder opens the build. Anonymous and unauthorized users cannot retrieve private assets or API data via any host. Check direct URLs, secret exposure, usage limits and rollback. |
+| M3 — Persistent discoveries, Story Bank, and founder feedback | Private MVP with D1-backed records | Save, reload from another authorized session, retrieve research status, reverse feedback and preserve separate brand assignments. Test all ten actions, owner isolation, migration and recovery. |
+| M4 — Curiosity Engine | Adjustable curiosity ranking and explanations | Run all ten seeds, record inputs, reasons and duplicate checks. A 90-point lead with no support remains research-only. A weight change produces a reproducible new run. |
+| M5 — Experience Engine | Independent destination and experience ranking | Reuse seeds, explain seasonality and constraints, identify a product opportunity and test zero, one and two brand paths. A perfect score cannot override the gate or change Curiosity ratings. |
+| M6 — Research and Evidence System | Full cases, traceability and review | Trace claim to locator and independent check, reject circular sourcing and unsupported causation, reopen a disputed case and invalidate affected approvals. Test expert review and missing rights. |
+| M7 — Interactive Atlas | Licensed geographic exploration | Select a place, open a related discovery and return to the same viewport. Verify real data, precision, credits, accessible list and behavior when layers fail. Add terrain or satellite only after review. |
+| M8 — Knowledge Connections | Evidence-aware graph traversal | Follow a multi-hop path and inspect each edge. Distinguish disputed links, avoid inferred causality, handle cycles and return to the original question. |
+| M9 — Editorial Bridge | Reviewed story packages | Produce separate valid packages from shared research. Reject missing sources, invalid pillars, expired rights and stale approvals. Inspect locally within the cloud workspace without sending. |
+| M10 — External Social Media Planner Integration | Agreed authenticated adapter | Verify accepted receipt, replay without duplication, rejection, timeout recovery and correction against an authorized test receiver. No scheduling or publishing in this product. |
+| M11 — Automated Discovery and Optimization | Bounded discovery runs and feedback-informed ranking | Compare with a frozen baseline and founder judgments. Confirm measurable benefit against agreed targets before rollout. Exercise spend caps, stop control, duplicate prevention, failure recovery and rollback. No automatic publication. |
+
+## Dependencies and sequencing
+
+M1–M5 keep unsupported work in research-only status. Before M6, use manual checks or block eligibility if required evidence cannot be represented. M4 and M5 can use curated candidates without paid providers. Full expert and rights controls precede any handoff. Evaluate discovery quality before considering orchestration and validate simple ranking before fine-tuning.
+
+**Next after M0 review** — Task 02 covers M1 alone. Confirm the founder enjoys the detour before committing to infrastructure.

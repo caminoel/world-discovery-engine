@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "assignment": { "minimum": 0, "maximum": 2, "independent": true },
+  "brands": [
+    {
+      "id": "connected-world",
+      "name": "หมอๆ ตะลุยโลก",
+      "brandVersion": "V2.0",
+      "concept": "The Connected World",
+      "category": "Intelligent Exploration Media",
+      "emotion": "Curiosity",
+      "tagline": "Everything is Connected.",
+      "promise": "Understand the Extraordinary.",
+      "lens": "Understand the World.",
+      "primaryEngine": "curiosity",
+      "voice": ["accessible Thai", "question-driven", "map-driven", "evidence-based", "multidisciplinary narrative"]
+    },
+    {
+      "id": "patourlogy",
+      "name": "Patourlogy",
+      "nameStatus": "pending_spelling_confirmation",
+      "concept": "Exotic Premium Excursion",
+      "category": "Premium Travel Company and Travel Discovery Media",
+      "emotion": "Wanderlust",
+      "promise": "Experience the Extraordinary.",
+      "lens": "Experience the World.",
+      "primaryEngine": "experience",
+      "voice": ["experience-driven", "aspirational", "premium", "exotic", "emotionally engaging", "travel editorial"]
+    }
+  ]
+}
