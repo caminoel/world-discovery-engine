@@ -1,17 +1,17 @@
 # Project status
 
-**Current milestone — M1 · Interactive UI Prototype**
+**Current milestone — M2 · Private Cloudflare deployment live, awaiting merge review**
 
-**State — Ready for founder testing. Stop here before M2.**
+M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1). The founder approved M1 and [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2) merged at `17a7491`. [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3) tracks M2 on `feat/m2-private-cloudflare`. The deployed build is from `a574e09`. Deployment is independent of the GitHub merge.
 
-M0 was approved and merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) at `8f57c86`. M1 is on `feat/m1-interactive-atlas` for separate review.
+## Release evidence
 
-## Delivered
+- A deny-only version returned 403 before Access was enabled. The owner enabled Access before app files were uploaded. The founder then confirmed sign-in, images on Discover and opening a question on the live site.
+- Anonymous checks after deployment returned redirects to the same Access login for the root, HTML, JavaScript bundle, photo and API path. Worker settings confirmed disabled previews, four secret bindings, a 20 ms CPU limit per invocation and observability disabled.
+- Six automated tests cover valid and invalid assertions, including a different email. No second real identity was used. The deployment credential was logged out after verification.
+- The [deployment guide](M2-DEPLOYMENT.md) covers quotas and recovery. No subscription or shared spending limit changed. Billing totals were outside the deployment credential's permissions. Deployment history retains the deny-only version for emergency closure. No live rollback was performed.
+- [M1 demo content](M1-REVIEW.md) remains unverified and session-only. Reload still clears saves, feedback and assignments.
 
-- [Founder walkthrough, test scope and screenshots](M1-REVIEW.md) for the Thai-first exploration flow.
-- Eight unverified questions across three places. Inspect a missing evidence check, follow a related question and return. Save and respond with no assignment, one brand or both.
-- Static relief map and credited photographs. No live tiles, AI, private research, persistent storage, automatic verification, exports or Cloudflare deployment. Reload clears the session.
+## Next task
 
-## Next recommended task
-
-Founder walkthrough and M1 feedback. Record where curiosity continued or stalled and address review findings before approving a merge. Only after explicit approval consider M2 private deployment. Review authorized identities, hosts and cost limits in the [decision log](DECISIONS.md) first. The [roadmap](ROADMAP.md) describes later capabilities.
+Review M2 and decide whether to merge PR #3. Before M3, agree on owner isolation, retention, deletion and recovery for saved discoveries, Story Bank and feedback. Do not merge or start M3 without approval.

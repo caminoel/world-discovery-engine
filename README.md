@@ -4,9 +4,13 @@
 
 The **M1 Interactive UI Prototype** runs in Codex Cloud with Thai-first demo questions. [Try the walkthrough and see screenshots](docs/M1-REVIEW.md). Start at Discover, follow a linked question and return to your trail. All claims and relationships are unverified. Refreshing clears saves, feedback and assignments.
 
+## M2 private deployment
+
+[Deployment, verification and rollback](docs/M2-DEPLOYMENT.md) cover the Worker and Cloudflare Access. Run `npm test` for the build and authorization tests. Run `npm run check:worker` to package without deploying. Never publish the Vite output separately.
+
 ## Cloud development
 
-Use Node 24 and npm in the cloud workspace. Run `npm ci` and `npm run dev` for development. Run `npm run build` for strict type checking and the Vite build. For an owner-only Cloud preview, bind `npm run preview -- --host 0.0.0.0 --port 3000 --strictPort` to the configured preview port. Set `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to the exact hostname of that environment's HTTP portal if needed. No secrets, backend, provider keys or Cloudflare setup are required.
+Use Node 24 and npm in the cloud workspace. Run `npm ci` and `npm run dev` for development. Run `npm run build` for strict type checking and the Vite build. For an owner-only Cloud preview, bind `npm run preview -- --host 0.0.0.0 --port 3000 --strictPort` to the configured preview port. Set `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to the exact hostname of that environment's HTTP portal if needed. This demo preview has no Cloudflare access controls. Keep it limited to the test environment and public-safe fixtures.
 
 With the preview running on port 3000, run `python tests/walkthrough.py` in Codex Cloud using its existing Playwright and Chromium. Pass `--screenshots docs/screenshots` only to refresh the tracked captures. These browser tools are independent of the app runtime.
 

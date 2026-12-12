@@ -76,11 +76,7 @@ function MapOverlay() {
         </pattern>
       </defs>
       <rect width="1820" height="660" fill="url(#graticule)" />
-      <g
-        fill="#fff3d6"
-        fontFamily="Georgia, serif"
-        style={{ textShadow: '0 2px 5px #061b2c,0 0 10px #061b2c' }}
-      >
+      <g fill="#fff3d6" fontFamily="Georgia, serif" className="atlas-labels">
         <text
           x="1200"
           y="508"

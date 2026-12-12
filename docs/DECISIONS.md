@@ -49,3 +49,12 @@ M0 was approved for merge. Task 02 authorized the M1 prototype only. The open pr
 - Vite with its React plugin builds the app. Tailwind's Vite plugin provides layout utilities. React type definitions support strict checks. Lucide supplies consistent navigation and action icons. Fontsource bundles Noto Sans Thai and Source Serif 4 for Thai shaping and editorial headings without external font requests. See [bundled notices](../public/third-party.txt).
 - A cropped Natural Earth relief raster and SVG overlay illustrate a research question. A list exposes the three locations without map services. All imagery is served from the repository. [Attribution and limits](M1-REVIEW.md) apply to the screenshots too.
 - Browser checks use existing tools in the Codex Cloud image. No test framework was added to the npm build. The private Cloud preview is temporary. M2 access controls and deployment have not started.
+
+## M2 implementation record
+
+The founder approved M1 and authorized M2 with advance notice before incurring costs. Only the founder's Cloudflare sign-in email should have access. Keep the address out of source control.
+
+- Use a single workers.dev production hostname and disable version previews. Limit the Access policy to this app. No change to other Workers or account-wide access.
+- Verify Access at the edge and inside the Worker. [Cloudflare documents](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#ctxaccess-limitations) that the Static Assets router does not forward ctx.access. Use jose to verify the signed application assertion against the team's rotating public keys, issuer, audience, expiry, user identity and owner email. A missing binding or unavailable verification fails closed.
+- Run the Worker before all files to avoid an unauthenticated static route. This increases Free plan request usage. Keep assets and responses private and uncached by browsers. Wrangler packages the service and provides the local runtime. Cloudflare Workers types check the separate server build.
+- No infrastructure change is implied by a build or merge. Follow the [deployment checks](M2-DEPLOYMENT.md) before marking M2 complete.

@@ -1106,3 +1106,7 @@ footer button:hover,
     right: -3%;
   }
 }
+
+.atlas-labels {
+  text-shadow: 0 2px 5px #061b2c, 0 0 10px #061b2c;
+}
