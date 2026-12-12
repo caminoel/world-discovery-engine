@@ -2,7 +2,15 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
-This repository contains the M0 product and architecture foundation. There is no app to run, infrastructure to connect or dependency to install. Start with [current status](docs/PROJECT-STATUS.md) and the [decision log](docs/DECISIONS.md). **Confirmed** records founder requirements. **Proposed** identifies design defaults for review. **Open** identifies decisions still pending.
+The **M1 Interactive UI Prototype** runs in Codex Cloud with Thai-first demo questions. [Try the walkthrough and see screenshots](docs/M1-REVIEW.md). Start at Discover, follow a linked question and return to your trail. All claims and relationships are unverified. Refreshing clears saves, feedback and assignments.
+
+## Cloud development
+
+Use Node 24 and npm in the cloud workspace. Run `npm ci` and `npm run dev` for development. Run `npm run build` for strict type checking and the Vite build. For an owner-only Cloud preview, bind `npm run preview -- --host 0.0.0.0 --port 3000 --strictPort` to the configured preview port. Set `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to the exact hostname of that environment's HTTP portal if needed. No secrets, backend, provider keys or Cloudflare setup are required.
+
+With the preview running on port 3000, run `python tests/walkthrough.py` in Codex Cloud using its existing Playwright and Chromium. Pass `--screenshots docs/screenshots` only to refresh the tracked captures. These browser tools are independent of the app runtime.
+
+See [current status](docs/PROJECT-STATUS.md) and the [decision log](docs/DECISIONS.md). **Confirmed** records founder requirements. **Proposed** identifies design defaults for review. **Open** identifies decisions still pending.
 
 ## Review guide
 
@@ -16,4 +24,4 @@ This repository contains the M0 product and architecture foundation. There is no
 
 ## Configuration
 
-[Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. No rules execute yet. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.
+[Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. M1 uses the brand names and lenses. Scoring, verification and publishing remain disabled. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.

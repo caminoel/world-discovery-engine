@@ -1,0 +1,135 @@
+"""Optional Codex Cloud browser check against a running M1 preview.
+
+Uses the cloud image's Python Playwright and Chromium. No app dependencies.
+"""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import expect, sync_playwright
+
+BASE = "http://127.0.0.1:3000/"
+
+
+def walkthrough(browser, width, output):
+    touch = width < 1051
+    page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=touch)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("requestfailed", lambda request: errors.append(request.url))
+    page.on("request", lambda r: None if r.url.startswith(BASE) else errors.append(r.url))
+    page.goto(BASE, wait_until="networkidle")
+    page.evaluate("document.fonts.ready")
+
+    def click(control):
+        if touch:
+            control.tap()
+        else:
+            control.click()
+
+    def button(name):
+        return page.get_by_role("button", name=name, exact=True)
+
+    def press(name):
+        click(button(name))
+
+    def nav(name):
+        if touch:
+            press("เปิดเมนู")
+        press(name)
+        expect(page.locator("h1")).to_have_text(name)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    find = page.locator
+    page.screenshot(path=output / f"discover-{width}.jpg", quality=90)
+    press("เรื่องเด่นถัดไป")
+    press("เรื่องเด่นก่อนหน้า")
+    button("เริ่มสำรวจ").focus()
+    page.keyboard.press("Enter")
+    expect(find(".reading h2")).to_contain_text("บอร์เนียว")
+    if width == 1440:
+        page.screenshot(path=output / "question.jpg", quality=90, full_page=True)
+    click(find(".relations button").first)
+    expect(find(".reading h2")).to_contain_text("คล้ายกัน")
+    press("เปิด Research Lab")
+    expect(find(".evidence")).to_contain_text("ยังอนุมัติหรือส่งออกไม่ได้")
+    press("ย้อนกลับ")
+    expect(find(".responses")).to_be_visible()
+    press("ย้อนกลับ")
+    expect(find(".reading h2")).to_contain_text("บอร์เนียว")
+    if not touch:
+        expect(find(".relations button").first).to_be_focused()
+
+    click(find(".reading .save"))
+    press("ยกเลิก")
+    click(find(".reading .save"))
+    press("บันทึกชั่วคราว")
+    controls = find(".responses .chip")
+    expect(controls).to_have_count(10)
+    for control in controls.all():
+        for expected in ("true", "false"):
+            click(control)
+            expect(control).to_have_attribute("aria-pressed", expected)
+    nav("Story Bank")
+    expect(find(".empty")).to_be_visible()
+    nav("Discover")
+    press("Experience")
+    expect(find(".card")).to_have_count(3)
+    click(find(".card h3 button").first)
+    press("เก็บไว้ค้นคว้า")
+    press("ส่งไปที่ Patourlogy")
+    nav("หมอๆ ตะลุยโลก")
+    expect(find(".empty")).to_be_visible()
+    nav("Patourlogy")
+    expect(find(".card")).to_have_count(1)
+    click(find(".card h3 button").first)
+    press("ส่งไปที่ หมอๆ ตะลุยโลก")
+    nav("Story Bank")
+    expect(find(".card")).to_have_count(1)
+    for brand in ("หมอๆ ตะลุยโลก", "Patourlogy"):
+        expect(find(".card")).to_contain_text(brand)
+    nav("Saved Discoveries")
+    expect(find(".card")).to_have_count(2)
+    click(find(".card .save").last)
+    expect(find(".card")).to_have_count(1)
+    nav("Research Lab")
+    expect(find(".cards").first).to_contain_text("ปาตาโกเนีย")
+    nav("Knowledge Library")
+    expect(find(".card")).to_have_count(8)
+    nav("Explore Earth")
+    press("Patagonia")
+    expect(find(".card")).to_have_count(2)
+    nav("Connections")
+    click(find(".relations button").first)
+    press("ค้นหา")
+    find("input").fill("asdfxxx")
+    expect(find("dialog")).to_contain_text("ไม่พบ")
+    find("input").fill("ธัญพืช")
+    page.keyboard.press("Enter")
+    expect(find(".evidence")).to_contain_text("ยังไม่มีแผน")
+    nav("Saved Discoveries")
+    page.reload(wait_until="networkidle")
+    expect(find(".empty")).to_be_visible()
+    page.goto(BASE + "#topic/missing")
+    press("กลับไปหน้า Discover")
+    press("Curiosity")
+    click(find(".card h3 button").last)
+    press("ย้อนกลับ")
+    expect(button("Curiosity")).to_have_attribute("aria-pressed", "true")
+    page.wait_for_function("scrollY > 0")
+    assert not errors, errors
+    page.close()
+    print(f"Passed {width}px", flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--screenshots", type=Path)
+    args = parser.parse_args()
+    with sync_playwright() as playwright, TemporaryDirectory() as temp:
+        browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
+        for size in (1440, 768, 390):
+            walkthrough(browser, size, args.screenshots or Path(temp))
+        browser.close()
