@@ -40,3 +40,12 @@
 ## Risks to track
 
 A persuasive false link can travel through multiple stories. Recheck every dependent revision after a dispute. Repetitive ranking can narrow exploration. Compare against unfamiliar seeds and preserve manual browsing. Stock rights and imagery costs can block maps or handoff. Record licenses early and retain a text path. Public repositories can expose private research. Commit only safe fixtures and test access before storing personal data. Scope creep toward production tooling competes with exploration. Use the founder walkthrough as the first product test.
+
+## M1 implementation record
+
+M0 was approved for merge. Task 02 authorized the M1 prototype only. The open product and provider questions above remain for review.
+
+- React and strict TypeScript render local fixtures. Hash routes and browser history keep navigation within the static preview. React state holds session actions. Removing a bookmark leaves independently selected research and editorial actions intact.
+- Vite with its React plugin builds the app. Tailwind's Vite plugin provides layout utilities. React type definitions support strict checks. Lucide supplies consistent navigation and action icons. Fontsource bundles Noto Sans Thai and Source Serif 4 for Thai shaping and editorial headings without external font requests. See [bundled notices](../public/third-party.txt).
+- A cropped Natural Earth relief raster and SVG overlay illustrate a research question. A list exposes the three locations without map services. All imagery is served from the repository. [Attribution and limits](M1-REVIEW.md) apply to the screenshots too.
+- Browser checks use existing tools in the Codex Cloud image. No test framework was added to the npm build. The private Cloud preview is temporary. M2 access controls and deployment have not started.

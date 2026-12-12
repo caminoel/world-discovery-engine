@@ -1,0 +1,696 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  Compass,
+  Earth,
+  Network,
+  FlaskConical,
+  LibraryBig,
+  Bookmark,
+  BookOpen,
+  Bot,
+  ScrollText,
+  Settings,
+  Menu,
+  Search,
+  Shuffle,
+  ChevronRight,
+  X,
+  ArrowLeft,
+  ArrowRight,
+  MapPin,
+  Info,
+  Telescope,
+  Mountain,
+  Check,
+  Globe,
+  Route,
+  CircleHelp,
+  Layers,
+  MessageSquare,
+  LockKeyhole,
+  type LucideIcon,
+} from 'lucide-react'
+import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
+import { Credits, Illustration, Spotlight, imageDescription } from './Atlas'
+import { useNotebook, useTrail } from './session'
+import '@fontsource-variable/noto-sans-thai'
+import '@fontsource-variable/source-serif-4'
+import './style.css'
+
+type Destination = [string, string, LucideIcon]
+const groups: [string, Destination[]][] = [
+  [
+    'Discovery',
+    [
+      ['discover', 'Discover', Compass],
+      ['earth', 'Explore Earth', Earth],
+      ['connections', 'Connections', Network],
+      ['lab', 'Research Lab', FlaskConical],
+    ],
+  ],
+  [
+    'Knowledge',
+    [
+      ['library', 'Knowledge Library', LibraryBig],
+      ['saved', 'Saved Discoveries', Bookmark],
+      ['bank', 'Story Bank', BookOpen],
+    ],
+  ],
+  [
+    'Brands',
+    [
+      [brands[0].id, brands[0].name, Globe],
+      [brands[1].id, brands[1].name, Mountain],
+    ],
+  ],
+  [
+    'System',
+    [
+      ['ai', 'AI Configuration', Bot],
+      ['rules', 'Editorial Rules', ScrollText],
+      ['settings', 'Settings', Settings],
+    ],
+  ],
+]
+const screens = groups.flatMap(([, rows]) => rows)
+const filters = ['ทั้งหมด', 'Curiosity', 'Experience']
+const demoNote = 'ข้อมูลสาธิต · บันทึกไว้เฉพาะครั้งนี้ รีโหลดแล้วข้อมูลจะหาย'
+const status = 'ยังไม่ยืนยัน'
+function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const element = ref.current!
+    element.showModal()
+    element.querySelector('input')?.focus()
+    return () => element.close()
+  }, [])
+  return (
+    <dialog
+      ref={ref}
+      aria-label={title}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === ref.current) close()
+      }}
+    >
+      <div className="modal-body">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <h2>{title}</h2>
+          <button aria-label="ปิด" onClick={close} className="square">
+            <X />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+
+function Navigation({
+  page,
+  count,
+  select,
+}: {
+  page: string
+  count: number
+  select: (id: string) => void
+}) {
+  return (
+    <nav aria-label="เมนูหลัก">
+      <button className="brand" onClick={() => select('discover')}>
+        <img width="44" src="/mark.svg" alt="" />
+        <span>
+          World Discovery<small>Engine</small>
+        </span>
+      </button>
+      {groups.map(([name, rows]) => (
+        <section key={name}>
+          <h2>{name}</h2>
+          {rows.map(([id, title, Icon]) => (
+            <button
+              key={id}
+              aria-label={title}
+              onClick={() => select(id)}
+              aria-current={id === page ? 'page' : undefined}
+              className={'navlink ' + id}
+            >
+              <Icon size={19} />
+              {title}
+              {id === 'saved' && count > 0 && <span className="count">{count}</span>}
+            </button>
+          ))}
+        </section>
+      ))}
+      <button className="about" onClick={() => select('about')}>
+        <CircleHelp size={18} /> เกี่ยวกับต้นแบบ
+      </button>
+    </nav>
+  )
+}
+
+function App() {
+  const { route, go, back } = useTrail()
+  const { read, toggle, assigned, inBank } = useNotebook()
+  const [screen, slug] = route.split('/')
+  const item = findLead(slug)
+  const detail = screen === 'topic' || screen === 'case'
+  const page = screen === 'case' ? 'lab' : screen === 'topic' ? 'discover' : screen
+  const section = screens.find(([key]) => key === page)
+  const title = section?.[1] ?? 'ไม่พบหน้า'
+  const [modal, setModal] = useState('')
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState(0)
+  const [place, setPlace] = useState('')
+  const [index, setIndex] = useState(0)
+  const [pending, setPending] = useState<[string, string]>()
+  const [ack, setAck] = useState(false)
+  const [notice, setNotice] = useState('')
+  const saved = leads.filter((l) => read(l.id).saved)
+  const brand = brands.find((b) => b.id === screen)
+  const close = () => {
+    setModal('')
+    setPending(undefined)
+  }
+  function select(key: string) {
+    close()
+    if (['menu', 'search', 'about', 'ai', 'rules', 'settings'].includes(key)) {
+      setQuery('')
+      setModal(key)
+    } else go(key)
+  }
+  function open(l: Lead) {
+    select((screen === 'lab' ? 'case/' : 'topic/') + l.id)
+  }
+  function search() {
+    select('search')
+  }
+  useEffect(() => {
+    document.title = (item?.title ?? title) + ' · World Discovery Engine'
+  }, [item, title])
+  useEffect(() => {
+    function hideModal() {
+      setModal('')
+      setPending(undefined)
+    }
+    function shortcut(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        if (!document.querySelector('dialog')) {
+          setQuery('')
+          setModal('search')
+        }
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    window.addEventListener('popstate', hideModal)
+    return () => {
+      window.removeEventListener('keydown', shortcut)
+      window.removeEventListener('popstate', hideModal)
+    }
+  }, [])
+  useEffect(() => {
+    if (!notice) return
+    const t = setTimeout(() => setNotice(''), 2300)
+    return () => clearTimeout(t)
+  }, [notice])
+  function change(id: string, key: string) {
+    if (!ack && !read(id).saved && ['bookmark', 'Save for Research'].includes(key)) {
+      setPending([id, key])
+      setModal('confirm')
+      return
+    }
+    toggle(id, key)
+    if (key === 'bookmark')
+      setNotice(read(id).saved ? 'นำออกจากรายการบันทึกแล้ว' : 'บันทึกไว้ใน Saved Discoveries แล้ว')
+  }
+  function save(l: Lead) {
+    const active = read(l.id).saved
+    const label = active ? 'เลิกบันทึก' : 'บันทึก'
+    return (
+      <button
+        className="save"
+        title={label}
+        aria-label={label + ' ' + l.title}
+        aria-pressed={active}
+        onClick={() => change(l.id, 'bookmark')}
+      >
+        <Bookmark size={19} fill={active ? 'currentColor' : 'none'} />
+      </button>
+    )
+  }
+  function action(l: Lead, key: string, label: string) {
+    const active = read(l.id).actions.includes(key)
+    return (
+      <button key={key} aria-pressed={active} className="chip" onClick={() => change(l.id, key)}>
+        {active && <Check size={15} />}
+        {label}
+      </button>
+    )
+  }
+  function labelRow(l: Lead) {
+    return (
+      <div className="meta flex flex-wrap items-center gap-2">
+        <span className="flex items-center gap-1">
+          <MapPin size={14} />
+          {places[l.place]}
+        </span>{' '}
+        <i /> {l.topic}
+      </div>
+    )
+  }
+  function card(l: Lead) {
+    return (
+      <article key={l.id} className="card">
+        <div className="photo">
+          <img src={'/images/' + l.image} alt={imageDescription[l.image]} loading="lazy" />
+          <span className="tag">
+            {l.lens === 'Curiosity' ? <Telescope size={15} /> : <Mountain size={15} />}
+            {l.lens}
+          </span>
+        </div>
+        {save(l)}
+        <div className="cardCopy">
+          {labelRow(l)}
+          <h3>
+            <button onClick={() => open(l)}>{l.title}</button>
+          </h3>
+          <div className="cardFoot">
+            <span>{read(l.id).actions.includes('Not Credible') ? 'รอตรวจความน่าเชื่อถือ' : status}</span>
+            <ArrowRight size={17} />
+          </div>
+          {screen !== 'discover' && (
+            <div className="flags">
+              {read(l.id).actions.map((a) => (
+                <span key={a}>{feedback.find(([k]) => k === a)?.[1]}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    )
+  }
+  function cards(list: Lead[]) {
+    return list.length ? (
+      <div className="cards">{list.map(card)}</div>
+    ) : (
+      <div className="panel empty">
+        <Bookmark />
+        <h2>ยังไม่มีเรื่องในหน้านี้</h2>
+        <p>
+          {screen === 'saved'
+            ? 'กดสัญลักษณ์ที่คั่นหน้าเพื่อเก็บเรื่องที่สนใจ'
+            : 'เปิดเรื่องที่สนใจ แล้วเลือกส่งให้แบรนด์หรือระบุโอกาสพัฒนาทริป'}
+        </p>
+        <button className="primary" onClick={() => go('discover')}>
+          กลับไปสำรวจ <ArrowRight />
+        </button>
+      </div>
+    )
+  }
+  function related(l: Lead) {
+    return (
+      <div className="relations">
+        {l.related.map(([id, why]) => {
+          const next = findLead(id)!
+          return (
+            <button key={id} onClick={() => open(next)}>
+              <small>{why}</small>
+              <strong>{next.title}</strong>
+              <ChevronRight size={18} />
+            </button>
+          )
+        })}
+      </div>
+    )
+  }
+  function evidence(l: Lead) {
+    return (
+      <section className="panel evidence">
+        <h2>
+          <FlaskConical /> หลักฐานที่ยังขาด
+        </h2>
+        <p>{l.check || 'ยังไม่มีแผนตรวจสอบสำหรับคำถามนี้'}</p>
+        {screen === 'case' ? (
+          <>
+            <h3>แหล่งข้อมูล</h3>
+            <p>ยังไม่มีแหล่งอ้างอิงที่ผ่านการตรวจสอบ</p>
+            <h3>สถานะการวิจัย</h3>
+            <p>
+              {read(l.id).actions.includes('Save for Research') ? 'อยู่ในคิวค้นคว้า' : 'ยังไม่เข้าคิวค้นคว้า'} ·{' '}
+              {status}
+            </p>
+            {action(l, 'Save for Research', 'เก็บไว้ค้นคว้า')}
+          </>
+        ) : (
+          <button className="link" onClick={() => go('case/' + l.id)}>
+            เปิด Research Lab <ArrowRight size={17} />
+          </button>
+        )}
+        <div className="locked">
+          <LockKeyhole size={16} /> ยังอนุมัติหรือส่งออกไม่ได้
+        </div>
+      </section>
+    )
+  }
+  function topic(l: Lead) {
+    const actions = read(l.id).actions
+    return (
+      <>
+        <div className="trail">
+          <button onClick={back}>
+            <ArrowLeft size={17} /> ย้อนกลับ
+          </button>
+          <ChevronRight size={16} />
+          {places[l.place]} · {status}
+        </div>
+        <div className="columns">
+          <div>
+            <article className="panel reading">
+              <div className="detailArt">
+                <Illustration item={l} />
+                {save(l)}
+              </div>
+              <div className="copy">
+                {labelRow(l)}
+                <h2>{l.title}</h2>
+                <p>{l.observation}</p>
+                <button className="link" onClick={() => select('about')}>
+                  <Info size={15} /> {l.id === 'language' ? 'เส้นประเป็นคำถามวิจัย · ' : ''}ดูที่มาของภาพ
+                </button>
+              </div>
+            </article>
+            {screen === 'case' ? (
+              evidence(l)
+            ) : (
+              <section className="panel responses">
+                <h2>
+                  <MessageSquare /> คุณคิดอย่างไร?
+                </h2>
+                <p>เลือกได้หลายข้อ กดซ้ำเพื่อยกเลิก</p>
+                <div className="flex gap-2 flex-wrap">
+                  {feedback.slice(0, 8).map(([key, label]) => action(l, key, label))}
+                </div>
+                {actions.includes('Not Credible') && <p>รอตรวจความน่าเชื่อถือ · ระงับการส่งออก</p>}
+                {actions.includes('Explore Further') && (
+                  <button className="link" onClick={() => open(findLead(l.related[0][0])!)}>
+                    ตามคำถามถัดไป <ArrowRight size={16} />
+                  </button>
+                )}
+                <h3>ส่งเข้า Story Bank เพื่อพิจารณา</h3>
+                <p>เลือกได้ทั้งสองแบรนด์ หรือข้ามได้เลย</p>
+                <div className="flex flex-wrap gap-2">
+                  {feedback.slice(8).map(([key, label]) => action(l, key, label))}
+                </div>
+                {inBank(l.id) && (
+                  <button className="link" onClick={() => go('bank')}>
+                    ดูใน Story Bank <ArrowRight size={17} />
+                  </button>
+                )}
+              </section>
+            )}
+          </div>
+          <div>
+            {screen !== 'case' && evidence(l)}
+            <section className="panel">
+              <h2>
+                <Network /> คำถามที่เชื่อมโยง
+              </h2>
+              <p>ความเชื่อมโยงยังไม่ยืนยัน</p>
+              {related(l)}
+            </section>
+          </div>
+        </div>
+      </>
+    )
+  }
+
+  function content() {
+    if (detail && item) return topic(item)
+    if (!section || detail)
+      return (
+        <div className="panel">
+          <p>ไม่พบหัวข้อที่ต้องการ</p>
+          <button className="link" onClick={() => go('discover')}>
+            กลับไปหน้า Discover
+          </button>
+        </div>
+      )
+    if (screen === 'discover')
+      return (
+        <>
+          <Spotlight
+            index={index}
+            setIndex={setIndex}
+            open={open}
+            info={() => select('about')}
+            save={save}
+          />
+          <div className="browse flex items-center justify-between gap-3 flex-wrap">
+            <h2>เรื่องน่าสำรวจ</h2>
+            <div className="filters flex gap-1">
+              {filters.map((f, i) => (
+                <button key={f} aria-pressed={i === filter} onClick={() => setFilter(i)}>
+                  {i === 1 ? (
+                    <Telescope size={17} />
+                  ) : i === 2 ? (
+                    <Mountain size={17} />
+                  ) : (
+                    <Layers size={16} />
+                  )}
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
+          {cards(leads.filter((l, i) => i !== index && (!filter || l.lens === filters[filter])))}
+        </>
+      )
+    if (screen === 'earth')
+      return (
+        <>
+          <p className="intro">เลือกสถานที่เพื่อสำรวจคำถาม · แผนที่แบบโต้ตอบจะเปิดใน M7</p>
+          <div className="flex gap-2 flex-wrap mb-6">
+            {['', ...Object.keys(places)].map((p) => (
+              <button key={p} className="chip" aria-pressed={place === p} onClick={() => setPlace(p)}>
+                {p || 'ทุกสถานที่'}
+              </button>
+            ))}
+          </div>
+          {cards(leads.filter((l) => !place || l.place === place))}
+        </>
+      )
+    if (screen === 'connections')
+      return (
+        <>
+          <p className="intro">ตามรอยคำถามจากเรื่องหนึ่งไปอีกเรื่อง · ทุกเส้นเชื่อมยังไม่ยืนยัน กราฟแบบโต้ตอบจะเปิดใน M8</p>
+          {leads.map((l) => (
+            <section className="panel" key={l.id}>
+              <h2>
+                <Route />
+                {l.title}
+              </h2>
+              {related(l)}
+            </section>
+          ))}
+        </>
+      )
+    if (screen === 'lab') {
+      const queue = leads.filter((l) => read(l.id).actions.includes('Save for Research'))
+      return (
+        <>
+          <p className="intro">ตรวจหลักฐานที่ขาดก่อนสรุป · ระบบตรวจสอบฉบับเต็มจะเปิดใน M6</p>
+          <h2 className="mb-4">คิวค้นคว้า ({queue.length})</h2>
+          {queue.length ? (
+            cards(queue)
+          ) : (
+            <p className="panel">ยังไม่มีรายการในคิว เลือกคำถามแล้วกด “เก็บไว้ค้นคว้า”</p>
+          )}
+          <h2 className="mb-4 mt-6">คำถามอื่น ๆ</h2>
+          {queue.length < leads.length ? (
+            cards(leads.filter((l) => !queue.includes(l)))
+          ) : (
+            <p>ทุกคำถามอยู่ในคิวแล้ว</p>
+          )}
+        </>
+      )
+    }
+    if (screen === 'library')
+      return (
+        <>
+          <p className="intro">ดัชนีคำถามสาธิตทั้งหมด · ยังไม่มีข้อเท็จจริงที่ผ่านการยืนยัน</p>
+          {cards(leads)}
+        </>
+      )
+    if (screen === 'saved')
+      return (
+        <>
+          <p className="intro">{demoNote}</p>
+          {cards(saved)}
+        </>
+      )
+    if (screen === 'bank' || brand)
+      return (
+        <>
+          <p className="intro">
+            {brand?.lens ?? 'เรื่องที่เลือกส่งให้แบรนด์ หรือระบุเป็นโอกาสพัฒนาทริป'} · รอพิจารณา ยังส่งออกไม่ได้
+          </p>
+          {cards(leads.filter((l) => (brand ? assigned(l.id, brand.name) : inBank(l.id))))}
+        </>
+      )
+    return (
+      <button className="link" onClick={() => select(screen)}>
+        ดูรายละเอียด
+      </button>
+    )
+  }
+  const found = leads.filter((l) =>
+    [
+      l.place,
+      places[l.place],
+      l.title,
+      l.topic,
+      l.observation,
+      l.lens,
+      l.id === 'language' ? 'Borneo Malagasy' : '',
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  )
+  const nav = <Navigation page={page} count={saved.length} select={select} />
+  return (
+    <>
+      <aside>{nav}</aside>
+      <main>
+        <header>
+          <button aria-label="เปิดเมนู" className="hamburger square" onClick={() => select('menu')}>
+            <Menu />
+          </button>
+          <h1 tabIndex={-1}>{title}</h1>
+          <button className="demo" onClick={() => select('about')}>
+            <i />
+            ข้อมูลสาธิต
+          </button>
+          <div className="tools">
+            <button
+              onClick={search}
+              className="search"
+              aria-label="ค้นหา"
+              aria-keyshortcuts="Control+k Meta+k"
+            >
+              <Search size={19} />
+              <span>ค้นหาสถานที่หรือหัวข้อ</span>
+              <kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
+            </button>
+            <button
+              className="random"
+              onClick={() => {
+                const choices = leads.filter((l) => l !== item && l !== leads[index])
+                open(choices[Math.floor(Math.random() * choices.length)])
+              }}
+              aria-label="สุ่มสำรวจ"
+            >
+              <Shuffle size={18} />
+              <span>สุ่มสำรวจ</span>
+            </button>
+          </div>
+        </header>
+        {content()}
+        <footer>
+          <button onClick={() => select('about')}>
+            <Info size={15} /> เครดิตภาพและแผนที่
+          </button>
+          <span>{demoNote}</span>
+        </footer>
+      </main>
+
+      {notice && (
+        <div role="status" className="notice">
+          {notice}
+        </div>
+      )}
+      {modal && (
+        <Modal
+          title={
+            (
+              {
+                menu: 'เมนู',
+                search: 'ค้นหา',
+                about: 'เกี่ยวกับต้นแบบ',
+                confirm: 'บันทึกชั่วคราว',
+                rules: 'Editorial Rules',
+                ai: 'AI Configuration',
+                settings: 'Settings',
+              } as Record<string, string>
+            )[modal]
+          }
+          close={close}
+        >
+          {modal === 'menu' ? (
+            nav
+          ) : modal === 'search' ? (
+            <>
+              <input
+                aria-label="คำค้น"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="ค้นหาสถานที่หรือหัวข้อ"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && found.length) open(found[0])
+                }}
+              />
+              <div className="relations">
+                {found.map((l) => (
+                  <button key={l.id} onClick={() => open(l)}>
+                    <small>
+                      {l.place} · {l.topic}
+                    </small>
+                    {l.title}
+                    <ChevronRight />
+                  </button>
+                ))}
+              </div>
+              {!found.length && <p>ไม่พบหัวข้อนี้ ลองค้นหา “มาดากัสการ์” หรือ “Patagonia”</p>}
+            </>
+          ) : modal === 'confirm' && pending ? (
+            <>
+              <p>{demoNote} รวมถึงความคิดเห็นและการเลือกแบรนด์</p>
+              <div className="flex justify-end gap-3 mt-5">
+                <button className="chip" onClick={close}>
+                  ยกเลิก
+                </button>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    setAck(true)
+                    toggle(...pending)
+                    setNotice('บันทึกชั่วคราวแล้ว')
+                    close()
+                  }}
+                >
+                  บันทึกชั่วคราว
+                </button>
+              </div>
+            </>
+          ) : modal === 'about' ? (
+            <>
+              <p>{demoNote} ระบบไม่ส่งความคิดเห็นไปยังเซิร์ฟเวอร์ ทุกหัวข้อเป็นคำถามที่ยังไม่ยืนยัน</p>
+              <Credits />
+            </>
+          ) : modal === 'ai' ? (
+            <p>ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI หรือการเรียกเก็บเงิน การตั้งค่าผู้ให้บริการจะพิจารณาใน M4</p>
+          ) : modal === 'rules' ? (
+            <p>
+              ทุกเรื่องยังเป็นคำถามวิจัย คะแนนความสนใจไม่สามารถแทนหลักฐานได้ ต้องตรวจแหล่งข้อมูล สิทธิ์ใช้งาน
+              และรับการอนุมัติก่อนส่งออกใน M9
+            </p>
+          ) : (
+            <p>{demoNote} การตั้งค่าถาวรจะพิจารณาใน M3</p>
+          )}
+        </Modal>
+      )}
+    </>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)
