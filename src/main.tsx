@@ -33,6 +33,7 @@ import {
 } from 'lucide-react'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
 import { Credits, Illustration, Spotlight, imageDescription } from './Atlas'
+import { History } from './History'
 import { useNotebook, useTrail } from './session'
 import '@fontsource-variable/noto-sans-thai'
 import '@fontsource-variable/source-serif-4'
@@ -75,7 +76,7 @@ const groups: [string, Destination[]][] = [
 ]
 const screens = groups.flatMap(([, rows]) => rows)
 const filters = ['ทั้งหมด', 'Curiosity', 'Experience']
-const demoNote = 'ข้อมูลสาธิต · บันทึกไว้เฉพาะครั้งนี้ รีโหลดแล้วข้อมูลจะหาย'
+const demoNote = 'คำถามสาธิต · บันทึกและความคิดเห็นเก็บในบัญชีส่วนตัว'
 const status = 'ยังไม่ยืนยัน'
 function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -151,7 +152,7 @@ function Navigation({
 
 function App() {
   const { route, go, back } = useTrail()
-  const { read, toggle, assigned, inBank } = useNotebook()
+  const { read, sync, state, assigned, inBank } = useNotebook()
   const [screen, slug] = route.split('/')
   const item = findLead(slug)
   const detail = screen === 'topic' || screen === 'case'
@@ -163,8 +164,8 @@ function App() {
   const [filter, setFilter] = useState(0)
   const [place, setPlace] = useState('')
   const [index, setIndex] = useState(0)
-  const [pending, setPending] = useState<[string, string]>()
-  const [ack, setAck] = useState(false)
+  const [pending, setPending] = useState<number>()
+  const disabled = state !== 'ready'
   const [notice, setNotice] = useState('')
   const saved = leads.filter((l) => read(l.id).saved)
   const brand = brands.find((b) => b.id === screen)
@@ -214,15 +215,12 @@ function App() {
     const t = setTimeout(() => setNotice(''), 2300)
     return () => clearTimeout(t)
   }, [notice])
-  function change(id: string, key: string) {
-    if (!ack && !read(id).saved && ['bookmark', 'Save for Research'].includes(key)) {
-      setPending([id, key])
-      setModal('confirm')
-      return
-    }
-    toggle(id, key)
-    if (key === 'bookmark')
+  async function change(id: string, action: string, revision = read(id).revision) {
+    setNotice('')
+    if (!(await sync({ id, action, revision }))) return
+    if (action === 'bookmark')
       setNotice(read(id).saved ? 'นำออกจากรายการบันทึกแล้ว' : 'บันทึกไว้ใน Saved Discoveries แล้ว')
+    if (action === 'clear') setNotice('ล้างข้อมูลเรื่องนี้แล้ว')
   }
   function save(l: Lead) {
     const active = read(l.id).saved
@@ -230,6 +228,7 @@ function App() {
     return (
       <button
         className="save"
+        disabled={disabled}
         title={label}
         aria-label={label + ' ' + l.title}
         aria-pressed={active}
@@ -242,7 +241,13 @@ function App() {
   function action(l: Lead, key: string, label: string) {
     const active = read(l.id).actions.includes(key)
     return (
-      <button key={key} aria-pressed={active} className="chip" onClick={() => change(l.id, key)}>
+      <button
+        key={key}
+        disabled={disabled}
+        aria-pressed={active}
+        className="chip"
+        onClick={() => change(l.id, key)}
+      >
         {active && <Check size={15} />}
         {label}
       </button>
@@ -387,7 +392,7 @@ function App() {
                 <h2>
                   <MessageSquare /> คุณคิดอย่างไร?
                 </h2>
-                <p>เลือกได้หลายข้อ กดซ้ำเพื่อยกเลิก</p>
+                <p>เลือกได้หลายข้อ กดซ้ำเพื่อยกเลิก ระบบเก็บประวัติไว้ในบัญชีส่วนตัว</p>
                 <div className="flex gap-2 flex-wrap">
                   {feedback.slice(0, 8).map(([key, label]) => action(l, key, label))}
                 </div>
@@ -411,6 +416,20 @@ function App() {
             )}
           </div>
           <div>
+            {read(l.id).revision > 0 && (
+              <section className="panel">
+                <h2>
+                  <Bookmark size={19} /> สมุดส่วนตัว
+                </h2>
+                <p>
+                  {read(l.id).saved ? 'บันทึกแล้ว' : 'ไม่ได้ติดที่คั่นหน้า'} ·{' '}
+                  {actions.includes('Save for Research') ? 'อยู่ในคิวค้นคว้า' : 'ยังไม่เข้าคิวค้นคว้า'}
+                </p>
+                <button disabled={disabled} className="link" onClick={() => setModal('history')}>
+                  ดูประวัติและจัดการข้อมูล
+                </button>
+              </section>
+            )}
             {screen !== 'case' && evidence(l)}
             <section className="panel">
               <h2>
@@ -535,7 +554,7 @@ function App() {
           <p className="intro">
             {brand?.lens ?? 'เรื่องที่เลือกส่งให้แบรนด์ หรือระบุเป็นโอกาสพัฒนาทริป'} · รอพิจารณา ยังส่งออกไม่ได้
           </p>
-          {cards(leads.filter((l) => (brand ? assigned(l.id, brand.name) : inBank(l.id))))}
+          {cards(leads.filter((l) => (brand ? assigned(l.id, brand.id) : inBank(l.id))))}
         </>
       )
     return (
@@ -596,7 +615,21 @@ function App() {
             </button>
           </div>
         </header>
-        {content()}
+        {(state === 'error' || state === 'conflict') && (
+          <div role="alert" className="syncError">
+            {state === 'conflict'
+              ? 'เรื่องนี้มีการเปลี่ยนแปลงในอีกหน้าต่าง โปรดโหลดข้อมูลล่าสุดก่อนเลือกใหม่'
+              : 'ยืนยันข้อมูลไม่ได้ กรุณาลองอีกครั้ง หรือรีโหลดหน้าเพื่อลงชื่อเข้าใช้'}
+            <button className="link" onClick={() => sync()}>
+              โหลดข้อมูลล่าสุด
+            </button>
+          </div>
+        )}
+        {state === 'loading' && (['saved', 'bank', 'lab'].includes(screen) || brand) ? (
+          <p role="status">กำลังเปิดสมุดส่วนตัว…</p>
+        ) : (
+          content()
+        )}
         <footer>
           <button onClick={() => select('about')}>
             <Info size={15} /> เครดิตภาพและแผนที่
@@ -605,9 +638,9 @@ function App() {
         </footer>
       </main>
 
-      {notice && (
+      {(notice || state === 'saving') && (
         <div role="status" className="notice">
-          {notice}
+          {state === 'saving' ? 'กำลังบันทึก…' : notice}
         </div>
       )}
       {modal && (
@@ -618,7 +651,8 @@ function App() {
                 menu: 'เมนู',
                 search: 'ค้นหา',
                 about: 'เกี่ยวกับต้นแบบ',
-                confirm: 'บันทึกชั่วคราว',
+                confirm: 'ยืนยันการล้างข้อมูล',
+                history: 'ประวัติการเลือก',
                 rules: 'Editorial Rules',
                 ai: 'AI Configuration',
                 settings: 'Settings',
@@ -653,40 +687,56 @@ function App() {
               </div>
               {!found.length && <p>ไม่พบหัวข้อนี้ ลองค้นหา “มาดากัสการ์” หรือ “Patagonia”</p>}
             </>
-          ) : modal === 'confirm' && pending ? (
+          ) : modal === 'history' && item ? (
+            <History
+              key={read(item.id).revision}
+              id={item.id}
+              revision={read(item.id).revision}
+              confirm={() => {
+                setPending(read(item.id).revision)
+                setModal('confirm')
+              }}
+            />
+          ) : modal === 'confirm' && pending && item ? (
             <>
-              <p>{demoNote} รวมถึงความคิดเห็นและการเลือกแบรนด์</p>
+              <p>{item.title}</p>
+              <p>
+                ลบที่คั่นหน้า คิวค้นคว้า ความคิดเห็น การเลือกทั้งสองแบรนด์ และประวัติทั้งหมดของเรื่องนี้ ย้อนกลับในแอปไม่ได้
+                สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
+              </p>
               <div className="flex justify-end gap-3 mt-5">
                 <button className="chip" onClick={close}>
                   ยกเลิก
                 </button>
                 <button
-                  className="primary"
+                  className="chip erase"
+                  disabled={disabled}
                   onClick={() => {
-                    setAck(true)
-                    toggle(...pending)
-                    setNotice('บันทึกชั่วคราวแล้ว')
+                    change(item.id, 'clear', pending)
                     close()
                   }}
                 >
-                  บันทึกชั่วคราว
+                  ยืนยันล้างข้อมูล
                 </button>
               </div>
             </>
           ) : modal === 'about' ? (
             <>
-              <p>{demoNote} ระบบไม่ส่งความคิดเห็นไปยังเซิร์ฟเวอร์ ทุกหัวข้อเป็นคำถามที่ยังไม่ยืนยัน</p>
+              <p>{demoNote} ทุกหัวข้อเป็นคำถามที่ยังไม่ยืนยัน</p>
               <Credits />
             </>
           ) : modal === 'ai' ? (
-            <p>ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI หรือการเรียกเก็บเงิน การตั้งค่าผู้ให้บริการจะพิจารณาใน M4</p>
+            <p>ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI การตั้งค่าผู้ให้บริการจะพิจารณาใน M4</p>
           ) : modal === 'rules' ? (
             <p>
               ทุกเรื่องยังเป็นคำถามวิจัย คะแนนความสนใจไม่สามารถแทนหลักฐานได้ ต้องตรวจแหล่งข้อมูล สิทธิ์ใช้งาน
               และรับการอนุมัติก่อนส่งออกใน M9
             </p>
           ) : (
-            <p>{demoNote} การตั้งค่าถาวรจะพิจารณาใน M3</p>
+            <p>
+              {demoNote} เปิดเรื่องจาก Knowledge Library แล้วเลือก “ดูประวัติและจัดการข้อมูล” เพื่อล้างข้อมูลเฉพาะเรื่อง
+              รวมถึงประวัติการยกเลิก
+            </p>
           )}
         </Modal>
       )}

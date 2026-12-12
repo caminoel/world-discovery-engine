@@ -1,29 +1,53 @@
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { brands } from './catalog'
+import { blank, type Notebook } from './notebook'
 
-type Entry = { saved: boolean; actions: string[] }
-type Session = Record<string, Entry>
-const blank: Entry = { saved: false, actions: [] }
+export async function query<T>(input?: object): Promise<T> {
+  const response = await fetch('/api/notebook', {
+    method: input ? 'POST' : 'GET',
+    cache: 'no-store',
+    redirect: 'error',
+    signal: AbortSignal.timeout(12000),
+    ...(input && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }),
+  })
+  if (!response.ok) throw new Error(String(response.status))
+  return response.json()
+}
 
 export function useNotebook() {
-  const [session, setSession] = useState<Session>({})
+  const [session, setSession] = useState<Notebook>({})
+  const [state, setState] = useState<'loading' | 'ready' | 'saving' | 'error' | 'conflict'>('loading')
+  const busy = useRef(false)
   function read(id: string) {
     return session[id] ?? blank
   }
-  function toggle(id: string, key: string) {
-    const { saved, actions } = read(id)
-    const research = 'Save for Research'
-    const updated = actions.includes(key) ? actions.filter((a) => a !== key) : [...actions, key]
-    const next =
-      key === 'bookmark'
-        ? { saved: !saved, actions }
-        : { saved: saved || (key === research && updated.includes(research)), actions: updated }
-    setSession({ ...session, [id]: next })
+  async function sync(input?: object) {
+    if (busy.current) return false
+    busy.current = true
+    setState(input ? 'saving' : 'loading')
+    try {
+      setSession(await query<Notebook>(input))
+      setState('ready')
+      return true
+    } catch (error) {
+      setState(error instanceof Error && error.message === '409' ? 'conflict' : 'error')
+      return false
+    } finally {
+      busy.current = false
+    }
   }
-  const assigned = (id: string, brand: string) => read(id).actions.includes('Send to ' + brand)
+  useEffect(() => {
+    function refresh() {
+      if (!document.hidden) void sync()
+    }
+    refresh()
+    document.addEventListener('visibilitychange', refresh)
+    return () => document.removeEventListener('visibilitychange', refresh)
+  }, [])
+  const assigned = (id: string, brand: string) => read(id).actions.includes('brand:' + brand)
   const inBank = (id: string) =>
-    brands.some((b) => assigned(id, b.name)) || read(id).actions.includes('Product Opportunity')
-  return { read, toggle, assigned, inBank }
+    brands.some((b) => assigned(id, b.id)) || read(id).actions.includes('Product Opportunity')
+  return { read, sync, state, assigned, inBank }
 }
 
 // Browser entries retain their own scroll position and triggering control.

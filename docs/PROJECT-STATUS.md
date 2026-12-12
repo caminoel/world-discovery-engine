@@ -1,17 +1,16 @@
 # Project status
 
-**Current milestone — M2 · Private Cloudflare deployment live, awaiting merge review**
+**Current milestone — M3 · Private notebook, local verification complete**
 
-M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1). The founder approved M1 and [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2) merged at `17a7491`. [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3) tracks M2 on `feat/m2-private-cloudflare`. The deployed build is from `a574e09`. Deployment is independent of the GitHub merge.
+M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The M3 branch is `feat/m3-persistent-notebook`. A GitHub merge does not deploy the Worker.
 
-## Release evidence
+## Verification
 
-- A deny-only version returned 403 before Access was enabled. The owner enabled Access before app files were uploaded. The founder then confirmed sign-in, images on Discover and opening a question on the live site.
-- Anonymous checks after deployment returned redirects to the same Access login for the root, HTML, JavaScript bundle, photo and API path. Worker settings confirmed disabled previews, four secret bindings, a 20 ms CPU limit per invocation and observability disabled.
-- Six automated tests cover valid and invalid assertions, including a different email. No second real identity was used. The deployment credential was logged out after verification.
-- The [deployment guide](M2-DEPLOYMENT.md) covers quotas and recovery. No subscription or shared spending limit changed. Billing totals were outside the deployment credential's permissions. Deployment history retains the deny-only version for emergency closure. No live rollback was performed.
-- [M1 demo content](M1-REVIEW.md) remains unverified and session-only. Reload still clears saves, feedback and assignments.
+- The [M3 walkthrough and recovery guide](M3-NOTEBOOK.md) covers owner-scoped D1 persistence, research queue membership, separate brand assignments, reversible choices and confirmed per-question erasure. All eight sample questions remain unverified. No ranking, AI calls, publishing or exports are enabled.
+- Strict build, Worker dry run, npm audit and 11 tests passed. Local D1 exercised all ten actions, stale revisions, different subjects, invalid requests, email checks and erasure. A synthetic database was exported and restored into a second local instance. No production rollback or live restore was performed.
+- Chromium passed at 1440, 768 and 390 pixels with an independent browser context on a synthetic owner. No second real identity was used.
+- Production M3 deployment and founder confirmation are pending. The M2 site remains private. The founder approved one D1 database and shared allowance overage risk. Billing totals remain unknown.
 
 ## Next task
 
-Review M2 and decide whether to merge PR #3. Before M3, agree on owner isolation, retention, deletion and recovery for saved discoveries, Story Bank and feedback. Do not merge or start M3 without approval.
+Verify the private release, then request founder review of M3. Wait for explicit approval before merging M3 or beginning M4 Curiosity Engine.

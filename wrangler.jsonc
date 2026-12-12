@@ -5,8 +5,12 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
-  "limits": { "cpu_ms": 20 },
-  "observability": { "enabled": false },
+  "limits": {
+    "cpu_ms": 20
+  },
+  "observability": {
+    "enabled": false
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -15,6 +19,19 @@
     "not_found_handling": "none"
   },
   "secrets": {
-    "required": ["ACCESS_TEAM", "ACCESS_AUD", "OWNER_EMAIL", "APP_HOST"]
-  }
+    "required": [
+      "ACCESS_TEAM",
+      "ACCESS_AUD",
+      "OWNER_EMAIL",
+      "APP_HOST"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "world-discovery-engine-m3",
+      "database_id": "00000000-0000-4000-8000-000000000003",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
