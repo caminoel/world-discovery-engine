@@ -125,7 +125,6 @@ test('M10 · isolated synthetic Planner rehearsal', async (t) => {
   await t.test(
     'permanent rejection and unauthenticated, mismatched or oversized receipts never succeed or retry',
     async () => {
-      const { bridge, approve, peer, read } = await lab(db)
       for (const [fault, state] of [
         [401, 'auth'],
         [403, 'auth'],
@@ -136,6 +135,8 @@ test('M10 · isolated synthetic Planner rehearsal', async (t) => {
         ['oversized', 'invalid'],
         ['mismatch', 'invalid'],
       ]) {
+        // Each rejection is a first delivery. A rejected parent stops later corrections.
+        const { bridge, approve, peer, read } = await lab(db)
         const c = consent(await approve())
         const count = peer.calls.length
         peer.faults.push(fault)
@@ -183,6 +184,109 @@ test('M10 · isolated synthetic Planner rehearsal', async (t) => {
       (await bridge.history(first)).filter((e) => e.receipt).map((e) => e.review),
       ['current', 'corrected'],
     )
+  })
+  await t.test('a correction cannot silently skip an approved but unsent edition', async () => {
+    const { bridge, approve, peer, transport } = await lab(db)
+    const a = await approve()
+    assert.equal((await bridge.deliver(first, consent(a))).state, 'accepted')
+    await approve(first, 'TEST-SKIPPED')
+    const c = await approve(first, 'TEST-CORRECTION')
+    assert.equal((await bridge.deliver(first, consent(c))).state, 'blocked')
+    assert.deepEqual(methods(peer), ['POST'])
+    assert.equal((await bridge.history(first))[0].review, 'review-required')
+    assert.equal((await transport.submit(await envelope(c), c.snapshot)).state, 'conflict')
+    assert.equal(peer.entries.size, 1)
+  })
+  await t.test('resolve a lost receipt before a correction, without resending stale content', async () => {
+    const { bridge, approve, peer, connect } = await lab(db)
+    const a = await approve()
+    peer.faults.push('lost', 'timeout')
+    assert.equal((await bridge.deliver(first, consent(a))).state, 'unknown')
+    const b = await approve(first, 'TEST-NEW')
+    peer.faults.push('timeout')
+    assert.equal((await connect().deliver(first, consent(b))).state, 'blocked')
+    assert.deepEqual(methods(peer), ['POST', 'GET', 'GET'])
+    assert.equal((await connect().deliver(first, consent(b))).state, 'accepted')
+    assert.deepEqual(methods(peer), ['POST', 'GET', 'GET', 'GET', 'POST'])
+    assert.deepEqual(
+      peer.calls.slice(1, 4).map((call) => call.key),
+      Array(3).fill(peer.calls[0].key),
+    )
+    assert.deepEqual(
+      (await bridge.history(first)).filter((e) => e.receipt).map((e) => e.review),
+      ['current', 'corrected'],
+    )
+  })
+  await t.test('a missing predecessor stays on hold and does not block the other brand', async () => {
+    const { bridge, approve, peer } = await lab(db)
+    peer.faults.push('timeout', 'timeout')
+    assert.equal((await bridge.deliver(first, consent(await approve()))).state, 'unknown')
+    const next = await approve(first, 'TEST-HOLD')
+    assert.equal((await bridge.deliver(first, consent(next))).state, 'blocked')
+    assert.deepEqual(methods(peer), ['POST', 'GET', 'GET'])
+    assert.equal(peer.entries.size, 0)
+    assert.equal((await bridge.deliver(second, consent(await approve(second)))).state, 'accepted')
+    assert.equal(peer.entries.size, 1)
+  })
+  await t.test('a rejected parent does not authorize a new submission or resend', async () => {
+    const { bridge, approve, peer } = await lab(db)
+    peer.faults.push(422)
+    assert.equal((await bridge.deliver(first, consent(await approve()))).state, 'rejected')
+    const next = await approve(first, 'TEST-NEW')
+    assert.equal((await bridge.deliver(first, consent(next))).state, 'blocked')
+    assert.deepEqual(methods(peer), ['POST'])
+  })
+  await t.test('a correction waits for its in-flight predecessor', async () => {
+    const { bridge, approve, peer, secret, connect } = await lab(db)
+    const entered = Promise.withResolvers(),
+      release = Promise.withResolvers()
+    const gated = connect(
+      undefined,
+      channel(
+        async (req) => {
+          entered.resolve()
+          await release.promise
+          return peer.handle(req)
+        },
+        secret,
+        5000,
+      ),
+    )
+    const original = gated.deliver(first, consent(await approve()))
+    await entered.promise
+    let next
+    try {
+      next = consent(await approve(first, 'TEST-NEXT'))
+      assert.equal((await bridge.deliver(first, next)).state, 'busy')
+      assert.equal(peer.calls.length, 0)
+    } finally {
+      release.resolve()
+    }
+    assert.equal((await original).state, 'accepted')
+    assert.equal((await bridge.deliver(first, next)).state, 'accepted')
+    assert.deepEqual(methods(peer), ['POST', 'POST'])
+  })
+  await t.test('recheck approval when the predecessor lookup finishes', async () => {
+    const { bridge, approve, peer, connect, secret, reopen } = await lab(db)
+    peer.faults.push('lost', 'timeout')
+    assert.equal((await bridge.deliver(first, consent(await approve()))).state, 'unknown')
+    const next = consent(await approve(first, 'TEST-RECHECK'))
+    const during = connect(
+      undefined,
+      channel(
+        async (req) => {
+          assert.equal(req.method, 'GET')
+          await reopen()
+          return peer.handle(req)
+        },
+        secret,
+        5000,
+      ),
+    )
+    assert.equal((await during.deliver(first, next)).state, 'blocked')
+    assert.deepEqual(methods(peer), ['POST', 'GET', 'GET'])
+    assert.equal(peer.entries.size, 1)
+    assert.equal((await bridge.history(first)).find((row) => row.receipt).review, 'review-required')
   })
   await t.test('an independent review reopened during backoff stops the next submit', async () => {
     const { connect, approve, peer, reopen } = await lab(db)

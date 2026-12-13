@@ -89,8 +89,11 @@ export function receiver(secret) {
     const pkg = JSON.parse(body)
     if (key !== hash(JSON.stringify([origin, pkg.storyId, pkg.revision])) || !synthetic(pkg))
       return reply(422)
-    const prior = [...entries.values()].find((s) => s.receipt.packageId === pkg.previousPackageId)
-    if (prior && (prior.pkg.storyId !== pkg.storyId || prior.pkg.revision >= pkg.revision))
+    const prior = [...entries.values()].findLast((s) => s.pkg.storyId === pkg.storyId)
+    if (
+      (prior?.receipt.packageId ?? null) !== pkg.previousPackageId ||
+      (prior && prior.pkg.revision >= pkg.revision)
+    )
       return reply(409)
     const receipt = {
       key,
