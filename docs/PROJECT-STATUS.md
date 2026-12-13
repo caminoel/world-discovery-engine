@@ -18,6 +18,8 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 - Strict build and 41 automated tests passed, including cross-brand corrections, owner isolation, stale assignment, evidence, rights and expert checks. The local migration and restore rehearsal covered five tables and the credibility trigger. npm audit reported no known vulnerabilities.
 - The loopback Chromium walkthrough covered drafts, brand switching, approval, suspension after research erasure and cleanup at 1440, 768 and 390 pixels. Notebook, ranking, map and connections checks passed at the same widths. Research Lab passed on desktop and mobile.
 
+- [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) contains M9 at `e2fcb89`. The Worker dry run passed. Production deployment is pending a fresh Cloudflare device authorization. Wrangler is signed out. No live migration or M9 deployment has run. M8 remains the last deployed release.
+
 ## Prior M8 verification
 
 - [Knowledge Connections](M8-CONNECTIONS.md) supports all 23 starting questions and 33 directed suggestions. Private claims can be linked explicitly to a destination. The graph keeps the catalog unverified.
@@ -57,4 +59,4 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 
 ## Next task
 
-Verify the private release and the owner's draft round trip. Wait for founder approval to merge M9. Before M10 agree on the planner contract, test receiver, authentication, retention, cost and correction handling.
+After authorization, check the M8 deployment and D1 recovery bookmark, apply only migration 0005, deploy M9, verify Access and sign out. Confirm the owner's draft round trip. Wait for founder approval to merge M9. Before M10 agree on the planner contract, test receiver, authentication, retention, cost and correction handling.
