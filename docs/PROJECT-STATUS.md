@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M12.3 web research and full story**
+**Current work — M12.4 three full-length reading trials**
+
+[PR #37](https://github.com/caminoel/world-discovery-engine/pull/37) merged at `77ec49b`. [M12.4](M12-THREE-STORIES.md) produced three private reading drafts at `/deep/series.html`. Each used one research request and received editorial corrections. All three still await independent review. The single batch is closed. No deployment or production writes.
+
+## M12.3 web research and full story
 
 [PR #36](https://github.com/caminoel/world-discovery-engine/pull/36) merged at `4bdb1ac`. The [single web research trial](M12-WEB-RESEARCH.md) completed with four searches. A private four-part Greenland and Africa draft at `/deep/field.html` includes editorial corrections, a magnified detail from the 1569 map and a projection comparison. The request budget is closed. Independent review is pending. No deployment, production integration or database changes.
 
@@ -250,7 +254,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Read the new full story alongside the original at `/deep/#atlas` for pacing, clarity and whether the historical detail makes the reader want to keep exploring. Keep separate records of source selection errors and editorial corrections. Obtain independent review before publication. Any further model request requires fresh cost approval.
+Let the founder read the three stories freely. Compare which story draws a second read with the work needed to check each original draft. Investigate source accessibility and historical attributions before considering automation. Keep expert review separate from the reading experience. New model use needs fresh pricing and approval.
 
 ### Earlier open evaluation questions
 

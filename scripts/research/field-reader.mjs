@@ -17,18 +17,20 @@ addEventListener('resize', update)
 update()
 
 const panel = document.querySelector('.interactive')
-const buttons = Array.from(panel.querySelectorAll('button'))
-function show(index) {
-  drawAtlas(panel.querySelector('svg'), index)
-  buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(index === j)))
-  panel.querySelector('.info').textContent = buttons[index].dataset.caption
+if (panel) {
+  const buttons = Array.from(panel.querySelectorAll('button'))
+  function show(index) {
+    drawAtlas(panel.querySelector('svg'), index)
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(index === j)))
+    panel.querySelector('.info').textContent = buttons[index].dataset.caption
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => show(i)))
+  show(0)
+  panel.hidden = false
 }
-buttons.forEach((b, i) => b.addEventListener('click', () => show(i)))
-show(0)
-panel.hidden = false
 
 const polar = document.querySelector('.polar')
-polar.addEventListener('click', () => {
+polar?.addEventListener('click', () => {
   const zoom = polar.getAttribute('aria-pressed') === 'false'
   polar.setAttribute('aria-pressed', String(zoom))
   polar.querySelector('span').textContent = zoom ? 'ดูแผนที่ทั้งใบ' : 'ขยายมุมซ้ายล่าง'

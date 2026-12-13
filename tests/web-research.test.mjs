@@ -122,3 +122,80 @@ test('Static four-chapter proof requires pinned editorial review and displays cl
     assert.throws(() => webProof(c, digest(c), checked))
   }
 })
+
+import { seriesPlan, runSeriesOnce, stories } from '../scripts/research/three-stories.mjs'
+test('Three unrelated public prompts have isolated histories and one fixed total reserve', async (t) => {
+  const parent = mkdtempSync(join(tmpdir(), 'series-'))
+  t.after(() => rmSync(parent, { recursive: true, force: true }))
+  const { requests, reserveMicroUSD } = seriesPlan()
+  assert.equal(reserveMicroUSD, 6384000)
+  assert.equal(requests.length, 3)
+  const sent = []
+  const results = await runSeriesOnce(parent, async (body) => {
+    const r = requests[sent.length]
+    assert.deepEqual(body, webPlan(stories[r.id]).body)
+    assert.equal(Object.values(stories).filter((q) => body.input.includes(q)).length, 1)
+    assert.doesNotMatch(body.input, /https?:|@|sample/iu)
+    sent.push(r.id)
+    const response = mock()
+    if (sent.length === 2) response.output[2].content[0].text = 'HOLD'
+    return response
+  })
+  assert.deepEqual(sent, ['crossing', 'ice', 'dust'])
+  assert.deepEqual(
+    results.map((r) => r.state),
+    ['needs-review', 'held', 'needs-review'],
+  )
+  assert.ok(results.every((r) => r.ready === false))
+  await assert.rejects(
+    runSeriesOnce(parent, async () => mock()),
+    { code: 'EEXIST' },
+  )
+})
+test('Stop on uncertain transport, unknown usage or excess cost and never replay', async (t) => {
+  for (const change of [
+    () => {
+      throw Error('timeout')
+    },
+    (r) => delete r.usage,
+    (r) => (r.usage.input_tokens = 300000),
+    (r) => r.output.push(...Array(9).fill(r.output[0])),
+  ]) {
+    const parent = mkdtempSync(join(tmpdir(), 'series-'))
+    t.after(() => rmSync(parent, { recursive: true, force: true }))
+    let count = 0
+    const run = () =>
+      runSeriesOnce(parent, async () => {
+        count++
+        const r = mock()
+        change(r)
+        return r
+      })
+    await run().catch((e) => assert.match(e.message, /timeout|Unknown model/))
+    await assert.rejects(run(), { code: 'EEXIST' })
+    assert.equal(count, 1)
+  }
+})
+
+import { compileSeries } from '../scripts/research/series-proof.mjs'
+test('Reading collection keeps reviews separate and never embeds raw search results', () => {
+  const packet = {}
+  for (const story of Object.keys(stories)) {
+    const { candidate, checked } = fixture()
+    candidate.sources.push('https://example.org/not-for-reader')
+    packet[story] = { story, candidate, reviewedDigest: digest(candidate), checked, note: '<editor>' }
+  }
+  const pages = compileSeries(packet)
+  assert.equal(Object.keys(pages).length, 4)
+  for (const [i, id] of Object.keys(stories).entries()) {
+    const article = pages[id + '.html']
+    assert.ok(pages['series.html'].includes('href="' + id + '.html"'))
+    assert.ok(article.includes(stories[id]))
+    assert.ok(article.includes('href="' + Object.keys(stories)[(i + 1) % 3] + '.html"'))
+    assert.doesNotMatch(article, /not-for-reader|<editor>|quarantine|api\.openai/)
+    assert.match(article, /&lt;editor&gt;/)
+  }
+  assert.throws(() => compileSeries({ ...packet, ice: packet.dust }))
+  packet.ice.candidate.text += 'changed'
+  assert.throws(() => compileSeries(packet), /draft changed/)
+})
