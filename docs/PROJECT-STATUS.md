@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M11 evidence search and question drafting**
+**Current work — M11.5 topic selection**
+
+[PR #30](https://github.com/caminoel/world-discovery-engine/pull/30) merged at `e687d77`. The [relevance preview](M11-RELEVANCE.md) adds eight authored research leads, a title-only view and offline nomination and writing checks. The M11.4 comparison remains separate. No paid requests, deployment or saved votes in this iteration.
+
+## M11 evidence search and question drafting
 
 [PR #27](https://github.com/caminoel/world-discovery-engine/pull/27) merged at `90d3981` with founder approval. The [two-step M11 rehearsal](M11-INQUIRY.md) checks new question instructions against public notes. Three topics previously covered and one same-origin proposal were held. Four eligible pairs yielded three illustrative questions. This measures the mechanics only. No provider was called, no original batch changed, and production and M12 remain unchanged.
 
@@ -220,6 +224,8 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 [PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a`. The [reader review](M11-READINESS.md) covers the existing 18 stories in six groups and an optional private worksheet. It runs separately from the model comparison in [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29). The reading changes leave the held-out prompts untouched. No live results or founder votes are inferred. No production release or M12 transition.
 
 ## Next task
+
+Review the eight M11.5 headlines before opening the evidence. Separate familiarity from relevance and check whether the second question is worth following. Keep votes private. Evaluate any further model trial separately with fresh material and a new cost decision.
 
 Try the reader over seven ordinary days if useful, keeping the results private. Review factual concerns before interpreting the proposed reading criteria. Check repeated verification work and AI quality separately before deciding on M12.
 

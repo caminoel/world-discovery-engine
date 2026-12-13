@@ -216,3 +216,7 @@ The founder requested editorial review, a Daily Discovery improvement and criter
 The founder approved the water-story direction. Separate the search decision from wording. Use a bounded public index with linked observations, stable topic keys, source locators, distinct publisher checks and an explicit option to abstain. A second publisher may provide only context. Require independent human review of the specific claim before any promotion.
 
 The [rehearsal](M11-INQUIRY.md) uses deterministic selection and authored examples to test the same interface that accepts fresh model replies. It avoids a new paid run and preserves the prior experiment. The cost is limited coverage and no evidence yet of model improvement on unseen material. Continue to treat the two numeric feeds as research signals. Their future titles use ordinary language and their identifiers stay in the source trail. Do not attach local history to a live feed automatically.
+
+## M11.5 editorial relevance
+
+Use relevance and significance to filter the research queue before drafting. Clever phrasing alone leaves the topic unchanged. The [trial](M11-RELEVANCE.md) uses the proposed six weights and experimental minimum scores. Its eight examples and scores are editorial judgements. Showing multiple themes gives a broader first screen at the cost of strict score order. Keep choices ephemeral and visible to the reader. This precludes longitudinal measurement and protects private interests. Hold publication, model selection and automation pending separate evidence and approval.

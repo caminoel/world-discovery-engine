@@ -76,7 +76,11 @@ function stopped() {
 }
 
 async function main([action, raw, ...extra]) {
-  if (['find', 'prompts', 'sample', 'draft', 'preview'].includes(action)) {
+  if (
+    ['find', 'prompts', 'sample', 'draft', 'preview', 'focus', 'focus-draft', 'focus-prompts'].includes(
+      action,
+    )
+  ) {
     if (extra.length || (raw !== undefined && (!raw.trim() || raw.length > 80 || !/[ก-ฮ]/u.test(raw))))
       throw Error('Use one short Thai search term')
     const { inquiry } = await import('./inquiry-cli.mjs')

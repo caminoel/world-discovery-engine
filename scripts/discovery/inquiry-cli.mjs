@@ -6,11 +6,19 @@ import { rehearsal } from './rehearsal.mjs'
 // supply credentials, choose an endpoint, fetch a URL or write into the reader.
 export async function inquiry(action, query, stopped) {
   if (stopped()) throw Error('Trial stopped')
-  if (action === 'draft') {
+  if (action === 'focus' || action === 'focus-prompts') {
+    const { relevant, nominate, compose } = await import('./relevance/pipeline.mjs')
+    const { pairs, held } = relevant(query || '', [])
+    if (action === 'focus-prompts')
+      return JSON.stringify(pairs.length ? [nominate(pairs), ...pairs.map((p) => compose(p, []))] : [])
+    return JSON.stringify({ mode: 'editorial', ranked: pairs.map((p) => p.item), held })
+  }
+  if (action === 'draft' || action === 'focus-draft') {
     const lines = createInterface({ input: process.stdin, terminal: false })
     const stream = lines[Symbol.asyncIterator]()
     try {
       const result = await discover({
+        focus: action === 'focus-draft',
         query,
         stopped,
         respond: async (stage, input) => {
