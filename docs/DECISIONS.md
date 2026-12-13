@@ -240,3 +240,7 @@ The founder wants fluid reading on accurate information. Begin with the narrativ
 ## M12.2 · Searchable names and one grounded story
 
 The founder approved merging #34 and starting M12.2 with advance cost notice. English names in parentheses help readers continue a search. Introduce them at first mention in the article, leave subsequent mentions short and keep the endnotes optional. The first experiment uses one authored story and [selected public evidence](M12-FIELDWORK.md). Local unit extraction and numerical comparison are repeatable, while the selection, interpretation and story remain editorial. This limits coverage but makes mismatches visible before trying a model. A one-call estimate is a proposal only. Live inference, a production provider choice and publication are open decisions.
+
+## M12.2 · One short reading trial
+
+The founder approved merging #35 and a single OpenAI Responses request for the Greenland story, budgeted at USD 0.50 before tax. Keep public notes separate from the existing article. A three-paragraph draft lets us assess a single opening, transition and ending without asking the reader to score anything. Sources remain optional. This scoped writing exercise cannot establish research independence, verify facts automatically or select a production provider. Never retry an uncertain request. Keep transport, reservations, provider output and reader impressions out of version control.

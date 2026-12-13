@@ -1,0 +1,48 @@
+.short .hero {
+  min-height: clamp(275px, 40vh, 440px);
+  background: #193e49;
+}
+.short .hero img {
+  object-position: center 46%;
+}
+.short .hero .wrap {
+  max-width: 850px;
+}
+.short .chapter {
+  max-width: 688px;
+  margin: 32px auto 52px;
+}
+.short .visit {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 18px 22px;
+}
+.short .visit:hover {
+  text-decoration: underline;
+}
+.short .chapter > p:first-of-type::first-line {
+  font-weight: 600;
+}
+.short .pause {
+  display: block;
+  height: 0.65em;
+}
+.short .chapter > p {
+  text-wrap: pretty;
+}
+.short .credit {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .short .hero h1 {
+    font-size: clamp(26px, 7.7vw, 34px);
+  }
+  .short .chapter {
+    margin-top: 24px;
+  }
+  .short .chapter > p {
+    margin-top: 16px;
+  }
+}

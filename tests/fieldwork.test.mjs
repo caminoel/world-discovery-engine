@@ -1,3 +1,9 @@
+import { createHash } from 'node:crypto'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { runOnce, screenResponse } from '../scripts/research/trial.mjs'
+import { proof } from '../scripts/research/short.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { atlas } from '../scripts/deep/atlas.mjs'
@@ -93,4 +99,88 @@ test('Draft screen refuses unexpected amounts, references or missing search term
     edit(candidate)
     assert.throws(() => inspect(candidate))
   }
+})
+
+function response() {
+  return {
+    model: 'gpt-6.3-astra',
+    status: 'completed',
+    usage: { input_tokens: 925, output_tokens: 1710 },
+    output: [
+      { type: 'reasoning' },
+      {
+        type: 'message',
+        role: 'assistant',
+        content: [{ type: 'output_text', text: JSON.stringify(fixture) }],
+      },
+    ],
+  }
+}
+test('One story is a review candidate. Refusals, missing output and incomplete messages never yield prose', () => {
+  const result = screenResponse(response())
+  assert.equal(result.ready, false)
+  assert.equal(result.status, 'needs-editor')
+  assert.equal(result.usage.microUSD, 75800)
+  assert.deepEqual(result.candidate, fixture)
+  for (const edit of [
+    (r) => (r.status = 'incomplete'),
+    (r) => (r.output[1].role = 'user'),
+    (r) => (r.output[1].content[0].type = 'refusal'),
+    (r) => (r.output[1].content[0].text = '{}'),
+    (r) => (r.output[1].content[0].text = 'broken'),
+    (r) => r.output.push(r.output[1]),
+    (r) => (r.output[1].content[0].text = r.output[1].content[0].text.replace('Greenland', 'Iceland')),
+  ]) {
+    const r = response()
+    edit(r)
+    assert.deepEqual(screenResponse(r), { usage: result.usage, ready: false, status: 'held' })
+  }
+  assert.throws(() => screenResponse({ ...response(), model: 'other' }))
+  assert.throws(() => screenResponse({ ...response(), usage: { input_tokens: 1, output_tokens: 8193 } }))
+})
+test('An exclusive reservation survives a network error and blocks subsequent attempts', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'atlas-test-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  let calls = 0
+  const fail = async () => {
+    calls++
+    throw Error('timeout')
+  }
+  await assert.rejects(runOnce(dir, fail), /timeout/)
+  await assert.rejects(runOnce(dir, fail), { code: 'EEXIST' })
+  assert.equal(calls, 1)
+})
+test('A parallel run is blocked even before the first response and the ledger omits prose', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'atlas-test-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const pending = runOnce(dir, async (body) => {
+    assert.deepEqual(body, proposal().body)
+    await assert.rejects(
+      runOnce(dir, async () => assert.fail('duplicate')),
+      { code: 'EEXIST' },
+    )
+    return response()
+  })
+  const { candidate, ...result } = await pending
+  assert.deepEqual(candidate, fixture)
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, 'atlas-01', 'result.json'), 'utf8')), result)
+  assert.ok(!JSON.stringify(result).includes(fixture.paragraphs[0].text))
+})
+
+test('Static proof requires the reviewed bytes, escapes prose and contains only the selected sources', () => {
+  const digest = (c) => createHash('sha256').update(JSON.stringify(c)).digest('hex')
+  const candidate = structuredClone(fixture)
+  const reviewed = digest(candidate)
+  const html = proof(candidate, reviewed)
+  const split = proof(candidate, reviewed, [[candidate.paragraphs[0].text.indexOf(' ใกล้')]])
+  assert.equal(split.replace('<span class="pause" aria-hidden="true"></span>', ''), html)
+  assert.throws(() => proof(candidate, reviewed, [[0]]))
+  assert.match(html, /\(<span lang="en">Greenland<\/span>\)/)
+  assert.doesNotMatch(html, /<script|<iframe|<form|<input/i)
+  assert.equal((html.match(/<li value=/g) ?? []).length, 6)
+  candidate.paragraphs[2].text += ' & "ทดสอบ"'
+  assert.throws(() => proof(candidate, reviewed))
+  assert.match(proof(candidate, digest(candidate)), /&amp; &quot;ทดสอบ&quot;/)
+  candidate.paragraphs[2].text += '<script>'
+  assert.throws(() => proof(candidate, digest(candidate)))
 })
