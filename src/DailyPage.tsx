@@ -24,6 +24,8 @@ import Samoa from './Samoa'
 import './samoa.css'
 import Midnight, { Dial } from './Midnight'
 import './midnight.css'
+import Locks, { Steamer } from './Locks'
+import './locks.css'
 import StoryMap from './StoryMap'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
@@ -367,7 +369,9 @@ export default function Daily({ route, go, back }: Props) {
           {fromAtlas ? 'กลับไปที่แผนที่เรื่องเล่า' : branched ? 'ย้อนกลับไปเรื่องก่อนหน้า' : 'กลับไปที่รายการ'}
         </button>
       )}
-      {special === 'midnight' ? (
+      {special === 'locks' ? (
+        <Locks go={go} />
+      ) : special === 'midnight' ? (
         <Midnight go={go} />
       ) : special === 'samoa' ? (
         <Samoa go={go} />
@@ -385,6 +389,12 @@ export default function Daily({ route, go, back }: Props) {
                 <button key={id} className={'islandLead ' + id + 'Lead'} onClick={() => go('daily/' + id)}>
                   {item.image ? (
                     <img width="120" height="80" src={'/images/' + item.image + '.jpg'} alt="" />
+                  ) : id === 'locks' ? (
+                    <span className="lockCover" aria-hidden="true">
+                      <svg viewBox="-52 -45 104 62">
+                        <Steamer />
+                      </svg>
+                    </span>
                   ) : id === 'midnight' ? (
                     <Dial />
                   ) : (

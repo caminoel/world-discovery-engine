@@ -1,0 +1,159 @@
+.specialLeads .locksLead {
+  grid-column: 1/-1;
+  background: #1b4f55;
+}
+.specialLeads .locksLead:hover {
+  background: #21646b;
+}
+.lockCover {
+  align-self: stretch;
+  flex: 0 0 24%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 52% 37%, #fff1bf 0 21px, transparent 22px),
+    linear-gradient(#92cfce, #fad28d 60%, #20899c 61%, #126382);
+}
+.islandLead .lockCover svg {
+  width: min(100%, 114px);
+  margin: 0;
+}
+.canalBoard {
+  background: #0d3747;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.canalScene {
+  background: #082d41;
+  align-self: center;
+}
+.canal {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.canalStatus,
+.canalActions,
+.lockStops,
+.canalActions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.canalStatus {
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 10px 19px;
+  font-size: 18px;
+}
+.canalStatus span {
+  color: #feda93;
+}
+.canalTools {
+  padding: 10px 18px 16px;
+}
+.canalTools input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: #ffce7f;
+  cursor: pointer;
+}
+.canalTools button {
+  min-height: 46px;
+  border: 1px solid #597b88;
+  border-radius: 12px;
+  justify-content: center;
+  font-weight: 600;
+}
+.canalTools button:hover {
+  border-color: #ffdf9d;
+}
+.canalTools button:disabled {
+  opacity: 0.45;
+}
+.canalActions button:first-child {
+  width: 46px;
+}
+.canalActions .lockNext {
+  background: #ffce7f;
+  color: #0a303c;
+  flex: 1;
+}
+.lockStops button {
+  flex: 1;
+  font-size: 15px;
+}
+.lockStops [aria-pressed='true'] {
+  color: #ffe0a7;
+  border-color: #ffce7f;
+  background: #194a55;
+}
+.canalTools small {
+  display: block;
+  color: #bcdbdf;
+  margin-top: 11px;
+  font-size: 14px;
+}
+.canalAccount {
+  padding: clamp(18px, 2.4vw, 34px);
+  align-self: center;
+}
+.canalAccount > div {
+  font-size: 15px;
+  color: #ffd897;
+}
+.canalAccount h3 {
+  margin: 14px 0 10px;
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 650;
+  line-height: 1.4;
+}
+.locks .canalAccount p {
+  line-height: 1.85;
+  font-size: 18px;
+  color: #eff9f5;
+}
+@media (max-width: 1000px) {
+  .canalBoard {
+    grid-template-columns: 1fr;
+  }
+  .canal {
+    max-width: 660px;
+    margin: auto;
+  }
+  .canalAccount h3 {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 540px) {
+  .canalTools {
+    padding: 6px 10px 11px;
+  }
+  .canalStatus {
+    font-size: 15px;
+    padding: 9px 11px;
+  }
+  .canalTools small {
+    font-size: 13px;
+  }
+  .lockStops {
+    gap: 4px;
+  }
+  .lockStops button {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .locks .canalAccount p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lockWater,
+  .canalShip {
+    transition: transform 0.48s ease-in-out;
+  }
+}
