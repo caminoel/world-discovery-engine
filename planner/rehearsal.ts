@@ -17,6 +17,7 @@ type Event = {
   receipt: string | null
   recorded: string
 }
+const inFlight = (row?: Event) => row?.state === 'pending' && Date.now() - Date.parse(row.recorded) < 10000
 const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 export function rehearsal(
@@ -107,8 +108,7 @@ export function rehearsal(
     const last = prior[0]
     if (last && (last.digest !== c.digest || last.package_id !== c.packageId)) return { state: 'conflict' }
     if (last?.state === 'accepted') return { state: 'accepted', receipt: JSON.parse(last.receipt!) }
-    if (last?.state === 'pending' && Date.now() - Date.parse(last.recorded) < 10000)
-      return { state: 'busy' }
+    if (inFlight(last)) return { state: 'busy' }
     switch (last?.state) {
       case 'auth':
       case 'rejected':
@@ -120,7 +120,7 @@ export function rehearsal(
     let cursor = log[0]?.seq ?? 0
     const ids = [owner, scope.id, scope.brand]
     // Reserve each attempt before dispatch. Competing callers cannot both advance the same cursor.
-    async function append(state: Event['state'], receipt?: Receipt) {
+    async function append(state: Event['state'], receipt?: Receipt, item = envelope, parent = previous) {
       const row = await db
         .prepare(
           `INSERT INTO planner_attempts(owner,lead,brand,delivery_key,package_id,revision,digest,previous,state,receipt)
@@ -128,11 +128,11 @@ export function rehearsal(
         )
         .bind(
           ...ids,
-          key,
-          c.packageId,
-          revision,
-          c.digest,
-          previous,
+          item.key,
+          item.packageId,
+          item.revision,
+          item.digest,
+          parent,
           state,
           receipt ? JSON.stringify(receipt) : null,
           ...ids,
@@ -147,6 +147,31 @@ export function rehearsal(
       return (await append(result.state, result.state === 'accepted' ? result.receipt : undefined))
         ? result
         : { state: 'busy' }
+    }
+    // An approved predecessor may never have reached the receiver. Only reconcile
+    // its receipt. The current confirmation cannot authorize sending an older story.
+    if (previous) {
+      const parent = log.find((event) => event.package_id === previous)
+      if (
+        !parent ||
+        parent.revision >= revision ||
+        parent.delivery_key !== (await deliveryKey(storyId, parent.revision))
+      )
+        return { state: 'blocked' }
+      if (inFlight(parent)) return { state: 'busy' }
+      if (parent.state !== 'accepted') {
+        if (!['pending', 'unknown', 'transient'].includes(parent.state)) return { state: 'blocked' }
+        const priorEnvelope = {
+          key: parent.delivery_key,
+          packageId: previous,
+          revision: parent.revision,
+          digest: parent.digest,
+        }
+        const found = await transport.lookup(priorEnvelope)
+        if (found.state !== 'accepted') return { state: 'blocked' }
+        if (!(await append('accepted', found.receipt, priorEnvelope, parent.previous)))
+          return { state: 'busy' }
+      }
     }
     let posts = prior.filter((r) => r.state === 'pending').length
     while (true) {

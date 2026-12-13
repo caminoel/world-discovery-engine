@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [operational baseline](docs/OPERATIONAL-BASELINE.md) compares exploration, research effort and the synthetic Planner handoff after M16–M19. Run `node tests/readiness.mjs` to reproduce the catalog measurements without a notebook.
+
 The [M16 Curiosity Profile trial](docs/M16-PROFILE.md) offers explainable recommendations and a different theme at `#taste`. Choose three questions or use the example. Notebook reactions require opt-in each visit after reload.
 
 The [M19 geographic comparison prototype](docs/M19-COMPARISON.md) compares question pairs, study scales and daylight by month. Open `#earth/compare/light/waterline` or choose a pair in Connections.
