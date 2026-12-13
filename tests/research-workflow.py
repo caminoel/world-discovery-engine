@@ -53,12 +53,13 @@ def check(browser, url, width):
     expect(loc('#timer')).to_have_text('จับเวลาต่อ')
     click(loc('#clear'))
     expect(loc('#queue button')).to_have_count(0)
-    for i in range(3):
+    for i in range(4):
         click(loc('#topics a').nth(i))
         for mode in ('questions', 'sources'):
             click(loc('#' + mode))
-            expect(loc('#choices button')).to_have_count(4)
-            for j in range(4):
+            total = 4 if i < 3 else (5 if mode == 'questions' else 6)
+            expect(loc('#choices button')).to_have_count(total)
+            for j in range(total):
                 click(loc('#choices button').nth(j))
                 expect(loc('#choices [aria-current=step]')).to_have_count(1)
                 click(loc('.passage summary').first)
@@ -73,7 +74,7 @@ def check(browser, url, width):
                 fits()
     click(loc('.actions button').first)
     page.reload()
-    expect(loc('#counts')).to_contain_text('0 / 4')
+    expect(loc('#counts')).to_contain_text('0 / 5')
     assert page.evaluate('localStorage.length+sessionStorage.length') == 0
     assert not errors, errors
     page.close()

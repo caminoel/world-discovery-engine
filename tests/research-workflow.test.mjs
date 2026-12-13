@@ -22,6 +22,7 @@ test('The fixed manual run produces only unreviewed M6 demo drafts and a bounded
       ['border', 4, 11, 4, 4],
       ['water', 4, 12, 4, 2],
       ['chilli', 4, 5, 4, 4],
+      ['atlas', 5, 8, 6, 5],
     ],
   )
   for (const { draft, assessment: a, report: r } of packets) {

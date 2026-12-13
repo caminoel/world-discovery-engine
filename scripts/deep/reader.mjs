@@ -1,4 +1,5 @@
 import { stories } from './stories.mjs'
+import { drawAtlas } from './projection.mjs'
 const main = document.querySelector('main')
 const progress = document.querySelector('progress')
 const back = document.querySelector('.back')
@@ -16,7 +17,17 @@ let active,
 function el(root, tag, text, cls) {
   const item = document.createElement(tag)
   if (cls) item.className = cls
-  if (text) item.textContent = text
+  if (tag === 'p' && text) {
+    // Make a search term selectable as a unit without sending a search or reading the clipboard.
+    text.split(/\((\p{Script=Latin}[^()]+)\)/u).forEach((part, i) => {
+      if (i % 2 === 0) item.append(part)
+      else {
+        item.append('(')
+        el(item, 'span', part).lang = 'en'
+        item.append(')')
+      }
+    })
+  } else if (text) item.textContent = text
   root.append(item)
   return item
 }
@@ -35,12 +46,14 @@ function photo(root, asset, cls) {
   img.src = asset[0] + '.jpg'
   return img
 }
-function credit(root, [id, caption, author, url, v]) {
+function credit(root, [id, caption, author, url, v, rights]) {
   const row = el(root, 'div', '', 'credit')
   el(row, 'span', caption + ' · ')
   const study = url.startsWith('https://')
   link(row, author, study ? url : 'https://commons.wikimedia.org/wiki/File:' + url)
-  const license = study ? 'by' : 'by-sa'
+  if (rights === 'public')
+    return link(row, 'Public Domain Mark 1.0', 'https://creativecommons.org/publicdomain/mark/1.0/')
+  const license = rights ?? (study ? 'by' : 'by-sa')
   link(
     row,
     'CC ' + license.toUpperCase() + ' ' + v,
@@ -90,12 +103,12 @@ function home() {
   document.title = issue + ' · World Discovery'
   const page = el(main, 'div', '', 'wrap front')
   const title = el(page, 'div', '', 'title')
-  el(title, 'div', 'DEEP DISCOVERY   /   VOL. 01', 'kicker')
+  el(title, 'div', 'DEEP DISCOVERY   /   VOL. 02', 'kicker')
   el(title, 'h1', issue)
-  el(title, 'p', 'สามคำถามจากบ้าน พรมแดน และอาหารในจานเรา')
+  el(title, 'p', 'สี่คำถามจากแผนที่ บ้าน พรมแดน และอาหารในจานเรา')
   const grid = el(page, 'div', '', 'covers')
   stories.forEach((s, i) => poster(grid, s, null, i ? '' : 'lead'))
-  const credits = disclosure(page, 'ภาพถ่ายในฉบับนี้', 'credits')
+  const credits = disclosure(page, 'ภาพเปิดเรื่องในฉบับนี้', 'credits')
   for (const s of stories) credit(credits, s.cover)
 }
 function interactive(root, s, initial) {
@@ -122,6 +135,7 @@ function interactive(root, s, initial) {
   function select(i) {
     panel.dataset.step = i
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)))
+    if (s.id === 'atlas') drawAtlas(panel.querySelector('.atlas-map'), i)
     if (s.id === 'border') {
       const sides = ['ตะวันตก', 'ตะวันออก', 'ตะวันตก', 'ตะวันออก']
       const labels =

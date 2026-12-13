@@ -236,3 +236,7 @@ The founder approved merging #33 and starting M12 with advance cost notice. Star
 ## M12.1 · Separate reading from editorial checks
 
 The founder wants fluid reading on accurate information. Begin with the narrative, offer the brief answer on demand and collect citations and technical notes at the end. Preserve limitations that affect the answer in the text itself. The research tool stays separate with no reader checklist. Retain the original research controls and carry the displacement estimates into a locatable endnote. The three revised story snapshots were rechecked against the twelve indexed passages. Independent review remains pending.
+
+## M12.2 · Searchable names and one grounded story
+
+The founder approved merging #34 and starting M12.2 with advance cost notice. English names in parentheses help readers continue a search. Introduce them at first mention in the article, leave subsequent mentions short and keep the endnotes optional. The first experiment uses one authored story and [selected public evidence](M12-FIELDWORK.md). Local unit extraction and numerical comparison are repeatable, while the selection, interpretation and story remain editorial. This limits coverage but makes mismatches visible before trying a model. A one-call estimate is a proposal only. Live inference, a production provider choice and publication are open decisions.

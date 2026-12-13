@@ -13,9 +13,10 @@ import { cases } from './notes.mjs'
 
 const accessed = '2026-12-13'
 const digests = {
-  water: '2a3e1a60145bab9977f2a94c0296cd5b68ee6aef84dccfe28d32a86ea44c492d',
-  border: '3e1883ba057dcf7f3e2a09eb8483e3ef3cc0bf73298d4229888c9be39beabd3e',
-  chilli: '9647f384330bff2a2e420b8caad15a2a8d1b7083892a1fa5b09c283ec9308ea8',
+atlas: '0aa65a074a64fc3d12dd627fd6460b015b2115915cbcbf31989d085f9aabb96a',
+water: 'cfc316be3bbe2fb4e5d3233db44d9626ab6150108a5045d9cf913b60470354f8',
+border: 'fb45e240b3fbd551125ed3d41071eb10116272b655db30c76a3d7c60051f26c0',
+chilli: '9ef1998afee0fe8f00dbb7e53c55a0eb554bd2bd8935160735f9a745c4bdf635',
 }
 function check(condition, reason) {
   if (!condition) throw new Error('Research stopped: ' + reason)

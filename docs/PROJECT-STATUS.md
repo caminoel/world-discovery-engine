@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M12.1 offline research comparison**
+**Current work — M12.2 research and storytelling rehearsal**
+
+[PR #34](https://github.com/caminoel/world-discovery-engine/pull/34) merged at `53d6287`. [M12.2](M12-FIELDWORK.md) opens at `/deep/#atlas`. One new authored story compares Greenland and Africa and lets the reader change the projection. All four stories introduce search terms in parentheses. Five new questions connect eight selected fragments from six documents to the research workflow. The four demonstration cases remain unapproved. The separate offline inference rehearsal sends zero requests. No deployment.
+
+## M12.1 offline research comparison
 
 [PR #33](https://github.com/caminoel/world-discovery-engine/pull/33) merged at `16dc3cd` after the founder tried the reader. [M12.1](M12-RESEARCH.md) compares indexed public notes against 12 questions across the three stories. The [reader](M11-DEEP.md) opens on the narrative. Sources are optional endnotes. The separate development tool groups checks by question or source. The M6 gate holds all three demo drafts. No live inference, retrieval, remote write or deployment.
 
@@ -238,7 +242,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Keep [M12.1](M12-RESEARCH.md) comparisons in editorial preparation. Evaluate whether preparation catches scope mismatches and missing evidence while keeping the story readable. Never make the reader complete the research workflow. Review provider scope and notify the founder of costs before any live API trial.
+Read [M12.2](M12-FIELDWORK.md) for flow and useful English search names. Keep verification in preparation. Before testing a model, reconfirm pricing and obtain separate approval for the proposed one-call trial. Check extracted values, geographical scope, attribution, uncertainty and Thai storytelling before considering any extension. No automatic publication.
 
 ### Earlier open evaluation questions
 
