@@ -56,7 +56,7 @@ def exercise(browser, width):
     routes = [
         ["all/prt", "nile", "sky/aral", "sky/mekong"],
         ["sky/panama", "all/d33c", "south", "all/a85"],
-        ["all/b22f", "sky/islands", "all/vnm", "all/mdg"],
+        ["all/b22f", "sky/islands", "samoa", "all/vnm", "all/mdg"],
         ["all/mar", "sky/gulf", "all/a84"],
     ]
     for theme, destinations in enumerate(routes):
@@ -150,6 +150,36 @@ def exercise(browser, width):
     expect(find(".dailyFeature")).to_contain_text("10 เดือน")
     expect(tiles).to_have_count(3)
     layout()
+    click(find(".samoaLead"))
+    expect(p).to_have_url(BASE + "#daily/samoa")
+    clock = find(".samoaClock")
+    expect(clock).to_contain_text("วันพฤหัสบดี")
+    expect(clock).to_contain_text("16:59:59")
+    press("เดินหน้า 1 วินาที")
+    expect(clock).to_contain_text("วันเสาร์")
+    expect(clock).to_contain_text("17:00:00")
+    layout()
+    press("ย้อนกลับ 1 วินาที")
+    expect(clock).to_contain_text("23:59:59")
+    press("เดินหน้า 1 วินาที")
+    click(find(".otherYear"))
+    expect(find(".clockDesk [aria-pressed=true]")).to_be_focused()
+    expect(clock).to_contain_text("กรกฎาคม 1892")
+    expect(clock).not_to_contain_text("กรุงเทพฯ")
+    find(".clockDesk .islandNext").press("Enter")
+    expect(clock).to_contain_text("วันจันทร์รอบที่สอง")
+    expect(clock).to_contain_text("00:00:00")
+    click(find(".dailySources summary"))
+    expect(find(".dailySources a")).to_have_count(4)
+    layout()
+    click(find(".dailyPaths button").first)
+    expect(p).to_have_url(BASE + "#daily/all/b22f")
+    press("ย้อนกลับไปเรื่องก่อนหน้า")
+    expect(clock).to_contain_text("วันจันทร์รอบที่สอง")
+    press("ค.ศ. 2011")
+    expect(clock).to_contain_text("วันพฤหัสบดี")
+    press("กลับไปที่รายการ")
+    expect(p).to_have_url(BASE + "#daily/history")
     click(find(".nileLead"))
     expect(p).to_have_url(BASE + "#daily/nile")
     expect(find(".nileMedia img")).to_have_attribute("src", "/images/nile-lift.jpg")

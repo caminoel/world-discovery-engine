@@ -20,6 +20,8 @@ import { specials, isSpecial } from './readingLinks'
 import SouthGeorgia from './SouthGeorgia'
 import './daily.css'
 import './nile.css'
+import Samoa from './Samoa'
+import './samoa.css'
 import StoryMap from './StoryMap'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
@@ -363,7 +365,9 @@ export default function Daily({ route, go, back }: Props) {
           {fromAtlas ? 'กลับไปที่แผนที่เรื่องเล่า' : branched ? 'ย้อนกลับไปเรื่องก่อนหน้า' : 'กลับไปที่รายการ'}
         </button>
       )}
-      {special === 'nile' ? (
+      {special === 'samoa' ? (
+        <Samoa go={go} />
+      ) : special === 'nile' ? (
         <Nile go={go} />
       ) : special === 'south' ? (
         <SouthGeorgia go={go} />
@@ -375,7 +379,13 @@ export default function Daily({ route, go, back }: Props) {
             <div className="specialLeads">
               {Object.entries(specials).map(([id, item]) => (
                 <button key={id} className={'islandLead ' + id + 'Lead'} onClick={() => go('daily/' + id)}>
-                  <img width="120" height="80" src={'/images/' + item.image + '.jpg'} alt="" />
+                  {item.image ? (
+                    <img width="120" height="80" src={'/images/' + item.image + '.jpg'} alt="" />
+                  ) : (
+                    <span aria-hidden="true" className="dateCover">
+                      <b>29</b>
+                    </span>
+                  )}
                   <span>
                     <small>เรื่องพิเศษ · {item.place}</small>
                     {item.title}
