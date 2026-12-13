@@ -56,6 +56,10 @@ export function useTrail() {
   useLayoutEffect(() => {
     history.scrollRestoration = 'manual'
     function restore() {
+      if (!mayLeave()) {
+        history.pushState({ internal: true }, '', '#' + route)
+        return
+      }
       setRoute(location.hash.slice(1) || 'discover')
       requestAnimationFrame(() => {
         const state = history.state
@@ -69,8 +73,10 @@ export function useTrail() {
     }
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
-  }, [])
+  }, [route])
+  const mayLeave = () => window.dispatchEvent(new Event('leave-research', { cancelable: true }))
   function go(to: string) {
+    if (!mayLeave()) return
     const focus = document.activeElement?.closest('button')
     history.replaceState({ ...history.state, y: scrollY, focus: focus?.textContent || null }, '')
     history.pushState({ internal: true }, '', '#' + to)

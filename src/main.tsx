@@ -1,3 +1,4 @@
+import { CaseList, ResearchCase } from './Research'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -353,22 +354,9 @@ function App() {
           <FlaskConical /> หลักฐานที่ยังขาด
         </h2>
         <p>{l.check || 'ยังไม่มีแผนตรวจสอบสำหรับคำถามนี้'}</p>
-        {screen === 'case' ? (
-          <>
-            <h3>แหล่งข้อมูล</h3>
-            <p>ยังไม่มีแหล่งอ้างอิงที่ผ่านการตรวจสอบ</p>
-            <h3>สถานะการวิจัย</h3>
-            <p>
-              {read(l.id).actions.includes('Save for Research') ? 'อยู่ในคิวค้นคว้า' : 'ยังไม่เข้าคิวค้นคว้า'} ·{' '}
-              {status}
-            </p>
-            {action(l, 'Save for Research', 'เก็บไว้ค้นคว้า')}
-          </>
-        ) : (
-          <button className="link" onClick={() => go('case/' + l.id)}>
-            เปิด Research Lab <ArrowRight size={17} />
-          </button>
-        )}
+        <button className="link" onClick={() => go('case/' + l.id)}>
+          เปิด Research Lab <ArrowRight size={17} />
+        </button>
         <div className="locked">
           <LockKeyhole size={16} /> ยังอนุมัติหรือส่งออกไม่ได้
         </div>
@@ -407,35 +395,32 @@ function App() {
                 )}
               </div>
             </article>
-            {screen === 'case' ? (
-              evidence(l)
-            ) : (
-              <section className="panel responses">
-                <h2>
-                  <MessageSquare /> คุณคิดอย่างไร?
-                </h2>
-                <p>เลือกได้หลายข้อ กดซ้ำเพื่อยกเลิก ระบบเก็บประวัติไว้ในบัญชีส่วนตัว</p>
-                <div className="flex gap-2 flex-wrap">
-                  {feedback.slice(0, 8).map(([key, label]) => action(l, key, label))}
-                </div>
-                {actions.includes('Not Credible') && <p>รอตรวจความน่าเชื่อถือ · ระงับการส่งออก</p>}
-                {actions.includes('Explore Further') && (
-                  <button className="link" onClick={() => open(findLead(l.related[0][0])!)}>
-                    ตามคำถามถัดไป <ArrowRight size={16} />
-                  </button>
-                )}
-                <h3>ส่งเข้า Story Bank เพื่อพิจารณา</h3>
-                <p>เลือกได้ทั้งสองแบรนด์ หรือข้ามได้เลย</p>
-                <div className="flex flex-wrap gap-2">
-                  {feedback.slice(8).map(([key, label]) => action(l, key, label))}
-                </div>
-                {inBank(l.id) && (
-                  <button className="link" onClick={() => go('bank')}>
-                    ดูใน Story Bank <ArrowRight size={17} />
-                  </button>
-                )}
-              </section>
-            )}
+
+            <section className="panel responses">
+              <h2>
+                <MessageSquare /> คุณคิดอย่างไร?
+              </h2>
+              <p>เลือกได้หลายข้อ กดซ้ำเพื่อยกเลิก ระบบเก็บประวัติไว้ในบัญชีส่วนตัว</p>
+              <div className="flex gap-2 flex-wrap">
+                {feedback.slice(0, 8).map(([key, label]) => action(l, key, label))}
+              </div>
+              {actions.includes('Not Credible') && <p>รอตรวจความน่าเชื่อถือ · ระงับการส่งออก</p>}
+              {actions.includes('Explore Further') && (
+                <button className="link" onClick={() => open(findLead(l.related[0][0])!)}>
+                  ตามคำถามถัดไป <ArrowRight size={16} />
+                </button>
+              )}
+              <h3>ส่งเข้า Story Bank เพื่อพิจารณา</h3>
+              <p>เลือกได้ทั้งสองแบรนด์ หรือข้ามได้เลย</p>
+              <div className="flex flex-wrap gap-2">
+                {feedback.slice(8).map(([key, label]) => action(l, key, label))}
+              </div>
+              {inBank(l.id) && (
+                <button className="link" onClick={() => go('bank')}>
+                  ดูใน Story Bank <ArrowRight size={17} />
+                </button>
+              )}
+            </section>
           </div>
           <div>
             {read(l.id).revision > 0 && (
@@ -461,7 +446,7 @@ function App() {
                 <FieldNotes field={field} />
               </section>
             )}
-            {screen !== 'case' && evidence(l)}
+            {evidence(l)}
             <section className="panel">
               <h2>
                 <Network /> คำถามที่เชื่อมโยง
@@ -482,6 +467,16 @@ function App() {
   }
 
   function content() {
+    if (screen === 'case' && item)
+      return (
+        <ResearchCase
+          key={item.id}
+          lead={item}
+          back={back}
+          queue={action(item, 'Save for Research', 'เก็บไว้ค้นคว้า')}
+          flag={read(item.id).actions.includes('Not Credible')}
+        />
+      )
     if (detail && item) return topic(item)
     if (!section || detail)
       return (
@@ -588,7 +583,7 @@ function App() {
       const queue = leads.filter((l) => read(l.id).actions.includes('Save for Research'))
       return (
         <>
-          <p className="intro">ตรวจหลักฐานที่ขาดก่อนสรุป · ระบบตรวจสอบฉบับเต็มจะเปิดใน M6</p>
+          <CaseList go={go} />
           <h2 className="mb-4">คิวค้นคว้า ({queue.length})</h2>
           {queue.length ? (
             cards(queue)
@@ -607,7 +602,7 @@ function App() {
     if (screen === 'library')
       return (
         <>
-          <p className="intro">ดัชนีคำถามสาธิตทั้งหมด · ยังไม่มีข้อเท็จจริงที่ผ่านการยืนยัน</p>
+          <p className="intro">ดัชนีคำถามสาธิต · ดูผลตรวจของแฟ้มส่วนตัวใน Research Lab</p>
           {cards(leads)}
         </>
       )
@@ -771,8 +766,8 @@ function App() {
             <>
               <p>{item.title}</p>
               <p>
-                ลบที่คั่นหน้า คิวค้นคว้า ความคิดเห็น การเลือกทั้งสองแบรนด์ และประวัติทั้งหมดของเรื่องนี้ ย้อนกลับในแอปไม่ได้
-                สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
+                ลบที่คั่นหน้า คิวค้นคว้า ความคิดเห็น การเลือกทั้งสองแบรนด์ และประวัติในสมุดของเรื่องนี้ แฟ้มวิจัยแยกเก็บใน Research
+                Lab ย้อนกลับในแอปไม่ได้ สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
               </p>
               <div className="flex justify-end gap-3 mt-5">
                 <button className="chip" onClick={close}>

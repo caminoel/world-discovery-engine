@@ -1,3 +1,4 @@
+import { researchCases } from './research.ts'
 import { curiosityRuns, experienceRuns } from './runs.ts'
 import { notebook } from './notebook.ts'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
@@ -70,6 +71,7 @@ const apiRoutes = new Map([
   ['/api/curiosity', curiosityRuns],
   ['/api/experience', experienceRuns],
   ['/api/notebook', notebook],
+  ['/api/research', researchCases],
 ])
 
 export default {

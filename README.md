@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M6 Research Lab](docs/M6-RESEARCH.md) links claims to original sources and locators. Record private reviews, reopen disputes and inspect prior revisions.
+
 The [M5 Experience Engine](docs/M5-EXPERIENCE.md) explores ten places through a second ranking with seasonal questions, access constraints and potential travel experiences. Its weights and saved runs are independent of Curiosity.
 
 The [M4 Curiosity Engine](docs/M4-CURIOSITY.md) ranks ten research questions with six adjustable weights, per-score explanations and private saved runs.
@@ -26,4 +28,4 @@ See [current status](docs/PROJECT-STATUS.md) and the [decision log](docs/DECISIO
 
 ## Configuration
 
-[Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. Both engines use the benchmark seeds. Experience weights are provisional. Verification and publishing remain disabled. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.
+[Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. Both engines use the benchmark seeds. Experience weights are provisional. Only private cases support human evidence review. All demo leads stay unverified and publishing remains disabled. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.

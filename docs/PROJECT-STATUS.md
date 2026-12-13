@@ -1,10 +1,18 @@
 # Project status
 
-**Current milestone — M5 · Experience Engine live, owner walkthrough passed**
+**Current milestone — M6 · Research Lab in review**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
-## Verification
+The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoel/world-discovery-engine/pull/6) merged at `0a81b47`.
+
+## M6 verification
+
+- [Research Lab](M6-RESEARCH.md) adds private cases with claim-level evidence, independent checks, reopening and review history. Demo questions remain unverified. Publication and export remain disabled.
+- Strict build, 26 automated tests, Worker dry run and npm audit passed. Without secrets the local production entry point returned empty 403 responses for the root and all four APIs.
+- Chromium exercised case creation, two original sources, a human review, reload, reopening, reading history and erasure on desktop and mobile. The notebook and ranking walkthrough also passed on tablet. The local recovery test verified the credibility trigger after restoring all four tables.
+
+## Prior M5 verification
 
 - [Experience Engine](M5-EXPERIENCE.md) covers all ten seeds with a separate ranking and history. Each idea has a seasonal question, an access check and a possible activity to investigate. All 23 questions in the library remain unverified.
 - Strict build, Worker dry run, npm audit and 20 automated tests passed. A perfect score remains research-only. Changing Experience weights leaves Curiosity ratings and saved runs intact. A direct comparison with M4 at `10d3787` matched the full Curiosity output at baseline and for 54 slider settings. Synthetic migration and recovery checks covered all three tables.
@@ -16,4 +24,4 @@ M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) 
 
 ## Next task
 
-Wait for founder approval before merging PR #6 or starting M6 Research and Evidence System.
+Wait for founder approval before merging M6 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.

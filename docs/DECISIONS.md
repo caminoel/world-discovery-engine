@@ -74,3 +74,11 @@ Preview weights in the browser and recompute on the Worker before saving. Store 
 The founder approved M4 and requested the next milestone. Keep the proposed Experience percentages open for calibration. Use one scoring implementation with distinct input keys and manual assessments. Each place connects the two questions while their bookmarks, choices and ranking histories remain independent. Separate run tables avoid rewriting existing Curiosity snapshots and allow rollback to M4 without data conversion.
 
 The [Experience guide](M5-EXPERIENCE.md) records the research assumptions. Seasonality reflects how much timing changes the experience. Product opportunities remain reversible private research flags, with no automatic brand choice. Real access, dates, rights, safety and feasibility still need independent evidence. No new external service or dependency is needed.
+
+## M6 implementation record
+
+The founder confirmed the live M5 ranking and approved its merge. [Research Lab](M6-RESEARCH.md) uses a private case per catalog prompt and owner. This keeps example content and ranking history unverified. A free-standing case library and multi-user reviewer identities remain open questions. The owner records the results of external human checks. No service fetches references or verifies reviewers.
+
+Apply the proposed two-origin default conservatively. Only reliable originals count. Normalizing references may collapse genuinely different documents, so use distinct archival identifiers where appropriate. This can leave valid single-origin leads pending. Require explicit resolution for conflicts, with separate checks for expert review, rights and credit.
+
+Use bounded snapshots and one new table in the approved D1 database. More storage and review work buy traceability and simple invalidation. Invalidate the full case on any edit instead of attempting a partial dependency graph. A trigger also invalidates review in the same write as a credibility flag. Separate erasure controls preserve research when clearing notebook feedback. No new dependency, provider, AI, account setting, publication or export is needed.

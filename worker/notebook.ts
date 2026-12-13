@@ -32,7 +32,7 @@ function apply(current: Entry, action: string) {
   }
 }
 
-export async function readPost(request: Request, headers: HeadersInit) {
+export async function readPost(request: Request, headers: HeadersInit, limit = 1024) {
   const reject = (status: number) => new Response(null, { status, headers })
   const url = new URL(request.url)
   if (request.method !== 'POST') return reject(405)
@@ -41,7 +41,7 @@ export async function readPost(request: Request, headers: HeadersInit) {
   // Enforce the limit even for requests without a Content-Length header.
   const reader = request.body?.getReader()
   if (!reader) return reject(400)
-  const bytes = new Uint8Array(1024)
+  const bytes = new Uint8Array(limit)
   let used = 0
   while (true) {
     const { done, value } = await reader.read()
