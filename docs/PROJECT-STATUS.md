@@ -6,6 +6,10 @@ The founder approved [PR #19](https://github.com/caminoel/world-discovery-engine
 
 Build, 94 automated tests, Worker and release dry runs and the dependency audit passed. Chromium covered the reader, M16 and M19 at 1440, 768, 390 and 320 px and the core walkthrough at 1440, 768 and 390 px. The reader test blocked outbound requests and writes. Trial ledgers and the feed client remain outside the release.
 
+[PR #20](https://github.com/caminoel/world-discovery-engine/pull/20) tracks the private reader. On 2026-12-13 commit `7f5a448` went live at `#daily` after device authorization. The rebuilt assets matched the tested files byte for byte. Worker version `ff6a7192-1126-4d28-88ac-4a2553577f3f` serves all traffic. The previous M16 version `9a3445e0-03b8-4b08-802d-88ba482e8d66` is the rollback target.
+
+Before and after release, anonymous requests for the page, four scripts, four stylesheets, a photo, both map layers and five APIs (GET and POST) redirected to Access. The existing D1 binding, four secret names, 20 ms CPU limit, disabled previews and logging settings were confirmed. No D1 scope or migration was used. Wrangler logout was verified.
+
 ## Prior M11 public-source discovery in development
 
 The founder approved [PR #18](https://github.com/caminoel/world-discovery-engine/pull/18), merged at `d79c6cd`, and the next [public-source trial](M11-PUBLIC.md). The first manual batch on 2026-12-13 used 22 eligible iceberg tracks and three forest observations per country across 20 countries. It proposed [eight questions](M11-PUBLIC-EXAMPLE.md), four per lens, with source locators and checks. All remain unscored and research-only. Recurring novelty and usefulness remain open.
