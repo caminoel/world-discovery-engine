@@ -244,3 +244,7 @@ The founder approved merging #34 and starting M12.2 with advance cost notice. En
 ## M12.2 · One short reading trial
 
 The founder approved merging #35 and a single OpenAI Responses request for the Greenland story, budgeted at USD 0.50 before tax. Keep public notes separate from the existing article. A three-paragraph draft lets us assess a single opening, transition and ending without asking the reader to score anything. Sources remain optional. This scoped writing exercise cannot establish research independence, verify facts automatically or select a production provider. Never retry an uncertain request. Keep transport, reservations, provider output and reader impressions out of version control.
+
+## M12.3 · Research a full article from the question alone
+
+The founder approved merging #36 and a single GPT-6.3 Astra High trial with public web search, up to eight actions, estimated USD 2.15 before tax. Reuse the question for comparison but withhold previous drafts, suggested sources and extracted answers. This tests source selection and storytelling together. It cannot isolate the effect of length or establish a production provider. Show compact inline links in a private proof so readers can follow them without completing a review. Keep the earlier interactive illustration clearly attributed. No production integration, release or retry follows from this trial.
