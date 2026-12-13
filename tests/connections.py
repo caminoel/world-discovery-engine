@@ -1,0 +1,127 @@
+"""Exercise the directed graph and private trial claims only on the isolated Worker."""
+from playwright.sync_api import expect, sync_playwright
+
+BASE = "http://127.0.0.1:8790/"
+
+
+def exercise(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 940}, has_touch=width < 1000)
+    page.set_default_timeout(5500)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: None if r.url.startswith(BASE) else errors.append(r.url))
+
+    def button(name):
+        return page.get_by_role("button", name=name, exact=True)
+
+    def click(control):
+        control.tap() if width < 1000 else control.click()
+
+    def press(name):
+        click(button(name))
+
+    def layout():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors, errors
+
+    find = page.locator
+    field = page.get_by_label
+    page.goto(BASE + "#connections", wait_until="networkidle")
+    first = find(".rootNode h2").inner_text()
+    expect(find(".graphTools option")).to_have_count(23)
+    expect(find(".neighbor")).to_have_count(2)
+    layout()
+    press("ตามไปคำถามนี้")
+    expect(find(".graphTrail li")).to_have_count(2)
+    press("ตามไปคำถามนี้")
+    expect(find(".graphTrail li")).to_have_count(3)
+    expect(find(".rootNode h2")).to_contain_text("เบาบับ")
+    click(find(".pastToggle").first)
+    expect(find(".earlier")).to_contain_text(first)
+    expect(find(".earlier .edgeState")).to_contain_text("ยังไม่ยืนยัน")
+    find(".neighbor").first.press("Enter")
+    expect(find(".cycleNote")).to_be_visible()
+    press("อ่านเรื่องนี้")
+    expect(find(".reading h2")).to_contain_text("เบาบับ")
+    press("ย้อนกลับ")
+    expect(find(".cycleNote")).to_be_visible()
+    expect(find(".earlier")).to_be_visible()
+    page.reload(wait_until="networkidle")
+    expect(find(".cycleNote")).to_be_visible()
+    layout()
+    press("ย้อนถึงคำถามนี้")
+    expect(find(".rootNode h2")).to_have_text(first)
+    expect(find(".graphTrail")).to_have_count(0)
+    click(find(".neighbor").last)
+    press("ตามไปคำถามนี้")
+    press("กลับคำถามแรก")
+    expect(find(".rootNode h2")).to_have_text(first)
+    field("เลือกคำถามตั้งต้น").select_option("species")
+    expect(find(".rootNode h2")).to_contain_text("วอลเลซ")
+    press("เปิดแฟ้มต้นทาง")
+    expect(field("คำถามวิจัย")).to_have_value("")
+    field("คำถามวิจัย").fill("TEST-PRIVATE")
+    press("แหล่งข้อมูล 0")
+    press("เพิ่มแหล่งข้อมูล")
+    field("ชื่อเอกสารหรือชุดข้อมูล").fill("TEST-SOURCE")
+    field("URL หรือรหัสจดหมายเหตุ").fill("TEST-ARCHIVE")
+    press("ข้อกล่าวอ้าง 0")
+    press("เพิ่มข้อกล่าวอ้าง")
+    field("ข้อความที่ต้องตรวจ").fill("TEST-CLAIM")
+    field("ชนิดข้อกล่าวอ้าง").select_option("relationship")
+    press("เชื่อมหลักฐาน")
+    field("ตำแหน่งในต้นฉบับ").fill("TEST-LOCATOR")
+    field("น้ำหนักต่อข้อกล่าวอ้าง").select_option("contradicts")
+    field("ต้นทางของความสัมพันธ์").fill("TEST-X")
+    field("ปลายทางของความสัมพันธ์").fill("TEST-Y")
+    field("เชื่อมกับคำถามปลายทาง").select_option("seasons")
+    layout()
+    press("บันทึกแฟ้ม")
+    expect(find(".caseSave [role=status]")).to_contain_text("บันทึกรุ่น")
+    press("ย้อนกลับ")
+    expect(find(".edgeState")).to_have_text("มีข้อโต้แย้ง")
+    expect(find(".neighbor.disputed")).to_have_count(1)
+    click(find(".claimTrace summary"))
+    expect(find(".claimTrace")).to_contain_text("TEST-CLAIM")
+    expect(find(".traceSource")).to_contain_text("TEST-LOCATOR")
+    expect(find(".traceSource")).to_contain_text("TEST-ARCHIVE")
+    expect(find(".traceSource")).to_contain_text("ขัดแย้ง")
+    assert "TEST-" not in page.url and "TEST-" not in page.evaluate("JSON.stringify(history.state)")
+    layout()
+    click(find(".neighbor").last)
+    expect(find(".edgeState")).to_have_text("ยังไม่ยืนยัน")
+    expect(find(".claimTrace")).to_have_count(0)
+    click(find(".neighbor").first)
+    press("ตามไปคำถามนี้")
+    click(find(".pastToggle").first)
+    expect(find(".earlier .edgeState")).to_have_text("มีข้อโต้แย้ง")
+    expect(find(".inspectGrid .edgeState")).to_have_text("ยังไม่ยืนยัน")
+    press("กลับคำถามแรก")
+    press("เปิดแฟ้มต้นทาง")
+    press("ประวัติ")
+    press("ลบแฟ้มวิจัย")
+    press("ยืนยันลบแฟ้ม")
+    expect(find(".caseSave [role=status]")).to_have_text("ลบแฟ้มวิจัยแล้ว")
+    press("ย้อนกลับ")
+    expect(find(".edgeState")).to_have_text("ยังไม่ยืนยัน")
+    page.route(BASE + "api/research", lambda route: route.abort())
+    press("โหลดผลใหม่")
+    expect(find(".edgeEvidence [role=alert]")).to_be_visible()
+    expect(find(".edgeState")).to_have_text("ยังไม่ทราบผลตรวจ")
+    page.unroute(BASE + "api/research")
+    press("โหลดผลใหม่")
+    expect(find(".edgeState")).to_have_text("ยังไม่ยืนยัน")
+    page.goto(BASE + "#connections/language/migration/language")
+    expect(page.get_by_role("alert")).to_contain_text("วนซ้ำ")
+    press("เริ่มสำรวจใหม่")
+    expect(find(".rootNode h2")).to_have_text(first)
+    layout()
+    page.close()
+    print("Connections passed", width, flush=True)
+
+
+with sync_playwright() as driver:
+    browser = driver.chromium.launch(executable_path="/usr/bin/chromium")
+    for width in [1440, 390, 768]:
+        exercise(browser, width)
+    browser.close()

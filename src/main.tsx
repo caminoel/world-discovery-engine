@@ -25,7 +25,6 @@ import {
   Mountain,
   Check,
   Globe,
-  Route,
   CircleHelp,
   Layers,
   MessageSquare,
@@ -33,6 +32,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
+import { Connections } from './Connections'
 import { World } from './World'
 import { Credits, Illustration, Spotlight, imageDescription } from './Atlas'
 import { curiosity } from './ranker'
@@ -163,7 +163,7 @@ function App() {
   const { route, go, back } = useTrail()
   const { read, sync, state, assigned, inBank } = useNotebook()
   const [screen, slug] = route.split('/')
-  const item = findLead(slug)
+  const item = screen === 'connections' ? undefined : findLead(slug)
   const detail = screen === 'topic' || screen === 'case'
   const page = screen === 'case' ? 'lab' : screen === 'topic' ? 'discover' : screen
   const section = screens.find(([key]) => key === page)
@@ -452,6 +452,9 @@ function App() {
                 <Network /> คำถามที่เชื่อมโยง
               </h2>
               <p>ความเชื่อมโยงยังไม่ยืนยัน</p>
+              <button className="link" onClick={() => go('connections/' + l.id)}>
+                <Network size={16} /> สำรวจจากคำถามนี้ใน Connections
+              </button>
               {related(l)}
               {pair && (
                 <button className="link otherLens" onClick={() => go('topic/' + pair.id)}>
@@ -551,21 +554,7 @@ function App() {
         </>
       )
     if (screen === 'earth') return <World cards={cards} />
-    if (screen === 'connections')
-      return (
-        <>
-          <p className="intro">ตามรอยคำถามจากเรื่องหนึ่งไปอีกเรื่อง · ทุกเส้นเชื่อมยังไม่ยืนยัน กราฟแบบโต้ตอบจะเปิดใน M8</p>
-          {leads.map((l) => (
-            <section className="panel" key={l.id}>
-              <h2>
-                <Route />
-                {l.title}
-              </h2>
-              {related(l)}
-            </section>
-          ))}
-        </>
-      )
+    if (screen === 'connections') return <Connections key={route} route={route} go={go} />
     if (screen === 'lab') {
       const queue = leads.filter((l) => read(l.id).actions.includes('Save for Research'))
       return (

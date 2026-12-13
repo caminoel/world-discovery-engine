@@ -310,6 +310,36 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
       await call({ id, action: 'clear', revision: existing[id].revision })
     },
   )
+  await t.test('Private edge associations are directional, versioned and owner scoped', async () => {
+    const { fixture } = await import('./research-fixture.mjs')
+    const { draft, review } = fixture()
+    const id = 'language'
+    const send = (params, token = valid, status = 200) =>
+      call({ id, ...params }, token, {}, status, '/api/research')
+    const start = { op: 'draft', draft, revision: 0, reason: '' }
+    Object.assign(draft.claims[0], {
+      kind: 'relationship',
+      from: 'TEST-A',
+      to: 'TEST-B',
+      targetId: 'harvest',
+    })
+    await send(start, valid, 400)
+    draft.claims[0].targetId = 'migration'
+    const first = (await send(start)).record
+    assert.equal(first.draft.claims[0].targetId, 'migration')
+    assert.equal((await send({ op: 'read' }, other)).record.draft.claims.length, 0)
+    const checked = (await send({ op: 'review', revision: first.seq, review })).record
+    assert.equal(checked.assessment.claims[0].state, 'verified')
+    draft.claims[0].targetId = 'trees'
+    const moved = (await send({ ...start, revision: checked.seq, reason: 'TEST' })).record
+    assert.equal(moved.review, null)
+    assert.equal(moved.assessment.claims[0].state, 'unverified')
+    assert.equal(
+      (await send({ op: 'read', seq: checked.seq })).record.draft.claims[0].targetId,
+      'migration',
+    )
+    await send({ op: 'erase', revision: moved.seq })
+  })
   const initial = { id: 'language', action: 'bookmark', revision: 0 }
   await t.test('same-origin JSON, allowlisted fields, actions and known leads only', async () => {
     await call(initial, valid, { Origin: 'https://other.invalid' }, 403)

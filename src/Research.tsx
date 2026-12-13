@@ -235,12 +235,14 @@ function EvidenceEditor({
 }
 
 function ClaimEditor({
+  lead,
   claim,
   edit,
   remove,
   sources,
   checkResult,
 }: {
+  lead: Lead
   claim: Claim
   edit: (c: Claim) => void
   remove: () => void
@@ -264,6 +266,23 @@ function ClaimEditor({
           {text('from', 'ต้นทางของความสัมพันธ์')}
           {text('to', 'ปลายทางของความสัมพันธ์')}
         </div>
+      )}
+      {claim.kind !== 'fact' && (
+        <label>
+          เชื่อมกับคำถามปลายทาง (ไม่บังคับ)
+          <select
+            value={claim.targetId ?? ''}
+            onChange={(e) => edit({ ...claim, targetId: e.target.value || undefined })}
+          >
+            <option value="">เก็บในแฟ้มนี้เท่านั้น</option>
+            {lead.related.map(([id]) => (
+              <option key={id} value={id}>
+                {findLead(id)?.title}
+              </option>
+            ))}
+          </select>
+          <small>แสดงข้อกล่าวอ้างนี้ใน Connections เฉพาะทิศจากคำถามนี้ไปคำถามที่เลือก ตรวจข้อความและทิศทางก่อนบันทึก</small>
+        </label>
       )}
       {text('importance', 'เหตุผลที่จัดระดับความสำคัญ', 'หากไม่แน่ใจ ระบบจะนับเป็นข้อสำคัญ')}
       {claim.kind === 'causal' && (
@@ -350,6 +369,7 @@ function ReviewEditor({
                 {kinds[claim.kind as keyof typeof kinds]} · {claim.from} → {claim.to}
               </p>
             )}
+            {claim.targetId && <p>คำถามปลายทางใน Connections · {findLead(claim.targetId)?.title}</p>}
             {claim.kind === 'causal' && (
               <p>
                 ลำดับเวลา · {claim.chronology}
@@ -683,10 +703,20 @@ export function ResearchCase({
                       </small>
                     </summary>
                     <ClaimEditor
+                      lead={lead}
                       claim={c}
                       sources={draft.sources}
                       checkResult={report.claims[i]}
-                      edit={(next) => edit({ ...draft, claims: replaceAt(draft.claims, i, next) })}
+                      edit={(next) =>
+                        edit({
+                          ...draft,
+                          claims: replaceAt(
+                            draft.claims,
+                            i,
+                            next.kind === 'fact' ? { ...next, targetId: undefined } : next,
+                          ),
+                        })
+                      }
                       remove={() => edit({ ...draft, claims: removeAt(draft.claims, i) })}
                     />
                   </details>

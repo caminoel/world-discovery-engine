@@ -88,3 +88,9 @@ Use bounded snapshots and one new table in the approved D1 database. More storag
 The founder confirmed the M6 owner walkthrough and asked to continue. [Explore Earth](M7-ATLAS.md) ships a small, versioned atlas from public domain and CC0 data. Serving two static layers through the existing Worker keeps private browsing within Access, avoids provider accounts and prevents external tracking of viewport changes. Existing Worker overage terms still apply. The tradeoffs are manual data refreshes, fixed detail and projection distortion. GDAL is an offline regeneration tool only. No runtime package, subscription, account-wide setting or D1 change was added.
 
 Keep geographic context separate from evidence. Identify regional proxies, cluster close points at display scale and give the list the same discovery actions. Preserve map state in the current history entry instead of writing each movement to D1. Defer satellite, terrain, administrative boundaries and live data providers pending review of scope, rights and cost.
+
+## M8 implementation record
+
+The founder confirmed the M7 walkthrough and requested continued work. [Knowledge Connections](M8-CONNECTIONS.md) expands one question at a time and retains an inspectable path. Use only the catalog's directed suggestions. Following a cycle returns to the pre-existing node. This keeps the display compact on a phone and avoids presenting suggested readings as inferred facts.
+
+Link private relationship claims to an optional outgoing destination within the source case. This reuses owner isolation, revisions and the independent check without copying evidence into a second store. Human selection is necessary. An existing case or a matching phrase cannot establish an edge. Private claim judgments remain separate from demonstration links and future editorial approval. No external graph service, AI, new database or new permission is needed.
