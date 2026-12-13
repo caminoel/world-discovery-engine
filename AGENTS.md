@@ -2,6 +2,8 @@
 
 Start with [project status](docs/PROJECT-STATUS.md), [vision](docs/PRODUCT-VISION.md) and [decisions](docs/DECISIONS.md). Respect the milestone requested in the current task. A roadmap entry alone does not authorize implementation.
 
+For strategic alignment, read the [long-term vision](docs/LONG-TERM-VISION.md), [future roadmap](docs/FUTURE-ROADMAP.md) and [ecosystem strategy](docs/ECOSYSTEM-STRATEGY.md). Use the [implementation roadmap](docs/ROADMAP.md) for current acceptance criteria. Preserve the MVP boundary and require operational validation after BUILD before substantial OPERATE expansion. Future stages do not authorize implementation, infrastructure, integrations or automatic publication.
+
 - The founder owns product direction and curiosity. Make routine engineering decisions independently. Record consequential choices, alternatives, tradeoffs and unresolved questions in the decision log. Keep proposals distinct from founder commitments.
 - Protect the joy of following a question. Exploration must work without a brand, a trip, a post or an export. Keep shared evidence separate from the two editorial voices.
 - Follow the [research protocol](docs/RESEARCH-PROTOCOL.md). Never invent facts, coordinates, sources, relationships or personal experiences. Label examples and uncertainty wherever displayed. Rankings cannot grant verification. Preserve attribution, rights and expert checks.

@@ -34,6 +34,10 @@ See [current status](docs/PROJECT-STATUS.md) and the [decision log](docs/DECISIO
 | How will it work? | [Architecture and data](docs/ARCHITECTURE.md) · [Atlas UX and M1 plan](docs/UX-UI-DESIGN.md) · [Planner contract](docs/INTEGRATION-CONTRACT.md) |
 | What counts as done? | [Milestones and acceptance](docs/ROADMAP.md) · [Contributor instructions](AGENTS.md) |
 
+## Strategic planning
+
+The [implementation roadmap](docs/ROADMAP.md) covers BUILD through M10. Consult the [long-term vision](docs/LONG-TERM-VISION.md), [future roadmap](docs/FUTURE-ROADMAP.md) and [ecosystem strategy](docs/ECOSYSTEM-STRATEGY.md) for later directions, review criteria and open decisions.
+
 ## Configuration
 
 [Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. Both engines use the benchmark seeds. Experience weights are provisional. Only private cases support human evidence review. All demo leads stay unverified and publishing remains disabled. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.

@@ -1,6 +1,6 @@
 # Decision log
 
-**Confirmed** comes from the founder's Task 01 brief. **Proposed** is a working design choice, subject to review. **Open** needs evidence or a decision before the indicated step. No implementation follows automatically from this document.
+**Confirmed** records founder direction from the original brief and subsequent approvals. **Proposed** is a working design choice, subject to review. **Open** needs evidence or a decision before the indicated step. No implementation follows automatically from this document.
 
 ## Confirmed constraints
 
@@ -22,7 +22,7 @@
 | D3 | Cloudflare D1 relational joins for evidence and edges. Keep external graph infrastructure out of scope. | Bound traversal depth and profile queries at M8. Add optional Cloudflare capabilities only with measured need. |
 | D4 | Versioned JSON and deterministic scoring before learning. Keep the mandatory gate independent. | Explicit weights need calibration with founder feedback. Retain baseline runs. |
 | D5 | Require independent evidence origins for material facts, human approval and expert checks before export. | Sparse archives may leave good leads unresolved. Preserve them for research and review the threshold at M6. |
-| D6 | One immutable handoff per brand and story revision. Validate manually before transport. | Corrections need explicit reconciliation with the planner. Resolve before M10. |
+| D6 | One immutable handoff per brand and story revision. Validate manually before transport. | Corrections need explicit reconciliation with the planner. Resolve before external M10 testing. |
 
 ## Open decisions
 
@@ -32,7 +32,7 @@
 | Before external brand use | Founder — Which spelling is official, Patourlogy or PATOURLLOGY? | Patourlogy in internal material |
 | M4–M6 | Founder and research reviewer — Which ranking changes help, what independent evidence is sufficient, and who qualifies for expert review? | Proposed weights, two independent origins for material claims, hold unresolved work |
 | Before any provider use | Engineering and founder — Which models, map sources, data terms and spending limits are acceptable? | Disabled pending cost and security review |
-| Before M10 | Planner owner and engineering — How will transport, versioning and withdrawals work? | Manual package review only |
+| Before external M10 testing | Planner owner and engineering — How will transport, versioning and withdrawals work? | Manual package review only |
 | Before M11 | Founder — What quality and interest gains justify automation? | No automated rollout without benchmark review |
 
 ## Risks to track
@@ -106,3 +106,11 @@ Keep approval snapshots and their digests in the same private D1 database. This 
 The founder approved a synthetic local test only. [Planner rehearsal](M10-PLANNER.md) uses the existing D1 emulator, one ephemeral key per scenario and an in-process receiver. Keeping its SQL outside production migrations and its adapter outside the application isolates the trial. This verifies failure handling without enabling a destination, exporting owner data or adding a service. It cannot establish the real planner's signature format, durability or retry guarantees.
 
 Prefer explicit reconciliation to blind resubmission. Require a signed missing result tied to the same key before sending again. This can delay a handoff if the receiver cannot provide an authoritative lookup. Prior approvals with no matching correction remain flagged for human review. Retention, correction gaps and withdrawal acknowledgment require agreement with the planner owner before external testing.
+
+## Strategic addendum · documentation review
+
+**Confirmed direction.** The founder extended the [vision](LONG-TERM-VISION.md) through five strategic stages while preserving the original product, editorial rules, brand identities and technology constraints. M10 remains current. Stage 1 needs operational validation before substantial Stage 2 expansion. Daily discovery, feedback optimization and model evaluation have distinct places in the [future roadmap](FUTURE-ROADMAP.md). No new runtime, service, schedule or budget follows from this direction.
+
+**Proposed approach.** Keep shared research traceable to specific revisions. Prefer modular interfaces and independent consumer decisions to centralized control of downstream operations. This preserves brand autonomy and makes correction coordination a real operational cost. Start with measured retrieval and ranking needs before considering fine-tuning or infrastructure.
+
+**Open.** The founder and reviewers still need to agree on review samples, acceptable accuracy, workload and cost thresholds, and the evidence needed for a bounded trial. The [ecosystem strategy](ECOSYSTEM-STRATEGY.md#architecture-risks-and-decisions-for-founder-review) records assumptions, ownership questions, privacy risks and correction tradeoffs. Current planner acceptance remains a separate decision.
