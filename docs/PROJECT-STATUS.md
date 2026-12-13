@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M11 water stories**
+**Current work — M11 evidence search and question drafting**
+
+[PR #27](https://github.com/caminoel/world-discovery-engine/pull/27) merged at `90d3981` with founder approval. The [two-step M11 rehearsal](M11-INQUIRY.md) checks new question instructions against public notes. Three topics previously covered and one same-origin proposal were held. Four eligible pairs yielded three illustrative questions. This measures the mechanics only. No provider was called, no original batch changed, and production and M12 remain unchanged.
+
+## M11 water stories
 
 [PR #26](https://github.com/caminoel/world-discovery-engine/pull/26) merged with founder approval at `20168ec`. The [water stories preview](M11-WATER.md) adds three illustrated editorial drafts outside the 18-story issue. Each connects to another draft and a related reader chapter. No paid calls, saved preferences, production change or M12 activation.
 
@@ -213,7 +217,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-**Next M11 review.** Compare the new drafts with the original questions privately. Check whether the founder voluntarily follows a second story and can identify what remains uncertain. Time the next independent evidence checks manually. Count newly interesting angles, duplicates, abstentions, suspect premises and effort to verify. Keep votes private. Check independent sources and compare the result with the original issue before choosing any provider. Three briefs alone cannot justify automation or M12.
+**Next M11 review.** Check voluntary opens before revealing the second clue. Try unseen evidence and compare the two-step prompt with the earlier prompt under equal inputs and a separately approved budget if needed. Check whether the founder voluntarily follows a second story and can identify what remains uncertain. Time the next independent evidence checks manually. Count newly interesting angles, duplicates, abstentions, suspect premises and effort to verify. Keep votes private. Check independent sources and compare the result with the original issue before choosing any provider. Three briefs alone cannot justify automation or M12.
 
 **Proposed M11 checkpoint.** Compare a later authorized manual batch with the [eight original leads](M11-PUBLIC-EXAMPLE.md) and existing reader. Count genuinely different questions, rewordings and repeats separately. Record missing source locators and the effort of checking each lead. Ask which questions the founder would choose voluntarily. Keep private choices out of the repository. Do not treat the number of authored stories as automatic acquisition throughput. Review the result before deciding about a schedule or M12.
 

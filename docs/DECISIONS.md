@@ -206,3 +206,9 @@ The UI loads a static survey before the answer key. The development runner uses 
 ## M11 water stories after the model trial
 
 The six displayable questions cover three places. An opening repeated across two places, and broad prompts about past life offered few clues about where to begin. Test concrete choices and two views of a place in a [separate editorial preview](M11-WATER.md). New sources change what a writer can ask. Mixing these drafts into the blind test would confound the model comparison. Keep the original review intact, require no guesses or scores, and leave the production reader unchanged. A missing model response cannot establish reader preference. Provider selection, independent claim checks and the time saved by any future automation remain open.
+
+## M11 evidence retrieval before writing
+
+The founder approved the water-story direction. Separate the search decision from wording. Use a bounded public index with linked observations, stable topic keys, source locators, distinct publisher checks and an explicit option to abstain. A second publisher may provide only context. Require independent human review of the specific claim before any promotion.
+
+The [rehearsal](M11-INQUIRY.md) uses deterministic selection and authored examples to test the same interface that accepts fresh model replies. It avoids a new paid run and preserves the prior experiment. The cost is limited coverage and no evidence yet of model improvement on unseen material. Continue to treat the two numeric feeds as research signals. Their future titles use ordinary language and their identifiers stay in the source trail. Do not attach local history to a live feed automatically.
