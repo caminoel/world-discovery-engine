@@ -2,11 +2,11 @@ import { issue } from './issue.mjs'
 import { rank } from './rank.mjs'
 
 const norm = (s) => s.normalize('NFKC').toLowerCase()
-export function relevant(query, history) {
+export function relevant(query, history, candidates = issue) {
   const terms = norm(query).trim().split(/\s+/)
   const { ranked, held } = rank(
-    issue.filter((t) => {
-      const fields = [t.place, t.angle, t.hook, t.title, ...t.notes.map((n) => n.fact)].map(norm)
+    candidates.filter((t) => {
+      const fields = [t.place, t.angle, t.hook, t.title ?? '', ...t.notes.map((n) => n.fact)].map(norm)
       return terms.every((term) => fields.some((s) => s.includes(term)))
     }),
     history,

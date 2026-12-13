@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M11.5 topic selection**
+**Current work — M11.5 private reader review**
+
+[PR #31](https://github.com/caminoel/world-discovery-engine/pull/31) merged at `b78b318`. The [one-off relevance trial](M11-RELEVANCE-TRIAL.md) separates the six new research briefs from the eight authored stories. The authorized run completed once. All three nominations and nine writing calls were accounted for, yielding seven displayable drafts. Two failed formatting. Only one subject has all three variants. The private review stays outside Git. No production or scheduling changes.
+
+## M11.5 topic selection
 
 [PR #30](https://github.com/caminoel/world-discovery-engine/pull/30) merged at `e687d77`. The [relevance preview](M11-RELEVANCE.md) adds eight authored research leads, a title-only view and offline nomination and writing checks. The one-off M11.4 comparison was completed separately. Its private packet stays outside Git. No paid requests, deployment or saved votes in this iteration.
 
@@ -225,7 +229,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Review the eight M11.5 headlines before opening the evidence. Separate familiarity from relevance and check whether the second question is worth following. Keep votes private. Evaluate any further model trial separately with fresh material and a new cost decision.
+Review the anonymized questions and check assumptions against the sources before considering a provider. Separate familiarity from relevance and check whether the second question is worth following. Keep votes private. Evaluate any further model trial separately with fresh material and a new cost decision.
 
 Try the reader over seven ordinary days if useful, keeping the results private. Review factual concerns before interpreting the proposed reading criteria. Check repeated verification work and AI quality separately before deciding on M12.
 
