@@ -1,5 +1,5 @@
 import { ArrowRight, Compass } from 'lucide-react'
-import { paths, detours } from './readingLinks'
+import { paths, detours, specials, isSpecial } from './readingLinks'
 import { readings } from './dailyStories'
 import { stories } from './orbit'
 
@@ -20,9 +20,8 @@ export default function DailyPaths({ from, go }: Props) {
       <div>
         {choices.map(([id, question]) => {
           const sky = stories.find((s) => s.id === id)
-          const route = id === 'south' ? 'daily/south' : sky ? 'daily/sky/' + id : 'daily/all/' + id
-          const place =
-            id === 'south' ? 'เกาะเซาท์จอร์เจีย · สองยุค' : isPhoto(id) ? sky!.place : readings[id].place
+          const route = isSpecial(id) ? 'daily/' + id : sky ? 'daily/sky/' + id : 'daily/all/' + id
+          const place = isSpecial(id) ? specials[id].place : isPhoto(id) ? sky!.place : readings[id].place
           return (
             <button
               key={id}
