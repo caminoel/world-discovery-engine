@@ -3,11 +3,23 @@ import type { Story } from './orbit'
 
 type MapId = Entry['id']
 type PhotoId = Story['id']
-type Destination = MapId | PhotoId | 'south'
+export const specials = {
+  nile: { title: 'ถ้าวิหารแกะอยู่ในภูเขา จะย้ายหนีน้ำได้อย่างไร?', place: 'อาบูซิมเบล · อียิปต์', image: 'nile-lift' },
+  south: { title: 'เกาะเดียวกัน สองเสียงที่ห่างกัน 141 ปี', place: 'เกาะเซาท์จอร์เจีย', image: 'south-ridge' },
+} as const
+type Special = keyof typeof specials
+type Destination = MapId | PhotoId | Special
+export function isSpecial(id: string): id is Special {
+  return Object.hasOwn(specials, id)
+}
 type Turn = readonly [Destination, string]
 
 // Each question invites a comparison. It makes no claim of a common cause.
 export const paths = {
+  nile: [
+    ['aral', 'ถ้าผันน้ำไปเลี้ยงไร่ฝ้ายแทนที่จะปล่อยให้ไหลลงทะเลสาบ จะเกิดอะไรขึ้น?'],
+    ['panama', 'จากเขื่อนที่เปลี่ยนแม่น้ำ ไปดูคลองที่เปลี่ยนเส้นทางเดินเรือข้ามโลก'],
+  ],
   south: [
     ['d33c', 'ก่อนลงเรือเล็ก ทั้งคณะติดอยู่กลางทะเลน้ำแข็งได้อย่างไร?'],
     ['prt', 'อีกเกาะหนึ่งในแอตแลนติก คนที่นั่นพาน้ำเลาะหน้าผาไปเลี้ยงเมืองได้อย่างไร?'],
@@ -37,14 +49,14 @@ export const paths = {
     ['mar', 'ถ้าป่าหายไป คนที่พึ่งต้นอาร์แกนจะเสียอะไรไปด้วย?'],
   ],
   prt: [
-    ['aral', 'เมื่อน้ำถูกพาไปเลี้ยงไร่ฝ้าย ทะเลปลายทางเหลืออะไรบ้าง?'],
+    ['nile', 'ถ้าหน้าผาที่มีวิหารแกะอยู่กำลังจะจมน้ำ จะย้ายมันได้ไหม?'],
     ['vnm', 'ถ้าตามสายน้ำเข้าไปใต้ภูเขาหินปูน เราจะเจออะไรที่ชายแดนลาว?'],
   ],
   mar: [
     ['prt', 'ถ้าทั้งเมืองพึ่งน้ำจากป่าบนเขา จะพาน้ำลงมาได้อย่างไร?'],
     ['gulf', 'มื้ออาหารของคนริมทะเลทิ้งร่องรอยอะไรไว้ให้เห็นจากอวกาศ?'],
   ],
-} as const satisfies Record<MapId | 'south', readonly [Turn, Turn]>
+} as const satisfies Record<MapId | Special, readonly [Turn, Turn]>
 
 // The existing five-photo sequence already supplies the other choice.
 export const detours = {

@@ -1,4 +1,5 @@
-import { paths, detours } from '../src/readingLinks.ts'
+import { photos, scenes, waterline } from '../src/nileStory.ts'
+import { paths, detours, specials, isSpecial } from '../src/readingLinks.ts'
 import { stories } from '../src/orbit.ts'
 import { readings } from '../src/dailyStories.ts'
 import { test } from 'node:test'
@@ -92,11 +93,15 @@ test('readers see a place, a story and a source for context without needing a tr
   }
 })
 
-test('the special, all map stories and all photo stories can be reached from each other', () => {
+test('the specials, all map stories and all photo stories can be reached from each other', () => {
   const links = new Map(Object.entries(paths))
   for (const story of stories) links.set(story.id, [detours[story.id], [story.next, story.bridge]])
-  assert.equal(links.size, entries.length + stories.length + 1)
-  for (const start of ['south', ...entries.map((e) => e.id), ...stories.map((s) => s.id)]) {
+  assert.equal(links.size, entries.length + stories.length + Object.keys(specials).length)
+  for (const start of [
+    ...Object.keys(specials),
+    ...entries.map((e) => e.id),
+    ...stories.map((s) => s.id),
+  ]) {
     const reached = new Set([start])
     for (const key of reached) {
       const choices = links.get(key)
@@ -109,5 +114,30 @@ test('the special, all map stories and all photo stories can be reached from eac
       }
     }
     assert.equal(reached.size, links.size, start)
+  }
+})
+
+test('the illustrated reservoir covers the old site but stays below the rebuilt one', () => {
+  const low = waterline(0),
+    high = waterline(100)
+  assert.ok(low.y > 215 && high.y < 152 && high.y > 86)
+  assert.match(low.description, /ต่ำกว่า/)
+  assert.match(high.description, /ใต้น้ำ/)
+  for (let i = 1; i <= 100; i++) assert.ok(waterline(i).y < waterline(i - 1).y)
+})
+
+test('the Nile feature has four attributed local photos and strict special routes', () => {
+  assert.deepEqual(
+    scenes.map((s) => s.label),
+    ['1967', '1857', 'น้ำขึ้น', 'หลังย้าย'],
+  )
+  for (const bad of ['__proto__', 'constructor', 'nile/', 'nile/x', '%6Eile'])
+    assert.equal(isSpecial(bad), false)
+  assert.equal(isSpecial('nile'), true)
+  assert.equal(Object.keys(photos).length, 4)
+  for (const [key, photo] of Object.entries(photos)) {
+    const file = readFileSync(new URL('../public/images/nile-' + key + '.jpg', import.meta.url))
+    assert.equal(file.readUInt16BE(0), 0xffd8)
+    assert.ok(photo.credit && photo.alt && photo.file.endsWith('.jpg'))
   }
 })

@@ -176,3 +176,7 @@ Lead with a place and a question a curious reader can picture. Use a voyage, loc
 ## M11 connections within a reading issue
 
 Offer two directions after a story. Preserve the existing five-photo sequence and add a detour to it. Handwritten questions can connect people, geography or dates without claiming causation. A fixed set needs manual upkeep but makes the connection legible and testable without ranking, profiling or a new service. Check that each story can reach every other story. Use only browser history for chapter, branch and open-explanation flags. Store no quiz answer. A return restores the explanation, while controls such as the clock can reset. Check privately whether the choices create interest or feel repetitive.
+
+## M11 historical comparisons
+
+Use photographs with individual credits and a schematic to compare the two sites at Abu Simbel. A single before-and-after wipe would suggest that historical photographs share the same viewpoint. The diagram sacrifices physical scale so that both places stay readable on a phone. Label it as illustrative in the control and the caption. Keep the step, diagram position and selected side in the current browser entry when following a question. No reader state goes to the notebook. Recheck visual rights, engineering details and community accounts before any external use.
