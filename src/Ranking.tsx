@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import {
   ArrowRight,
   ChevronDown,
@@ -7,29 +7,64 @@ import {
   RotateCcw,
   SlidersHorizontal,
   Telescope,
+  Mountain,
+  CalendarDays,
+  Signpost,
+  Lightbulb,
   Trash2,
 } from 'lucide-react'
-import { adjust, baseline, factors, labels, rank, type Run, type SavedRun } from './ranker'
+import type { Engine, ResultSet, RecordRun } from './scoring'
+import type { Fieldwork } from './fieldwork'
 import { findLead, places } from './catalog'
 import { query } from './session'
 
-const api = '/api/curiosity'
-type Page = { runs: SavedRun[]; more: boolean }
-export type Selection = { run: Run; saved?: SavedRun }
+export type Selection<K extends string> = { run: ResultSet<K>; saved?: RecordRun<K> }
+export function FieldNotes({ field }: { field: Fieldwork }) {
+  return (
+    <dl className="fieldNotes">
+      <div>
+        <dt>
+          <CalendarDays size={16} /> ฤดูกาลที่ต้องตรวจ
+        </dt>
+        <dd>{field.season}</dd>
+      </div>
+      <div>
+        <dt>
+          <Signpost size={16} /> ข้อจำกัดการเข้าถึง
+        </dt>
+        <dd>{field.access}</dd>
+      </div>
+      <div>
+        <dt>
+          <Lightbulb size={16} /> แนวคิดทริปที่ต้องศึกษา
+        </dt>
+        <dd>{field.idea}</dd>
+      </div>
+    </dl>
+  )
+}
 const format = (n: number) => n.toLocaleString('th-TH', { maximumFractionDigits: 2 })
 const date = (s: string) => new Date(s).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'medium' })
 
-export function Curiosity({
+export function Ranking<K extends string>({
+  engine,
+  opportunity,
   selection,
   choose,
   go,
   flagged,
 }: {
-  selection: Selection
-  choose: (s: Selection) => void
+  engine: Engine<K>
+  opportunity?: (id: string) => ReactNode
+  selection: Selection<K>
+  choose: (s: Selection<K>) => void
   go: (path: string) => void
   flagged: (id: string) => boolean
 }) {
+  type Page = { runs: RecordRun<K>[]; more: boolean }
+  const { baseline, adjust, factors, labels, rank } = engine
+  const travel = engine.lens === 'Experience'
+  const api = travel ? '/api/experience' : '/api/curiosity'
   const { run, saved } = selection
   const [expanded, setExpanded] = useState(() => !matchMedia('(max-width:850px)').matches)
   const [page, setPage] = useState<Page>()
@@ -40,7 +75,7 @@ export function Curiosity({
   const drag = useRef(run.weights)
   const original = run === baseline
   const duplicates = run.checks.filter((c) => c.duplicate).length
-  function show(next: Selection) {
+  function show(next: Selection<K>) {
     setNotice('')
     setError(false)
     setConfirm(undefined)
@@ -61,7 +96,7 @@ export function Curiosity({
   }
   function save() {
     request(async () => {
-      const record = await query<SavedRun>({ weights: run.weights }, api)
+      const record = await query<RecordRun<K>>({ weights: run.weights }, api)
       setPage(undefined)
       show({ run: record.run, saved: record })
       setNotice('บันทึกรอบนี้แล้ว')
@@ -83,17 +118,30 @@ export function Curiosity({
     })
   }
   return (
-    <div className="engine">
+    <div className={travel ? 'engine travel' : 'engine'}>
       <section className="engineHero">
         <div>
           <span>
-            <Telescope size={18} /> CURIOUS QUESTIONS
+            {travel ? (
+              <>
+                <Mountain size={18} /> FIELD NOTES
+              </>
+            ) : (
+              <>
+                <Telescope size={18} /> CURIOUS QUESTIONS
+              </>
+            )}
           </span>
-          <h2>คำถามไหนน่าตามต่อ?</h2>
-          <p>ลองปรับน้ำหนักแล้วดูว่าเรื่องไหนขยับขึ้นมา คะแนนใช้จัดคิวค้นคว้า ทุกเรื่องยังขาดหลักฐานยืนยัน</p>
+          <h2>{travel ? 'ที่ไหนน่าไปสัมผัสด้วยตัวเอง?' : 'คำถามไหนน่าตามต่อ?'}</h2>
+          <p>
+            {travel
+              ? 'จัดอันดับแนวคิดการเดินทางด้วยน้ำหนักเบื้องต้น ลองดูฤดูกาลและข้อจำกัดก่อนเลือกเรื่องไปศึกษาต่อ ต้องตรวจสิทธิ์เข้าพื้นที่ก่อนเดินทาง'
+              : 'ลองปรับน้ำหนักแล้วดูว่าเรื่องไหนขยับขึ้นมา คะแนนใช้จัดคิวค้นคว้า ทุกเรื่องยังขาดหลักฐานยืนยัน'}
+          </p>
         </div>
         <div className="runCount">
-          <b>{run.results.length}</b>คำถาม · ซ้ำ {duplicates}
+          <b>{run.results.length}</b>
+          {travel ? 'จุดหมาย' : 'คำถาม'} · ซ้ำ {duplicates}
         </div>
       </section>
       <div className="engineLayout">
@@ -109,6 +157,12 @@ export function Curiosity({
               <ChevronDown size={16} />
             </summary>
             <p>เลื่อนทีละเกณฑ์ ระบบจะแบ่งน้ำหนักที่เหลือตามสัดส่วนเดิม กดบันทึกเพื่อเก็บผลไว้ดูภายหลัง</p>
+            {travel && (
+              <p className="travelNote">
+                คะแนนฤดูกาลบอกว่าช่วงเวลาสำคัญแค่ไหน คะแนนสูงยังต้องตรวจสอบวันเปิดและสภาพจริง
+                การเลือกแบรนด์เป็นอิสระจากคะแนน
+              </p>
+            )}
             <fieldset disabled={busy}>
               {factors.map((k) => (
                 <label key={k}>
@@ -221,7 +275,7 @@ export function Curiosity({
               const previous = baseline.results.findIndex((r) => r.id === row.id)
               const diff = previous - i
               return (
-                <li key={row.id} className="rankItem">
+                <li key={row.id} data-lead={row.id} className="rankItem">
                   <div className="rankNo">
                     {String(i + 1).padStart(2, '0')}
                     {!original && previous >= 0 && diff !== 0 && (
@@ -244,6 +298,18 @@ export function Curiosity({
                     </span>
                   </div>
                   <strong>{row.score === null ? '–' : format(row.score)}</strong>
+                  {row.field && (
+                    <div className="fieldSummary">
+                      <details>
+                        <summary>
+                          ฤดูกาล ข้อจำกัด และแนวคิดทริป <ChevronDown size={15} />
+                        </summary>
+                        <FieldNotes field={row.field} />
+                        {lead && opportunity?.(row.id)}
+                        <p className="ideaHint">กดเพื่อเก็บไว้ใน Story Bank โดยยังไม่เลือกแบรนด์ กดซ้ำเพื่อยกเลิก</p>
+                      </details>
+                    </div>
+                  )}
                   <details className="why">
                     <summary>
                       ทำไมได้คะแนนนี้ <ChevronDown size={15} />

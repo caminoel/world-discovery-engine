@@ -54,6 +54,7 @@ test('without Access every path is closed, including known asset paths', async (
     '/assets/main.js',
     '/api/private',
     '/api/curiosity',
+    '/api/experience',
     '/mark.svg',
   ]) {
     const res = await worker.fetch(request(path), env)
@@ -211,6 +212,35 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
     assert.deepEqual((await runs(undefined, valid, 200, {}, '?before=' + second.seq)).runs, [first])
     await runs({ remove: second.seq })
     assert.deepEqual((await runs()).runs, [first])
+    assert.deepEqual(await call(), {})
+  })
+  await t.test('Experience runs isolate the owner and lens even at the same sequence number', async () => {
+    const { experience } = await import('../src/experience.ts')
+    const { curiosity } = await import('../src/ranker.ts')
+    const travel = (body, jwt = valid, status = 200, headers = {}, suffix = '') =>
+      call(body, jwt, headers, status, '/api/experience' + suffix)
+    const inquiry = (body, status = 200) => call(body, valid, {}, status, '/api/curiosity')
+    const old = await inquiry()
+    const weights = experience.defaults
+    await travel({ weights }, await signed({ email: 'another@example.invalid' }), 403)
+    await travel({ weights }, valid, 403, { Origin: 'https://other.invalid' })
+    await travel({ weights: curiosity.defaults }, valid, 400)
+    await inquiry({ weights }, 400)
+    await travel({ weights, gate: 'verified' }, valid, 400)
+    await travel({ weights, owner: 'another' }, valid, 400)
+    const saved = await travel({ weights })
+    assert.deepEqual(saved.run, experience.baseline)
+    assert.equal(saved.seq, old.runs[0].seq)
+    assert.deepEqual((await travel(undefined, other)).runs, [])
+    await travel({ remove: saved.seq }, other, 404)
+    for (const key of experience.factors) await travel({ weights: experience.adjust(weights, key, 100) })
+    const page = await travel()
+    assert.equal(page.more, true)
+    assert.equal(page.runs.length, 5)
+    const earlier = await travel(undefined, valid, 200, {}, '?before=' + page.runs.at(-1).seq)
+    assert.deepEqual(earlier.runs.at(-1), saved)
+    await travel({ remove: saved.seq })
+    assert.deepEqual(await inquiry(), old)
     assert.deepEqual(await call(), {})
   })
   const initial = { id: 'language', action: 'bookmark', revision: 0 }

@@ -142,6 +142,13 @@ function MapOverlay() {
 export function Illustration({ item }: { item: Lead }) {
   if (!item.image) {
     const icons: Record<string, typeof Coins> = {
+      mint: Coins,
+      birdsong: Bird,
+      waterline: Waves,
+      harbour: Anchor,
+      tile: Flower,
+      crossing: Ship,
+      window: Mountain,
       silver: Coins,
       species: Bird,
       shore: Waves,

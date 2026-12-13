@@ -1,17 +1,19 @@
 # Project status
 
-**Current milestone — M4 · Curiosity Engine deployed for founder review**
+**Current milestone — M5 · Experience Engine live, owner walkthrough passed**
 
-M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. A GitHub merge does not deploy the Worker.
+M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
 ## Verification
 
-- The [Curiosity Engine](M4-CURIOSITY.md) ranks all ten seed questions. No duplicates or evidence-ready stories were found. The library has 16 questions. All remain unverified.
-- Strict build, Worker dry run, npm audit and 16 tests passed. Desktop, tablet and mobile Chromium checks covered the existing notebook and saving, reopening, comparing and deleting runs. Local D1 upgrade and isolated restore preserved both types of synthetic record.
-- [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) tracks M4. Build `83b6618` went live on 2026-12-13 using the existing private Worker, Access application and D1 database. The same shared allowances and potential overages apply. No new subscription or service was added.
-- The pre-migration recovery point was recorded privately. Only `0002_curiosity.sql` was pending. After migration, both tables and their indexes were present. The live Worker binding, CPU limit, disabled previews and four secret bindings were checked.
-- Anonymous requests to the root, HTML, JavaScript, stylesheet, representative image and both APIs (GET and POST) redirected to Access. Wrangler was logged out after verification.
+- [Experience Engine](M5-EXPERIENCE.md) covers all ten seeds with a separate ranking and history. Each idea has a seasonal question, an access check and a possible activity to investigate. All 23 questions in the library remain unverified.
+- Strict build, Worker dry run, npm audit and 20 automated tests passed. A perfect score remains research-only. Changing Experience weights leaves Curiosity ratings and saved runs intact. A direct comparison with M4 at `10d3787` matched the full Curiosity output at baseline and for 54 slider settings. Synthetic migration and recovery checks covered all three tables.
+- Desktop, tablet and mobile Chromium tests covered the notebook, zero, one and two brand assignments, product opportunities, switching lenses, and both saved histories.
+- [PR #6](https://github.com/caminoel/world-discovery-engine/pull/6) tracks M5. Commit `ed76ac8` went live on 2026-12-13 on the existing private Worker with the original D1 database. The same shared allowances and potential overages apply. No subscription or account-wide setting changed.
+- A recovery bookmark was recorded outside Git before applying the sole pending migration `0003_experience.sql`. All three tables and indexes were present after the update. The live binding, four secrets, disabled previews and CPU limit were verified.
+- Anonymous requests to the root, HTML, JavaScript, stylesheet, sample photo and all three APIs (GET and POST) redirected to Cloudflare Access. Wrangler was logged out after verification. No live restore, rollback or synthetic production write was required.
+- The founder confirmed that a saved Experience ranking reopened after reloading the private site, with the expected first result in the seasonality test.
 
 ## Next task
 
-Review M4 with the founder. Wait for approval before merging or starting M5 Experience Engine.
+Wait for founder approval before merging PR #6 or starting M6 Research and Evidence System.

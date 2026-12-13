@@ -1,4 +1,4 @@
-import { curiosity } from './curiosity.ts'
+import { curiosityRuns, experienceRuns } from './runs.ts'
 import { notebook } from './notebook.ts'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 
@@ -66,6 +66,12 @@ async function authorized(request: Request, env: Env) {
   )
 }
 
+const apiRoutes = new Map([
+  ['/api/curiosity', curiosityRuns],
+  ['/api/experience', experienceRuns],
+  ['/api/notebook', notebook],
+])
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
@@ -79,9 +85,9 @@ export default {
       return reject(403)
     }
 
-    if (url.pathname === '/api/notebook' || url.pathname === '/api/curiosity') {
+    const handler = apiRoutes.get(url.pathname)
+    if (handler) {
       try {
-        const handler = url.pathname === '/api/curiosity' ? curiosity : notebook
         return await handler(request, env.DB, owner, securityHeaders)
       } catch {
         return reject(503)
