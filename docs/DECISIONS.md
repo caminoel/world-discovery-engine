@@ -232,3 +232,7 @@ The founder approved a private [three-story reading prototype](M11-DEEP.md). Use
 ## M12.1 · Offline comparison before external research
 
 The founder approved merging #33 and starting M12 with advance cost notice. Start with repeated comparisons across the three reviewed reading drafts. [The offline workflow](M12-RESEARCH.md) locates passages and compares structured observations, retains conflicting evidence, groups source checks and exercises the existing Research Lab policy in memory. Manual scope and source indexing costs time and limits coverage. Measure that work alongside any savings. No live extraction, paid call, production case, publication or scheduler is enabled. Revisit provider choices and costs before live work.
+
+## M12.1 · Separate reading from editorial checks
+
+The founder wants fluid reading on accurate information. Begin with the narrative, offer the brief answer on demand and collect citations and technical notes at the end. Preserve limitations that affect the answer in the text itself. The research tool stays separate with no reader checklist. Retain the original research controls and carry the displacement estimates into a locatable endnote. The three revised story snapshots were rechecked against the twelve indexed passages. Independent review remains pending.

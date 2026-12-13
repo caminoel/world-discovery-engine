@@ -316,21 +316,35 @@ nav span {
   overflow-wrap: break-word;
   color: #253c38;
 }
+.preface {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+  display: grid;
+  align-items: baseline;
+}
+.draft,
 .quick {
-  background: #eaf0e6;
-  border-left: 4px solid #347568;
-  padding: 22px 29px 18px;
+  grid-area: 1/1;
+}
+.draft {
+  pointer-events: none;
+}
+.quick summary {
+  width: fit-content;
+  margin-left: auto;
+  font-size: 14px;
+  color: #34665f;
+  font-weight: 550;
+  padding: 6px 0 14px;
 }
 .quick p {
-  margin: 6px 0 16px;
-  line-height: 1.75;
-}
-.quick strong {
-  font-size: 16px;
-  color: #236557;
+  background: #eaf0e6;
+  border-left: 3px solid #347568;
+  padding: 16px;
+  font-size: 17px;
+  margin-bottom: 15px;
 }
 .go,
-.sub,
 .tabs button {
   font-size: 16px;
   font-weight: 600;
@@ -348,22 +362,13 @@ nav span {
   background: #2b645c;
   color: white;
 }
-.sub {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.draft {
-  margin-top: 9px;
-}
 .intro {
   font-weight: 550;
   font-size: 1.2em;
   line-height: 1.7;
-  margin-top: 42px;
   color: var(--ink);
 }
-.chapter,
-.lab {
+.chapter {
   margin-top: 44px;
 }
 .reading h2,
@@ -372,7 +377,6 @@ nav span {
   color: var(--ink);
 }
 .chapter > p,
-.lab > p,
 figure {
   margin-top: 21px;
 }
@@ -397,6 +401,12 @@ img[src='curry.jpg'] {
   padding: 13px 0;
   color: #34665f;
   font-weight: 550;
+}
+.cite > p {
+  margin-bottom: 16px;
+}
+.sources small {
+  color: var(--muted);
 }
 .sources {
   padding-left: 28px;
@@ -665,20 +675,14 @@ h3 {
     font-size: 18px;
     line-height: 1.88;
   }
-  .quick {
-    padding: 16px 18px;
-  }
-  .go,
-  .sub {
+  .go {
     font-size: 15px;
     padding: 10px 14px;
   }
   .intro {
     font-size: 21px;
-    margin-top: 32px;
   }
-  .chapter,
-  .lab {
+  .chapter {
     margin-top: 32px;
   }
   .visit,
@@ -725,8 +729,7 @@ h3 {
   .brand {
     font-size: 19px;
   }
-  .go,
-  .sub {
+  .go {
     padding-inline: 10px;
   }
   .lands span {

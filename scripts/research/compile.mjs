@@ -13,9 +13,9 @@ import { cases } from './notes.mjs'
 
 const accessed = '2026-12-13'
 const digests = {
-  water: '35e0bdd8188bac80a86aae5d72180dac10999309b01fb9edbf1821fba08ae0b6',
-  border: '50a0ca8a7c2c1980cdd252309afbccf3eb9ecaebe17f8d6951446ca68805d75d',
-  chilli: '2afdecd7b0a8563c6eb88e8c8f3bff1d4647fd91e20bf0e051fe4362875e0a55',
+  water: '2a3e1a60145bab9977f2a94c0296cd5b68ee6aef84dccfe28d32a86ea44c492d',
+  border: '3e1883ba057dcf7f3e2a09eb8483e3ef3cc0bf73298d4229888c9be39beabd3e',
+  chilli: '9647f384330bff2a2e420b8caad15a2a8d1b7083892a1fa5b09c283ec9308ea8',
 }
 function check(condition, reason) {
   if (!condition) throw new Error('Research stopped: ' + reason)
@@ -88,6 +88,7 @@ export function compile(batch, story, { signal } = {}) {
     const hits = story.sections.flatMap(([heading, refs, ...ps]) =>
       ps.filter((text) => text.includes(q.anchor)).map((text) => ({ heading, text, refs })),
     )
+    if (story.endnote?.text.includes(q.anchor)) hits.push(story.endnote)
     check(hits.length === 1, 'ambiguous or missing passage')
     const [{ heading, text, refs }] = hits
     const evidence = []

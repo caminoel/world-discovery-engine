@@ -35,8 +35,7 @@ def check(browser, url, width):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert page.evaluate("Array.from(document.links).every(a=>a.origin===location.origin || a.protocol==='https:' && a.rel.includes('noreferrer'))")
 
-    page.goto(url + '#border')
-    click(loc('.lab a.return'))
+    page.goto(url + 'check.html#border')
     expect(loc('h2')).to_contain_text('10 ล้าน')
     page.evaluate('document.fonts.ready')
     expect(loc('.note.context')).to_contain_text('15 ล้าน')

@@ -17,7 +17,7 @@ def check(browser, base, width):
 
     def check_request(route):
         req = route.request
-        if not req.url.startswith(base) or req.method != "GET" or "?" in req.url:
+        if any(f in req.url for f in ("report.mjs", "check.mjs", "check.html")) or not req.url.startswith(base) or req.method != "GET" or "?" in req.url:
             errors.append(req.url)
             return route.abort()
         route.continue_()
@@ -40,11 +40,14 @@ def check(browser, base, width):
         click(page.locator('.covers .' + slug))
         expect(page.locator('article.' + slug)).to_be_visible()
         assert page.evaluate('scrollY') == 0
-        click(page.locator('.sub'))
-        expect(page.locator('.lab ol')).to_be_visible()
+        expect(page.locator('.intro')).to_be_in_viewport()
+        expect(page.locator('article details[open], .chapter details, a[href*="check.html"]')).to_have_count(0)
+        expect(page.locator('.cite ol')).not_to_be_visible()
+        click(page.locator('.quick summary'))
+        expect(page.locator('.quick p')).to_be_visible()
+        click(page.locator('.quick summary'))
         assert page.evaluate("Array.from(document.links).every(a=>a.hash && a.origin===location.origin || a.protocol==='https:' && a.rel.includes('noreferrer'))")
         fits()
-        click(page.locator('.go'))
         expect(page.locator('.intro')).to_be_in_viewport()
         steps = page.locator('.tabs button')
         expect(steps).to_have_count(count)
@@ -61,10 +64,14 @@ def check(browser, base, width):
                                                   else ['ginger','red','red','green'])[j])).to_be_visible()
             fits()
         assert len(titles) == count
-        for details in page.locator('.chapter details').all():
-            click(details.locator('summary'))
-            expect(details.locator('ol')).to_be_visible()
-            fits()
+        expect(page.locator('.more a')).to_have_count(2)
+        click(page.locator('.cite summary'))
+        expect(page.locator('.cite ol')).to_be_visible()
+        expect(page.locator('.cite li small')).to_have_count({'water':6,'border':5,'chilli':8}[slug])
+        if slug == 'border':
+            expect(page.locator('.chapter').last).not_to_contain_text('ผู้ลี้ภัยสิบล้านคน')
+            expect(page.locator('.cite')).to_contain_text('ผู้ลี้ภัยสิบล้านคน')
+        fits()
         more = page.locator('.more a').first
         more.scroll_into_view_if_needed()
         y = page.evaluate('scrollY')
@@ -73,7 +80,7 @@ def check(browser, base, width):
         page.go_back()
         expect(page.locator('article.' + slug)).to_be_visible()
         expect(steps.last).to_have_attribute('aria-pressed','true')
-        expect(page.locator('.chapter details[open]')).to_have_count(4)
+        expect(page.locator('.cite[open]')).to_have_count(1)
         assert abs(page.evaluate('scrollY') - y) < 4
         click(page.locator('.back'))
         expect(page.locator('.covers')).to_be_visible()

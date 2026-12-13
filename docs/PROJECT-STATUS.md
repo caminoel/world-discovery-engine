@@ -2,7 +2,7 @@
 
 **Current work â€” M12.1 offline research comparison**
 
-[PR #33](https://github.com/caminoel/world-discovery-engine/pull/33) merged at `16dc3cd` after the founder tried the reader. [M12.1](M12-RESEARCH.md) compares indexed public notes against 12 questions across the three stories. The development preview groups checks by question or source. The M6 gate holds all three demo drafts. No live inference, retrieval, remote write or deployment.
+[PR #33](https://github.com/caminoel/world-discovery-engine/pull/33) merged at `16dc3cd` after the founder tried the reader. [M12.1](M12-RESEARCH.md) compares indexed public notes against 12 questions across the three stories. The [reader](M11-DEEP.md) opens on the narrative. Sources are optional endnotes. The separate development tool groups checks by question or source. The M6 gate holds all three demo drafts. No live inference, retrieval, remote write or deployment.
 
 ## M11.6 private reading prototype
 
@@ -238,7 +238,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 â€
 
 ## Next task
 
-Try the question and document views in [M12.1](M12-RESEARCH.md). Record whether scope mismatches, repeated source checks and missing direct evidence are easier to spot. Include indexing effort in any timing comparison. Review provider scope and notify the founder of costs before any live API trial.
+Keep [M12.1](M12-RESEARCH.md) comparisons in editorial preparation. Evaluate whether preparation catches scope mismatches and missing evidence while keeping the story readable. Never make the reader complete the research workflow. Review provider scope and notify the founder of costs before any live API trial.
 
 ### Earlier open evaluation questions
 
