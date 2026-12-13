@@ -49,6 +49,48 @@ def exercise(browser, width):
     expect(tiles).to_have_count(7)
     expect(find(".dailyDate time")).to_have_attribute("datetime", "2026-12-13")
     layout()
+    press("แผนที่เรื่องเล่า")
+    expect(p).to_have_url(BASE + "#daily/atlas")
+    pins = find(".journeyMap g[role=button]")
+    stops = find(".journeyStops button")
+    routes = [
+        ["all/prt", "nile", "sky/aral", "sky/mekong"],
+        ["sky/panama", "all/d33c", "south", "all/a85"],
+        ["all/b22f", "sky/islands", "all/vnm", "all/mdg"],
+        ["all/mar", "sky/gulf", "all/a84"],
+    ]
+    for theme, destinations in enumerate(routes):
+        click(find(".journeyThemes button").nth(theme))
+        expect(stops).to_have_count(len(destinations))
+        expect(pins).to_have_count(len(destinations))
+        expect(find(".journeyStepper button").first).to_be_disabled()
+        assert find(".mapFocus").bounding_box()["height"] < 60
+        press("หมุดถัดไป")
+        expect(stops.nth(1)).to_have_attribute("aria-pressed", "true")
+        press("หมุดก่อนหน้า")
+        for i, dest in enumerate(destinations):
+            if width >= 1000:
+                pins.nth(i).press("Enter")
+            else:
+                click(pins.nth(i))
+            expect(stops.nth(i)).to_have_attribute("aria-pressed", "true")
+            layout()
+            if i == len(destinations)-1:
+                press("ขยายบริเวณนี้")
+                expect(pins).to_have_count(1)
+                expect(find(".journeyMap image")).to_have_count(6)
+            click(find(".journeyOpen"))
+            expect(p).to_have_url(BASE + "#daily/" + dest)
+            press("กลับไปที่แผนที่เรื่องเล่า")
+            expect(p).to_have_url(BASE + "#daily/atlas")
+            expect(find(".journeyOpen")).to_be_focused()
+            expect(stops.nth(i)).to_have_attribute("aria-pressed", "true")
+        expect(find(".journeyStepper button").last).to_be_disabled()
+        expect(pins).to_have_count(1)
+        press("ดูทั้งโลก")
+        expect(pins).to_have_count(len(destinations))
+    press("กลับไปที่ Daily Discovery")
+    expect(p).to_have_url(BASE + "#daily")
     expect(find(".skyRail button")).to_have_count(5)
     expect(find(".skyZoom svg")).to_have_attribute("viewBox", "0 0 1440 960")
     click(find(".skyZoom"))
@@ -273,6 +315,13 @@ def exercise(browser, width):
     expect(find(".nileMedia [role=alert]")).to_be_visible()
     press("1857")
     expect(find(".nileMedia img")).to_be_visible()
+    layout()
+    p.route(BASE + "images/world-land.svg", lambda route: route.fulfill(status=404, body=""))
+    p.goto(BASE + "#daily/atlas", wait_until="networkidle")
+    expect(find(".journeyMap [role=alert]")).to_be_visible()
+    click(find(".journeyStops button").nth(1))
+    click(find(".journeyOpen"))
+    expect(p).to_have_url(BASE+"#daily/nile")
     layout()
     p.close()
     print(width, "OK")

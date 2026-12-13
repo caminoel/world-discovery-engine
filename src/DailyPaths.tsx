@@ -1,15 +1,9 @@
 import { ArrowRight, Compass } from 'lucide-react'
-import { paths, detours, specials, isSpecial } from './readingLinks'
-import { readings } from './dailyStories'
-import { stories } from './orbit'
+import { paths, detours, destination, isPhoto, type Destination } from './readingLinks'
 
 export type Follow = (to: string, initial?: { dailyBranch: true }) => void
 
-type Props = { from: keyof typeof paths | keyof typeof detours; go: Follow }
-function isPhoto(key: Props['from']): key is keyof typeof detours {
-  return Object.hasOwn(detours, key)
-}
-
+type Props = { from: Destination; go: Follow }
 export default function DailyPaths({ from, go }: Props) {
   const choices = isPhoto(from) ? [detours[from]] : paths[from]
   return (
@@ -19,9 +13,7 @@ export default function DailyPaths({ from, go }: Props) {
       </h3>
       <div>
         {choices.map(([id, question]) => {
-          const sky = stories.find((s) => s.id === id)
-          const route = isSpecial(id) ? 'daily/' + id : sky ? 'daily/sky/' + id : 'daily/all/' + id
-          const place = isSpecial(id) ? specials[id].place : isPhoto(id) ? sky!.place : readings[id].place
+          const { route, place } = destination(id)
           return (
             <button
               key={id}

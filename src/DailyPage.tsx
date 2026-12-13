@@ -6,6 +6,7 @@ import {
   Trees,
   Snowflake,
   CalendarDays,
+  Map as MapIcon,
   BookOpen,
   MapPin,
 } from 'lucide-react'
@@ -13,16 +14,21 @@ import { citation, issue, listPath, mapX, views, years, edition, type Entry } fr
 import OrbitReader from './OrbitReader'
 import { getStory } from './orbit'
 import { readings } from './dailyStories'
-import DailyPaths, { type Follow } from './DailyPaths'
+import DailyPaths from './DailyPaths'
 import Nile from './Nile'
 import { specials, isSpecial } from './readingLinks'
 import SouthGeorgia from './SouthGeorgia'
 import './daily.css'
 import './nile.css'
+import StoryMap from './StoryMap'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
 type Forest = Extract<Entry, { kind: 'forest' }>
-type Props = { route: string; go: Follow; back: () => void }
+type Props = {
+  route: string
+  go: (route: string, initial?: { dailyBranch: true } | { dailyAtlas: true }) => void
+  back: () => void
+}
 
 function Cover({ forest }: { forest: boolean }) {
   return (
@@ -310,6 +316,8 @@ function Reader({ entry, go }: { entry: Entry; go: Props['go'] }) {
 }
 
 export default function Daily({ route, go, back }: Props) {
+  if (route === 'daily/atlas') return <StoryMap go={go} back={back} />
+  const fromAtlas = history.state?.dailyAtlas === true
   const story = getStory(route)
   const special = route.startsWith('daily/') && isSpecial(route.slice(6)) ? route.slice(6) : null
   const branched = history.state?.dailyBranch === true
@@ -332,20 +340,27 @@ export default function Daily({ route, go, back }: Props) {
         <CalendarDays size={16} />
         <time dateTime={edition}>13 ธันวาคม 2026</time>
         <span>ฉบับคัดพิเศษ · ยังไม่อัปเดตอัตโนมัติ</span>
+        {!fromAtlas && !current && !special && (
+          <button className="historyJump mapJump" onClick={() => go('daily/atlas')}>
+            <MapIcon size={16} />
+            แผนที่เรื่องเล่า
+          </button>
+        )}
         {story && (
           <button className="historyJump" onClick={() => go('daily/history')}>
             <BookOpen size={15} /> อ่านเรื่องประวัติศาสตร์
           </button>
         )}
       </div>
-      {(branched || special || current) && (
+      {(fromAtlas || branched || special || current) && (
         <button
           className="link"
           onClick={() =>
             history.state?.internal ? back() : go(special ? 'daily/history' : listPath(view))
           }
         >
-          <ArrowLeft size={17} /> {branched ? 'ย้อนกลับไปเรื่องก่อนหน้า' : 'กลับไปที่รายการ'}
+          <ArrowLeft size={17} />{' '}
+          {fromAtlas ? 'กลับไปที่แผนที่เรื่องเล่า' : branched ? 'ย้อนกลับไปเรื่องก่อนหน้า' : 'กลับไปที่รายการ'}
         </button>
       )}
       {special === 'nile' ? (
