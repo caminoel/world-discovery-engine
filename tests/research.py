@@ -11,6 +11,17 @@ def exercise(browser, width):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: None if r.url.startswith(BASE) else errors.append(r.url))
 
+    # Synthetic effort counts only. No field values and no instrumentation in the app.
+    page.add_init_script("""
+        window.effort = {changes: 0, clicks: 0}
+        document.addEventListener('change', e => {
+            if (e.target.closest('.research')) effort.changes++
+        })
+        document.addEventListener('click', e => {
+            if (e.target.closest('.research button')) effort.clicks++
+        })
+    """)
+
     def button(name):
         control = page.get_by_role("button", name=name, exact=True)
         control.tap() if width < 500 else control.click()
@@ -54,6 +65,8 @@ def exercise(browser, width):
             field(label, row).fill(f"TEST-{n}")
     expect(page.locator(".researchRow h3")).to_contain_text("2 / 2")
     layout()
+    save_top = page.locator(".caseSave button").first.evaluate(
+        "el => Math.round(el.getBoundingClientRect().top + scrollY)")
     button("บันทึกแฟ้ม")
     notice = page.locator(".caseSave [role=status]")
     expect(notice).to_contain_text("บันทึกรุ่น")
@@ -66,6 +79,7 @@ def exercise(browser, width):
     gate = page.locator(".caseGate h2")
     expect(gate).to_have_text("หลักฐานครบตามเกณฑ์")
     layout()
+    print("Research effort", width, "save top", save_top, page.evaluate("window.effort"))
     page.goto(BASE + "#lab")
     page.reload()
     page.locator(".caseList button", has_text="TEST-Q").click()

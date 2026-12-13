@@ -31,7 +31,7 @@ Keep the strategic milestone IDs. The founder approved steps 1–3 for early tes
 3. **M18 prototype.** Offer a cross-disciplinary question and a concrete check from each starting point. Compare reach and repeated paths against the Stage 1 baseline. Test whether a founder chooses to follow a surprising lead without a brand.
 4. **[M19 prototype](M19-COMPARISON.md).** Compare a directed pair and a manually chosen pair. Switch month, inspect the scale and time limits, and return to the selected view. A shared pin cannot stand in for both study locations.
 5. **[M16 prototype](M16-PROFILE.md).** Try three distinct choices, inspect reasons and compare catalog order. Reserve room for a new theme when available. Use current notebook reactions only after activation in this tab. Check that stopping or reloading leaves the notebook intact.
-6. **Operational validation.** Review voluntary use, evidence quality, friction and cost after BUILD. Assess Planner acceptance separately. The suggested review intervals remain flexible.
+6. **Operational validation.** Use the [synthetic baseline](OPERATIONAL-BASELINE.md) to prepare for review. Evaluate voluntary use, evidence quality, friction and cost after BUILD. Assess Planner acceptance separately. The suggested review intervals remain flexible.
 7. **M11–M15.** Seek separate approval to automate only workflows with demonstrated value and agreed cost and safety limits.
 
 ## Boundary after M10

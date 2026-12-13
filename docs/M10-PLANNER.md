@@ -15,6 +15,9 @@
 | ไม่มีสิทธิ์ ข้อมูลผิด ใบรับผิดชุด หรือใหญ่เกินกำหนด | หยุดและคงฉบับเดิมไว้ให้ตรวจ |
 | ถอนการตรวจระหว่างรอส่งซ้ำ | ไม่ส่งต่อ หากเคยรับแล้วจะแสดงว่าต้องทบทวน |
 | อนุมัติฉบับแก้ไข | ออกใบรับใหม่ เชื่อมกลับไปยังชุดเดิม เก็บประวัติทั้งสองรุ่น |
+| อ้างถึงฉบับที่ยังไม่เคยส่ง ถูกปฏิเสธ หรือค้นใบรับไม่พบ | พักฉบับแก้ไขไว้ ตัวรับจำลองปฏิเสธการข้ามฉบับ แบรนด์อื่นส่งแยกได้ |
+| ใบรับเดิมหายก่อนอนุมัติฉบับใหม่ | ตรวจเฉพาะใบรับเดิม ถ้าตรงกันจึงตรวจอนุมัติปัจจุบันอีกครั้งแล้วส่งฉบับใหม่ ถ้าถอนการตรวจให้หยุด |
+| ฉบับก่อนหน้ากำลังส่งอยู่ | รอให้รอบเดิมจบก่อนยืนยันฉบับใหม่อีกครั้ง |
 
 ใบรับยืนยันเพียงว่าตัวรับจำลองได้รับข้อมูล การถอนจากระบบภายนอก การตั้งเวลา และการเผยแพร่ยังไม่เกิดขึ้น
 
@@ -40,6 +43,12 @@ The [sender](../planner/rehearsal.ts) accepts an explicit confirmation bound to 
 The [protocol](../planner/protocol.ts) uses the reserved target `https://planner.invalid/v1`. The key is the lowercase SHA-256 hex digest of the compact UTF-8 JSON array `[target, storyId, revision]`. Story IDs are distinct by brand. For this exercise, HMAC-SHA-256 signs the compact JSON array `[method, url, timestamp, nonce, key, sha256(body)]`. Headers carry the idempotency key, UTC time, nonce and signature. The receiver checks the signature, a 60-second clock window and nonce uniqueness. Responses sign `[nonce, status, sha256(body)]`. The sender rejects redirects, oversized replies, unexpected fields and mismatched receipts. This is a proposed contract for discussion with the planner owner.
 
 An append-only local ledger reserves each submission with a conditional insert. A competing confirmation returns busy while a recent attempt is pending. After ten seconds an abandoned reservation requires lookup. The test sender allows three submissions per key with proposed 250 and 500 ms delays and a three-second exchange deadline. Tests inject a shorter deadline and record the delay schedule. Sender state survives re-creating the adapter within a test. All rehearsal state is discarded on teardown.
+
+## Correction rehearsal
+
+The [readiness review](OPERATIONAL-BASELINE.md) found that the earlier double accepted a correction even when the previous approval had never been delivered. In this exercise the sender requires a receipt for the immediately preceding package named in the immutable snapshot. For an ambiguous previous attempt, only an authenticated lookup of its existing key can recover that receipt. An active attempt returns busy. No earlier edition is submitted on a later confirmation. The receiver independently checks that the reference matches its latest accepted package for the story. Replaying the same key still returns the same receipt.
+
+A never-sent, rejected or permanently unconfirmed predecessor can leave a correction on hold indefinitely in this exercise. Agree on how to distinguish a first delivery from a correction, resolve skipped approvals and authorize recovery before a real test. Never rewrite the approved bytes to work around missing history.
 
 ## Before a real test
 

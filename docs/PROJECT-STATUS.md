@@ -1,6 +1,16 @@
 # Project status
 
-**Current work — M16 Curiosity Profile prototype**
+**Current work — M10 synthetic handoff and readiness review**
+
+The founder approved [PR #16](https://github.com/caminoel/world-discovery-engine/pull/16), merged at `cd7c06d`. The founder confirmed no Planner sandbox is available and requested a synthetic assessment. The [operational baseline](OPERATIONAL-BASELINE.md) records the remaining evidence gaps. No new deployment, service, production read or scheduled job. M16 remains live.
+
+## Readiness checks after the early prototypes
+
+- The original rehearsal accepted corrections despite an unresolved or missing predecessor. Reproduced three cases, updated the synthetic sender and receiver, and checked lost receipts, holds, competing revisions, independent brands and review revocation. The proposed rule for skipped packages still needs receiver agreement.
+- All 77 tests passed, along with the build, Worker dry run, local recovery, dependency audit and 25 Chromium walkthroughs across eight scripts. No test ledger, receiver or trial comparison code was found in the release bundles.
+- Across 1,771 manual triples, catalog order resolved 1,513 detour ties. A development-only alternative surfaced 23 distinct detours versus 14. The live rule is unchanged. Mobile save position improved while the simulated review still required 49 changes and 10 clicks. Voluntary use and external compatibility remain unmeasured.
+
+## Prior approvals
 
 [PR #15](https://github.com/caminoel/world-discovery-engine/pull/15) merged at `f34ce7f` with founder approval. The founder authorized the [M16 trial](M16-PROFILE.md) with explicit in-app opt-in. The sample and manual modes work independently of the notebook. Automated and browser checks use synthetic choices.
 
@@ -113,4 +123,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Try M16 privately and compare the next question chosen with catalog order. Check whether an unfamiliar theme is useful and whether M19 changes a follow-up question. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
+Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
