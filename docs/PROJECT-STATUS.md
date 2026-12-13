@@ -1,6 +1,8 @@
 # Project status
 
-**Current milestone — M10 · Local Planner rehearsal passed, external integration pending**
+**Current work — Stage 1 refinement and M17–M18 prototypes**
+
+[PR #13](https://github.com/caminoel/world-discovery-engine/pull/13) merged at `dac2795`. The founder approved the [revised experiment order](ROADMAP.md#founder-approved-prototype-sequence). M10 external integration is pending.
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -79,4 +81,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Review the prioritized findings. Decide which Stage 1 usability fixes to authorize and gather a small private sample of voluntary use. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
+Test the refined Stage 1 workflows and the M17 and M18 prototypes. Gather a small private sample of voluntary use before deciding whether to try M19 or M16. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.

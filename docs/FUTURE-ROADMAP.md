@@ -2,6 +2,10 @@
 
 The founder's five stages describe where the product could go. Prioritize future milestones by observed value and actual workload. The [implementation roadmap](ROADMAP.md) retains the existing MVP and acceptance criteria. [Project status](PROJECT-STATUS.md) records what has actually run. The evaluation questions below are proposals for review.
 
+## Order of experiments
+
+Follow the [approved sequence](ROADMAP.md#founder-approved-prototype-sequence). Stage 1 refinement and early M17 and M18 prototypes come first. Consider M19 and then M16 when the evidence supports them. Keep operational validation ahead of M11–M15 automation. The five stages below classify capabilities, independent of trial order. Only refinement and the two early prototypes have new implementation approval.
+
 ## Stage 1 — BUILD · M0–M10
 
 The path runs from exploration to an optional, explicitly approved handoff. These are the strategic labels for the [existing milestones](ROADMAP.md).

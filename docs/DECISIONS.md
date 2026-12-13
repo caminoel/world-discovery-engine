@@ -114,3 +114,7 @@ Prefer explicit reconciliation to blind resubmission. Require a signed missing r
 **Proposed approach.** Keep shared research traceable to specific revisions. Prefer modular interfaces and independent consumer decisions to centralized control of downstream operations. This preserves brand autonomy and makes correction coordination a real operational cost. Start with measured retrieval and ranking needs before considering fine-tuning or infrastructure.
 
 **Open.** The founder and reviewers still need to agree on review samples, acceptable accuracy, workload and cost thresholds, and the evidence needed for a bounded trial. The [ecosystem strategy](ECOSYSTEM-STRATEGY.md#architecture-risks-and-decisions-for-founder-review) records assumptions, ownership questions, privacy risks and correction tradeoffs. Current planner acceptance remains a separate decision.
+
+## Early discovery experiments
+
+The founder approved refinement and two bounded prototypes ahead of automation. Keep M17 before M18 so every new route can be inspected and corrected. Delay personal preference modeling until voluntary choices provide enough signal and the founder approves its use. This tests whether following a question is rewarding before increasing the volume of suggestions. It leaves operational repeatability and M10 receiver acceptance unresolved. Keep milestone IDs stable for traceability. M19, M16 and automation each require a later decision.
