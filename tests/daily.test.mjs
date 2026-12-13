@@ -1,3 +1,4 @@
+import { midnights } from '../src/samoaDates.ts'
 import { photos, scenes, waterline } from '../src/nileStory.ts'
 import { journeys, selection, layout, anchors } from '../src/journeys.ts'
 import { paths, detours, specials, isSpecial, destination } from '../src/readingLinks.ts'
@@ -190,3 +191,40 @@ test('map targets stay apart at narrow widths and retain the true position under
     }
   }
 })
+
+for (const [year, utc] of [
+  [1892, '1892-07-04T11:26:56Z'],
+  [2011, '2011-12-30T10:00:00Z'],
+]) {
+  test('Samoa calendar agrees with tzdb for the seconds around midnight in ' + year, () => {
+    const local = (timeZone, instant) =>
+      Object.fromEntries(
+        new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
+          timeZone,
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric',
+          weekday: 'long',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23',
+        })
+          .formatToParts(instant)
+          .map(({ type, value }) => [type, value]),
+      )
+    const clock = (d) => [d.hour, d.minute, d.second].join(':')
+    for (const [i, date] of midnights[year].entries()) {
+      const instant = Date.parse(utc) + (i - 1) * 1000
+      const apia = local('Pacific/Apia', instant)
+      assert.deepEqual(
+        [Number(apia.year), Number(apia.month), Number(apia.day), apia.weekday, clock(apia)],
+        [year, year === 2011 ? 12 : 7, date.day, 'วัน' + date.weekday, date.time],
+      )
+      if (year === 2011) {
+        const thai = local('Asia/Bangkok', instant)
+        assert.deepEqual([thai.day, thai.weekday, clock(thai)], ['30', 'วันศุกร์', date.bangkok])
+      }
+    }
+  })
+}

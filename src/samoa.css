@@ -1,0 +1,120 @@
+.specialLeads .samoaLead,
+.samoa .islandScene {
+  background: #073e40;
+}
+.specialLeads .samoaLead:hover {
+  background: #115457;
+}
+.dateCover,
+.clockDesk {
+  background:
+    radial-gradient(ellipse at bottom, #226d69, transparent 74%),
+    repeating-radial-gradient(circle at 50% 105%, transparent 0 26px, #fff1 27px 28px), #092e39;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  align-self: stretch;
+}
+.dateCover {
+  flex: 0 0 24%;
+}
+.dateCover b,
+.tearOff {
+  background: #fff9e8;
+  color: #123744;
+  border-radius: 10px;
+  box-shadow:
+    0 3px #e2d6b8,
+    0 5px #fff9e8,
+    0 7px #c6b899,
+    0 14px 20px #001c244f;
+}
+.dateCover b {
+  font:
+    700 29px/1.35 'Source Serif 4 Variable',
+    serif;
+  transform: rotate(-9deg);
+  border-top: 13px solid #d9553b;
+  padding-inline: 9px;
+  margin-bottom: 6px;
+}
+.samoa .clockDesk [role='group'] {
+  width: min(100%, 270px);
+}
+.clockDesk [aria-pressed] {
+  min-height: 44px;
+  border-color: #79a7a9;
+}
+.samoaClock {
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #d5f6ed;
+}
+.tearOff {
+  width: 166px;
+  overflow: hidden;
+  margin: 28px auto 21px;
+  font-size: 18px;
+  padding-bottom: 10px;
+  font-weight: 600;
+  transform-origin: 50% 0;
+}
+.tearOff b {
+  display: block;
+  background:
+    radial-gradient(circle at 15% 10px, #4b2822 3px, transparent 4px),
+    radial-gradient(circle at 85% 10px, #4b2822 3px, transparent 4px), #b8422b;
+  color: white;
+  font-size: 20px;
+  padding: 12px 0 5px;
+}
+.tearOff strong {
+  display: block;
+  font:
+    700 88px/1.1 'Source Serif 4 Variable',
+    serif;
+  letter-spacing: -0.04em;
+}
+.localTime {
+  font-size: 18px;
+  color: white;
+}
+.localTime b {
+  font-size: 25px;
+  margin-left: 4px;
+}
+.samoa h3 {
+  margin-top: 0;
+}
+.samoa .otherYear {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  min-height: 44px;
+  color: #ffda90;
+  font-weight: 650;
+}
+.samoa .otherYear svg {
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tearOff {
+    animation: turnDate 0.32s ease-out;
+  }
+  @keyframes turnDate {
+    from {
+      transform: perspective(420px) rotateX(-58deg);
+      opacity: 0.4;
+    }
+  }
+}
+@media (min-width: 650px) and (max-width: 1199px) {
+  .specialLeads {
+    grid-template-columns: 1fr 1fr;
+  }
+  .specialLeads .samoaLead {
+    grid-column: 1/-1;
+  }
+}
