@@ -9,7 +9,7 @@ export const specials = {
   midnight: { title: 'โทรจากกรุงเทพฯ ไปหาเมื่อวานกับพรุ่งนี้พร้อมกันได้ไหม?', place: 'สองฝั่งเส้นแบ่งวัน', image: null },
   samoa: { title: 'ถ้าวันนี้เป็นวันพฤหัสบดี พรุ่งนี้เป็นวันเสาร์ได้ไหม?', place: 'ซามัว · แปซิฟิกใต้', image: null },
   nile: { title: 'ถ้าวิหารแกะอยู่ในภูเขา จะย้ายหนีน้ำได้อย่างไร?', place: 'อาบูซิมเบล · อียิปต์', image: 'nile-lift' },
-  south: { title: 'เกาะเดียวกัน สองเสียงที่ห่างกัน 141 ปี', place: 'เกาะเซาท์จอร์เจีย', image: 'south-ridge' },
+  south: { title: 'เสียงอะไรบนเกาะทำให้แช็กเคิลตันรู้ว่าความช่วยเหลืออยู่ใกล้แล้ว?', place: 'เกาะเซาท์จอร์เจีย', image: 'south-ridge' },
 } as const
 type Special = keyof typeof specials
 export type Destination = MapId | PhotoId | Special

@@ -122,7 +122,7 @@ export const stories = [
 
 export type Story = (typeof stories)[number]
 export function getStory(route: string) {
-  if (route === 'daily' || route === 'daily/all') return stories[0]
+  if (route === 'daily/all') return stories[0]
   return stories.find((s) => route === 'daily/sky/' + s.id)
 }
 export function clocks(hour: number) {

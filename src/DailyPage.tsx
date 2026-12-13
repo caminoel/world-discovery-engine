@@ -27,6 +27,7 @@ import './midnight.css'
 import Locks, { Steamer } from './Locks'
 import './locks.css'
 import StoryMap from './StoryMap'
+import DailyShelf from './DailyShelf'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
 type Forest = Extract<Entry, { kind: 'forest' }>
@@ -322,7 +323,9 @@ function Reader({ entry, go }: { entry: Entry; go: Props['go'] }) {
 }
 
 export default function Daily({ route, go, back }: Props) {
+  if (route === 'daily') return <DailyShelf go={go} />
   if (route === 'daily/atlas') return <StoryMap go={go} back={back} />
+  const orbitPage = route.startsWith('daily/sky/')
   const fromAtlas = history.state?.dailyAtlas === true
   const story = getStory(route)
   const special = route.startsWith('daily/') && isSpecial(route.slice(6)) ? route.slice(6) : null
@@ -358,7 +361,7 @@ export default function Daily({ route, go, back }: Props) {
           </button>
         )}
       </div>
-      {(fromAtlas || branched || special || current) && (
+      {(fromAtlas || branched || special || current || orbitPage || route === 'daily/all') && (
         <button
           className="link"
           onClick={() =>
@@ -383,7 +386,7 @@ export default function Daily({ route, go, back }: Props) {
         <Reader entry={current} go={go} key={current.id} />
       ) : (
         <>
-          {(view === 'history' || route === 'daily' || route === 'daily/all') && (
+          {(view === 'history' || route === 'daily/all') && (
             <div className="specialLeads">
               {Object.entries(specials).map(([id, item]) => (
                 <button key={id} className={'islandLead ' + id + 'Lead'} onClick={() => go('daily/' + id)}>
@@ -414,7 +417,7 @@ export default function Daily({ route, go, back }: Props) {
           {story && <OrbitReader key={story.id} story={story} go={go} />}
           <h2 className="issueHeading">เรื่องเล่าจากแผนที่ · {items.length} เรื่อง</h2>
           {!story && (
-            <button className="link" onClick={() => go('daily')}>
+            <button className="link" onClick={() => go('daily/sky/gulf')}>
               กลับไปดูโลกจากวงโคจร
             </button>
           )}

@@ -1,3 +1,4 @@
+import { specials } from './readingLinks'
 import { useState, useRef } from 'react'
 import { ArrowRight, ExternalLink, MapPin } from 'lucide-react'
 import DailyPaths, { type Follow } from './DailyPaths'
@@ -52,7 +53,7 @@ export default function SouthGeorgia({ go }: { go: Follow }) {
       <div className="dailyKicker">
         <MapPin size={16} /> เกาะเซาท์จอร์เจีย · แอตแลนติกใต้ · รอตรวจสอบ
       </div>
-      <h2>เกาะเดียวกัน สองเสียงที่ห่างกัน 141 ปี</h2>
+      <h2>{specials.south.title}</h2>
       <div className="islandScene" ref={panel}>
         <figure>
           {failed ? (
