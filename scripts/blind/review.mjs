@@ -91,8 +91,10 @@ export function packet(rows) {
 
 export function exportReview(rows) {
   const dir = join('.m11-trial', rows === null ? 'demo' : 'review')
-  const data = packet(rows)
-  mkdirSync(dir, { mode: 0o700, recursive: rows === null })
+  writeReview(dir, packet(rows), rows === null)
+}
+export function writeReview(dir, data, demo = false) {
+  mkdirSync(dir, { mode: 0o700, recursive: demo })
   for (const file of ['index.html', 'style.css', 'app.js'])
     copyFileSync(join('scripts/blind/ui', file), join(dir, file))
   for (const k of ['survey', 'reveal'])

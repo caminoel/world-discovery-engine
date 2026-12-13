@@ -106,7 +106,7 @@ function object(text, fields) {
 }
 
 const opening = (title) => key(title).slice(0, 7)
-export function assess(pair, text, prior = []) {
+export function checkDraft(pair, text, prior = []) {
   if (text === 'SKIP') return { reason: 'skipped' }
   const candidate = object(text, ['question', 'evidence'])
   if (!candidate) return { reason: 'format' }
@@ -139,10 +139,20 @@ export function assess(pair, text, prior = []) {
   if (
     leads.some((l) => key(l.title) === normalized) ||
     prior.some(
-      (p) => p.topic === seed.topic || key(p.title) === normalized || opening(p.title) === opening(q),
+      (p) =>
+        (seed.topic && p.topic === seed.topic) ||
+        key(p.title) === normalized ||
+        opening(p.title) === opening(q),
     )
   )
     return { reason: 'repeat' }
+  return { question: q }
+}
+
+export function assess(pair, text, prior = []) {
+  const { question: q, reason } = checkDraft(pair, text, prior)
+  if (reason) return { reason }
+  const { seed, detail } = pair
   // These checks are structural. Human review is still mandatory for meaning.
   return {
     card: {
