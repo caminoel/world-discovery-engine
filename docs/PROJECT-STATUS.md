@@ -2,7 +2,7 @@
 
 **Current work — M16 Curiosity Profile prototype**
 
-[PR #15](https://github.com/caminoel/world-discovery-engine/pull/15) merged at `f34ce7f` with founder approval. The founder authorized the [M16 trial](M16-PROFILE.md) with explicit in-app opt-in. The sample and manual modes work independently of the notebook. All profile testing uses synthetic choices.
+[PR #15](https://github.com/caminoel/world-discovery-engine/pull/15) merged at `f34ce7f` with founder approval. The founder authorized the [M16 trial](M16-PROFILE.md) with explicit in-app opt-in. The sample and manual modes work independently of the notebook. Automated and browser checks use synthetic choices.
 
 [PR #14](https://github.com/caminoel/world-discovery-engine/pull/14) merged at `adb5e6e` with founder approval after the private trial. The [M19 experiment](M19-COMPARISON.md) compares catalog questions from Explore Earth and Connections. The founder can inspect study areas, time scales and uncertainty without a brand or a saved case.
 
@@ -27,6 +27,8 @@ The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery
 - Build, 71 automated tests, Worker and release dry runs, and npm audit passed. All 1,771 distinct three-question selections have explainable matches and a new category in the current catalog. Relevance to the founder remains unmeasured.
 - Chromium passed the trial at 1440, 768, 390 and 320 pixels with a synthetic notebook and a restrictive content policy. Checked opt-in, duplicate reactions, pauses, exclusions, comparison, reset, reload and a failed sync. Toggling notebook mode and pausing reactions issued no network requests.
 - M19 comparison passed at the same four widths. Atlas, Connections, notebook, ranking and Stage 1 refinement checks passed at 1440, 768 and 390 pixels. The release adds no API, migration, tracking, model or service.
+
+[PR #16](https://github.com/caminoel/world-discovery-engine/pull/16) tracks the M16 trial. With founder authorization, commit `03547f7` went live on 2026-12-13. The M19 version was verified before release and the M16 version afterwards at 100% traffic. The existing D1 binding, four secret names, 20 ms CPU budget, disabled previews and logging settings were unchanged. Anonymous checks for HTML, all three JavaScript files and three stylesheets, a photo, two atlas layers and five APIs (GET and POST) redirected to Access. No D1 scope was requested. Wrangler logout was verified.
 
 ## M19 prototype verification
 
