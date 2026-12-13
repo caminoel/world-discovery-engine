@@ -1,8 +1,8 @@
 # Project status
 
-**Current work — M11.5 trial on fresh evidence**
+**Current work — M11.5 private reader review**
 
-[PR #31](https://github.com/caminoel/world-discovery-engine/pull/31) merged at `b78b318`. The [one-off relevance trial](M11-RELEVANCE-TRIAL.md) separates the six new research briefs from the eight authored stories. No production or scheduling changes.
+[PR #31](https://github.com/caminoel/world-discovery-engine/pull/31) merged at `b78b318`. The [one-off relevance trial](M11-RELEVANCE-TRIAL.md) separates the six new research briefs from the eight authored stories. The authorized run completed once. All three nominations and nine writing calls were accounted for, yielding seven displayable drafts. Two failed formatting. Only one subject has all three variants. The private review stays outside Git. No production or scheduling changes.
 
 ## M11.5 topic selection
 
