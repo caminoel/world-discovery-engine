@@ -252,3 +252,7 @@ The founder approved merging #36 and a single GPT-6.3 Astra High trial with publ
 ## M12.4 · Three independent research drafts
 
 After approval of #37, keep the M12.3 writing method fixed for three editor-selected questions in one authorized batch. Isolate each context, reserve all attempts once and stop on uncertain transport. Comparing raw citations, editorial changes and reader enjoyment separately helps identify the work that an attractive finished page can hide. Keep the private reading copies outside the Worker and repository. The USD 6.40 trial is closed. Further inference needs a new decision.
+
+## M12.5 · Reusable story preparation
+
+After approval of #38, separate research selection from writing and rendering. Use public notes already available to build a repeatable offline path before considering further paid inference. Keep a paragraph trace behind the reader, group links after chapters and keep necessary qualifiers visible. A soft density warning preserves useful numbers. An exact draft fingerprint detects edits. Neither signal authorizes publication. Keep the original web trials frozen for comparison.

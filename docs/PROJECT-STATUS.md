@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M12.4 three full-length reading trials**
+**Current work — M12.5 Thai reading flow**
+
+[PR #38](https://github.com/caminoel/world-discovery-engine/pull/38) merged at `a15090c`. [M12.5](M12-READING-FLOW.md) adds a reusable offline writing brief, paragraph checks and a development reader. Open `/deep/wind.html` for the new editorial example about Saharan dust and the Amazon. The original trial remains separate. No new API calls, database writes, publication or deployment.
+
+## M12.4 three full-length reading trials
 
 [PR #37](https://github.com/caminoel/world-discovery-engine/pull/37) merged at `77ec49b`. [M12.4](M12-THREE-STORIES.md) produced three private reading drafts at `/deep/series.html`. Each used one research request and received editorial corrections. All three still await independent review. The single batch is closed. No deployment or production writes.
 
@@ -254,7 +258,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Let the founder read the three stories freely. Compare which story draws a second read with the work needed to check each original draft. Investigate source accessibility and historical attributions before considering automation. Keep expert review separate from the reading experience. New model use needs fresh pricing and approval.
+Read the new dust story and compare it with the earlier edition if useful. Check whether the reader follows the mechanism and retains the important limits without opening the numerical note. Assess the reusable brief on other subjects before any automation. Independent review remains open. Quote costs and obtain approval before any live model request.
 
 ### Earlier open evaluation questions
 
