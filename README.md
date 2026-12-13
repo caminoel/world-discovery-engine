@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M4 Curiosity Engine](docs/M4-CURIOSITY.md) ranks ten research questions with six adjustable weights, per-score explanations and private saved runs.
+
 The **M3 private notebook** saves bookmarks, research queue membership, feedback history and independent brand assignments in Cloudflare D1. The Thai-first sample questions and connections are unverified. [Try the walkthrough, run the tests or review recovery](docs/M3-NOTEBOOK.md). The [M1 screenshots](docs/M1-REVIEW.md) show the earlier session-only prototype.
 
 ## Cloud development
@@ -22,4 +24,4 @@ See [current status](docs/PROJECT-STATUS.md) and the [decision log](docs/DECISIO
 
 ## Configuration
 
-[Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. M1 uses the brand names and lenses. Scoring, verification and publishing remain disabled. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.
+[Brands](config/brands.json), [pillars](config/content-pillars.json), [scoring](config/discovery-scoring.json), [editorial policy](config/editorial-rules.json) and [benchmark seeds](config/benchmark.json) are reviewable data. M4 uses the Curiosity weights and benchmark seeds. Experience scoring, verification and publishing remain disabled. IDs link records across files. Percentages are whole points out of 100. Keep each brand/channel distribution and each engine weight set at 100 independently. Change the configuration and its document together. Resolve conflicts against confirmed requirements before use.

@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { brands } from './catalog'
 import { blank, type Notebook } from './notebook'
 
-export async function query<T>(input?: object): Promise<T> {
-  const response = await fetch('/api/notebook', {
+export async function query<T>(input?: object, path = '/api/notebook'): Promise<T> {
+  const response = await fetch(path, {
     method: input ? 'POST' : 'GET',
     cache: 'no-store',
     redirect: 'error',

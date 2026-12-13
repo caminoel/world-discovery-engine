@@ -33,11 +33,14 @@ import {
 } from 'lucide-react'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
 import { Credits, Illustration, Spotlight, imageDescription } from './Atlas'
+import { baseline } from './ranker'
+import { Curiosity, type Selection } from './Curiosity'
 import { History } from './History'
 import { useNotebook, useTrail } from './session'
 import '@fontsource-variable/noto-sans-thai'
 import '@fontsource-variable/source-serif-4'
 import './style.css'
+import './engine.css'
 
 type Destination = [string, string, LucideIcon]
 const groups: [string, Destination[]][] = [
@@ -45,6 +48,7 @@ const groups: [string, Destination[]][] = [
     'Discovery',
     [
       ['discover', 'Discover', Compass],
+      ['curiosity', 'Curiosity Engine', Telescope],
       ['earth', 'Explore Earth', Earth],
       ['connections', 'Connections', Network],
       ['lab', 'Research Lab', FlaskConical],
@@ -161,6 +165,7 @@ function App() {
   const title = section?.[1] ?? 'ไม่พบหน้า'
   const [modal, setModal] = useState('')
   const [query, setQuery] = useState('')
+  const [ranking, setRanking] = useState<Selection>({ run: baseline })
   const [filter, setFilter] = useState(0)
   const [place, setPlace] = useState('')
   const [index, setIndex] = useState(0)
@@ -268,7 +273,11 @@ function App() {
     return (
       <article key={l.id} className="card">
         <div className="photo">
-          <img src={'/images/' + l.image} alt={imageDescription[l.image]} loading="lazy" />
+          {l.image ? (
+            <img src={'/images/' + l.image} alt={imageDescription[l.image]} loading="lazy" />
+          ) : (
+            <Illustration item={l} />
+          )}
           <span className="tag">
             {l.lens === 'Curiosity' ? <Telescope size={15} /> : <Mountain size={15} />}
             {l.lens}
@@ -380,9 +389,11 @@ function App() {
                 {labelRow(l)}
                 <h2>{l.title}</h2>
                 <p>{l.observation}</p>
-                <button className="link" onClick={() => select('about')}>
-                  <Info size={15} /> {l.id === 'language' ? 'เส้นประเป็นคำถามวิจัย · ' : ''}ดูที่มาของภาพ
-                </button>
+                {l.image && (
+                  <button className="link" onClick={() => select('about')}>
+                    <Info size={15} /> {l.id === 'language' ? 'เส้นประเป็นคำถามวิจัย · ' : ''}ดูที่มาของภาพ
+                  </button>
+                )}
               </div>
             </article>
             {screen === 'case' ? (
@@ -455,6 +466,15 @@ function App() {
           </button>
         </div>
       )
+    if (screen === 'curiosity')
+      return (
+        <Curiosity
+          selection={ranking}
+          choose={setRanking}
+          go={go}
+          flagged={(id) => read(id).actions.includes('Not Credible')}
+        />
+      )
     if (screen === 'discover')
       return (
         <>
@@ -482,6 +502,11 @@ function App() {
               ))}
             </div>
           </div>
+          {filter === 1 && (
+            <button className="rankInvite" onClick={() => go('curiosity')}>
+              <Telescope size={20} /> จัดอันดับ 10 คำถามใน Curiosity Engine <ArrowRight size={17} />
+            </button>
+          )}
           {cards(leads.filter((l, i) => i !== index && (!filter || l.lens === filters[filter])))}
         </>
       )
@@ -726,7 +751,9 @@ function App() {
               <Credits />
             </>
           ) : modal === 'ai' ? (
-            <p>ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI การตั้งค่าผู้ให้บริการจะพิจารณาใน M4</p>
+            <p>
+              ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI การจัดอันดับใช้เกณฑ์ที่กำหนดไว้และปรับน้ำหนักได้ใน Curiosity Engine
+            </p>
           ) : modal === 'rules' ? (
             <p>
               ทุกเรื่องยังเป็นคำถามวิจัย คะแนนความสนใจไม่สามารถแทนหลักฐานได้ ต้องตรวจแหล่งข้อมูล สิทธิ์ใช้งาน

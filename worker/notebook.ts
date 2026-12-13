@@ -32,12 +32,9 @@ function apply(current: Entry, action: string) {
   }
 }
 
-export async function notebook(request: Request, db: D1Database, owner: string, headers: HeadersInit) {
+export async function readPost(request: Request, headers: HeadersInit) {
   const reject = (status: number) => new Response(null, { status, headers })
-  const reply = (body: unknown) => Response.json(body, { headers })
   const url = new URL(request.url)
-  if (url.search) return reject(400)
-  if (request.method === 'GET') return reply(await load(db, owner))
   if (request.method !== 'POST') return reject(405)
   if (request.headers.get('Origin') !== url.origin) return reject(403)
   if (request.headers.get('Content-Type') !== 'application/json') return reject(415)
@@ -62,6 +59,18 @@ export async function notebook(request: Request, db: D1Database, owner: string, 
   } catch {
     return reject(400)
   }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return reject(400)
+  return input
+}
+
+export async function notebook(request: Request, db: D1Database, owner: string, headers: HeadersInit) {
+  const reject = (status: number) => new Response(null, { status, headers })
+  const reply = (body: unknown) => Response.json(body, { headers })
+  const url = new URL(request.url)
+  if (url.search) return reject(400)
+  if (request.method === 'GET') return reply(await load(db, owner))
+  const input = await readPost(request, headers)
+  if (input instanceof Response) return input
   if (!input || Object.keys(input).some((k) => !['id', 'action', 'revision', 'before'].includes(k)))
     return reject(400)
   const { id, action, revision, before } = input
