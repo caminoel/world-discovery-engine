@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M12.2 research and storytelling rehearsal**
+**Current work — M12.2 single story trial**
+
+[PR #35](https://github.com/caminoel/world-discovery-engine/pull/35) merged at `47cb303`. One authorized [writing trial](M12-FIELDWORK.md) completed with public notes. Its three paragraphs passed the sampled checks and remain a private draft. A separate static proof links back to the illustrated story. No live retry, deployment, new integration or production write. The budget for this experiment is closed.
+
+## M12.2 research and storytelling rehearsal
 
 [PR #34](https://github.com/caminoel/world-discovery-engine/pull/34) merged at `53d6287`. [M12.2](M12-FIELDWORK.md) opens at `/deep/#atlas`. One new authored story compares Greenland and Africa and lets the reader change the projection. All four stories introduce search terms in parentheses. Five new questions connect eight selected fragments from six documents to the research workflow. The four demonstration cases remain unapproved. The separate offline inference rehearsal sends zero requests. No deployment.
 
@@ -242,7 +246,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Read [M12.2](M12-FIELDWORK.md) for flow and useful English search names. Keep verification in preparation. Before testing a model, reconfirm pricing and obtain separate approval for the proposed one-call trial. Check extracted values, geographical scope, attribution, uncertainty and Thai storytelling before considering any extension. No automatic publication.
+Compare the short reading proof with the full atlas story for pacing, clarity and curiosity. Keep independent fact review in editorial preparation. Distinguish a writing exercise using supplied facts from an evaluation of retrieval and research. Any fresh model call needs a separate cost decision.
 
 ### Earlier open evaluation questions
 
