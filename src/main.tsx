@@ -1,3 +1,5 @@
+import { crossings } from './crossings'
+import { SearchPanel } from './Search'
 import { Editorial } from './Editorial'
 import { CaseList, ResearchCase } from './Research'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -165,14 +167,13 @@ function Navigation({
 function App() {
   const { route, go, back } = useTrail()
   const { read, sync, state, assigned, inBank } = useNotebook()
-  const [screen, slug] = route.split('/')
+  const [screen, slug, fromBrand] = route.split('/')
   const item = screen === 'connections' ? undefined : findLead(slug)
   const detail = screen === 'topic' || screen === 'case'
   const page = screen === 'case' ? 'lab' : screen === 'topic' ? 'discover' : screen
   const section = screens.find(([key]) => key === page)
   const title = section?.[1] ?? 'ไม่พบหน้า'
   const [modal, setModal] = useState('')
-  const [query, setQuery] = useState('')
   const [ranking, setRanking] = useState<Selection<keyof typeof curiosity.defaults>>({
     run: curiosity.baseline,
   })
@@ -193,7 +194,6 @@ function App() {
   function select(key: string) {
     close()
     if (['menu', 'search', 'about', 'ai', 'rules', 'settings'].includes(key)) {
-      setQuery('')
       setModal(key)
     } else go(key)
   }
@@ -215,7 +215,6 @@ function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         if (!document.querySelector('dialog')) {
-          setQuery('')
           setModal('search')
         }
       }
@@ -479,6 +478,13 @@ function App() {
                 <Network size={16} /> สำรวจจากคำถามนี้ใน Connections
               </button>
               {related(l)}
+              <button className="crossInvite" onClick={() => go('connections/cross/' + l.id)}>
+                <span>
+                  <small>ข้ามศาสตร์ · ลองเปรียบเทียบ</small>
+                  <strong>{crossings[l.id].question}</strong>
+                </span>
+                <ArrowRight size={18} />
+              </button>
               {pair && (
                 <button className="link otherLens" onClick={() => go('topic/' + pair.id)}>
                   {l.lens === 'Experience' ? <Telescope size={17} /> : <Mountain size={17} />} ดูมุม
@@ -498,7 +504,9 @@ function App() {
         <ResearchCase
           key={item.id}
           lead={item}
-          editorial={() => go('editorial/' + item.id)}
+          editorial={() =>
+            go('editorial/' + item.id + (brands.some((b) => b.id === fromBrand) ? '/' + fromBrand : ''))
+          }
           back={back}
           queue={action(item, 'Save for Research', 'เก็บไว้ค้นคว้า')}
           flag={read(item.id).actions.includes('Not Credible')}
@@ -547,6 +555,14 @@ function App() {
             info={() => select('about')}
             save={save}
           />
+          <button className="crossInvite" onClick={() => go('connections/cross/' + leads[index].id)}>
+            <Network size={25} />
+            <span>
+              <small>สำรวจข้ามศาสตร์ · คำถามชวนคิด</small>
+              <strong>{crossings[leads[index].id].question}</strong>
+            </span>
+            <ArrowRight size={20} />
+          </button>
           <div className="browse flex items-center justify-between gap-3 flex-wrap">
             <h2>เรื่องน่าสำรวจ</h2>
             <div className="filters flex gap-1">
@@ -629,20 +645,6 @@ function App() {
       </button>
     )
   }
-  const found = leads.filter((l) =>
-    [
-      l.place,
-      places[l.place],
-      l.title,
-      l.topic,
-      l.observation,
-      l.lens,
-      l.id === 'language' ? 'Borneo Malagasy' : '',
-    ]
-      .join(' ')
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  )
   const nav = <Navigation page={page} count={saved.length} select={select} />
   return (
     <>
@@ -730,29 +732,7 @@ function App() {
           {modal === 'menu' ? (
             nav
           ) : modal === 'search' ? (
-            <>
-              <input
-                aria-label="คำค้น"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="ค้นหาสถานที่หรือหัวข้อ"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && found.length) open(found[0])
-                }}
-              />
-              <div className="relations">
-                {found.map((l) => (
-                  <button key={l.id} onClick={() => open(l)}>
-                    <small>
-                      {l.place} · {l.topic}
-                    </small>
-                    {l.title}
-                    <ChevronRight />
-                  </button>
-                ))}
-              </div>
-              {!found.length && <p>ไม่พบหัวข้อนี้ ลองค้นหา “มาดากัสการ์” หรือ “Patagonia”</p>}
-            </>
+            <SearchPanel open={open} select={select} />
           ) : modal === 'history' && item ? (
             <History
               key={read(item.id).revision}

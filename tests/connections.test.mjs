@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { leads } from '../src/catalog.ts'
-import { branches, inspect, linked, pathFor, step } from '../src/connections.ts'
+import { branches, recommend, inspect, linked, pathFor, step } from '../src/connections.ts'
 import { evaluate, policyVersion } from '../src/research.ts'
 import { validDraft } from '../worker/research.ts'
 import { fixture } from './research-fixture.mjs'
@@ -24,12 +24,12 @@ function snapshot({ draft, review }, flagged = false) {
   }
 }
 
-test('All 33 directed suggestions have explanations and can be followed from their own starting question', () => {
+test('All 33 original suggestions and 23 cross-disciplinary questions have explanations and can be followed from their own starting question', () => {
   assert.equal(leads.flatMap((l) => l.related).length, 33)
   for (const source of leads) {
     const choices = branches(source)
-    assert.ok(choices.length >= 1 && choices.length <= 2)
-    assert.equal(new Set(choices.map((c) => c.target)).size, source.related.length)
+    assert.ok(choices.length >= 2 && choices.length <= 3)
+    assert.equal(new Set(choices.map((c) => c.target)).size, source.related.length + 1)
     for (const { target, why } of choices) {
       assert.ok(why.trim())
       assert.deepEqual(step([source], target.id), pathFor('connections/' + source.id + '/' + target.id))
@@ -96,4 +96,40 @@ test('Causal gaps, contested evidence, expiry and reopening cannot inherit a pos
   f.draft.sources[0].recheck = ''
   f.review = null
   assert.equal(state(), 'disputed')
+})
+
+test('every start has a new cross-topic question, a concrete check and a non-repeating route', () => {
+  const defaults = []
+  for (const source of leads) {
+    for (const cross of [true, false]) {
+      let path = [source]
+      while (path.length <= leads.length) {
+        const current = path.at(-1)
+        const options = branches(current)
+        const choice = recommend(path, options, cross)
+        if (path.includes(choice.target)) break
+        if (cross) {
+          assert.ok(choice.why.endsWith('?') && choice.check.trim())
+          assert.notEqual(current.topic, choice.target.topic)
+          const { draft } = sample()
+          draft.claims[0].targetId = choice.target.id
+          assert.ok(validDraft(draft, today, current.id))
+          assert.equal(
+            inspect(current.id, choice.target.id, { ...snapshot(fixture()), ownerLead: current.id }).status,
+            'unverified',
+          )
+        }
+        path = step(path, choice.target.id)
+        const route = (cross ? 'connections/cross/' : 'connections/') + path.map((l) => l.id).join('/')
+        assert.deepEqual(pathFor(route), path)
+      }
+      if (cross) assert.equal(path.length, leads.length)
+      else defaults.push(path.length - 1)
+    }
+  }
+  defaults.sort((a, b) => a - b)
+  assert.ok(defaults[0] >= 3)
+  assert.equal(defaults[11], 9)
+  assert.equal(pathFor('connections/cross/'), null)
+  assert.equal(pathFor('connections/cross/language/harvest'), null)
 })

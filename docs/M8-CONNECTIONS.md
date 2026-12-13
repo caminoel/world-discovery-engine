@@ -1,5 +1,8 @@
 # M8 · Knowledge Connections
 
+This page records M8 at release. See the [early prototypes](DISCOVERY-PROTOTYPES.md) for the expanded graph, incoming evidence and current rollback requirements.
+
+
 ## ทดลองตามคำถาม
 
 1. เปิด **Connections** เริ่มที่คำถามเรื่องภาษาบนเกาะมาดากัสการ์ หรือเลือก **สำรวจจากคำถามนี้ใน Connections** ในหน้าเรื่องที่สนใจ

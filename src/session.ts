@@ -78,7 +78,16 @@ export function useTrail() {
   function go(to: string) {
     if (!mayLeave()) return
     const focus = document.activeElement?.closest('button')
-    history.replaceState({ ...history.state, y: scrollY, focus: focus?.textContent || null }, '')
+    history.replaceState(
+      {
+        ...history.state,
+        y: scrollY,
+        focus: focus?.closest('dialog, [data-private], .research, .caseList, .ed')
+          ? null
+          : focus?.textContent || null,
+      },
+      '',
+    )
     history.pushState({ internal: true }, '', '#' + to)
     setRoute(to)
     requestAnimationFrame(() => {

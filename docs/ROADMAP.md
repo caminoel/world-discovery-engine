@@ -22,8 +22,20 @@ See [project status](PROJECT-STATUS.md) for live and development results. The [l
 
 M1–M5 keep unsupported work in research-only status. Before M6, use manual checks or block eligibility if required evidence cannot be represented. M4 and M5 can use curated candidates without paid providers. Full expert and rights controls precede any handoff. Evaluate discovery quality before considering orchestration and validate simple ranking before fine-tuning.
 
+## Founder-approved prototype sequence
+
+Keep the strategic milestone IDs. The founder approved steps 1–3 for early testing alongside the open M10 acceptance work. This changes the order of experiments. Completion of a prototype leaves the corresponding full milestone open.
+
+1. **Stage 1 refinement.** Reproduce the [review findings](STAGE-1-REVIEW.md) with synthetic records. Preserve brand when returning from research, retrieve current private work, surface missing save fields on mobile and compare concurrent edits before discarding any work.
+2. **M17 prototype.** Inspect a directed relationship from either endpoint. Trace the current source revision, contradictory evidence and review limits. Confirm correction or erasure changes what the destination can see. Never infer the reverse claim.
+3. **M18 prototype.** Offer a cross-disciplinary question and a concrete check from each starting point. Compare reach and repeated paths against the Stage 1 baseline. Test whether a founder chooses to follow a surprising lead without a brand.
+4. **M19 prototype, proposed.** Test place, time, scale and uncertainty on useful paths after founder review.
+5. **M16 prototype, proposed.** Wait for enough voluntary choices and explicit permission to test personal preferences. Retain unfamiliar suggestions.
+6. **Operational validation.** Review voluntary use, evidence quality, friction and cost after BUILD. Assess Planner acceptance separately. The suggested review intervals remain flexible.
+7. **M11–M15.** Seek separate approval to automate only workflows with demonstrated value and agreed cost and safety limits.
+
 ## Boundary after M10
 
-M10 remains current. The [development rehearsal](M10-PLANNER.md) uses synthetic data. External acceptance still requires an agreed contract and an authorized test receiver. After BUILD is complete, use the [operational review](LONG-TERM-VISION.md#operational-validation-between-build-and-operate) to assess readiness for substantial Stage 2 work.
+M10 external acceptance remains open. The [development rehearsal](M10-PLANNER.md) uses synthetic data. External acceptance still requires an agreed contract and an authorized test receiver. After BUILD is complete, use the [operational review](LONG-TERM-VISION.md#operational-validation-between-build-and-operate) to assess readiness for substantial Stage 2 work.
 
 The original M11 — Automated Discovery and Optimization is retained here for traceability. The [future roadmap](FUTURE-ROADMAP.md) separates daily discovery (M11), performance feedback (M15) and model evaluation (M20). Preserve the original proposed checks for any later automation trial. Compare bounded runs against a frozen baseline and founder judgments. Confirm measurable benefit against agreed targets. Exercise spend caps, stop control, duplicate prevention, failure recovery and rollback. No automatic publication.

@@ -1,17 +1,21 @@
+import { crossings } from './crossings.ts'
 import { findLead, leads, type Lead } from './catalog.ts'
 import type { CaseRecord } from './research.ts'
 
 // The public catalog defines directed reading suggestions. No inferred reverse or transitive edges.
 export function linked(source: string, target: string) {
   return (
-    source !== target && !!findLead(target) && !!findLead(source)?.related.some(([id]) => id === target)
+    source !== target &&
+    !!findLead(target) &&
+    !!findLead(source) &&
+    (crossings[source]?.to === target || !!findLead(source)?.related.some(([id]) => id === target))
   )
 }
 
 export function pathFor(route: string): Lead[] | null {
   if (route === 'connections') return [leads[0]]
   if (!route.startsWith('connections/') || route.length > 1024) return null
-  const ids = route.split('/').slice(1)
+  const ids = route.split('/').slice(route.startsWith('connections/cross/') ? 2 : 1)
   if (ids.length > leads.length || new Set(ids).size !== ids.length) return null
   const path: Lead[] = []
   for (const id of ids) {
@@ -29,10 +33,18 @@ export function step(path: Lead[], target: string) {
 }
 
 export function branches(current: Lead) {
-  return current.related.flatMap(([id, why]) => {
+  const cross = crossings[current.id]
+  const choices: [string, string, string?][] = [...current.related]
+  if (cross) choices.push([cross.to, cross.question, cross.check])
+  return choices.flatMap(([id, why, check]) => {
     const target = findLead(id)
-    return target && linked(current.id, id) ? [{ target, why }] : []
+    return target && linked(current.id, id) ? [{ target, why, check }] : []
   })
+}
+
+export function recommend(path: Lead[], options: ReturnType<typeof branches>, crossFirst: boolean) {
+  const fresh = options.filter((o) => !path.includes(o.target))
+  return (crossFirst && fresh.find((o) => o.check)) || fresh[0] || options[0]
 }
 
 // Server assessment applies only to an explicitly attached claim and the current case revision.

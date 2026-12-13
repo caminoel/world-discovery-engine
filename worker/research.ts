@@ -158,6 +158,25 @@ export async function researchCases(request: Request, db: D1Database, owner: str
   const { id, op, revision, seq, before } = input
   if (typeof id !== 'string' || !findLead(id) || typeof op !== 'string') return reject(400)
   const keys = (...extra: string[]) => Object.keys(input).every((k) => ['op', 'id', ...extra].includes(k))
+  // Inspect only the latest revision per admissible source. Older attachments
+  // must disappear when a claim moves or its source is erased.
+  if (op === 'incoming' && keys()) {
+    const candidates = leads.filter((l) => linked(l.id, id)).map((l) => l.id)
+    const { results } = await db
+      .prepare(
+        `
+      SELECT lead FROM research_revisions WHERE owner=? AND seq IN (
+        SELECT (SELECT seq FROM research_revisions WHERE owner=? AND lead=item.value ORDER BY seq DESC LIMIT 1)
+        FROM json_each(?) item
+      ) AND EXISTS (
+        SELECT 1 FROM json_each(draft,'$.claims') c
+        WHERE json_extract(c.value,'$.targetId')=? AND json_extract(c.value,'$.kind') IN ('relationship','causal')
+      )`,
+      )
+      .bind(owner, owner, JSON.stringify(candidates), id)
+      .all<{ lead: string }>()
+    return reply(results.map((row) => row.lead))
+  }
   const history = async (cursor: number) => {
     const { results } = await db
       .prepare(

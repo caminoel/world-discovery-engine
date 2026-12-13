@@ -1,6 +1,8 @@
 # Project status
 
-**Current milestone — M10 · Local Planner rehearsal passed, external integration pending**
+**Current work — Stage 1 refinement and M17–M18 prototypes**
+
+[PR #13](https://github.com/caminoel/world-discovery-engine/pull/13) merged at `dac2795`. The founder approved the [revised experiment order](ROADMAP.md#founder-approved-prototype-sequence). M10 external integration is pending.
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -14,19 +16,31 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 
 The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) merged at `7ae7e02`.
 
-[PR #12](https://github.com/caminoel/world-discovery-engine/pull/12) merged into the M10 branch. [PR #11](https://github.com/caminoel/world-discovery-engine/pull/11) then brought the local rehearsal and strategy documents into main at `499e7cf`. The live application remains on M9.
+[PR #12](https://github.com/caminoel/world-discovery-engine/pull/12) merged into the M10 branch. [PR #11](https://github.com/caminoel/world-discovery-engine/pull/11) then brought the local rehearsal and strategy documents into main at `499e7cf`. M9 remained live during the rehearsal.
+
+## Prototype verification
+
+The [walkthrough and scope](DISCOVERY-PROTOTYPES.md) cover the Stage 1 fixes, incoming evidence and cross-disciplinary suggestions. The 23 demonstration questions now have 56 directed choices. Median fresh default hops rose from three to nine across all starts. Guided mode reaches every question from each start. These synthetic checks cannot establish user interest.
+
+- The build, 63 automated tests, Worker dry run and dependency audit passed. Local D1 checks covered isolated owners, title lookup, corrections, moving disputed evidence and erasure.
+- Chromium passed notebook, rankings, atlas, editorial, conflict comparison, private search and graph walkthroughs at 1440, 768 and 390 pixels. Research Lab passed at 1440 and 390 pixels. The save button appeared within the initial 900-pixel viewport across all three tested widths.
+- The prototypes reuse the same Worker and database. No migration, model, tracker, subscription, real Planner delivery or automation was added.
+
+## Private prototype release
+
+[PR #14](https://github.com/caminoel/world-discovery-engine/pull/14) tracks the prototypes. Commit `cadaff8` went live on 2026-12-13 after founder authorization. Verified the M9 deployment before release and the new version serving all traffic afterward. The D1 binding, four secrets, 20 ms CPU limit, disabled previews and logging settings stayed unchanged. Anonymous requests for HTML, JavaScript, CSS, a sample photo, both map layers and all five APIs (GET and POST) redirected to Cloudflare Access. Deployment used Workers script access without D1 write scope. Logged out and verified the Wrangler session closed. Existing shared quota and overage terms apply.
 
 ## Stage 1 initial assessment
 
-The [Thai review and reproduction guide](STAGE-1-REVIEW.md) records a pre-acceptance assessment of the application and synthetic workflows. Brand context can change on a return from Research Lab, some discovery paths are short, and retrieving work and resolving draft conflicts require manual steps. The report separates these observations from founder judgments and private usage data. No new tracking, implementation or production change was made. The proposed operational review period after BUILD remains separate.
+The [Thai review and reproduction guide](STAGE-1-REVIEW.md) records a pre-acceptance assessment of the application and synthetic workflows. Before refinement, brand context could change on return from Research Lab, some discovery paths were short, and retrieving work and resolving draft conflicts required manual steps. The report separates these observations from founder judgments and private usage data. The assessment itself introduced no tracking or production changes. The proposed operational review period after BUILD remains separate.
 
 ## Strategic planning boundary
 
-The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 — BUILD at M10. M9 is live. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) describe possible later work. The MVP scope, runtime, integrations and costs are unchanged by this documentation review. Operational validation follows Stage 1 acceptance. The suggested 30, 60 and 90-day reviews carry no fixed dates.
+The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 — BUILD at M10. M9 was live at that review. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) describe possible later work. The MVP scope, runtime, integrations and costs are unchanged by this documentation review. Operational validation follows Stage 1 acceptance. The suggested 30, 60 and 90-day reviews carry no fixed dates.
 
 ## M10 development verification
 
-- The founder authorized [synthetic tests in development](M10-PLANNER.md). M9 remains the live release. There was no external delivery, new dependency, deployment, production migration, account change or additional service.
+- The founder authorized [synthetic tests in development](M10-PLANNER.md). M9 was the live release during these tests. There was no external delivery, new dependency, deployment, production migration, account change or additional service.
 - The full build and 59 tests passed, including 17 Planner scenarios and their parent test. Coverage includes scoped consent, duplicate submissions, lost receipts, bounded retries, signed negative lookup, rejected or malformed responses, concurrent confirmations, corrected editions and revoked evidence.
 - Worker dry run passed. The application and generated Worker artifacts were checked for the test receiver and ledger. Both remain outside the release.
 
@@ -79,4 +93,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Review the prioritized findings. Decide which Stage 1 usability fixes to authorize and gather a small private sample of voluntary use. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
+Test the refined Stage 1 workflows and the M17 and M18 prototypes. Gather a small private sample of voluntary use before deciding whether to try M19 or M16. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
