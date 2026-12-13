@@ -20,6 +20,7 @@ def add_issue(files):
     reader = Path(__file__).resolve().parents[1] / "deep"
     types["jpg"] = "image/jpeg"
     for name in ("index.html", "reader.css", "reader.mjs", "stories.mjs",
+                 "atlas.mjs", "coasts.mjs", "projection.mjs", "icefjord.jpg", "chart.jpg",
                  "mills.jpg", "museum.jpg", "spices.jpg", "curry.jpg", "stone.jpg"):
         item = reader / name
         if reader.is_symlink() or item.is_symlink() or not item.resolve().is_relative_to(reader):

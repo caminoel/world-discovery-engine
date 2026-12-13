@@ -80,7 +80,12 @@ for (const r of reports) {
   const credit = el($('credits'), 'p', r.cover[1] + ' · ')
   link(credit, r.cover[2], 'https://commons.wikimedia.org/wiki/File:' + r.cover[3])
   credit.append(' · ')
-  link(credit, 'CC BY-SA ' + r.cover[4], 'https://creativecommons.org/licenses/by-sa/' + r.cover[4] + '/')
+  const license = r.cover[5] ?? 'by-sa'
+  link(
+    credit,
+    'CC ' + license.toUpperCase() + ' ' + r.cover[4],
+    'https://creativecommons.org/licenses/' + license + '/' + r.cover[4] + '/',
+  )
 }
 const items = () => (mode === 'questions' ? report.rows : report.tasks)
 const task = (id) => report.tasks.find((t) => t.id === id)

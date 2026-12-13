@@ -25,7 +25,7 @@ def check(browser, base, width):
     page.route("**/*", check_request)
     response = page.goto(base + '#missing')
     assert "connect-src 'none'" in response.headers["content-security-policy"]
-    expect(page.locator(".covers a")).to_have_count(3)
+    expect(page.locator(".covers a")).to_have_count(4)
     page.evaluate('document.fonts.ready')
 
     def click(loc):
@@ -36,7 +36,7 @@ def check(browser, base, width):
         assert page.evaluate("Array.from(document.images).every(x=>x.complete && x.naturalWidth>0)")
 
     fits()
-    for slug, count in [('water', 3), ('border', 4), ('chilli', 4)]:
+    for slug, count in [('atlas', 3), ('water', 3), ('border', 4), ('chilli', 4)]:
         click(page.locator('.covers .' + slug))
         expect(page.locator('article.' + slug)).to_be_visible()
         assert page.evaluate('scrollY') == 0
@@ -57,7 +57,13 @@ def check(browser, base, width):
             expect(steps.nth(j)).to_have_attribute('aria-pressed','true')
             expect(page.locator('[aria-pressed=true]')).to_have_count(1)
             titles.add(page.locator('.info strong').inner_text())
-            if slug == 'border':
+            if slug == 'atlas':
+                expect(page.locator('.intro span[lang=en]').first).to_have_text('Greenland')
+                expect(page.locator('.atlas-map')).to_have_attribute('role','img')
+                expect(page.locator('.atlas-map path[fill]')).to_have_count(0 if j==2 else 2)
+                expect(page.locator('.atlas-map rect')).to_have_count(15 if j==2 else 0)
+                expect(page.locator('figcaption a').last).to_have_text('Public Domain Mark 1.0')
+            elif slug == 'border':
                 expect(page.locator('.lands b:visible')).to_have_count(2 if j == 0 else 4)
             else:
                 expect(page.locator('.scene .' + (['high','low','dry'] if slug == 'water'
@@ -67,7 +73,7 @@ def check(browser, base, width):
         expect(page.locator('.more a')).to_have_count(2)
         click(page.locator('.cite summary'))
         expect(page.locator('.cite ol')).to_be_visible()
-        expect(page.locator('.cite li small')).to_have_count({'water':6,'border':5,'chilli':8}[slug])
+        expect(page.locator('.cite li small')).to_have_count({'atlas':8,'water':6,'border':5,'chilli':8}[slug])
         if slug == 'border':
             expect(page.locator('.chapter').last).not_to_contain_text('ผู้ลี้ภัยสิบล้านคน')
             expect(page.locator('.cite')).to_contain_text('ผู้ลี้ภัยสิบล้านคน')

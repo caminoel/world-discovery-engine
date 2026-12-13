@@ -169,7 +169,8 @@ footer {
   grid-template-columns: 1.26fr 1fr;
 }
 .covers {
-  grid-template-rows: repeat(2, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(335px, 1.3fr) minmax(245px, 1fr);
   min-height: clamp(520px, 61vh, 695px);
 }
 .poster,
@@ -238,7 +239,7 @@ footer {
   font-size: clamp(22px, 2vw, 29px);
 }
 .lead {
-  grid-row: span 2;
+  grid-column: 1 / -1;
   padding: clamp(25px, 3vw, 45px);
 }
 .lead h2 {
@@ -596,8 +597,8 @@ h3 {
   aside {
     display: none;
   }
-  .covers {
-    grid-template-columns: 1.1fr 1fr;
+  .covers .poster:not(.lead) h2 {
+    font-size: 21px;
   }
 }
 @media (max-width: 760px) {
@@ -780,4 +781,22 @@ h3 {
 
 .poster.water img {
   object-position: 17% 50%;
+}
+.atlas-map {
+  background: #104348;
+}
+.atlas-map text {
+  font:
+    bold 23px Thai,
+    sans-serif;
+  text-anchor: middle;
+}
+img[src='chart.jpg'] {
+  aspect-ratio: 1280/847;
+}
+.reading p span[lang='en'] {
+  user-select: all;
+  -webkit-user-select: all;
+  font-size: 0.92em;
+  color: #375b52;
 }

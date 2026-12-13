@@ -1,3 +1,4 @@
+import { extract } from './fieldwork.mjs'
 // Hand-indexed excerpts of the public M11.6 ledger. A scope is the thing being
 // counted or described. Human authors assign both scopes and comparison values.
 const question = (id, anchor, prompt, topic, scope, value, next) => ({
@@ -51,7 +52,7 @@ export const cases = [
       ),
       question(
         'line',
-        'มาตรา 3 และ 4 แบ่งเบงกอลกับปัญจาบ',
+        'มาตรา 3 และ 4 แบ่งเบงกอล (Bengal) กับปัญจาบ (Punjab)',
         'แนวเขตฉบับตัดสินเผยแพร่เมื่อไร?',
         'date',
         'การเผยแนวเขต',
@@ -255,7 +256,7 @@ export const cases = [
     questions: [
       question(
         'siam',
-        'จะยกสูตรให้คนสุโขทัยจากหินก้อนนี้คงเร็วไป',
+        'หินก้อนนี้จึงยังบอกไม่ได้ว่าคนสุโขทัย',
         'คนสุโขทัยใส่ขิงในแกงหรือเปล่า?',
         'spice',
         'ครัวสุโขทัย',
@@ -273,7 +274,7 @@ export const cases = [
       ),
       question(
         'spain',
-        'เมล็ดพริกไปถึงสเปนใน ค.ศ. 1493',
+        'เมล็ดพริกไปถึงสเปน (Spain) ใน ค.ศ. 1493',
         'ปี 1493 พริกไปถึงที่ไหน?',
         'arrival',
         'สเปน',
@@ -333,4 +334,5 @@ export const cases = [
       ),
     ],
   },
+  extract().batch,
 ]

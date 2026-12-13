@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { stories } from '../scripts/deep/stories.mjs'
 
 test('Each deep read has a working evidence trail, a distinct visual and two onward routes', () => {
-  const ids = ['water', 'border', 'chilli']
+  const ids = ['atlas', 'water', 'border', 'chilli']
   assert.deepEqual(
     stories.map((s) => s.id),
     ids,
@@ -28,9 +28,11 @@ test('Each deep read has a working evidence trail, a distinct visual and two onw
       else assert.equal(new URL(url).protocol, 'https:')
     }
     assert.ok(html.includes('<template id="' + s.id + '">'))
-    assert.equal(s.explore.steps.length, s.id === 'water' ? 3 : 4)
+    assert.equal(s.explore.steps.length, ['atlas', 'water'].includes(s.id) ? 3 : 4)
     assert.ok(s.explore.steps.every((row) => row.length === 3 && row.every(Boolean)))
-    assert.deepEqual(new Set(s.next.map(([id]) => id)), new Set(ids.filter((id) => id !== s.id)))
+    assert.equal(s.next.length, 2)
+    assert.equal(new Set(s.next.map(([id]) => id)).size, 2)
+    assert.ok(s.next.every(([id]) => ids.includes(id) && id !== s.id))
   }
 })
 test('Reader photography is local, attributed and outside the Worker build', () => {
