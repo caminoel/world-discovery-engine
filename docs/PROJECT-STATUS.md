@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M11.5 private reader review**
+**Current work — M11.6 private reading prototype**
+
+[PR #32](https://github.com/caminoel/world-discovery-engine/pull/32) merged at `9e6f237`. [Three full-length Thai drafts](M11-DEEP.md) are available in the development reader at `/deep/`. Compare water levels, trace the 1947 division and investigate spices in a Thai curry. Each draft includes an immediate answer, a deeper read, source notes, limitations and two follow-up choices. All await independent review. No model use, remote database access, production changes or M12 work.
+
+## M11.5 private reader review
 
 [PR #31](https://github.com/caminoel/world-discovery-engine/pull/31) merged at `b78b318`. The [one-off relevance trial](M11-RELEVANCE-TRIAL.md) separates the six new research briefs from the eight authored stories. The authorized run completed once. All three nominations and nine writing calls were accounted for, yielding seven displayable drafts. Two failed formatting. Only one subject has all three variants. The private review stays outside Git. No production or scheduling changes.
 
@@ -228,6 +232,10 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 [PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a`. The [reader review](M11-READINESS.md) covers the existing 18 stories in six groups and an optional private worksheet. It runs separately from the model comparison in [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29). The reading changes leave the held-out prompts untouched. No live results or founder votes are inferred. No production release or M12 transition.
 
 ## Next task
+
+Pause for the founder to try [M11.6](M11-DEEP.md). Find out which story held attention, where the explanation felt thin and whether the next question was worth following. Revisit the missing local evidence for pre-chilli cooking and the museum record before making stronger claims. M12 requires a separate decision.
+
+### Earlier open evaluation questions
 
 Review the anonymized questions and check assumptions against the sources before considering a provider. Separate familiarity from relevance and check whether the second question is worth following. Keep votes private. Evaluate any further model trial separately with fresh material and a new cost decision.
 

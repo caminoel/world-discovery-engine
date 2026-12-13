@@ -37,7 +37,7 @@ class Preview(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mime)
         self.send_header("Cache-Control", "no-store, private")
         self.send_header("Referrer-Policy", "no-referrer")
-        connect = "'none'" if path.startswith(("/review/", "/focus/")) else "'self'"
+        connect = "'none'" if path.startswith(("/review/", "/focus/", "/deep/")) else "'self'"
         self.send_header(
             "Content-Security-Policy",
             "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
