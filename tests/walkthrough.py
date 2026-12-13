@@ -1,4 +1,4 @@
-"""Optional Codex Cloud browser check against a running M1 preview.
+"""Optional Codex Cloud browser check against the isolated M3 fixture.
 
 Uses the cloud image's Python Playwright and Chromium. No app dependencies.
 """
@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from playwright.sync_api import expect, sync_playwright
 
-BASE = "http://127.0.0.1:3000/"
+BASE = "http://127.0.0.1:8790/"
 
 
 def walkthrough(browser, width, output):
@@ -61,9 +61,7 @@ def walkthrough(browser, width, output):
         expect(find(".relations button").first).to_be_focused()
 
     click(find(".reading .save"))
-    press("ยกเลิก")
-    click(find(".reading .save"))
-    press("บันทึกชั่วคราว")
+    expect(find(".reading .save")).to_have_attribute("aria-pressed", "true")
     controls = find(".responses .chip")
     expect(controls).to_have_count(10)
     for control in controls.all():
@@ -107,6 +105,33 @@ def walkthrough(browser, width, output):
     find("input").fill("ธัญพืช")
     page.keyboard.press("Enter")
     expect(find(".evidence")).to_contain_text("ยังไม่มีแผน")
+    nav("Saved Discoveries")
+    page.reload(wait_until="networkidle")
+    expect(find(".card")).to_have_count(1)
+    other = browser.new_page()
+    other.goto(BASE + "#bank", wait_until="networkidle")
+    expect(other.locator(".card")).to_have_count(1)
+    for brand in ("หมอๆ ตะลุยโลก", "Patourlogy"):
+        expect(other.locator(".card")).to_contain_text(brand)
+    other.locator(".card h3 button").click()
+    expect(other.locator("main")).to_contain_text("อยู่ในคิวค้นคว้า")
+    other.get_by_role("button", name="ดูประวัติและจัดการข้อมูล").click()
+    other.get_by_role("button", name="ล้างข้อมูลเรื่องนี้").click()
+    other.get_by_role("button", name="ยืนยันล้างข้อมูล").click()
+    expect(other.locator(".responses [aria-pressed=true]")).to_have_count(0)
+    other.close()
+    click(find(".card h3 button"))
+    press("ดูประวัติและจัดการข้อมูล")
+    expect(find(".activity li")).to_have_count(20)
+    press("ดูรายการก่อนหน้า")
+    expect(find(".activity li")).to_have_count(1)
+    press("ล้างข้อมูลเรื่องนี้")
+    press("ยกเลิก")
+    expect(find(".reading .save")).to_have_attribute("aria-pressed", "true")
+    press("ดูประวัติและจัดการข้อมูล")
+    press("ล้างข้อมูลเรื่องนี้")
+    press("ยืนยันล้างข้อมูล")
+    expect(find(".reading .save")).to_have_attribute("aria-pressed", "false")
     nav("Saved Discoveries")
     page.reload(wait_until="networkidle")
     expect(find(".empty")).to_be_visible()

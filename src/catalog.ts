@@ -1,4 +1,4 @@
-import config from '../config/brands.json'
+import config from '../config/brands.json' with { type: 'json' }
 
 export const brands = config.brands
 export const places = {
@@ -150,5 +150,5 @@ export const feedback = [
   ['Not Credible', 'ไม่น่าเชื่อถือ'],
   ['Save for Research', 'เก็บไว้ค้นคว้า'],
   ['Product Opportunity', 'โอกาสพัฒนาทริป'],
-  ...brands.map((b) => ['Send to ' + b.name, 'ส่งไปที่ ' + b.name]),
+  ...brands.map((b) => ['brand:' + b.id, 'ส่งไปที่ ' + b.name]),
 ]

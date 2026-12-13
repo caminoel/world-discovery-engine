@@ -1,6 +1,8 @@
+import { notebook } from './notebook.ts'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 
 interface Env {
+  DB: D1Database
   ASSETS: Pick<Fetcher, 'fetch'>
   ACCESS_TEAM: string
   ACCESS_AUD: string
@@ -55,9 +57,11 @@ async function authorized(request: Request, env: Env) {
   })
   return (
     payload.type === 'app' &&
-    !!payload.sub &&
+    typeof payload.sub === 'string' &&
+    payload.sub.length > 0 &&
     typeof payload.email === 'string' &&
-    payload.email.toLowerCase() === env.OWNER_EMAIL.toLowerCase()
+    payload.email.toLowerCase() === env.OWNER_EMAIL.toLowerCase() &&
+    payload.sub
   )
 }
 
@@ -65,16 +69,25 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     if (!env.APP_HOST || url.origin !== 'https://' + env.APP_HOST) return reject(403)
+    let owner
     try {
-      if (!(await authorized(request, env))) return reject(403)
+      owner = await authorized(request, env)
+      if (!owner) return reject(403)
     } catch {
       // Invalid token, unavailable keys or missing bindings must never fall back to assets.
       return reject(403)
     }
 
+    if (url.pathname === '/api/notebook') {
+      try {
+        return await notebook(request, env.DB, owner, securityHeaders)
+      } catch {
+        return reject(503)
+      }
+    }
     const { method } = request
     if (method !== 'GET' && method !== 'HEAD') return reject(405)
-    // M1 uses hash routing. There are no API routes or arbitrary file reads in M2.
+
     const path = url.pathname === '/' ? '/index.html' : url.pathname
     if (
       !/^\/(index\.html|mark\.svg|third-party\.txt|(assets|images)\/[a-zA-Z0-9_-]+\.(js|css|woff2|webp|jpg))$/.test(

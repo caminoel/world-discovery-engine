@@ -30,8 +30,6 @@
 | --- | --- | --- |
 | M1 walkthrough | Founder — Does the Thai-first question trail feel rewarding? Which desktop or mobile flow deserves priority? | Thai examples and responsive parity |
 | Before external brand use | Founder — Which spelling is official, Patourlogy or PATOURLLOGY? | Patourlogy in internal material |
-| Before M2 | Founder and engineering — Which domain, identities, preview policy and cost ceiling are authorized? | No deployment until defined |
-| Before M3 | Founder and engineering — Is single-founder access sufficient? How long should notes, feedback and backups persist? | Design for one private owner with explicit ownership |
 | M4–M6 | Founder and research reviewer — Which ranking changes help, what independent evidence is sufficient, and who qualifies for expert review? | Proposed weights, two independent origins for material claims, hold unresolved work |
 | Before any provider use | Engineering and founder — Which models, map sources, data terms and spending limits are acceptable? | Disabled pending cost and security review |
 | Before M10 | Planner owner and engineering — How will transport, versioning and withdrawals work? | Manual package review only |
@@ -58,3 +56,9 @@ The founder approved M1 and authorized M2 with advance notice before incurring c
 - Verify Access at the edge and inside the Worker. [Cloudflare documents](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#ctxaccess-limitations) that the Static Assets router does not forward ctx.access. Use jose to verify the signed application assertion against the team's rotating public keys, issuer, audience, expiry, user identity and owner email. A missing binding or unavailable verification fails closed.
 - Run the Worker before all files to avoid an unauthenticated static route. This increases Free plan request usage. Keep assets and responses private and uncached by browsers. Wrangler packages the service and provides the local runtime. Cloudflare Workers types check the separate server build.
 - No infrastructure change is implied by a build or merge. Follow the [deployment checks](M2-DEPLOYMENT.md) before marking M2 complete.
+
+## M3 implementation record
+
+The founder approved M2, one D1 database under the existing Workers Paid plan, the disclosed shared overage rates, and a single owner. Retain actions and reversals until the owner clears that discovery. Include recovery retention in the confirmation. Do not change account-wide limits or create other services.
+
+The [notebook](M3-NOTEBOOK.md) stores a bounded snapshot with each action. This costs more storage than keeping only the latest choices, preserves the requested history and avoids separate writes for current and historical state. Use indexed lookups and conditional revisions to prevent accidental replacement from another session. Feedback cannot grant editorial approval. Research remains a queue until M6. No new package or AI provider was added.

@@ -1108,5 +1108,34 @@ footer button:hover,
 }
 
 .atlas-labels {
-  text-shadow: 0 2px 5px #061b2c, 0 0 10px #061b2c;
+  text-shadow:
+    0 2px 5px #061b2c,
+    0 0 10px #061b2c;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+.syncError {
+  background: #fff4dc;
+  color: #653609;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+}
+.syncError .link {
+  margin: 0 0 0 12px;
+}
+.activity li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.activity time {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.erase {
+  color: #a02c21;
 }

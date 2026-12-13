@@ -129,3 +129,120 @@ test('every file in the build passes the route allowlist for the owner', async (
     assert.equal((await worker.fetch(request(path, valid), env)).status, 200, path)
   }
 })
+
+test('the notebook uses only the verified owner and fails closed', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ keys: [key] }))
+  for (const jwt of [
+    undefined,
+    await signed({ email: 'other@example.invalid' }),
+    await signed({ sub: 12 }),
+  ]) {
+    for (const method of ['GET', 'POST']) {
+      const res = await worker.fetch(request('/api/notebook', jwt, method), env)
+      assert.equal(res.status, 403)
+      assert.equal(await res.text(), '')
+    }
+  }
+  assert.equal((await worker.fetch(request('/api/notebook', valid), env)).status, 503)
+})
+
+test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
+  const { getPlatformProxy } = await import('wrangler')
+  const { feedback } = await import('../src/catalog.ts')
+  const proxy = await getPlatformProxy({ configPath: 'tests/local.json', persist: false })
+  t.after(() => proxy.dispose())
+  const { DB } = proxy.env
+  const sql = readFileSync('migrations/0001_notebook.sql', 'utf8')
+  await DB.batch(
+    sql
+      .split(';')
+      .filter((s) => s.trim())
+      .map((s) => DB.prepare(s)),
+  )
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ keys: [key] }))
+  const other = await signed({ sub: 'different-id' })
+  const origin = 'https://' + host
+  async function call(body, token = valid, overrides = {}, status = 200) {
+    const headers = {
+      'Cf-Access-Jwt-Assertion': token,
+      Origin: origin,
+      'Content-Type': 'application/json',
+      ...overrides,
+    }
+    const data = JSON.stringify(body)
+    if (data) headers['Content-Length'] = String(Buffer.byteLength(data))
+    const req = new Request(origin + '/api/notebook', {
+      method: data ? 'POST' : 'GET',
+      headers,
+      body: data,
+    })
+    const res = await worker.fetch(req, { ...env, DB })
+    assert.equal(res.status, status)
+    assert.equal(res.headers.get('cache-control'), 'private, no-store')
+    if (status === 200) return res.json()
+    assert.equal(await res.text(), '')
+  }
+  const initial = { id: 'language', action: 'bookmark', revision: 0 }
+  await t.test('same-origin JSON, allowlisted fields, actions and known leads only', async () => {
+    await call(initial, valid, { Origin: 'https://other.invalid' }, 403)
+    await call(initial, valid, { 'Content-Type': 'text/plain' }, 415)
+    for (const change of [
+      { owner: 'id' },
+      { action: 'approve' },
+      { id: 'unknown' },
+      { revision: '0' },
+      { revision: -1 },
+      { action: 'clear' },
+    ])
+      await call({ ...initial, ...change }, valid, {}, 400)
+    await call({ ...initial, id: 'a'.repeat(1025) }, valid, {}, 413)
+    assert.deepEqual(await call(), {})
+  })
+  await t.test('all ten choices reverse independently and keep the research bookmark', async () => {
+    assert.equal(feedback.length, 10)
+    let revision = 0
+    for (const [action] of feedback) {
+      const on = (await call({ ...initial, action, revision })).language
+      assert.deepEqual(on.actions, [action])
+      if (action === 'Save for Research') assert.equal(on.saved, true)
+      const off = (await call({ ...initial, action, revision: on.revision })).language
+      assert.deepEqual(off.actions, [])
+      revision = off.revision
+    }
+    const history = { ...initial, revision, action: 'history', before: Number.MAX_SAFE_INTEGER }
+    const { events } = await call(history)
+    assert.equal(events.length, 20)
+    assert.equal(events[0].active, 0)
+    assert.equal(events[1].active, 1)
+    assert.equal((await call()).language.saved, true)
+    assert.deepEqual(await call(undefined, other), {})
+    assert.deepEqual((await call(history, other)).events, [])
+    await call({ ...initial, action: 'clear', revision }, other, {}, 409)
+  })
+  await t.test(
+    'brand and research choices survive reload, stale writes and selective erasure',
+    async () => {
+      const a = 'brand:connected-world',
+        b = 'brand:patourlogy'
+      let { language } = await call()
+      for (const action of [a, b, 'Save for Research', 'bookmark', a]) {
+        language = (await call({ ...initial, action, revision: language.revision })).language
+      }
+      assert.deepEqual((await call()).language.actions, [b, 'Save for Research'])
+      assert.equal(language.saved, false)
+      await call(initial, valid, {}, 409)
+      await call({ ...initial, action: 'clear', revision: language.revision - 1 }, valid, {}, 409)
+      await call(initial, other)
+      await call({ ...initial, id: 'trees' })
+      const next = await call({ ...initial, action: 'clear', revision: language.revision })
+      assert.deepEqual(Object.keys(next), ['trees'])
+      assert.equal((await call(undefined, other)).language.saved, true)
+      assert.deepEqual(
+        (await call({ ...initial, action: 'history', before: Number.MAX_SAFE_INTEGER })).events,
+        [],
+      )
+      assert.ok((await call(initial)).language.revision > language.revision)
+      await call({ ...initial, action: 'clear', revision: language.revision }, valid, {}, 409)
+    },
+  )
+})

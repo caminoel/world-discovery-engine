@@ -2,17 +2,11 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
-The **M1 Interactive UI Prototype** runs in Codex Cloud with Thai-first demo questions. [Try the walkthrough and see screenshots](docs/M1-REVIEW.md). Start at Discover, follow a linked question and return to your trail. All claims and relationships are unverified. Refreshing clears saves, feedback and assignments.
-
-## M2 private deployment
-
-[Deployment, verification and rollback](docs/M2-DEPLOYMENT.md) cover the Worker and Cloudflare Access. Run `npm test` for the build and authorization tests. Run `npm run check:worker` to package without deploying. Never publish the Vite output separately.
+The **M3 private notebook** saves bookmarks, research queue membership, feedback history and independent brand assignments in Cloudflare D1. The Thai-first sample questions and connections are unverified. [Try the walkthrough, run the tests or review recovery](docs/M3-NOTEBOOK.md). The [M1 screenshots](docs/M1-REVIEW.md) show the earlier session-only prototype.
 
 ## Cloud development
 
-Use Node 24 and npm in the cloud workspace. Run `npm ci` and `npm run dev` for development. Run `npm run build` for strict type checking and the Vite build. For an owner-only Cloud preview, bind `npm run preview -- --host 0.0.0.0 --port 3000 --strictPort` to the configured preview port. Set `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` to the exact hostname of that environment's HTTP portal if needed. This demo preview has no Cloudflare access controls. Keep it limited to the test environment and public-safe fixtures.
-
-With the preview running on port 3000, run `python tests/walkthrough.py` in Codex Cloud using its existing Playwright and Chromium. Pass `--screenshots docs/screenshots` only to refresh the tracked captures. These browser tools are independent of the app runtime.
+Use Node 24 in Codex Cloud. Run `npm ci`, `npm test`, `npm run check:worker` and `bash tests/recovery.sh`. Use the [isolated D1 fixture](docs/M3-NOTEBOOK.md#rehearse-in-codex-cloud) for the browser walkthrough. Vite alone serves static development assets without the notebook API. Never publish the fixture or the Vite build separately. The [private Worker](docs/M2-DEPLOYMENT.md) verifies Access before serving the application and API.
 
 See [current status](docs/PROJECT-STATUS.md) and the [decision log](docs/DECISIONS.md). **Confirmed** records founder requirements. **Proposed** identifies design defaults for review. **Open** identifies decisions still pending.
 
