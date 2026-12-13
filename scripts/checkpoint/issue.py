@@ -4,7 +4,7 @@ import json
 import os
 import subprocess
 
-def add_issue(files):
+def add_issue(files, *, compare_dust=False):
     base = Path(__file__).resolve().parents[1] / "discovery" / "relevance"
     types = {"html": "text/html", "css": "text/css", "mjs": "text/javascript", "svg": "image/svg+xml"}
     assets = ["index.html", "issue.css", "reader.mjs", "rank.mjs", "issue.mjs"]
@@ -29,9 +29,23 @@ def add_issue(files):
     files["/deep/"] = files["/deep/index.html"]
     files["/deep/thai.woff2"] = files["/review/thai.woff2"]
 
+    lab = reader.parent / "research"
+    for name in ("field-reader.css", "field-reader.mjs", "series.css", "dust.svg", "desk/desk.css"):
+        item = lab / name
+        if item.is_symlink() or not item.resolve().is_relative_to(lab):
+            raise ValueError("Unexpected link")
+        files["/deep/" + item.name] = (types[item.suffix[1:]], item.read_bytes())
+    # Only compile the pinned public demonstration. No private files or credentials.
+    mode = "compare" if compare_dust else "preview"
+    result = subprocess.run(
+        ["node", "--permission", "--allow-fs-read=./scripts/research", "--allow-fs-read=./scripts/deep",
+         "scripts/research/desk/cli.mjs", mode], cwd=reader.parents[1], env={"PATH": os.environ["PATH"]},
+        capture_output=True, timeout=10, check=True,
+    )
+    files["/deep/wind.html"] = ("text/html; charset=utf-8", result.stdout)
+
     # Run the same read-only, offline compiler as the CLI. Keep the report in memory.
     root = reader.parents[1]
-    lab = reader.parent / "research"
     command = ["node", "--permission"]
     command.extend("--allow-fs-read=./" + path for path in
                    ("scripts/research", "scripts/deep", "src", "worker", "config"))

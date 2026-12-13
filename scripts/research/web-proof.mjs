@@ -121,7 +121,7 @@ export function webProof(candidate, reviewedDigest, checked) {
   return page(checkedChapters(candidate, reviewedDigest, checked))
 }
 
-export function checkedChapters(candidate, reviewedDigest, checked) {
+export function checkedChapters(candidate, reviewedDigest, checked, { groupLinks = false } = {}) {
   requireProof(reviewedDigest === digest(candidate), 'draft changed')
   const { text, cited } = candidate
   const reviewed = new Map(checked.map(({ url, title }) => [reference(url), title]))
@@ -168,6 +168,8 @@ export function checkedChapters(candidate, reviewedDigest, checked) {
   const intro = [],
     sections = []
   let target = intro
+  const leadRefs = new Set()
+  let chapterRefs = leadRefs
   for (const line of plain
     .split('\n')
     .map((s) => s.trim())
@@ -176,13 +178,15 @@ export function checkedChapters(candidate, reviewedDigest, checked) {
       const heading = line.slice(3).trim()
       requireProof(heading && !heading.includes('\x01'), 'heading')
       target = []
-      sections.push({ heading, paragraphs: target })
+      chapterRefs = new Set()
+      sections.push({ heading, paragraphs: target, references: chapterRefs })
     } else {
       requireProof(!line.startsWith('#'), 'extra headings')
       target.push(
-        en(line).replace(
-          /\x01(\d+)\x02/g,
-          (_, n) =>
+        en(line).replace(/\x01(\d+)\x02/g, (_, n) => {
+          chapterRefs.add(Number(n))
+          if (groupLinks) return ''
+          return (
             '<a class="ref" href="' +
             esc(refs[n - 1].url) +
             '" aria-label="แหล่งที่มา ' +
@@ -191,16 +195,18 @@ export function checkedChapters(candidate, reviewedDigest, checked) {
             esc(refs[n - 1].title) +
             '" target="_blank" rel="noopener noreferrer">[' +
             n +
-            ']</a>',
-        ),
+            ']</a>'
+          )
+        }),
       )
     }
   }
   requireProof(
     intro.length &&
       sections.length === 4 &&
-      sections.every((s) => s.paragraphs.length >= 2 && s.paragraphs.some((p) => p.includes('class="ref"'))),
+      sections.every((s) => s.paragraphs.length >= 2 && s.references.size > 0),
     'chapter coverage',
   )
+  for (const n of leadRefs) sections[0].references.add(n)
   return { intro, sections, refs }
 }
