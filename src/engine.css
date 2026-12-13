@@ -331,3 +331,106 @@
     font-size: 14px;
   }
 }
+
+.travel .engineHero,
+.experienceInvite {
+  background:
+    linear-gradient(90deg, #142c32 2%, #13292fd9 43%, #0a1c2794 90%),
+    url('/images/peaks.jpg') center 45% / cover;
+}
+.travel .engineHero p {
+  color: #faf8ec;
+  max-width: 650px;
+}
+.travel .rankItem strong {
+  color: #824521;
+  background: #fbefdf;
+}
+.travel .controls input {
+  accent-color: #92603a;
+}
+.travel .controls summary small {
+  color: #85401b;
+  background: #fcf0db;
+}
+.travel .travelNote {
+  font-size: 13px;
+  border-left: 3px solid #f2c57b;
+  padding-left: 10px;
+}
+.fieldSummary {
+  grid-column: 2/-1;
+}
+.fieldSummary summary,
+.fieldNotes dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #744019;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fieldSummary summary {
+  min-height: 32px;
+  width: fit-content;
+}
+.fieldSummary details[open] summary svg {
+  transform: rotate(180deg);
+}
+.fieldNotes {
+  display: grid;
+  gap: 16px;
+  margin: 12px 0;
+  padding: 16px;
+  background: #faf6ed;
+  border-radius: 12px;
+}
+.fieldNotes dd {
+  color: #374846;
+  line-height: 1.72;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.fieldNotes svg,
+.fieldSummary svg,
+.otherLens svg {
+  flex-shrink: 0;
+}
+.travelDetails .fieldNotes {
+  background: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.fieldSummary .chip {
+  margin: 0 0 12px;
+}
+.otherLens {
+  text-align: left;
+}
+.illustrated.mint,
+.illustrated.tile {
+  background-color: #885a44;
+  background-blend-mode: normal, luminosity;
+}
+.illustrated.harbour,
+.illustrated.waterline,
+.illustrated.crossing {
+  background-color: #205179;
+  background-blend-mode: normal, luminosity;
+}
+@media (max-width: 560px) {
+  .fieldSummary .fieldNotes {
+    margin-left: -32px;
+  }
+  .travel .engineHero {
+    background-position: 60% 45%;
+  }
+  .travel .engineHero h2 {
+    font-size: 22px;
+  }
+}
+.ideaHint {
+  font-size: 13px;
+  margin-bottom: 8px;
+}

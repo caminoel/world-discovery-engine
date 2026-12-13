@@ -1,8 +1,5 @@
-import benchmark from '../config/benchmark.json' with { type: 'json' }
 import scoring from '../config/discovery-scoring.json' with { type: 'json' }
-import rules from '../config/editorial-rules.json' with { type: 'json' }
-import { findLead } from './catalog.ts'
-
+import { createEngine, type Mark } from './scoring.ts'
 export const defaults = scoring.engines.curiosity.weights
 export type Weights = typeof defaults
 export type Factor = keyof Weights
@@ -24,7 +21,6 @@ export const labels: Record<Factor, string> = {
   sourceReliability: 'ความน่าเชื่อถือของหลักฐาน',
 }
 
-type Mark = [number, string]
 type Review = [string, Mark, Mark, Mark, Mark, Mark]
 // Editorial estimates for the research exercise, never founder reactions or evidence.
 const reviews: Record<string, Review> = {
@@ -109,103 +105,6 @@ const reviews: Record<string, Review> = {
     [4, 'ซ้อนปฏิทินภาพและวันเปิดทางได้'],
   ],
 }
-export function validWeights(value: unknown): value is Weights {
-  if (!value || typeof value !== 'object' || Object.keys(value).length !== factors.length) return false
-  const w = value as Weights
-  return (
-    factors.every((f) => Number.isInteger(w[f]) && w[f] >= 0 && w[f] <= 100) &&
-    factors.reduce((sum, f) => sum + w[f], 0) === 100
-  )
-}
-export function score(weights: Weights, ratings: Partial<Weights>) {
-  if (!validWeights(weights)) throw new RangeError('Invalid weights')
-  let sum = 0
-  for (const k of factors) {
-    const n = ratings[k]
-    if (n === undefined || n === null) return null
-    if (!Number.isFinite(n) || n < 0 || n > 5) throw new RangeError('Invalid rating')
-    sum += weights[k] * n
-  }
-  return sum / 5
-}
-// Redistribute the remaining percentage proportionally using largest remainders.
-export function adjust(weights: Weights, key: Factor, n: number): Weights {
-  if (!Number.isInteger(n) || n < 0 || n > 100) throw new RangeError('Invalid percentage')
-  const base = weights[key] === 100 ? defaults : weights
-  const out = { ...weights, [key]: n }
-  const remaining = 100 - n,
-    total = 100 - base[key]
-  const rest = factors.filter((k) => k !== key)
-  let left = remaining
-  for (const k of rest) {
-    out[k] = Math.floor((remaining * base[k]) / total)
-    left -= out[k]
-  }
-  const fraction = (k: Factor) => (remaining * base[k]) % total
-  for (const k of rest.sort((a, b) => fraction(b) - fraction(a)).slice(0, left)) out[k]++
-  return out
-}
-export function candidates() {
-  return benchmark.seeds.map((seed) => {
-    const [id, ...marks] = reviews[seed.id]
-    const lead = findLead(id)
-    if (!lead || lead.lens !== 'Curiosity' || seed.topic !== lead.place)
-      throw new Error('Missing Curiosity lead')
-    marks.push([0, 'ยังไม่มีแหล่งข้อมูลที่ผ่านการตรวจสอบ'])
-    const ratings = {} as Weights,
-      reasons = {} as Record<Factor, string>
-    factors.forEach((k, i) => {
-      ;[ratings[k], reasons[k]] = marks[i]
-    })
-    return {
-      seed,
-      id,
-      title: lead.title,
-      check: lead.check,
-      observation: lead.observation,
-      ratings,
-      reasons,
-    }
-  })
-}
-const normalize = (text: string) =>
-  text
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[\s\p{P}]/gu, '')
-export function rank(weights: Weights, inputs = candidates()) {
-  if (!validWeights(weights)) throw new RangeError('Invalid weights')
-  const ids = new Set<string>(),
-    titles = new Set<string>()
-  const checks = inputs.map(({ id, seed, title }) => {
-    const key = normalize(title)
-    const duplicate = ids.has(id) || titles.has(key)
-    if (!duplicate) {
-      ids.add(id)
-      titles.add(key)
-    }
-    return { id, seed: seed.id, key, duplicate }
-  })
-  const results = inputs
-    .filter((_, i) => !checks[i].duplicate)
-    .map((input) => ({
-      ...input,
-      score: score(weights, input.ratings),
-      gate: rules.evidenceGate.onFailure,
-      blocks: ['คำถามสาธิต', 'ยังไม่มีข้อเท็จจริงที่ยืนยันแล้ว', 'ยังไม่มีการตรวจอิสระจากสองแหล่ง'],
-    }))
-    .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-  return {
-    method: 'manual-v1',
-    corpusDate: '2026-12-13',
-    scoringVersion: scoring.version,
-    benchmarkVersion: benchmark.version,
-    gateVersion: rules.version,
-    weights: { ...weights },
-    checks,
-    results,
-  }
-}
-export type Run = ReturnType<typeof rank>
-export const baseline = rank(defaults)
-export type SavedRun = { seq: number; created: string; run: Run }
+
+export const curiosity = createEngine('Curiosity', factors, labels, defaults, reviews)
+export const { validWeights, score, adjust, candidates, rank, baseline } = curiosity

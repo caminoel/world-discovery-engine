@@ -33,8 +33,10 @@ import {
 } from 'lucide-react'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
 import { Credits, Illustration, Spotlight, imageDescription } from './Atlas'
-import { baseline } from './ranker'
-import { Curiosity, type Selection } from './Curiosity'
+import { curiosity } from './ranker'
+import { experience } from './experience'
+import { fieldwork } from './fieldwork'
+import { Ranking, FieldNotes, type Selection } from './Ranking'
 import { History } from './History'
 import { useNotebook, useTrail } from './session'
 import '@fontsource-variable/noto-sans-thai'
@@ -49,6 +51,7 @@ const groups: [string, Destination[]][] = [
     [
       ['discover', 'Discover', Compass],
       ['curiosity', 'Curiosity Engine', Telescope],
+      ['experience', 'Experience Engine', Mountain],
       ['earth', 'Explore Earth', Earth],
       ['connections', 'Connections', Network],
       ['lab', 'Research Lab', FlaskConical],
@@ -165,7 +168,12 @@ function App() {
   const title = section?.[1] ?? 'ไม่พบหน้า'
   const [modal, setModal] = useState('')
   const [query, setQuery] = useState('')
-  const [ranking, setRanking] = useState<Selection>({ run: baseline })
+  const [ranking, setRanking] = useState<Selection<keyof typeof curiosity.defaults>>({
+    run: curiosity.baseline,
+  })
+  const [travelRanking, setTravelRanking] = useState<Selection<keyof typeof experience.defaults>>({
+    run: experience.baseline,
+  })
   const [filter, setFilter] = useState(0)
   const [place, setPlace] = useState('')
   const [index, setIndex] = useState(0)
@@ -369,6 +377,9 @@ function App() {
   }
   function topic(l: Lead) {
     const actions = read(l.id).actions
+    const field = fieldwork[l.id]
+    const opposite = l.lens === 'Experience' ? ranking.run.results : travelRanking.run.results
+    const pair = opposite.find((row) => row.seed.topic === l.place)
     return (
       <>
         <div className="trail">
@@ -441,6 +452,15 @@ function App() {
                 </button>
               </section>
             )}
+            {field && (
+              <section className="panel travelDetails">
+                <h2>
+                  <Mountain size={19} /> ก่อนวางแผนเดินทาง
+                </h2>
+                <p>แนวคิดเพื่อค้นคว้า · ยังไม่ยืนยันการเข้าถึง</p>
+                <FieldNotes field={field} />
+              </section>
+            )}
             {screen !== 'case' && evidence(l)}
             <section className="panel">
               <h2>
@@ -448,6 +468,12 @@ function App() {
               </h2>
               <p>ความเชื่อมโยงยังไม่ยืนยัน</p>
               {related(l)}
+              {pair && (
+                <button className="link otherLens" onClick={() => go('topic/' + pair.id)}>
+                  {l.lens === 'Experience' ? <Telescope size={17} /> : <Mountain size={17} />} ดูมุม
+                  {l.lens === 'Experience' ? ' Curiosity' : ' Experience'} ของ{places[l.place]}
+                </button>
+              )}
             </section>
           </div>
         </div>
@@ -468,11 +494,25 @@ function App() {
       )
     if (screen === 'curiosity')
       return (
-        <Curiosity
+        <Ranking
+          key="curiosity"
+          engine={curiosity}
           selection={ranking}
           choose={setRanking}
           go={go}
           flagged={(id) => read(id).actions.includes('Not Credible')}
+        />
+      )
+    if (screen === 'experience')
+      return (
+        <Ranking
+          key="experience"
+          engine={experience}
+          selection={travelRanking}
+          choose={setTravelRanking}
+          go={go}
+          flagged={(id) => read(id).actions.includes('Not Credible')}
+          opportunity={(id) => action(findLead(id)!, 'Product Opportunity', 'โอกาสพัฒนาทริป')}
         />
       )
     if (screen === 'discover')
@@ -502,6 +542,11 @@ function App() {
               ))}
             </div>
           </div>
+          {filter === 2 && (
+            <button className="rankInvite experienceInvite" onClick={() => go('experience')}>
+              <Mountain size={20} /> สำรวจ 10 จุดหมายใน Experience Engine <ArrowRight size={17} />
+            </button>
+          )}
           {filter === 1 && (
             <button className="rankInvite" onClick={() => go('curiosity')}>
               <Telescope size={20} /> จัดอันดับ 10 คำถามใน Curiosity Engine <ArrowRight size={17} />
@@ -753,6 +798,7 @@ function App() {
           ) : modal === 'ai' ? (
             <p>
               ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI การจัดอันดับใช้เกณฑ์ที่กำหนดไว้และปรับน้ำหนักได้ใน Curiosity Engine
+              และ Experience Engine
             </p>
           ) : modal === 'rules' ? (
             <p>

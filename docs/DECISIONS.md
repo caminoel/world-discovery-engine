@@ -68,3 +68,9 @@ The [notebook](M3-NOTEBOOK.md) stores a bounded snapshot with each action. This 
 The founder confirmed live M3 and authorized M4. Reuse the existing private D1 and Access boundary. [M4](M4-CURIOSITY.md) uses curated manual ratings to keep runs reproducible without model or data-provider costs. These are initial editorial estimates for review. Founder reactions stay separate. The cost of normalized title checks is that paraphrases require manual review.
 
 Preview weights in the browser and recompute on the Worker before saving. Store a frozen copy of each explicit run, trading bounded duplication per save for historical explanations that survive later changes to the catalog. Save no personal feedback in the snapshots. Keep the evidence gate closed for all unverified examples.
+
+## M5 implementation record
+
+The founder approved M4 and requested the next milestone. Keep the proposed Experience percentages open for calibration. Use one scoring implementation with distinct input keys and manual assessments. Each place connects the two questions while their bookmarks, choices and ranking histories remain independent. Separate run tables avoid rewriting existing Curiosity snapshots and allow rollback to M4 without data conversion.
+
+The [Experience guide](M5-EXPERIENCE.md) records the research assumptions. Seasonality reflects how much timing changes the experience. Product opportunities remain reversible private research flags, with no automatic brand choice. Real access, dates, rights, safety and feasibility still need independent evidence. No new external service or dependency is needed.
