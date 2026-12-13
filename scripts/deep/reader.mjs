@@ -61,6 +61,8 @@ function showSources(root, s, numbers) {
     if (url) link(li, title, url)
     else el(li, 'b', title)
     el(li, 'div', where)
+    const chapters = s.sections.flatMap(([name, refs]) => (refs.includes(n) ? [name] : []))
+    el(li, 'small', 'ในตอน ' + chapters.join(' · '))
   })
 }
 function headline(root, tag, s) {
@@ -166,16 +168,13 @@ function article(s, state) {
   nav.ariaLabel = 'สารบัญบทอ่าน'
   el(nav, 'div', 'ในเรื่องนี้', 'kicker')
   const body = el(layout, 'div', '', 'reading')
-  const quick = el(body, 'div', '', 'quick')
-  el(quick, 'strong', 'อ่านใน 30 วินาที')
+  const preface = el(body, 'div', '', 'preface')
+  el(preface, 'span', 'ฉบับทดลองอ่าน', 'draft')
+  const quick = disclosure(preface, 'อ่านย่อใน 30 วินาที', 'quick')
   el(quick, 'p', s.quick)
-  const start = el(quick, 'button', 'อ่านเรื่องเต็ม ↓', 'go')
-  const labButton = el(quick, 'button', 'ดูหลักฐาน', 'sub')
-  el(body, 'div', 'ต้นฉบับทดลอง · รอตรวจทาน', 'draft')
-  const intro = el(body, 'p', s.intro, 'intro')
-  start.onclick = () => jump(intro)
+  el(body, 'p', s.intro, 'intro')
   const entries = []
-  s.sections.forEach(([heading, refs, ...paragraphs], i) => {
+  s.sections.forEach(([heading, , ...paragraphs], i) => {
     const section = el(body, 'section', '', 'chapter')
     const h = el(section, 'h2', heading)
     entries.push([heading, h])
@@ -189,30 +188,21 @@ function article(s, state) {
       }
     })
     if (i === 1) interactive(section, s, state?.step || 0)
-    const d = disclosure(section, 'ที่มาของตอนนี้ · ' + refs.length + ' แหล่ง', 'cite')
-    showSources(d, s, refs)
   })
   const visit = el(body, 'section', '', 'visit')
   el(visit, 'div', 'ชวนไปดู', 'kicker')
   el(visit, 'h3', s.visit[0])
   el(visit, 'p', s.visit[1])
-  const lab = el(body, 'section', '', 'lab')
-  const lh = el(lab, 'h2', 'ตามรอยหลักฐาน')
-  entries.push(['ตามรอยหลักฐาน', lh])
-  el(lab, 'p', s.lab)
-  el(lab, 'p', 'บันทึกวิจัยสำหรับทดลองอ่าน ยังไม่ได้ตรวจยืนยันโดยผู้ทบทวนอิสระ', 'fine')
-  const all = disclosure(lab, 'เปิดแหล่งข้อมูลทั้งหมด (' + s.sources.length + ')', 'cite')
+  const all = disclosure(body, 'ที่มาและบันทึกท้ายเรื่อง', 'cite')
+  if (s.endnote) el(all, 'p', s.endnote.text)
+  el(all, 'p', s.lab)
+  el(all, 'p', 'ฉบับทดลอง ยังรอการทบทวนโดยอิสระ · ตรวจแหล่งข้อมูลเมื่อ 13 ธันวาคม 2026', 'fine')
   showSources(
     all,
     s,
     s.sources.map((_, i) => i + 1),
   )
-  el(all, 'p', 'เปิดลิงก์ภายนอกในแท็บใหม่ · ตรวจแหล่งข้อมูลเมื่อ 13 ธันวาคม 2026', 'fine')
-  credit(lab, s.cover)
-  labButton.onclick = () => {
-    all.open = true
-    jump(lh)
-  }
+  credit(body, s.cover)
   bound = el(frame, 'div', '', 'wrap related')
   el(bound, 'h2', 'สงสัยอะไรต่อ?')
   const more = el(bound, 'div', '', 'more')
@@ -220,7 +210,7 @@ function article(s, state) {
   link(bound, '← กลับไปเลือกเรื่อง', '#home', 'return')
   chapters = entries.map(([name, h], i) => {
     const button = el(nav, 'button')
-    el(button, 'span', i < 4 ? number(i) : '→')
+    el(button, 'span', number(i))
     el(button, 'b', name)
     button.onclick = () => jump(h)
     return [h, button]

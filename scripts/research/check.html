@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>ตามรอยหลักฐาน · World Discovery</title>
+    <link rel="icon" href="mills.jpg" />
+    <link rel="stylesheet" href="reader.css" />
+    <link rel="stylesheet" href="check.css" />
+    <script type="module" src="check.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="./"
+          ><svg
+            viewBox="0 0 36 36"
+            width="33"
+            height="33"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="18" cy="18" r="16" />
+            <ellipse cx="18" cy="18" rx="8" ry="16" />
+            <path d="M2 18h32M5 9q13 6 26 0M5 27q13-6 26 0" /></svg
+          >World Discovery</a
+        >
+        <a href="./" class="back">← ทุกเรื่อง</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="kicker">RESEARCH LAB &nbsp; / &nbsp; M12</div>
+          <h1>ตามรอยหลักฐาน</h1>
+        </div>
+        <p>เทียบจากบันทึกเดิม · รอคนตรวจต้นฉบับ</p>
+      </div>
+      <div id="topics" aria-label="เลือกเรื่อง"></div>
+      <div class="workspace">
+        <div class="rail">
+          <div class="modes" role="group" aria-label="เลือกมุมมอง">
+            <button id="questions">ทีละคำถาม</button><button id="sources">ทีละแหล่ง</button>
+          </div>
+          <div id="choices"></div>
+          <div id="tools">
+            <p id="counts" role="status"></p>
+            <div id="queue"></div>
+            <div class="clock">
+              <span id="elapsed">00:00</span><button id="timer">เริ่มจับเวลา</button
+              ><button id="clear">เริ่มใหม่</button>
+            </div>
+            <p class="small">จับเวลาแยกตามเรื่องและมุมมอง สลับแล้วหยุดอัตโนมัติ ข้อมูลอยู่ในแท็บนี้จนรีโหลด</p>
+          </div>
+        </div>
+        <div id="panel" tabindex="-1"></div>
+      </div>
+      <details class="method">
+        <summary>วิธีเทียบและเครดิตภาพ</summary>
+        <p>
+          คนเลือกข้อความและสรุปสิ่งที่พบจากเอกสารเมื่อ 13 ธันวาคม 2026 ระบบจับคู่ตามหัวข้อ ขอบเขตและค่าที่บันทึก
+          รวมหน้าจากต้นทางเดียวกัน แล้วจัดข้อที่ต้องค้นเพิ่ม ตัวเลขตรงกันยังอาจมาจากเอกสารฉบับเดียวกัน
+          การทำเครื่องหมายที่นี่ใช้จัดคิวอ่านเท่านั้น
+        </p>
+        <div id="credits"></div>
+      </details>
+    </main>
+    <footer class="wrap">World Discovery Engine <span>ฉบับทดลอง · ไม่มีการส่งคำตอบออกจากหน้า</span></footer>
+  </body>
+</html>

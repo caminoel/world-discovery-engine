@@ -4,6 +4,8 @@
 
 The founder is Product Owner and Chief Curiosity Officer. Engineering owns routine technical choices. The founder's taste guides selection and priorities. Evidence determines what can be stated as fact.
 
+The founder wants accurate, uninterrupted reading. Let a story lead to another question without asking the reader to prove claims, compare sources, log time or complete a review. Keep meaningful uncertainty in the narrative and make detail available on demand. Evidence checks belong in preparation and editorial review.
+
 | Interest | Proposed exploration prompt |
 | --- | --- |
 | Geography, maps, topography, contours, elevation profiles, satellite imagery and Google Earth | What changes on either side of this ridge? Can terrain explain the pattern, and what else might? |

@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M11.6 private reading prototype**
+**Current work — M12.1 offline research comparison**
+
+[PR #33](https://github.com/caminoel/world-discovery-engine/pull/33) merged at `16dc3cd` after the founder tried the reader. [M12.1](M12-RESEARCH.md) compares indexed public notes against 12 questions across the three stories. The [reader](M11-DEEP.md) opens on the narrative. Sources are optional endnotes. The separate development tool groups checks by question or source. The M6 gate holds all three demo drafts. No live inference, retrieval, remote write or deployment.
+
+## M11.6 private reading prototype
 
 [PR #32](https://github.com/caminoel/world-discovery-engine/pull/32) merged at `9e6f237`. [Three full-length Thai drafts](M11-DEEP.md) are available in the development reader at `/deep/`. Compare water levels, trace the 1947 division and investigate spices in a Thai curry. Each draft includes an immediate answer, a deeper read, source notes, limitations and two follow-up choices. All await independent review. No model use, remote database access, production changes or M12 work.
 
@@ -37,7 +41,8 @@ All 108 automated tests passed, including checks for three lifts, three descents
 | Stage 1 · M0–M9 | มีระบบส่วนตัวตั้งแต่การสำรวจและบันทึกเรื่องถึงการเตรียมร่างแยกแบรนด์ | ประเมินว่าขั้นตอนเหล่านี้สะดวกเมื่อกลับมาใช้เองหลายครั้งหรือไม่ |
 | Stage 1 · M10 | ทดสอบการส่งและรับคำตอบกับตัวรับจำลอง | ยังรอข้อตกลงและตัวรับทดสอบจริงจาก Social Media Planner |
 | Stage 2 · M11 | ทดลองจำลอง 14 วันและกดค้นจากข้อมูลสาธารณะหนึ่งรอบ ได้ 8 คำถามตั้งต้น รุ่นเว็บส่วนตัวล่าสุดที่บันทึกไว้มี 8 เรื่อง รุ่นที่รวมใน main หลัง PR #25 มี 18 เรื่อง | บรรณาธิการคัดและเรียบเรียงเรื่องเอง ยังไม่มีการตั้งเวลา ต้องประเมินความใหม่และประโยชน์ของรอบค้นหาถัดไป |
-| Stage 2 · M12–M15 | ยังไม่เริ่ม | ทบทวนผลใช้งานและขออนุมัติก่อนเปิดระบบอัตโนมัติ |
+| Stage 2 · M12 | เริ่มทดลองเทียบหลักฐานออฟไลน์ 3 เรื่อง | วัดเวลาตรวจซ้ำและแจ้งค่าใช้จ่ายก่อนเรียก API จริง |
+| Stage 2 · M13–M15 | ยังไม่เริ่ม | ทบทวนผลใช้งานและขออนุมัติก่อนเปิดระบบอัตโนมัติ |
 | Stage 3 · M16–M19 | ทดลองต้นแบบล่วงหน้าเรื่องความสนใจ ความเชื่อมโยง ข้ามศาสตร์ และเปรียบเทียบพื้นที่ | ประเมินต้นแบบแยกจากการส่งมอบเต็มรูปแบบตาม[แผนระยะยาว](FUTURE-ROADMAP.md) |
 
 ## M11 three dates on one call
@@ -233,7 +238,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Pause for the founder to try [M11.6](M11-DEEP.md). Find out which story held attention, where the explanation felt thin and whether the next question was worth following. Revisit the missing local evidence for pre-chilli cooking and the museum record before making stronger claims. M12 requires a separate decision.
+Keep [M12.1](M12-RESEARCH.md) comparisons in editorial preparation. Evaluate whether preparation catches scope mismatches and missing evidence while keeping the story readable. Never make the reader complete the research workflow. Review provider scope and notify the founder of costs before any live API trial.
 
 ### Earlier open evaluation questions
 

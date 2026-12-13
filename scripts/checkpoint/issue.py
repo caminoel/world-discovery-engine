@@ -1,5 +1,8 @@
 """Only static editorial assets, no draft responses or personal data."""
 from pathlib import Path
+import json
+import os
+import subprocess
 
 def add_issue(files):
     base = Path(__file__).resolve().parents[1] / "discovery" / "relevance"
@@ -24,3 +27,30 @@ def add_issue(files):
         files["/deep/" + name] = (types[item.suffix[1:]], item.read_bytes())
     files["/deep/"] = files["/deep/index.html"]
     files["/deep/thai.woff2"] = files["/review/thai.woff2"]
+
+    # Run the same read-only, offline compiler as the CLI. Keep the report in memory.
+    root = reader.parents[1]
+    lab = reader.parent / "research"
+    command = ["node", "--permission"]
+    command.extend("--allow-fs-read=./" + path for path in
+                   ("scripts/research", "scripts/deep", "src", "worker", "config"))
+    try:
+        result = subprocess.run(command + ["scripts/research/cli.mjs", "--preview"],
+                                cwd=root, env={"PATH": os.environ["PATH"]},
+                                capture_output=True, timeout=10, check=True)
+        reports = json.loads(result.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        # Never reuse an older report. Leave the original M11 previews available.
+        files["/deep/check.html"] = ("text/html", (
+            '<!doctype html><html lang="th"><meta charset="utf-8"><title>รอตรวจข้อมูล</title>'
+            '<p>หยุดการเทียบหลักฐานชั่วคราว ต้องตรวจต้นฉบับและชุดข้อมูลอีกครั้ง</p>'
+            '<a href="./">กลับไปอ่านเรื่องเดิม</a></html>'
+        ).encode())
+        return
+    module = "export default " + json.dumps(reports, ensure_ascii=False, separators=(",", ":"))
+    files["/deep/report.mjs"] = ("text/javascript", module.encode())
+    for name in ("check.html", "check.css", "check.mjs"):
+        item = lab / name
+        if lab.is_symlink() or item.is_symlink() or not item.resolve().is_relative_to(lab):
+            raise ValueError("Unexpected link")
+        files["/deep/" + name] = (types[item.suffix[1:]], item.read_bytes())
