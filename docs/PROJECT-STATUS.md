@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — M9 · Editorial Bridge live, owner walkthrough passed**
+**Current milestone — M10 · Local Planner rehearsal passed, external integration pending**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -12,7 +12,15 @@ The founder confirmed the M7 map round trip. [PR #8](https://github.com/caminoel
 
 The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-engine/pull/9) merged at `c8d5b42`.
 
-## M9 verification
+The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) merged at `7ae7e02`.
+
+## M10 development verification
+
+- The founder authorized [synthetic tests in development](M10-PLANNER.md). M9 remains the live release. There was no external delivery, new dependency, deployment, production migration, account change or additional service.
+- The full build and 59 tests passed, including 17 Planner scenarios and their parent test. Coverage includes scoped consent, duplicate submissions, lost receipts, bounded retries, signed negative lookup, rejected or malformed responses, concurrent confirmations, corrected editions and revoked evidence.
+- Worker dry run passed. The application and generated Worker artifacts were checked for the test receiver and ledger. Both remain outside the release.
+
+## Prior M9 verification
 
 - [Editorial Bridge](M9-EDITORIAL.md) creates independently reviewed packages for two brands from shared claims. The private desk supports drafts, revision-specific approval, inspection and erasure. The external planner remains disconnected.
 - Strict build and 41 automated tests passed, including cross-brand corrections, owner isolation, stale assignment, evidence, rights and expert checks. The local migration and restore rehearsal covered five tables and the credibility trigger. npm audit reported no known vulnerabilities.
@@ -61,4 +69,4 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 
 ## Next task
 
-Wait for founder approval to merge PR #10 and start M10. Before M10 agree on the planner contract, test receiver, authentication, retention, cost and correction handling.
+Review the M10 local rehearsal. Keep the external connection disabled until the planner owner confirms the proposed contract, authorizes a test receiver and agrees on security, retention, correction handling and costs. M10 external acceptance and M11 remain open.

@@ -1,0 +1,46 @@
+# M10 · Planner delivery rehearsal
+
+**Scope approved for this stage** — Synthetic records in the development workspace only. The live site remains on M9. This exercise establishes sender behavior against a local test double. Compatibility with the external Social Media Planner remains open.
+
+## ผลทดสอบในพื้นที่พัฒนา
+
+| สถานการณ์จำลอง | ผลที่ตรวจได้ |
+| --- | --- |
+| ส่งฉบับของสองแบรนด์จากแฟ้มเดียวกัน | แต่ละแบรนด์ได้ใบรับแยกกัน ข้อความภาษาไทยครบ ไม่มีบันทึกตรวจส่วนตัวในชุดงาน |
+| ส่งฉบับเดิมซ้ำ | ได้ใบรับเดิม ตัวรับเก็บเพียงรายการเดียว ถ้าใช้รหัสเดิมกับเนื้อหาที่เปลี่ยนจะถูกปฏิเสธ |
+| ตัวรับบันทึกแล้วแต่ใบรับหาย | ส่ง 1 ครั้ง ค้นใบรับ 1 ครั้ง ได้ใบรับเดิม |
+| ค้นใบรับไม่ได้ | หยุดส่ง ตรวจสถานะอีกครั้งเมื่อเรียกใหม่ ไม่ถือว่าการส่งล้มเหลวหรือสำเร็จ |
+| หมดเวลาแล้วพบข้อจำกัดอัตราการใช้งาน | ส่งซ้ำเมื่อยืนยันได้ว่ายังไม่มีรายการ ใช้รหัสและเนื้อหาเดิมทุกครั้ง |
+| ตัวรับขัดข้องต่อเนื่อง | หยุดหลังลองส่งครบ 3 ครั้ง แม้สร้างตัวส่งใหม่ในรอบทดสอบเดียวกัน |
+| ไม่มีสิทธิ์ ข้อมูลผิด ใบรับผิดชุด หรือใหญ่เกินกำหนด | หยุดและคงฉบับเดิมไว้ให้ตรวจ |
+| ถอนการตรวจระหว่างรอส่งซ้ำ | ไม่ส่งต่อ หากเคยรับแล้วจะแสดงว่าต้องทบทวน |
+| อนุมัติฉบับแก้ไข | ออกใบรับใหม่ เชื่อมกลับไปยังชุดเดิม เก็บประวัติทั้งสองรุ่น |
+
+ใบรับยืนยันเพียงว่าตัวรับจำลองได้รับข้อมูล การถอนจากระบบภายนอก การตั้งเวลา และการเผยแพร่ยังไม่เกิดขึ้น
+
+## Reproduce in Codex Cloud
+
+With the repository dependencies installed and Node 24, run `npm run test:planner`. Run `npm test` for the full suite and `npm run check:worker` for the Worker dry run. No Wrangler login, external account, production database or API key is required.
+
+The [test harness](../tests/planner/lab.mjs) uses the existing Workers runtime with persistence disabled. It creates synthetic research and brand decisions through the M3, M6 and M9 handlers. It loads the [test ledger](../tests/planner/ledger.sql) only into this disposable database. Each scenario has a separate generated owner and ephemeral signing key. The API calls below are Request and Response objects passed directly to a [test receiver](../tests/planner/receiver.mjs). There is no network listener, external request, browser control or deployed endpoint. The application never imports this code.
+
+## Proposed protocol under test
+
+The [sender](../planner/rehearsal.ts) accepts an explicit confirmation bound to the owner context, discovery, brand, sequence, package ID and digest. It reloads the [M9 approval](M9-EDITORIAL.md) before dispatch and after any retry delay. The rehearsal additionally requires a `TEST-` title. Synthetic test fixtures exercise the approval path without changing the production evidence policy.
+
+| Operation | Proposed behavior |
+| --- | --- |
+| Submit | `POST /v1/packages` with the exact frozen UTF-8 JSON bytes from M9. The proposed cap is 256 KiB. |
+| Lookup | `GET /v1/receipts/{key}` carries no story. An authenticated 404 with exactly `outcome=missing` and the same key permits retry. A generic 404 stops the sender. |
+| Successful receipt | Authenticated HTTP 200 JSON with exactly `key`, `packageId`, `revision`, `digest`, `receiptId`, `receivedAt` and `outcome=accepted`. Limit the body to 4 KiB. Match every known identifier. |
+| Duplicate or conflict | Identical bytes under the same key return the original receipt. Different bytes under that key return 409. |
+| Temporary failure | A timeout, 408, 429 or server error triggers reconciliation before any further submission. If lookup is inconclusive, stop. Resume via lookup on the next explicit attempt. |
+| Correction | A new approved edition uses a fresh key and `previousPackageId`. Preserve both receipts. Flag older accepted packages requiring review when the current approval changes. |
+
+The [protocol](../planner/protocol.ts) uses the reserved target `https://planner.invalid/v1`. The key is the lowercase SHA-256 hex digest of the compact UTF-8 JSON array `[target, storyId, revision]`. Story IDs are distinct by brand. For this exercise, HMAC-SHA-256 signs the compact JSON array `[method, url, timestamp, nonce, key, sha256(body)]`. Headers carry the idempotency key, UTC time, nonce and signature. The receiver checks the signature, a 60-second clock window and nonce uniqueness. Responses sign `[nonce, status, sha256(body)]`. The sender rejects redirects, oversized replies, unexpected fields and mismatched receipts. This is a proposed contract for discussion with the planner owner.
+
+An append-only local ledger reserves each submission with a conditional insert. A competing confirmation returns busy while a recent attempt is pending. After ten seconds an abandoned reservation requires lookup. The test sender allows three submissions per key with proposed 250 and 500 ms delays and a three-second exchange deadline. Tests inject a shorter deadline and record the delay schedule. Sender state survives re-creating the adapter within a test. All rehearsal state is discarded on teardown.
+
+## Before a real test
+
+Agree on the receiver's sandbox address and owner, allowed data and schema versions, authentication and rotation, timeouts and rate limits, receipt lookup consistency and retention, skipped revisions, corrections and withdrawal acknowledgment. Review field-level privacy, redaction, erasure, costs and failure recovery before connecting. A flag here cannot withdraw an accepted package from a separate system. Obtain authorization for the specific sandbox before testing outside this workspace. Live export requires its own explicit approval and review controls.

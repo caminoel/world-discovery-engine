@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M10 Planner rehearsal](docs/M10-PLANNER.md) tests signed receipts, retries and corrections with synthetic records in development. Run `npm run test:planner` to repeat it.
+
 The [M9 Editorial Bridge](docs/M9-EDITORIAL.md) creates separate story drafts from a shared case. Review the evidence, rights and approval for each brand privately. No planner connection is active.
 
 The [M8 Connections graph](docs/M8-CONNECTIONS.md) lets you follow questions, inspect the reasons and evidence for each step and return to the starting point.
