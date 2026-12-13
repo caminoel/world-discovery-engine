@@ -14,6 +14,12 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 
 The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) merged at `7ae7e02`.
 
+[PR #12](https://github.com/caminoel/world-discovery-engine/pull/12) merged into the M10 branch. [PR #11](https://github.com/caminoel/world-discovery-engine/pull/11) then brought the local rehearsal and strategy documents into main at `499e7cf`. The live application remains on M9.
+
+## Stage 1 initial assessment
+
+The [Thai review and reproduction guide](STAGE-1-REVIEW.md) records a pre-acceptance assessment of the application and synthetic workflows. Brand context can change on a return from Research Lab, some discovery paths are short, and retrieving work and resolving draft conflicts require manual steps. The report separates these observations from founder judgments and private usage data. No new tracking, implementation or production change was made. The proposed operational review period after BUILD remains separate.
+
 ## Strategic planning boundary
 
 The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 â€” BUILD at M10. M9 is live. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) describe possible later work. The MVP scope, runtime, integrations and costs are unchanged by this documentation review. Operational validation follows Stage 1 acceptance. The suggested 30, 60 and 90-day reviews carry no fixed dates.
@@ -73,4 +79,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 â€
 
 ## Next task
 
-Review the strategy documents and the [M10 local rehearsal](https://github.com/caminoel/world-discovery-engine/pull/11) separately. Keep the external connection disabled until the planner owner confirms the proposed contract, authorizes a test receiver and agrees on security, retention, correction handling and costs. M10 external acceptance and M11 remain open.
+Review the prioritized findings. Decide which Stage 1 usability fixes to authorize and gather a small private sample of voluntary use. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
