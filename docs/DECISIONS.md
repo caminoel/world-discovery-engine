@@ -162,3 +162,9 @@ Keep the previous zero-call simulation intact. The new manual command reserves a
 Ship a small, explicitly dated copy of the eight public questions in a separate [reader](M11-DAILY.md). This gives the founder a way to compare two map cuts or three observation years and decide what warrants investigation. The existing ranked catalog drives search, recommendations and persistent notebook IDs. Adding unreviewed leads there would mix evidence states and require decisions about identity, expiry and corrections.
 
 A fixed issue requires another reviewed change to refresh it. Tests compare every displayed observation and citation with the original report. Fetching feeds in the browser would expose requests to third parties and return changing observations. A scheduled Worker would require spend controls, failure recovery and approval. Neither runs here. Keep the existing owner gate and require separate review before live acquisition, saving new IDs, scoring or downstream use.
+
+## M11 photo investigations
+
+The initial data issue concentrated on two themes and several questions already gave away the observation. Test a short trail of five different places with an optional prediction, a source-based explanation, a limitation and a related question. The jump from fishing lights to river color is an editorial invitation. It does not assert a geographic or causal relationship.
+
+Use eight same-origin NASA images for private informational reading with attribution. They add about 1 MB across the trail and remove the need for remote tiles or calls to an image provider in the app. The source links open only on request. The selected guess disappears on leaving the question. Avoid a score, behavioral profile, live feed, new persistence or automatic release. Additional visits use the existing Worker allowance.

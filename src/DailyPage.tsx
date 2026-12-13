@@ -10,6 +10,8 @@ import {
   MapPin,
 } from 'lucide-react'
 import { citation, issue, listPath, mapX, views, years, edition, type Entry } from './daily'
+import OrbitReader from './OrbitReader'
+import { getStory } from './orbit'
 import './daily.css'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
@@ -247,7 +249,8 @@ function Reader({ entry, close }: { entry: Entry; close: () => void }) {
 }
 
 export default function Daily({ route, go, back }: Props) {
-  const parsed = issue(route)
+  const story = getStory(route)
+  const parsed = issue(story ? 'daily' : route)
   if (!parsed)
     return (
       <div className="panel">
@@ -265,7 +268,7 @@ export default function Daily({ route, go, back }: Props) {
       <div className="dailyDate">
         <CalendarDays size={16} />
         <time dateTime={edition}>13 ธันวาคม 2026</time>
-        <span>ฉบับที่ 01 · ยังไม่อัปเดตอัตโนมัติ</span>
+        <span>ฉบับคัดพิเศษ · ยังไม่อัปเดตอัตโนมัติ</span>
       </div>
       {current ? (
         <Reader
@@ -275,6 +278,13 @@ export default function Daily({ route, go, back }: Props) {
         />
       ) : (
         <>
+          {story && <OrbitReader key={story.id} story={story} go={go} />}
+          <h2 className="issueHeading">สำรวจจากชุดข้อมูล · 8 เรื่อง</h2>
+          {!story && (
+            <button className="link" onClick={() => go('daily')}>
+              กลับไปดูโลกจากวงโคจร
+            </button>
+          )}
           <div className="dailyFilters" role="group" aria-label="เลือกหัวข้อหรือมุมมอง">
             {views.map(([id, name]) => (
               <button key={id} aria-pressed={id === view} onClick={() => id !== view && go(listPath(id))}>
