@@ -248,3 +248,7 @@ The founder approved merging #35 and a single OpenAI Responses request for the G
 ## M12.3 · Research a full article from the question alone
 
 The founder approved merging #36 and a single GPT-6.3 Astra High trial with public web search, up to eight actions, estimated USD 2.15 before tax. Reuse the question for comparison but withhold previous drafts, suggested sources and extracted answers. This tests source selection and storytelling together. It cannot isolate the effect of length or establish a production provider. Show compact inline links in a private proof so readers can follow them without completing a review. Keep the earlier interactive illustration clearly attributed. No production integration, release or retry follows from this trial.
+
+## M12.4 · Three independent research drafts
+
+After approval of #37, keep the M12.3 writing method fixed for three editor-selected questions in one authorized batch. Isolate each context, reserve all attempts once and stop on uncertain transport. Comparing raw citations, editorial changes and reader enjoyment separately helps identify the work that an attractive finished page can hide. Keep the private reading copies outside the Worker and repository. The USD 6.40 trial is closed. Further inference needs a new decision.

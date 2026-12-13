@@ -1,7 +1,7 @@
 import { atlas } from '../deep/atlas.mjs'
 import { digest, topic } from './web-trial.mjs'
 
-const esc = (text) =>
+export const esc = (text) =>
   text
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -118,6 +118,10 @@ function reference(value) {
 // An explicit editor-provided list of checked destinations is independent of the response.
 // No remote HTML or Markdown is interpreted, and no link is automatically fetched.
 export function webProof(candidate, reviewedDigest, checked) {
+  return page(checkedChapters(candidate, reviewedDigest, checked))
+}
+
+export function checkedChapters(candidate, reviewedDigest, checked) {
   requireProof(reviewedDigest === digest(candidate), 'draft changed')
   const { text, cited } = candidate
   const reviewed = new Map(checked.map(({ url, title }) => [reference(url), title]))
@@ -198,5 +202,5 @@ export function webProof(candidate, reviewedDigest, checked) {
       sections.every((s) => s.paragraphs.length >= 2 && s.paragraphs.some((p) => p.includes('class="ref"'))),
     'chapter coverage',
   )
-  return page({ intro, sections, refs })
+  return { intro, sections, refs }
 }
