@@ -18,7 +18,12 @@ const atlantic = `<figure class="wind">
 </g></svg>
 <figcaption>ฝุ่นเดินทางจากขวาไปซ้าย เส้นนี้แสดงทิศทางโดยคร่าว ๆ ลมแต่ละวันพาฝุ่นไปคนละทางได้ · แผนที่ Natural Earth</figcaption></figure>`
 
-export function render(brief, draft, reviewedKey, { dust = false, compare = false } = {}) {
+export function render(
+  brief,
+  draft,
+  reviewedKey,
+  { dust = false, compare = false, edition = false, demo = false, ideas = [] } = {},
+) {
   const { key, content, details } = prepare(brief, draft)
   if (key !== reviewedKey) throw Error('Recheck changed draft or evidence')
   const { intro, sections, refs } = content
@@ -50,17 +55,22 @@ export function render(brief, draft, reviewedKey, { dust = false, compare = fals
         `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a></li>`,
     )
     .join('')
+  const selection = edition
+    ? `<details class="aside-note selection"><summary>ทำไมเลือกเรื่องนี้จากสามคำถาม?</summary>
+  <p>ให้คะแนนจากความใกล้ตัว ความสำคัญ ความแปลกใจ ประวัติศาสตร์ การเดินทาง และความน่าติดตาม คะแนนเต็มร้อยนี้ใช้เลือกเรื่องมาเล่าเท่านั้น</p>
+  ${ideas.map(({ question, reason, score }) => `<p><strong>${score} · ${esc(question)}</strong><br>${esc(reason)}</p>`).join('')}</details>`
+    : ''
   return `<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="robots" content="noindex,nofollow"><title>${title} · World Discovery</title>
  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="field-reader.css"><link rel="stylesheet" href="series.css"><link rel="stylesheet" href="desk.css">
  <script type="module" src="field-reader.mjs"></script></head>
  <body><header><div class="wrap mast"><a class="brand" href="./">World Discovery</a>
- ${compare ? '<a class="back" href="dust.html">ฉบับเดิม →</a>' : '<a class="back" href="./">คลังเรื่อง →</a>'}
+ ${edition ? '<a class="back" href="edition.html">ห้องสร้างเรื่อง →</a>' : compare ? '<a class="back" href="dust.html">ฉบับเดิม →</a>' : '<a class="back" href="./">คลังเรื่อง →</a>'}
  </div><progress aria-label="ความคืบหน้าการอ่าน" value="0" max="100"></progress></header>
- <main><article class="field series"><div class="hero">${dust ? '<img src="dust.svg" alt="">' : ''}<div class="wrap"><div class="place">สารคดีภูมิศาสตร์และประวัติศาสตร์</div><h1>${title}</h1></div></div>
+ <main><article class="field series"><div class="hero">${demo ? '<img src="harbor.svg" alt="ภาพวาดประกอบเมืองท่าริมอ่าว">' : dust ? '<img src="dust.svg" alt="">' : ''}<div class="wrap"><div class="place">สารคดีภูมิศาสตร์และประวัติศาสตร์</div><h1>${title}</h1></div></div>
  <div class="layout wrap"><aside><nav aria-label="สารบัญ"><div class="kicker">ในเรื่องนี้</div>${nav}</nav></aside>
- <div class="reading"><div class="kicker">ฉบับทดลอง · รอผู้เชี่ยวชาญตรวจทาน</div>${article}
- <details class="cite"><summary>เปิดแหล่งข้อมูลทั้งหมด</summary><ol class="sources">${sources}</ol></details>
+ <div class="reading"><div class="kicker">${demo ? 'ฉบับสาธิต · เรียบเรียงจากเอกสารสาธารณะ · รอตรวจทาน' : 'ฉบับทดลอง · รอผู้เชี่ยวชาญตรวจทาน'}</div>${article}
+ <details class="cite"><summary>เปิดแหล่งข้อมูลทั้งหมด</summary><ol class="sources">${sources}</ol></details>${selection}
  <div class="related"><a class="visit" href="${compare ? 'series.html' : './'}">${compare ? 'กลับไปเลือกเรื่องในชุดสามเรื่องข้ามพรมแดน' : 'เลือกเรื่องอ่านต่อ'} →</a></div>
  </div></div></article></main></body></html>`
 }

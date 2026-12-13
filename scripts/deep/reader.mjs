@@ -108,6 +108,7 @@ function home() {
   el(title, 'p', 'สี่คำถามจากแผนที่ บ้าน พรมแดน และอาหารในจานเรา')
   const grid = el(page, 'div', '', 'covers')
   stories.forEach((s, i) => poster(grid, s, null, i ? '' : 'lead'))
+  link(page, 'ห้องสร้างเรื่อง · ลองสร้างฉบับอ่านจากสามคำถาม →', 'edition.html', 'extra-story')
   link(page, 'เรื่องพิเศษ · ทะเลทรายซาฮาราช่วยเลี้ยงป่าแอมะซอนได้อย่างไร? →', 'wind.html', 'extra-story')
   const credits = disclosure(page, 'ภาพเปิดเรื่องในฉบับนี้', 'credits')
   for (const s of stories) credit(credits, s.cover)

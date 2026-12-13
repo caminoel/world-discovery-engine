@@ -2,7 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
-from issue import add_issue
+from issue import add_issue, demo_edition
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[2]
@@ -33,7 +33,12 @@ class Preview(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         mime, body = files.get(path, ("text/plain", b""))
-        self.send_response(200 if path in files else 404)
+        if path == "/deep/edition-story.html":
+            mime, body = "text/html; charset=utf-8", demo_edition()
+            self.send_response(200 if body else 503)
+            body = body or "พักร่างเพื่อตรวจทาน".encode()
+        else:
+            self.send_response(200 if path in files else 404)
         self.send_header("Content-Type", mime)
         self.send_header("Cache-Control", "no-store, private")
         self.send_header("Referrer-Policy", "no-referrer")

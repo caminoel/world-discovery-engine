@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M12.5 Thai reading flow**
+**Current work — M12.6 manual discovery and private reading**
+
+[Manual edition](M12-MANUAL-EDITION.md) builds one offline reading copy at `/deep/edition.html` from three candidate questions and an authored four-part draft about news entering Japan through Dejima. The private proof includes chapter sources and optional selection notes. Independent review is pending. The planned single-request experiment is separate. No live inference, publishing, deployment or production data access.
+
+## M12.5 Thai reading flow
 
 [PR #38](https://github.com/caminoel/world-discovery-engine/pull/38) merged at `a15090c`. [M12.5](M12-READING-FLOW.md) adds a reusable offline writing brief, paragraph checks and a development reader. Open `/deep/wind.html` for the new editorial example about Saharan dust and the Amazon. The original trial remains separate. No new API calls, database writes, publication or deployment.
 
@@ -258,7 +262,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Read the new dust story and compare it with the earlier edition if useful. Check whether the reader follows the mechanism and retains the important limits without opening the numerical note. Assess the reusable brief on other subjects before any automation. Independent review remains open. Quote costs and obtain approval before any live model request.
+Try the manual Dejima edition. Check that it reads naturally on its own. Before any live experiment confirm the cost, request fingerprint and one-use authorization. Compare any resulting topic, trace, editorial corrections and reading flow with the offline example. Hold incomplete drafts. Independent review is still required for publication.
 
 ### Earlier open evaluation questions
 
