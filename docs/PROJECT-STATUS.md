@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M11 original Panama locks**
+**Current work — M11 private question comparison**
+
+The founder approved [PR #25](https://github.com/caminoel/world-discovery-engine/pull/25), merged at `aae04aa`. Main now contains 18 authored stories. The [blind trial](M11-BLIND.md) evaluates questions about Ayutthaya, Petra and Beemster in development only. The founder approved a single US$1 budget across both providers. An initial attempt stopped without an HTTP result. A replacement run was explicitly approved within the same budget. All nine responses were accounted for and six passed the display rules. Each topic has two eligible questions. Invalid output does not count as a reader rejection. The paid entry point is closed. The static packet stays outside Git. No new model, scheduled acquisition, database change or deployment is enabled on the private site.
+
+## M11 original Panama locks
 
 The founder approved [PR #24](https://github.com/caminoel/world-discovery-engine/pull/24). It merged at `91b7b37` with the same tree as `c4ac5ff`. The [Panama locks simulation](M11-DAILY.md) adds a new branch from the existing direction quiz. Follow the six lifts and descents on the original route and compare the canal’s use of rainwater with drinking water needs. The model simplifies distance and height. The story awaits independent review.
 
@@ -12,7 +16,7 @@ All 108 automated tests passed, including checks for three lifts, three descents
 | --- | --- | --- |
 | Stage 1 · M0–M9 | มีระบบส่วนตัวตั้งแต่การสำรวจและบันทึกเรื่องถึงการเตรียมร่างแยกแบรนด์ | ประเมินว่าขั้นตอนเหล่านี้สะดวกเมื่อกลับมาใช้เองหลายครั้งหรือไม่ |
 | Stage 1 · M10 | ทดสอบการส่งและรับคำตอบกับตัวรับจำลอง | ยังรอข้อตกลงและตัวรับทดสอบจริงจาก Social Media Planner |
-| Stage 2 · M11 | ทดลองจำลอง 14 วันและกดค้นจากข้อมูลสาธารณะหนึ่งรอบ ได้ 8 คำถามตั้งต้น รุ่นเว็บส่วนตัวล่าสุดที่บันทึกไว้มี 8 เรื่อง รุ่นที่รวมใน main เมื่อปิด PR #24 มี 17 เรื่อง รุ่นทดลองปานามามี 18 เรื่อง | บรรณาธิการคัดและเรียบเรียงเรื่องเอง ยังไม่มีการตั้งเวลา ต้องประเมินความใหม่และประโยชน์ของรอบค้นหาถัดไป |
+| Stage 2 · M11 | ทดลองจำลอง 14 วันและกดค้นจากข้อมูลสาธารณะหนึ่งรอบ ได้ 8 คำถามตั้งต้น รุ่นเว็บส่วนตัวล่าสุดที่บันทึกไว้มี 8 เรื่อง รุ่นที่รวมใน main หลัง PR #25 มี 18 เรื่อง | บรรณาธิการคัดและเรียบเรียงเรื่องเอง ยังไม่มีการตั้งเวลา ต้องประเมินความใหม่และประโยชน์ของรอบค้นหาถัดไป |
 | Stage 2 · M12–M15 | ยังไม่เริ่ม | ทบทวนผลใช้งานและขออนุมัติก่อนเปิดระบบอัตโนมัติ |
 | Stage 3 · M16–M19 | ทดลองต้นแบบล่วงหน้าเรื่องความสนใจ ความเชื่อมโยง ข้ามศาสตร์ และเปรียบเทียบพื้นที่ | ประเมินต้นแบบแยกจากการส่งมอบเต็มรูปแบบตาม[แผนระยะยาว](FUTURE-ROADMAP.md) |
 
@@ -204,6 +208,8 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 - The founder confirmed that a saved Experience ranking reopened after reloading the private site, with the expected first result in the seasonality test.
 
 ## Next task
+
+**Next M11 review.** Have the founder judge the questions before revealing model names and cost. Count newly interesting angles, duplicates, abstentions, suspect premises and effort to verify. Keep votes private. Check independent sources and compare the result with the original issue before choosing any provider. Three briefs alone cannot justify automation or M12.
 
 **Proposed M11 checkpoint.** Compare a later authorized manual batch with the [eight original leads](M11-PUBLIC-EXAMPLE.md) and existing reader. Count genuinely different questions, rewordings and repeats separately. Record missing source locators and the effort of checking each lead. Ask which questions the founder would choose voluntarily. Keep private choices out of the repository. Do not treat the number of authored stories as automatic acquisition throughput. Review the result before deciding about a schedule or M12.
 

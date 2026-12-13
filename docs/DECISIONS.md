@@ -196,3 +196,9 @@ Use Bangkok as the reader’s point of reference and compare two fixed New Year�
 ## M11 Panama Canal cross section
 
 Preserve the existing satellite direction quiz. Give the lock passage a separate route so readers can explore elevation without losing the map or the previous answer. Represent the original locks with equal visual steps and independent chambers. Each adjacent step either changes the ship’s level in one chamber or moves it horizontally at equal levels. Jump directly to the selected state on chapter changes. The diagram omits water accounting, tidal variation and real transit timing. Keep the selected frame only in the current history entry when following a question. Review whether the ship story makes the link between rainfall, trade and drinking water clear.
+
+## M11 private question comparison
+
+The founder approved one manual comparison under US$1, including a replacement batch after a failed TLS connection. See the [trial design and sources](M11-BLIND.md). The existing Cloudflare model offers a low-cost reference. Compare two OpenAI alternatives on the same short Thai briefs before committing to a provider. Interleave providers per place and balance display positions to limit order effects. A fixed set isolates question writing but cannot measure daily discovery, long-term novelty or retrieval. Keep authored practice separate. No provider receives the founder's ratings.
+
+The UI loads a static survey before the answer key. The development runner uses an exclusive local reservation and never retries a model call on error. A failed request may still be billable. This trades recovery for cost control on a single Cloud workspace. A new checkout lacks the reservation. Any shared or scheduled integration would need durable cross-run accounting, security review and fresh approval. Nothing in this experiment turns on M12 or M20.
