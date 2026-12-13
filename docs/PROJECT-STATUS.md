@@ -215,7 +215,13 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 â€
 - Anonymous requests to the root, HTML, JavaScript, stylesheet, sample photo and all three APIs (GET and POST) redirected to Cloudflare Access. Wrangler was logged out after verification. No live restore, rollback or synthetic production write was required.
 - The founder confirmed that a saved Experience ranking reopened after reloading the private site, with the expected first result in the seasonality test.
 
+## M11 reading checkpoint
+
+[PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a`. The [reader review](M11-READINESS.md) covers the existing 18 stories in six groups and an optional private worksheet. It runs separately from the model comparison in [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29). The reading changes leave the held-out prompts untouched. No live results or founder votes are inferred. No production release or M12 transition.
+
 ## Next task
+
+Try the reader over seven ordinary days if useful, keeping the results private. Review factual concerns before interpreting the proposed reading criteria. Check repeated verification work and AI quality separately before deciding on M12.
 
 **Next M11 review.** Check voluntary opens before revealing the second clue. Try unseen evidence and compare the two-step prompt with the earlier prompt under equal inputs and a separately approved budget if needed. Check whether the founder voluntarily follows a second story and can identify what remains uncertain. Time the next independent evidence checks manually. Count newly interesting angles, duplicates, abstentions, suspect premises and effort to verify. Keep votes private. Check independent sources and compare the result with the original issue before choosing any provider. Three briefs alone cannot justify automation or M12.
 

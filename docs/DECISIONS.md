@@ -207,6 +207,10 @@ The UI loads a static survey before the answer key. The development runner uses 
 
 The six displayable questions cover three places. An opening repeated across two places, and broad prompts about past life offered few clues about where to begin. Test concrete choices and two views of a place in a [separate editorial preview](M11-WATER.md). New sources change what a writer can ask. Mixing these drafts into the blind test would confound the model comparison. Keep the original review intact, require no guesses or scores, and leave the production reader unchanged. A missing model response cannot establish reader preference. Provider selection, independent claim checks and the time saved by any future automation remain open.
 
+## M11 reader review
+
+The founder requested editorial review, a Daily Discovery improvement and criteria before M12. Present the same issue as six manually switchable groups. A date-based rotation could imply fresh acquisition and hide some stories. Keep the full reader directly reachable. The private worksheet takes manual answers, so it can distinguish skipping from absence without click tracking. Optional file transfer leaves retention with the reader. The [review thresholds](M11-READINESS.md) are proposed, independent from AI evaluation and production approval.
+
 ## M11 evidence retrieval before writing
 
 The founder approved the water-story direction. Separate the search decision from wording. Use a bounded public index with linked observations, stable topic keys, source locators, distinct publisher checks and an explicit option to abstain. A second publisher may provide only context. Require independent human review of the specific claim before any promotion.

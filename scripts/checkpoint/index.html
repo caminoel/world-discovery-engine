@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>บันทึก 7 วัน · Daily Discovery</title>
+    <link rel="stylesheet" href="review.css" />
+    <script type="module" src="review.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div><strong>World Discovery</strong><span>M11 · แบบประเมินส่วนตัว</span></div>
+    </header>
+    <main>
+      <section class="lead">
+        <h1>เรื่องไหนทำให้อยากไปต่อ?</h1>
+        <p>
+          ลองใช้
+          <a href="/index.html#daily" target="_blank" rel="noopener noreferrer">Daily Discovery</a> ตามปกติ
+          7 วัน ไม่ต้องฝืนอ่านให้ครบ กลับมาบันทึกวันละแถวตามที่เกิดขึ้นจริง
+        </p>
+      </section>
+      <section class="book" aria-label="บันทึกด้วยตนเอง">
+        <div class="tools">
+          <b id="count">บันทึกแล้ว 0 / 7 วัน</b> <button id="open">เปิดไฟล์เดิม</button
+          ><input type="file" id="file" accept=".json" hidden /> <button id="save">เก็บไฟล์ในเครื่อง</button>
+        </div>
+        <p class="note">
+          ข้อมูลอยู่ในแท็บนี้เท่านั้น รีโหลดแล้วหาย หากจะกลับมาต่อ ให้เก็บไฟล์ในเครื่องแล้วเปิดไฟล์เดิมครั้งหน้า
+          ไม่มีการส่งคำตอบออกจากเบราว์เซอร์
+        </p>
+        <p role="alert" hidden></p>
+        <div id="days"></div>
+        <noscript>ต้องเปิด JavaScript เพื่อบันทึกและคำนวณผล</noscript>
+      </section>
+      <section class="result" aria-live="polite" aria-atomic="true">
+        <h2>ผลที่คุณบันทึก</h2>
+        <div id="numbers"></div>
+        <p id="verdict"></p>
+      </section>
+      <details>
+        <summary>อ่านผลอย่างไร ก่อนพิจารณา M12</summary>
+        <p>
+          นับวันที่เลือกอ่านเอง แยกจากการเปิดเพื่อตรวจระบบ เมื่ออ่านแล้ว ลองนึกว่าพบมุมใหม่ไหม
+          ยังแยกได้ไหมว่าข้อไหนมีหลักฐานและข้อไหนยังไม่รู้ หากพบคำถามทำให้เข้าใจผิด ให้ทำเครื่องหมายไว้แม้ไม่ได้อ่านต่อ
+        </p>
+        <p>
+          เกณฑ์ทดลองที่เสนอคือ ใน 7 วัน เลือกอ่านเองอย่างน้อย 4 วัน พบมุมใหม่ 3 วัน ตามไปอีกเรื่อง 2 วัน
+          และแยกข้อจำกัดของหลักฐานได้ 3 วัน หากพบคำถามชวนเข้าใจผิด ให้กลับไปตรวจต้นฉบับก่อนเสมอ
+        </p>
+        <p>
+          ผลนี้สะท้อนประสบการณ์อ่านฉบับคัดสรรของคนเดียวเท่านั้น ยังต้องทดสอบ AI แยก ตรวจแหล่งอิสระและเวลาที่ใช้ตรวจ
+          ตลอดจนทบทวนเรื่องความปลอดภัยและงบประมาณก่อนตัดสินใจ
+        </p>
+      </details>
+      <footer>แบบประเมินฉบับทดลอง · ไม่มีการติดตามการอ่านหรือเปิดระบบอัตโนมัติ</footer>
+    </main>
+  </body>
+</html>
