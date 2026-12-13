@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc --noEmit && tsc -p worker",
+    "typecheck": "tsc --noEmit && tsc -p worker && tsc -p planner",
+    "test:planner": "tsc -p planner && node --test tests/planner.test.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "test": "npm run build && node --test tests/*.test.mjs",

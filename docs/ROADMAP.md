@@ -1,6 +1,8 @@
-# Development roadmap
+# Implementation roadmap
 
-Milestone names and sequence are **confirmed**. The detailed acceptance tests and the M3 MVP checkpoint are **proposed**. Each phase extends a usable path. Verify earlier paths still work. An unmet safety check blocks the affected capability.
+This table covers Stage 1 — BUILD, M0–M10. The sequence is confirmed and the detailed acceptance tests are proposed. The original M3 private notebook remains the proposed [MVP checkpoint](PRODUCT-VISION.md#proposed-mvp-boundary). Later capabilities add separate acceptance checks. Verify earlier paths still work. An unmet safety check blocks the affected capability.
+
+See [project status](PROJECT-STATUS.md) for live and development results. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) guide later decisions. Future milestones and product versions carry no implementation authorization.
 
 | Milestone | Deliverable | Acceptance test |
 | --- | --- | --- |
@@ -15,10 +17,13 @@ Milestone names and sequence are **confirmed**. The detailed acceptance tests an
 | M8 — Knowledge Connections | Evidence-aware graph traversal | Follow a multi-hop path and inspect each edge. Distinguish disputed links, avoid inferred causality, handle cycles and return to the original question. |
 | M9 — Editorial Bridge | Reviewed story packages | Produce separate valid packages from shared research. Reject missing sources, invalid pillars, expired rights and stale approvals. Inspect locally within the cloud workspace without sending. |
 | M10 — External Social Media Planner Integration | Agreed authenticated adapter | Verify accepted receipt, replay without duplication, rejection, timeout recovery and correction against an authorized test receiver. No scheduling or publishing in this product. |
-| M11 — Automated Discovery and Optimization | Bounded discovery runs and feedback-informed ranking | Compare with a frozen baseline and founder judgments. Confirm measurable benefit against agreed targets before rollout. Exercise spend caps, stop control, duplicate prevention, failure recovery and rollback. No automatic publication. |
 
 ## Dependencies and sequencing
 
 M1–M5 keep unsupported work in research-only status. Before M6, use manual checks or block eligibility if required evidence cannot be represented. M4 and M5 can use curated candidates without paid providers. Full expert and rights controls precede any handoff. Evaluate discovery quality before considering orchestration and validate simple ranking before fine-tuning.
 
-**Next after M0 review** — Task 02 covers M1 alone. Confirm the founder enjoys the detour before committing to infrastructure.
+## Boundary after M10
+
+M10 remains current. The [development rehearsal](M10-PLANNER.md) uses synthetic data. External acceptance still requires an agreed contract and an authorized test receiver. After BUILD is complete, use the [operational review](LONG-TERM-VISION.md#operational-validation-between-build-and-operate) to assess readiness for substantial Stage 2 work.
+
+The original M11 — Automated Discovery and Optimization is retained here for traceability. The [future roadmap](FUTURE-ROADMAP.md) separates daily discovery (M11), performance feedback (M15) and model evaluation (M20). Preserve the original proposed checks for any later automation trial. Compare bounded runs against a frozen baseline and founder judgments. Confirm measurable benefit against agreed targets. Exercise spend caps, stop control, duplicate prevention, failure recovery and rollback. No automatic publication.

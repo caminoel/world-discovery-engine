@@ -6,7 +6,7 @@ World Discovery Engine supplies upstream intelligence. The separate planner owns
 
 ## M9 inspection
 
-[Editorial Bridge](M9-EDITORIAL.md) implements version `1.0` for private inspection. The current research revision identifies the claim and review version. `rightsStopAt` is an exclusive UTC date. `previousPackageId` is null for the first edition. Approval metadata and the SHA-256 digest are kept outside the package. Delivery, receipt and retry checks are deferred to M10.
+[Editorial Bridge](M9-EDITORIAL.md) implements version `1.0` for private inspection. The current research revision identifies the claim and review version. `rightsStopAt` is an exclusive UTC date. `previousPackageId` is null for the first edition. Approval metadata and the SHA-256 digest are kept outside the package. The [M10 rehearsal](M10-PLANNER.md) exercises delivery, receipt and retry semantics with a synthetic receiver in development. The external API remains unconfirmed.
 
 ## Proposed v1 package
 
