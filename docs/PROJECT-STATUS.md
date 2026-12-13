@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — M6 · Research Lab live, awaiting owner walkthrough**
+**Current milestone — M6 · Research Lab live, owner save and reload check passed**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -14,6 +14,7 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 - [PR #7](https://github.com/caminoel/world-discovery-engine/pull/7) tracks M6. Commit `914823c` went live on 2026-12-13 on the existing private Worker and D1 database. The same shared allowances and overage rates apply. No additional subscription or account-wide change was needed.
 - Verified the prior M5 deployment and recorded a D1 recovery bookmark outside Git before applying the only pending migration, `0004_research.sql`. Confirmed all four tables, their indexes and the credibility trigger.
 - Verified that the new Worker version serves all traffic with the original D1 binding, four secrets, 20 ms CPU limit, previews disabled and logging settings unchanged. Anonymous requests to the root, HTML, JavaScript, stylesheet, sample image and all four APIs (GET and POST) redirected to Cloudflare Access. Logged out of Wrangler and confirmed the local session was closed.
+- The founder confirmed that the trial case question remained visible after saving and reloading the private site.
 
 ## Prior M5 verification
 
@@ -27,4 +28,4 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 
 ## Next task
 
-Confirm that the owner can save a trial case and reload it on the private site. Wait for founder approval before merging M6 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
+Wait for founder approval before merging PR #7 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
