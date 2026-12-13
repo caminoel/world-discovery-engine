@@ -1,3 +1,4 @@
+import { curiosity } from './curiosity.ts'
 import { notebook } from './notebook.ts'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 
@@ -78,9 +79,10 @@ export default {
       return reject(403)
     }
 
-    if (url.pathname === '/api/notebook') {
+    if (url.pathname === '/api/notebook' || url.pathname === '/api/curiosity') {
       try {
-        return await notebook(request, env.DB, owner, securityHeaders)
+        const handler = url.pathname === '/api/curiosity' ? curiosity : notebook
+        return await handler(request, env.DB, owner, securityHeaders)
       } catch {
         return reject(503)
       }

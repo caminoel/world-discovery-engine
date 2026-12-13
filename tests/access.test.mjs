@@ -53,6 +53,7 @@ test('without Access every path is closed, including known asset paths', async (
     '/images/peaks.jpg',
     '/assets/main.js',
     '/api/private',
+    '/api/curiosity',
     '/mark.svg',
   ]) {
     const res = await worker.fetch(request(path), env)
@@ -152,7 +153,10 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
   const proxy = await getPlatformProxy({ configPath: 'tests/local.json', persist: false })
   t.after(() => proxy.dispose())
   const { DB } = proxy.env
-  const sql = readFileSync('migrations/0001_notebook.sql', 'utf8')
+  const sql = readdirSync('migrations')
+    .sort()
+    .map((name) => readFileSync('migrations/' + name, 'utf8'))
+    .join('\n')
   await DB.batch(
     sql
       .split(';')
@@ -162,7 +166,7 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => Response.json({ keys: [key] }))
   const other = await signed({ sub: 'different-id' })
   const origin = 'https://' + host
-  async function call(body, token = valid, overrides = {}, status = 200) {
+  async function call(body, token = valid, overrides = {}, status = 200, path = '/api/notebook') {
     const headers = {
       'Cf-Access-Jwt-Assertion': token,
       Origin: origin,
@@ -171,7 +175,7 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
     }
     const data = JSON.stringify(body)
     if (data) headers['Content-Length'] = String(Buffer.byteLength(data))
-    const req = new Request(origin + '/api/notebook', {
+    const req = new Request(origin + path, {
       method: data ? 'POST' : 'GET',
       headers,
       body: data,
@@ -182,6 +186,33 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
     if (status === 200) return res.json()
     assert.equal(await res.text(), '')
   }
+  await t.test('only the owner can save and retrieve immutable Curiosity runs', async () => {
+    const { defaults, adjust, rank } = await import('../src/ranker.ts')
+    const runs = (body, jwt = valid, status = 200, headers = {}, suffix = '') =>
+      call(body, jwt, headers, status, '/api/curiosity' + suffix)
+    const weights = adjust(defaults, 'connection', 100)
+    await runs({ weights }, await signed({ email: 'other@example.invalid' }), 403)
+    await runs({ weights }, valid, 403, { Origin: 'https://other.invalid' })
+    for (const body of [
+      { weights, score: 99 },
+      { weights, owner: 'id' },
+      { weights: { ...weights, curiosity: 12 } },
+      { remove: -1 },
+    ]) {
+      await runs(body, valid, 400)
+    }
+    const first = await runs({ weights: defaults })
+    const second = await runs({ weights })
+    assert.deepEqual(first.run, rank(defaults))
+    assert.deepEqual(second.run, rank(weights))
+    assert.deepEqual((await runs()).runs, [second, first])
+    assert.deepEqual((await runs(undefined, other)).runs, [])
+    await runs({ remove: first.seq }, other, 404)
+    assert.deepEqual((await runs(undefined, valid, 200, {}, '?before=' + second.seq)).runs, [first])
+    await runs({ remove: second.seq })
+    assert.deepEqual((await runs()).runs, [first])
+    assert.deepEqual(await call(), {})
+  })
   const initial = { id: 'language', action: 'bookmark', revision: 0 }
   await t.test('same-origin JSON, allowlisted fields, actions and known leads only', async () => {
     await call(initial, valid, { Origin: 'https://other.invalid' }, 403)

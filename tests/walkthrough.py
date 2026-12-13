@@ -1,4 +1,4 @@
-"""Optional Codex Cloud browser check against the isolated M3 fixture.
+"""Optional Codex Cloud browser check against the isolated notebook and ranking fixture.
 
 Uses the cloud image's Python Playwright and Chromium. No app dependencies.
 """
@@ -93,10 +93,10 @@ def walkthrough(browser, width, output):
     nav("Research Lab")
     expect(find(".cards").first).to_contain_text("ปาตาโกเนีย")
     nav("Knowledge Library")
-    expect(find(".card")).to_have_count(8)
+    expect(find(".card")).to_have_count(16)
     nav("Explore Earth")
     press("Patagonia")
-    expect(find(".card")).to_have_count(2)
+    expect(find(".card")).to_have_count(3)
     nav("Connections")
     click(find(".relations button").first)
     press("ค้นหา")
@@ -142,6 +142,41 @@ def walkthrough(browser, width, output):
     press("ย้อนกลับ")
     expect(button("Curiosity")).to_have_attribute("aria-pressed", "true")
     page.wait_for_function("scrollY > 0")
+    nav("Curiosity Engine")
+    expect(find(".rankItem")).to_have_count(10)
+    top = find(".rankItem").first
+    expect(top.locator("strong")).to_have_text("90")
+    click(top.locator("summary"))
+    expect(top.locator(".metric")).to_have_count(6)
+    expect(top.locator(".locked")).to_contain_text("ยังไม่มี")
+    if width <= 850:
+        click(find(".controls summary"))
+    page.get_by_role("slider", name="การเชื่อมโยง").press("End")
+    expect(top.locator("strong")).to_have_text("100")
+    expect(top).to_contain_text("คลองสุเอซ")
+    expect(top).to_contain_text("ค้นคว้าเท่านั้น")
+    press("บันทึกรอบนี้")
+    expect(button("บันทึกแล้ว")).to_be_disabled()
+    press("ค่าเริ่มต้น")
+    expect(top.locator("strong")).to_have_text("90")
+    page.reload(wait_until="networkidle")
+    if width <= 850:
+        click(find(".controls summary"))
+    press("รอบที่บันทึก")
+    click(find(".runHistory button").first)
+    expect(top.locator("strong")).to_have_text("100")
+    click(top.locator("h3 button"))
+    expect(find(".reading h2")).to_contain_text("คลองสุเอซ")
+    expect(find(".illustrated")).to_be_visible()
+    press("ย้อนกลับ")
+    expect(top.locator("strong")).to_have_text("100")
+    if width <= 850:
+        click(find(".controls summary"))
+    press("รอบที่บันทึก")
+    click(find(".runHistory .square").first)
+    press("ยืนยันลบรอบ")
+    expect(top.locator("strong")).to_have_text("90")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     page.close()
     print(f"Passed {width}px", flush=True)

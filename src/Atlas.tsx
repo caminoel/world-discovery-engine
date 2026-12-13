@@ -1,4 +1,17 @@
-import { ArrowRight, ChevronLeft, ChevronRight, Compass, Info } from 'lucide-react'
+import {
+  Coins,
+  Bird,
+  Waves,
+  Anchor,
+  Flower,
+  Ship,
+  Mountain,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Info,
+} from 'lucide-react'
 import { type ReactNode } from 'react'
 import { leads, type Lead } from './catalog'
 
@@ -127,6 +140,24 @@ function MapOverlay() {
   )
 }
 export function Illustration({ item }: { item: Lead }) {
+  if (!item.image) {
+    const icons: Record<string, typeof Coins> = {
+      silver: Coins,
+      species: Bird,
+      shore: Waves,
+      ports: Anchor,
+      motif: Flower,
+      detour: Ship,
+      passes: Mountain,
+    }
+    const Icon = icons[item.id] ?? Compass
+    return (
+      <div aria-hidden="true" className={'illustrated ' + item.id}>
+        <Icon strokeWidth={1.1} />
+        <span>{item.place}</span>
+      </div>
+    )
+  }
   const map = item.id === 'language'
   return (
     <div className={map ? 'map artwork' : 'artwork'}>

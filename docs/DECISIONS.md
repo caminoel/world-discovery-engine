@@ -62,3 +62,9 @@ The founder approved M1 and authorized M2 with advance notice before incurring c
 The founder approved M2, one D1 database under the existing Workers Paid plan, the disclosed shared overage rates, and a single owner. Retain actions and reversals until the owner clears that discovery. Include recovery retention in the confirmation. Do not change account-wide limits or create other services.
 
 The [notebook](M3-NOTEBOOK.md) stores a bounded snapshot with each action. This costs more storage than keeping only the latest choices, preserves the requested history and avoids separate writes for current and historical state. Use indexed lookups and conditional revisions to prevent accidental replacement from another session. Feedback cannot grant editorial approval. Research remains a queue until M6. No new package or AI provider was added.
+
+## M4 implementation record
+
+The founder confirmed live M3 and authorized M4. Reuse the existing private D1 and Access boundary. [M4](M4-CURIOSITY.md) uses curated manual ratings to keep runs reproducible without model or data-provider costs. These are initial editorial estimates for review. Founder reactions stay separate. The cost of normalized title checks is that paraphrases require manual review.
+
+Preview weights in the browser and recompute on the Worker before saving. Store a frozen copy of each explicit run, trading bounded duplication per save for historical explanations that survive later changes to the catalog. Save no personal feedback in the snapshots. Keep the evidence gate closed for all unverified examples.
