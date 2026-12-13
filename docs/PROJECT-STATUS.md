@@ -26,6 +26,8 @@ The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery
 - Chromium passed comparison entry, changing months, swapping, returning, malformed pairs, layer failures and retry under a restrictive content policy at 1440, 768, 390 and 320 pixels. Atlas, Connections, notebook and ranking walkthroughs passed at the first three widths.
 - No new runtime package, location permission, data store, external map request, profile, automation or migration. Existing owner and Worker controls apply. Daylight is a model at representative coordinates. The study periods are suggestions for research.
 
+[PR #15](https://github.com/caminoel/world-discovery-engine/pull/15) tracks M19. Commit `15c868c` went live on 2026-12-13 with founder authorization. Verified the previous release and then M19 serving all traffic. The D1 binding, four secret names, 20 ms CPU limit, disabled previews and logging configuration stayed unchanged. All anonymous requests tested for HTML, both JavaScript files, both stylesheets, a photo, the two atlas layers and the five APIs (GET and POST) redirected to Access. No D1 write scope was requested. Wrangler logout was verified.
+
 ## M17–M18 prototype verification
 
 The [walkthrough and scope](DISCOVERY-PROTOTYPES.md) cover the Stage 1 fixes, incoming evidence and cross-disciplinary suggestions. The 23 demonstration questions now have 56 directed choices. Median fresh default hops rose from three to nine across all starts. Guided mode reaches every question from each start. These synthetic checks cannot establish user interest.
