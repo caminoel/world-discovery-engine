@@ -82,3 +82,9 @@ The founder confirmed the live M5 ranking and approved its merge. [Research Lab]
 Apply the proposed two-origin default conservatively. Only reliable originals count. Normalizing references may collapse genuinely different documents, so use distinct archival identifiers where appropriate. This can leave valid single-origin leads pending. Require explicit resolution for conflicts, with separate checks for expert review, rights and credit.
 
 Use bounded snapshots and one new table in the approved D1 database. More storage and review work buy traceability and simple invalidation. Invalidate the full case on any edit instead of attempting a partial dependency graph. A trigger also invalidates review in the same write as a credibility flag. Separate erasure controls preserve research when clearing notebook feedback. No new dependency, provider, AI, account setting, publication or export is needed.
+
+## M7 implementation record
+
+The founder confirmed the M6 owner walkthrough and asked to continue. [Explore Earth](M7-ATLAS.md) ships a small, versioned atlas from public domain and CC0 data. Serving two static layers through the existing Worker keeps private browsing within Access, avoids provider accounts and prevents external tracking of viewport changes. Existing Worker overage terms still apply. The tradeoffs are manual data refreshes, fixed detail and projection distortion. GDAL is an offline regeneration tool only. No runtime package, subscription, account-wide setting or D1 change was added.
+
+Keep geographic context separate from evidence. Identify regional proxies, cluster close points at display scale and give the list the same discovery actions. Preserve map state in the current history entry instead of writing each movement to D1. Defer satellite, terrain, administrative boundaries and live data providers pending review of scope, rights and cost.

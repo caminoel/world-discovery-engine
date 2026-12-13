@@ -95,7 +95,7 @@ def walkthrough(browser, width, output):
     nav("Knowledge Library")
     expect(find(".card")).to_have_count(23)
     nav("Explore Earth")
-    press("Patagonia")
+    click(find(".placeButtons button").filter(has_text="Patagonia"))
     expect(find(".card")).to_have_count(3)
     nav("Connections")
     click(find(".relations button").first)

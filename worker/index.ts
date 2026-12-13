@@ -100,6 +100,7 @@ export default {
 
     const path = url.pathname === '/' ? '/index.html' : url.pathname
     if (
+      !['/images/world-land.svg', '/images/world-lakes.svg'].includes(path) &&
       !/^\/(index\.html|mark\.svg|third-party\.txt|(assets|images)\/[a-zA-Z0-9_-]+\.(js|css|woff2|webp|jpg))$/.test(
         path,
       )

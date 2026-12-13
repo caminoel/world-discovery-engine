@@ -1,12 +1,20 @@
 # Project status
 
-**Current milestone — M6 · Research Lab live, owner save and reload check passed**
+**Current milestone — M7 · Interactive Atlas in review**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
 The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoel/world-discovery-engine/pull/6) merged at `0a81b47`.
 
-## M6 verification
+The founder confirmed that the M6 private case survived a reload. [PR #7](https://github.com/caminoel/world-discovery-engine/pull/7) merged at `c68a5c3`.
+
+## M7 verification
+
+- [Explore Earth](M7-ATLAS.md) connects all ten places and 23 demonstration questions. Reviewable local layers use public domain Natural Earth data and the CC0 Tambora position. Geographic context leaves evidence states unchanged.
+- Strict build, 30 automated tests, Worker dry run and npm audit passed. Projection and cluster checks cover nine viewport widths. Anonymous access tests include both new SVGs. No database migration, map provider account or application dependency was added.
+- Chromium passed at 1440, 768 and 390 pixels, including viewport restoration, keyboard controls, failure and retry of each layer and list access. A two-finger zoom was exercised on the phone layout. Notebook and ranking flows passed at all three widths. Research Lab passed on desktop and mobile.
+
+## Prior M6 verification
 
 - [Research Lab](M6-RESEARCH.md) adds private cases with claim-level evidence, independent checks, reopening and review history. Demo questions remain unverified. Publication and export remain disabled.
 - Strict build, 26 automated tests, Worker dry run and npm audit passed. Without secrets the local production entry point returned empty 403 responses for the root and all four APIs.
@@ -28,4 +36,4 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 
 ## Next task
 
-Wait for founder approval before merging PR #7 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
+Verify the existing private Worker and D1 binding before the [M7 release](M7-ATLAS.md#privacy-tests-and-release). Confirm the live map with the owner. Wait for founder approval before merging M7 or starting M8 Knowledge Connections.

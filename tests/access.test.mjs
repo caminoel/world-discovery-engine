@@ -51,6 +51,8 @@ test('without Access every path is closed, including known asset paths', async (
     '/',
     '/index.html',
     '/images/peaks.jpg',
+    '/images/world-land.svg',
+    '/images/world-lakes.svg',
     '/assets/main.js',
     '/api/private',
     '/api/curiosity',
@@ -107,7 +109,13 @@ test('verify Access signature and claims before serving the app', async (t) => {
   for (const jwt of badTokens) {
     assert.equal((await worker.fetch(request('/images/peaks.jpg', jwt), config)).status, 403)
   }
-  for (const path of ['/api/anything', '/.env', '/not-found', '/assets/app.js.map']) {
+  for (const path of [
+    '/api/anything',
+    '/.env',
+    '/not-found',
+    '/assets/app.js.map',
+    '/images/arbitrary.svg',
+  ]) {
     assert.equal((await worker.fetch(request(path, valid), config)).status, 404)
   }
   assert.equal((await worker.fetch(request('/', valid, 'POST'), config)).status, 405)
