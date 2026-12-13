@@ -55,7 +55,7 @@ def exercise(browser, width):
     stops = find(".journeyStops button")
     routes = [
         ["all/prt", "nile", "sky/aral", "sky/mekong"],
-        ["sky/panama", "all/d33c", "south", "all/a85"],
+        ["sky/panama", "locks", "all/d33c", "south", "all/a85"],
         ["all/b22f", "sky/islands", "samoa", "midnight", "all/vnm", "all/mdg"],
         ["all/mar", "sky/gulf", "all/a84"],
     ]
@@ -152,6 +152,37 @@ def exercise(browser, width):
     expect(find(".dailyFeature")).to_contain_text("10 เดือน")
     expect(tiles).to_have_count(3)
     layout()
+    click(find(".locksLead"))
+    expect(p).to_have_url(BASE + "#daily/locks")
+    expect(find("h1")).to_be_focused()
+    voyage = find(".canalTools input")
+    advance = find(".lockNext")
+    expect(find(".canalActions button").first).to_be_disabled()
+    expect(find(".canalAccount")).to_contain_text("1914")
+    for step in range(1, 16):
+        click(advance)
+        expect(voyage).to_have_value(str(step))
+        if step == 7:
+            expect(find(".canalStatus")).to_contain_text("26 ม.")
+            expect(find(".canalStatus")).to_contain_text("ทะเลสาบกาตูน")
+            layout()
+    expect(find(".canalStatus")).to_contain_text("มหาสมุทรแปซิฟิก")
+    expect(find(".canalAccount")).to_contain_text("น้ำประปา")
+    click(advance)
+    expect(voyage).to_have_value("0")
+    press("บนทะเลสาบ")
+    voyage.press("ArrowRight")
+    expect(find(".canalStatus")).to_contain_text("เปโดร มิเกล")
+    press("ถอยหนึ่งจังหวะ")
+    expect(voyage).to_have_value("7")
+    click(find(".dailySources summary"))
+    expect(find(".dailySources a")).to_have_count(6)
+    layout()
+    click(find(".dailyPaths button").last)
+    expect(p).to_have_url(BASE + "#daily/nile")
+    press("ย้อนกลับไปเรื่องก่อนหน้า")
+    expect(voyage).to_have_value("7")
+    press("กลับไปที่รายการ")
     click(find(".midnightLead"))
     expect(p).to_have_url(BASE + "#daily/midnight")
     expect(find("h1")).to_be_focused()
@@ -273,7 +304,12 @@ def exercise(browser, width):
     expect(p).to_have_url(BASE + "#daily/sky/panama")
     click(find(".skySkip"))
     click(turns.first)
+    expect(p).to_have_url(BASE + "#daily/locks")
+    press("ขาลง")
+    click(turns.first)
     expect(p).to_have_url(BASE + "#daily/all/d33c")
+    press("ย้อนกลับไปเรื่องก่อนหน้า")
+    expect(voyage).to_have_value("8")
     press("ย้อนกลับไปเรื่องก่อนหน้า")
     expect(p).to_have_url(BASE + "#daily/sky/panama")
     expect(find(".skyAnswer")).to_be_visible()

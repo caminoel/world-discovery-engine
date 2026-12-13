@@ -1,6 +1,22 @@
 # Project status
 
-**Current work — M11 three dates on one call**
+**Current work — M11 original Panama locks**
+
+The founder approved [PR #24](https://github.com/caminoel/world-discovery-engine/pull/24). It merged at `91b7b37` with the same tree as `c4ac5ff`. The [Panama locks simulation](M11-DAILY.md) adds a new branch from the existing direction quiz. Follow the six lifts and descents on the original route and compare the canal’s use of rainwater with drinking water needs. The model simplifies distance and height. The story awaits independent review.
+
+All 108 automated tests passed, including checks for three lifts, three descents and level horizontal crossings. Chromium opened all 18 stories at 1440, 768, 390 and 320 px, including keyboard navigation, return to a saved step and restart. The read-only preview passed normal and reduced motion checks. Both Worker dry runs, dependency audit, isolation, documentation and twelve geographic references passed. No production changes.
+
+### สถานะตามแผน ณ 13 ธันวาคม 2026
+
+| ช่วง | ผลที่ตรวจได้ | เรื่องที่ยังเปิดอยู่ |
+| --- | --- | --- |
+| Stage 1 · M0–M9 | มีระบบส่วนตัวตั้งแต่การสำรวจและบันทึกเรื่องถึงการเตรียมร่างแยกแบรนด์ | ประเมินว่าขั้นตอนเหล่านี้สะดวกเมื่อกลับมาใช้เองหลายครั้งหรือไม่ |
+| Stage 1 · M10 | ทดสอบการส่งและรับคำตอบกับตัวรับจำลอง | ยังรอข้อตกลงและตัวรับทดสอบจริงจาก Social Media Planner |
+| Stage 2 · M11 | ทดลองจำลอง 14 วันและกดค้นจากข้อมูลสาธารณะหนึ่งรอบ ได้ 8 คำถามตั้งต้น รุ่นเว็บส่วนตัวล่าสุดที่บันทึกไว้มี 8 เรื่อง รุ่นที่รวมใน main เมื่อปิด PR #24 มี 17 เรื่อง รุ่นทดลองปานามามี 18 เรื่อง | บรรณาธิการคัดและเรียบเรียงเรื่องเอง ยังไม่มีการตั้งเวลา ต้องประเมินความใหม่และประโยชน์ของรอบค้นหาถัดไป |
+| Stage 2 · M12–M15 | ยังไม่เริ่ม | ทบทวนผลใช้งานและขออนุมัติก่อนเปิดระบบอัตโนมัติ |
+| Stage 3 · M16–M19 | ทดลองต้นแบบล่วงหน้าเรื่องความสนใจ ความเชื่อมโยง ข้ามศาสตร์ และเปรียบเทียบพื้นที่ | ประเมินต้นแบบแยกจากการส่งมอบเต็มรูปแบบตาม[แผนระยะยาว](FUTURE-ROADMAP.md) |
+
+## M11 three dates on one call
 
 With founder approval, [PR #23](https://github.com/caminoel/world-discovery-engine/pull/23) merged into the atlas branch at `22a852a`, followed by [PR #22](https://github.com/caminoel/world-discovery-engine/pull/22) into main at `6ad6e9d`. The merged tree matches the reviewed 16-story build at `1c48887`.
 
@@ -188,5 +204,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 - The founder confirmed that a saved Experience ranking reopened after reloading the private site, with the expected first result in the seasonality test.
 
 ## Next task
+
+**Proposed M11 checkpoint.** Compare a later authorized manual batch with the [eight original leads](M11-PUBLIC-EXAMPLE.md) and existing reader. Count genuinely different questions, rewordings and repeats separately. Record missing source locators and the effort of checking each lead. Ask which questions the founder would choose voluntarily. Keep private choices out of the repository. Do not treat the number of authored stories as automatic acquisition throughput. Review the result before deciding about a schedule or M12.
 
 Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. Try the three-city call at 17:00 and 18:00 in both years. Check whether the reader can explain the extra hour without opening a source note. Try both midnights in Samoa and check whether the reader can explain why the calendar changed in opposite directions. Try a theme in the story map. Follow two places, return and check whether their connection is clear. Check that readers distinguish regional anchors from historical and modern observations. Compare the map with picking a photo or history card directly. Both M11 acquisition commands remain development-only. Review the eight leads for distinct angles and independently check the source locators of promising ones. Compare voluntarily chosen questions with the existing catalog. Before connecting live feeds, review provider terms, rights, cost and rollback and obtain approval. No scheduling or M12 work is authorized.

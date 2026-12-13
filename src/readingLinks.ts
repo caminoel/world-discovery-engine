@@ -5,6 +5,7 @@ import { readings } from './dailyStories.ts'
 type MapId = Entry['id']
 type PhotoId = Story['id']
 export const specials = {
+  locks: { title: 'จากทะเลไปทะเล ทำไมเรือต้องไต่ขึ้นไปสูง 26 เมตร?', place: 'ทะเลสาบกาตูน · ปานามา', image: null },
   midnight: { title: 'โทรจากกรุงเทพฯ ไปหาเมื่อวานกับพรุ่งนี้พร้อมกันได้ไหม?', place: 'สองฝั่งเส้นแบ่งวัน', image: null },
   samoa: { title: 'ถ้าวันนี้เป็นวันพฤหัสบดี พรุ่งนี้เป็นวันเสาร์ได้ไหม?', place: 'ซามัว · แปซิฟิกใต้', image: null },
   nile: { title: 'ถ้าวิหารแกะอยู่ในภูเขา จะย้ายหนีน้ำได้อย่างไร?', place: 'อาบูซิมเบล · อียิปต์', image: 'nile-lift' },
@@ -19,6 +20,10 @@ type Turn = readonly [Destination, string]
 
 // Each question invites a comparison. It makes no claim of a common cause.
 export const paths = {
+  locks: [
+    ['d33c', 'ปีที่คลองเปิด เรืออีกลำกำลังมุ่งหน้าไปติดน้ำแข็งที่ไหน?'],
+    ['nile', 'ถ้าสร้างทะเลสาบแล้วน้ำกำลังจะท่วมวิหารทั้งหลัง จะย้ายภูเขาหนีน้ำได้ไหม?'],
+  ],
   midnight: [
     ['samoa', 'ย้อนกลับไปปี 2011 ทำไมซามัวถึงข้ามวันศุกร์ไปทั้งวัน?'],
     ['panama', 'ถ้าเรือข้ามมหาสมุทรได้โดยไม่ต้องอ้อมทวีป หัวเรือจะหันไปทางไหน?'],
@@ -75,7 +80,7 @@ export const detours = {
   mekong: ['vnm', 'ตามแนวป่าข้ามพรมแดนเวียดนาม–ลาว'],
   aral: ['prt', 'ตามทางน้ำเลาะหน้าผาบนเกาะมาเดรา'],
   islands: ['samoa', 'ถ้าอยู่บนเกาะเดิม จะข้ามวันศุกร์ไปทั้งวันได้ไหม?'],
-  panama: ['d33c', 'ปีที่คลองเปิด ใครพยายามข้ามแอนตาร์กติกา?'],
+  panama: ['locks', 'ลองพาเรือขึ้นบันไดน้ำ แล้วดูว่าคลองนี้ต้องพึ่งฝนอย่างไร'],
 } as const satisfies Record<PhotoId, Turn>
 
 export function isPhoto(key: Destination): key is PhotoId {

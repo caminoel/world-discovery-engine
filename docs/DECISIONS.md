@@ -192,3 +192,7 @@ Pair the dates with accounts of shipping and working days. Use a fixed pair of s
 ## M11 one call across the date line
 
 Use Bangkok as the reader’s point of reference and compare two fixed New Year’s Eves. Freezing the offsets limits the supported dates but makes the effect of daylight saving visible without a live time service or a device clock. The 25-hour difference in 2011 does not apply to 2025. Show the towns on an inset, with an explicitly schematic divider. The world view alone cannot separate the islands at phone size. A failed map leaves the clocks and controls available. Carry only the year and selected minute in browser navigation history when following a story. Check whether the same-time comparison helps readers separate the calendar change from daylight saving.
+
+## M11 Panama Canal cross section
+
+Preserve the existing satellite direction quiz. Give the lock passage a separate route so readers can explore elevation without losing the map or the previous answer. Represent the original locks with equal visual steps and independent chambers. Each adjacent step either changes the ship’s level in one chamber or moves it horizontally at equal levels. Jump directly to the selected state on chapter changes. The diagram omits water accounting, tidal variation and real transit timing. Keep the selected frame only in the current history entry when following a question. Review whether the ship story makes the link between rainfall, trade and drinking water clear.

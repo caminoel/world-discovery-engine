@@ -1,3 +1,4 @@
+import { readFrame, trip, chapters } from '../src/lockTrip.ts'
 import { callAt } from '../src/callTime.ts'
 import { midnights } from '../src/samoaDates.ts'
 import { photos, scenes, waterline } from '../src/nileStory.ts'
@@ -264,4 +265,41 @@ test('the three-date window lasts exactly one hour in 2011 and disappears in 202
   const svg = readFileSync(new URL('../public/images/samoa-islands.svg', import.meta.url), 'utf8')
   assert.equal(svg.match(/M[0-9]/g).length, 3)
   assert.doesNotMatch(svg, /script|href|foreignObject/i)
+})
+
+test('the original Panama passage climbs three chambers and descends one plus two', () => {
+  assert.deepEqual(
+    trip.map((t) => t.level),
+    [0, 0, 1, 1, 2, 2, 3, 3, 3, 2, 2, 2, 1, 1, 0, 0],
+  )
+  assert.deepEqual(
+    chapters.map((c) => trip[c.index].position),
+    [0, 4, 5, 9],
+  )
+  const lifts = []
+  for (let i = 1; i < trip.length; i++) {
+    const prev = trip[i - 1],
+      cur = trip[i]
+    assert.ok(prev.next)
+    assert.equal(cur.levels[cur.position], cur.level)
+    if (cur.position === prev.position) {
+      lifts.push(cur.position)
+      assert.deepEqual(
+        cur.levels.map((v, j) => (v === prev.levels[j] ? null : j)).filter((v) => v !== null),
+        [cur.position],
+      )
+      assert.equal(cur.level, cur.levels[cur.position + 1])
+    } else {
+      assert.equal(cur.position, prev.position + 1)
+      assert.deepEqual(cur.levels, prev.levels)
+      assert.equal(cur.level, prev.level)
+    }
+  }
+  assert.deepEqual(lifts, [1, 2, 3, 5, 7, 8])
+  assert.equal(trip.at(-1).next, undefined)
+})
+
+test('the lock reader restores only a valid step', () => {
+  trip.forEach((_, i) => assert.equal(readFrame(i), i))
+  for (const value of [-1, trip.length, NaN, 1.5, '7', null, {}]) assert.equal(readFrame(value), 0)
 })
