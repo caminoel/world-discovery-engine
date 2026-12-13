@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>รอยน้ำ · World Discovery</title>
+    <link rel="stylesheet" href="./water.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="/index.html#daily"><span aria-hidden="true">←</span> World Discovery</a
+        ><span>ฉบับทดลอง · รอตรวจหลักฐาน</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="mast">
+        <strong>รอยน้ำ</strong>
+        <nav aria-label="สถานที่"></nav>
+      </div>
+      <div class="layout">
+        <section>
+          <div class="eyebrow" id="period"></div>
+          <h1 tabindex="-1"></h1>
+          <p id="setup"></p>
+        </section>
+        <figure>
+          <svg viewBox="0 0 560 420" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+          <figcaption>ภาพอธิบายโดยสังเขป · ไม่อิงมาตราส่วน</figcaption>
+          <div id="compare" hidden></div>
+          <p id="note" aria-live="polite"></p>
+        </figure>
+        <section class="interaction">
+          <div id="guess">
+            <h2 id="ask"></h2>
+            <div id="choices"></div>
+            <button id="skip">เปิดอ่านเลยโดยไม่ต้องทาย</button>
+          </div>
+          <div id="answer" hidden>
+            <h2 id="response" tabindex="-1"></h2>
+            <p id="body"></p>
+            <p id="turn"></p>
+            <details>
+              <summary>หลักฐานและสิ่งที่ยังไม่รู้</summary>
+              <p id="hint"></p>
+              <div id="sources"></div>
+            </details>
+            <button id="reset">ลองทายใหม่</button>
+          </div>
+        </section>
+      </div>
+      <aside hidden>
+        <div class="eyebrow">ตามไปอีกเรื่อง</div>
+        <div class="links"><a id="bridge"></a><a id="detour"></a></div>
+      </aside>
+    </main>
+    <footer class="wrap">เรื่องทดลองที่เรียบเรียงจากแหล่งสาธารณะ · ไม่เก็บคะแนน · รีโหลดเพื่อเริ่มใหม่</footer>
+  </body>
+</html>
