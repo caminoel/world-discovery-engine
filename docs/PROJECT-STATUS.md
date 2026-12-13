@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — M7 · Interactive Atlas live, awaiting owner walkthrough**
+**Current milestone — M7 · Interactive Atlas live, owner walkthrough passed**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -15,6 +15,7 @@ The founder confirmed that the M6 private case survived a reload. [PR #7](https:
 - Chromium passed at 1440, 768 and 390 pixels, including viewport restoration, keyboard controls, failure and retry of each layer and list access. A two-finger zoom was exercised on the phone layout. Notebook and ranking flows passed at all three widths. Research Lab passed on desktop and mobile.
 - [PR #8](https://github.com/caminoel/world-discovery-engine/pull/8) tracks M7. Commit `f43101b` went live on 2026-12-13 on the existing private Worker. The release used account and user read scopes and Workers script write access. No D1 write scope was requested. The same shared Worker allowance and potential overages apply.
 - Verified the prior M6 version and new deployment serving all traffic, original D1 binding, four secrets, disabled previews, 20 ms CPU limit and unchanged logging settings. Anonymous requests to the root, HTML, JavaScript, CSS, sample image, both map layers and all four APIs (GET and POST) redirected to Cloudflare Access. Logged out of Wrangler and verified the local session was closed.
+- The founder confirmed that the live atlas loaded and restored the same view after opening a discovery and going back.
 
 ## Prior M6 verification
 
@@ -38,4 +39,4 @@ The founder confirmed that the M6 private case survived a reload. [PR #7](https:
 
 ## Next task
 
-Confirm that the owner can return from a discovery to the same view on the live map. Wait for founder approval before merging PR #8 or starting M8 Knowledge Connections.
+Wait for founder approval before merging PR #8 or starting M8 Knowledge Connections.
