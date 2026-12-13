@@ -1,8 +1,9 @@
+import { compareRoute } from './geo'
 import { crossings } from './crossings'
 import { SearchPanel } from './Search'
 import { Editorial } from './Editorial'
 import { CaseList, ResearchCase } from './Research'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Compass,
@@ -50,6 +51,18 @@ import '@fontsource-variable/source-serif-4'
 import './style.css'
 import './engine.css'
 
+const CompareEarth = lazy(() =>
+  import('./CompareEarth').catch(() => ({
+    default: () => (
+      <section className="panel">
+        <p role="alert">โหลดหน้าเปรียบเทียบไม่ได้</p>
+        <button className="link" onClick={() => location.reload()}>
+          โหลดหน้าใหม่
+        </button>
+      </section>
+    ),
+  })),
+)
 type Destination = [string, string, LucideIcon]
 const groups: [string, Destination[]][] = [
   [
@@ -594,7 +607,21 @@ function App() {
         </>
       )
     if (screen === 'editorial') return <Editorial key={route} route={route} go={go} />
-    if (screen === 'earth') return <World cards={cards} />
+    if (screen === 'earth' && slug === 'compare')
+      return (
+        <Suspense fallback={<p role="status">กำลังเปิดหน้าเปรียบเทียบ…</p>}>
+          <CompareEarth route={route} go={go} back={back} />
+        </Suspense>
+      )
+    if (screen === 'earth')
+      return (
+        <World
+          cards={cards}
+          compare={(l) =>
+            go(l ? compareRoute(l.id, crossings[l.id].to) : compareRoute('light', 'waterline'))
+          }
+        />
+      )
     if (screen === 'connections') return <Connections key={route} route={route} go={go} />
     if (screen === 'lab') {
       const queue = leads.filter((l) => read(l.id).actions.includes('Save for Research'))

@@ -1,0 +1,375 @@
+.comparison {
+  --a: #f8bd63;
+  --b: #65d8c5;
+  overflow-wrap: anywhere;
+}
+.compareNav,
+.compareNav button,
+.pairChoices,
+.pairChoices label,
+.pairLegend,
+.pairLegend span,
+.pairCaption,
+.sunValues,
+.sunValues span,
+.comparison .panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.compareNav,
+.pairLegend,
+.pairCaption {
+  justify-content: space-between;
+}
+.compareNav {
+  font-size: 14px;
+  color: #305762;
+  margin-bottom: 16px;
+}
+.compareNav button:hover,
+.compareMethods summary:hover {
+  text-decoration: underline;
+}
+.pairChoices {
+  margin-bottom: 16px;
+  gap: 14px;
+}
+.pairChoices label {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ccd9d6;
+  background: white;
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+.pairChoices select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 0;
+  color: #113849;
+  cursor: pointer;
+  font-weight: 550;
+  text-overflow: ellipsis;
+}
+.pairChoices button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #d1deda;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+}
+.pairChoices button:hover {
+  background: #e5eeea;
+}
+.pairChoices label:nth-child(2) {
+  order: 2;
+}
+.comparison b {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--a);
+  font: 700 14px var(--serif);
+  color: #12334a;
+}
+.pairChoices label:nth-child(2) b,
+.sunValues div:last-child b,
+.placeBrief:last-child b {
+  background: var(--b);
+}
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pairMap {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  color: #f7fbfa;
+  overflow: hidden;
+  background: #0e2b3e;
+}
+.pairLegend,
+.pairCaption {
+  padding: 13px 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.pairLegend span {
+  font-weight: 600;
+}
+.pairLegend button,
+.pairMap button {
+  font-size: 13px;
+  border: 1px solid #82a29f;
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+.pairMap button:hover {
+  background: #214e5d;
+}
+.pairSurface {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2;
+  width: 100%;
+  margin: auto 0;
+  background: radial-gradient(#215967, #103446);
+}
+.pairSurface svg,
+.pairLayers,
+.pairLayers img,
+.pairSurface > span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.pairSurface > span {
+  display: grid;
+  place-items: center;
+}
+.pairMap p {
+  padding: 6px 15px;
+}
+.pairCaption strong {
+  color: #ffd08a;
+  font-weight: 600;
+  font-size: 16px;
+}
+.pairCaption span {
+  font-size: 13px;
+  color: #c3d8dc;
+}
+.comparison .panel {
+  padding: 20px;
+  margin-bottom: 0;
+}
+.comparison .panel h2 {
+  font-size: 19px;
+  flex-wrap: wrap;
+}
+.comparison .panel h2 small {
+  margin-left: auto;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 14px;
+  color: #436170;
+}
+.sunChart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sunValues {
+  margin: 17px 0;
+  align-items: start;
+}
+.sunValues > div {
+  flex: 1;
+  min-width: 0;
+}
+.sunValues span {
+  font-size: 14px;
+  color: #3e5964;
+}
+.sunValues strong {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(16px, 1.5vw, 21px);
+  margin-top: 8px;
+}
+.monthBars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+}
+.monthBars button {
+  padding: 6px 0 3px;
+  border-radius: 6px;
+  min-width: 0;
+}
+.monthBars button:hover {
+  background: #eef4f2;
+}
+.monthBars button[aria-pressed='true'] {
+  background: #143647;
+  color: white;
+}
+.monthBars span {
+  height: 94px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  justify-content: center;
+  position: relative;
+}
+.monthBars span:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px dashed #879b9d;
+}
+.monthBars i {
+  width: 29%;
+  max-width: 11px;
+  border-radius: 3px 3px 0 0;
+  background: #d69230;
+}
+.monthBars i + i {
+  background: #258979;
+}
+.monthBars [aria-pressed='true'] i {
+  background: var(--a);
+}
+.monthBars [aria-pressed='true'] i + i {
+  background: var(--b);
+}
+.monthBars small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sunChart input {
+  accent-color: #195966;
+  width: 92%;
+  margin: 9px auto 0;
+  cursor: pointer;
+}
+.comparison .sunChart p {
+  font-weight: 570;
+  color: #15554c;
+  margin: 10px 0 2px;
+}
+.sunChart > small,
+.compareLink small,
+.comparePrompt small {
+  font-size: 13px;
+  color: #506871;
+}
+.comparePrompt {
+  padding: 18px 22px;
+  margin: 16px 0;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #e1efea, #f3efe3);
+}
+.comparePrompt h2 {
+  font-size: 19px;
+  color: #184d50;
+}
+.comparePrompt p {
+  font-size: 15px;
+  margin: 5px 0;
+}
+.placeBrief h3 {
+  margin: 14px 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.placeBrief dt {
+  font-size: 14px;
+  font-weight: 620;
+  color: #226355;
+  margin: 10px 0 3px;
+}
+.placeBrief dd,
+.compareMethods {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.comparison a {
+  display: inline-block;
+  color: #345867;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 12px;
+}
+.comparison .link {
+  display: flex;
+  margin: 14px 0 0;
+}
+.comparison .compareLink {
+  margin: 16px 0;
+}
+.compareMethods,
+.comparison .geoSource {
+  margin: 14px 0;
+  font-size: 14px;
+  color: #365968;
+}
+.compareMethods summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.compareMethods p {
+  margin-top: 10px;
+}
+@media (max-width: 850px) {
+  .compareGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pairSurface {
+    max-width: 600px;
+    margin: auto;
+  }
+  .pairChoices {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .pairChoices button {
+    grid-row: 1/3;
+    grid-column: 2;
+    transform: rotate(90deg);
+  }
+  .pairChoices label {
+    padding: 4px 9px;
+  }
+  .pairChoices select {
+    font-size: 14px;
+  }
+  .comparison .panel {
+    padding: 15px;
+  }
+  .comparePrompt {
+    padding: 15px;
+  }
+  .worldHints {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .monthBars {
+    gap: 0;
+  }
+  .monthBars small {
+    font-size: 10px;
+  }
+  .pairLegend,
+  .pairCaption {
+    padding: 10px 14px;
+    gap: 3px;
+  }
+  .sunValues span {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .comparison .panel h2 {
+    font-size: 17px;
+  }
+  .comparison .panel h2 small {
+    font-size: 12px;
+  }
+  .comparison .sunChart p {
+    font-size: 14px;
+  }
+}

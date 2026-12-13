@@ -42,7 +42,7 @@ import './world.css'
 
 const degrees = (value: number, positive: string, negative: string) =>
   Math.abs(value).toFixed(2) + '°' + (value < 0 ? negative : positive)
-const coords = (p: Place) => degrees(pins[p].lat, 'N', 'S') + ' · ' + degrees(pins[p].lon, 'E', 'W')
+export const coords = (p: Place) => degrees(pins[p].lat, 'N', 'S') + ' · ' + degrees(pins[p].lon, 'E', 'W')
 const center = { x: 0, y: 0 }
 function readView(): View {
   const v = history.state?.atlas
@@ -58,7 +58,7 @@ function readView(): View {
   return v
 }
 
-function Sources() {
+export function Sources() {
   return (
     <details className="geoSource">
       <summary>ที่มาและความละเอียด</summary>
@@ -104,7 +104,13 @@ function span([a, b]: Pixel[]) {
   return b ? Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) : 1
 }
 
-export function World({ cards }: { cards: (l: Lead[]) => ReactNode }) {
+export function World({
+  cards,
+  compare,
+}: {
+  compare: (lead: Lead | undefined) => void
+  cards: (l: Lead[]) => ReactNode
+}) {
   const [view, setView] = useState(readView)
   const [size, resize] = useState({ width: 960, height: 480 })
   const [attempt, retry] = useState(0)
@@ -457,6 +463,9 @@ export function World({ cards }: { cards: (l: Lead[]) => ReactNode }) {
       )}
       <div className="worldHints">
         <span>ลากเพื่อเลื่อน · กดตัวเลขเพื่อแยกหมุด · ซูม 1.6× ขึ้นไปเพื่อดูชื่อเมืองบางแห่ง</span>
+        <button className="chip" onClick={() => compare(place ? selected[0] : undefined)}>
+          เทียบพื้นที่และเวลา
+        </button>
         <Sources />
       </div>
       <div className="picked" aria-live="polite">
