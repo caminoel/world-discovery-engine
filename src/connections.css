@@ -545,3 +545,110 @@
   background: #edf6f3;
   border-color: #467875;
 }
+
+.crossInvite {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-top: 18px;
+  background: linear-gradient(105deg, #e1eeeb, #f6f3e8);
+  border: 1px solid #c4dbd4;
+  border-radius: 15px;
+  color: #163c47;
+  text-align: left;
+}
+.crossInvite span {
+  flex: 1;
+}
+.crossInvite small {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #34655e;
+}
+.crossInvite strong {
+  font-weight: 560;
+  line-height: 1.65;
+}
+.crossInvite:hover {
+  border-color: #3e8076;
+}
+.pointName b {
+  display: inline-block;
+  font-size: 12px;
+  color: #103347;
+  background: #9fe0d2;
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+.crossTest {
+  margin-top: 12px;
+  background: #edf6f3;
+  padding: 14px;
+  border-radius: 12px;
+  color: #245651;
+}
+.crossTest p {
+  margin-top: 4px;
+}
+.three .forkLine:first-child span {
+  top: 33.33%;
+}
+.three .forkLine:nth-child(2) span {
+  top: 50%;
+}
+.three .forkLine:nth-child(3) span {
+  top: 66.67%;
+}
+@media (max-width: 670px) {
+  .graphTools label {
+    display: flex;
+    flex-basis: 100%;
+    gap: 4px;
+  }
+  .graphTools select {
+    flex-basis: 100%;
+  }
+  .three .neighbors {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .three .neighbor:last-child {
+    grid-column: 1/-1;
+  }
+  .three .graphFork .forkLine:last-child {
+    left: 50%;
+    width: 0;
+    border-left: 2px dashed currentColor;
+  }
+  .three .graphFork .forkLine:last-child svg {
+    display: none;
+  }
+  .three .neighbors {
+    position: relative;
+  }
+  .three .neighbors::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 2px dashed #c2d7dc;
+    bottom: 5px;
+    pointer-events: none;
+  }
+  .three .neighbors:has(.neighbor[aria-pressed='true']:last-child)::before {
+    border-color: var(--signal);
+  }
+  .crossInvite {
+    gap: 10px;
+    padding: 14px;
+    font-size: 14px;
+  }
+  .crossInvite > svg:first-child {
+    display: none;
+  }
+}

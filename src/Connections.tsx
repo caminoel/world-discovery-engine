@@ -13,13 +13,12 @@ import {
   ShieldQuestion,
 } from 'lucide-react'
 import { leads, places, type Lead } from './catalog'
-import { linked, branches, inspect, pathFor, signals, step } from './connections'
+import { recommend, linked, branches, inspect, pathFor, signals, step } from './connections'
 import { kinds, states, stances, ratings, type CaseRecord, type CaseResult } from './research'
 import { query } from './session'
 import './connections.css'
 
 type Go = (route: string) => void
-const routeFor = (path: Lead[]) => 'connections/' + path.map((l) => l.id).join('/')
 const date = (s: string) => new Date(s).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })
 
 function useEvidence(ownerLead: string) {
@@ -150,14 +149,15 @@ function Fork({
   status: keyof typeof signals
   active: boolean
 }) {
-  const end = count === 1 ? 50 : index === 0 ? 25 : 75
+  const end = (100 * (index + 0.5)) / count
+  const phoneEnd = count === 3 ? (index === 0 ? 25 : 75) : end
   return (
     <div aria-hidden="true" className={'forkLine ' + status + (active ? ' highlighted' : '')}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="across">
         <path vectorEffect="non-scaling-stroke" d={`M0 50 C48 50 48 ${end} 100 ${end}`} />
       </svg>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="down">
-        <path vectorEffect="non-scaling-stroke" d={`M50 0 C50 48 ${end} 48 ${end} 100`} />
+        <path vectorEffect="non-scaling-stroke" d={`M50 0 C50 48 ${phoneEnd} 48 ${phoneEnd} 100`} />
       </svg>
       <span>{String(index + 1).padStart(2, '0')}</span>
     </div>
@@ -198,7 +198,7 @@ function Earlier({ source, target, go }: Pair) {
   return (
     <div className="earlier">
       <strong>{source.title}</strong>
-      <p>{source.related.find(([id]) => id === target.id)?.[1]}</p>
+      <p>{branches(source).find((o) => o.target.id === target.id)?.why}</p>
       <strong>{target.title}</strong>
       <EvidencePanel source={source} target={target} go={go} data={data} />
     </div>
@@ -292,7 +292,9 @@ function Incoming({ target, go }: { target: Lead; go: Go }) {
   )
 }
 
-function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
+function NetworkView({ path, go, cross }: { path: Lead[]; go: Go; cross: boolean }) {
+  const routeFor = (items: Lead[], guided = cross) =>
+    (guided ? 'connections/cross/' : 'connections/') + items.map((l) => l.id).join('/')
   const current = path.at(-1)!
   const options = branches(current)
   const [past, setPast] = useState<number | null>(() =>
@@ -304,8 +306,7 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
     setPast(next)
   }
   const [pick, setPick] = useState<string>(() => history.state?.branch)
-  const selected =
-    options.find((o) => o.target.id === pick) ?? options.find((o) => !path.includes(o.target)) ?? options[0]
+  const selected = options.find((o) => o.target.id === pick) ?? recommend(path, options, cross)
   const { snapshot, failed, reload } = useEvidence(current.id)
   const edgeFor = (id: string) => inspect(current.id, id, snapshot)
   const statusFor = (id: string) => edgeFor(id)?.status ?? 'unavailable'
@@ -323,7 +324,7 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
           <select
             aria-label="เลือกคำถามตั้งต้น"
             value={path[0].id}
-            onChange={(e) => go('connections/' + e.target.value)}
+            onChange={(e) => go(routeFor([leads.find((l) => l.id === e.target.value)!]))}
           >
             {leads.map((l) => (
               <option key={l.id} value={l.id}>
@@ -332,6 +333,9 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
             ))}
           </select>
         </label>
+        <button className="chip" aria-pressed={cross} onClick={() => go(routeFor(path, !cross))}>
+          <GitBranch size={16} /> เน้นข้ามศาสตร์
+        </button>
         <button className="chip" disabled={path.length === 1} onClick={() => go(routeFor([path[0]]))}>
           <RotateCcw size={16} /> กลับคำถามแรก
         </button>
@@ -359,7 +363,7 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
             ))}
           </ol>
         )}
-        <div className="diagram">
+        <div className={options.length === 3 ? 'diagram three' : 'diagram'}>
           <article className="rootNode">
             <div>
               <span>
@@ -384,7 +388,7 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
             ))}
           </div>
           <div className="neighbors">
-            {options.map(({ target }) => {
+            {options.map(({ target, check }) => {
               const active = target === selected.target
               const state = statusFor(target.id)
               return (
@@ -396,6 +400,7 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
                   onClick={() => inspectTarget(target.id)}
                 >
                   <span className="pointName">
+                    {check && <b>ข้ามศาสตร์</b>}
                     {places[target.place]} · {target.topic}
                   </span>
                   <strong>{target.title}</strong>
@@ -430,6 +435,13 @@ function NetworkView({ path, go }: { path: Lead[]; go: Go }) {
               {current.topic} → {selected.target.topic}
             </small>
             <p className="reasonText">{selected.why}</p>
+            {selected.check && (
+              <div className="crossTest">
+                <b>ลองตรวจอย่างไร</b>
+                <p>{selected.check}</p>
+                <small>คำถามเปรียบเทียบ · ยังไม่ยืนยันความสัมพันธ์</small>
+              </div>
+            )}
             <h3>{selected.target.title}</h3>
             {visited >= 0 && (
               <p className="cycleNote">เคยผ่านคำถามนี้แล้ว เมื่อย้อนกลับจะตัดเส้นทางให้สิ้นสุดที่คำถามเดิม</p>
@@ -486,5 +498,5 @@ export function Connections({ route, go }: { route: string; go: Go }) {
         </button>
       </section>
     )
-  return <NetworkView path={path} go={go} />
+  return <NetworkView path={path} go={go} cross={route.startsWith('connections/cross/')} />
 }

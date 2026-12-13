@@ -1,3 +1,4 @@
+import { crossings } from './crossings'
 import { SearchPanel } from './Search'
 import { Editorial } from './Editorial'
 import { CaseList, ResearchCase } from './Research'
@@ -477,6 +478,13 @@ function App() {
                 <Network size={16} /> สำรวจจากคำถามนี้ใน Connections
               </button>
               {related(l)}
+              <button className="crossInvite" onClick={() => go('connections/cross/' + l.id)}>
+                <span>
+                  <small>ข้ามศาสตร์ · ลองเปรียบเทียบ</small>
+                  <strong>{crossings[l.id].question}</strong>
+                </span>
+                <ArrowRight size={18} />
+              </button>
               {pair && (
                 <button className="link otherLens" onClick={() => go('topic/' + pair.id)}>
                   {l.lens === 'Experience' ? <Telescope size={17} /> : <Mountain size={17} />} ดูมุม
@@ -547,6 +555,14 @@ function App() {
             info={() => select('about')}
             save={save}
           />
+          <button className="crossInvite" onClick={() => go('connections/cross/' + leads[index].id)}>
+            <Network size={25} />
+            <span>
+              <small>สำรวจข้ามศาสตร์ · คำถามชวนคิด</small>
+              <strong>{crossings[leads[index].id].question}</strong>
+            </span>
+            <ArrowRight size={20} />
+          </button>
           <div className="browse flex items-center justify-between gap-3 flex-wrap">
             <h2>เรื่องน่าสำรวจ</h2>
             <div className="filters flex gap-1">

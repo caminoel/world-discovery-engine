@@ -1,3 +1,4 @@
+import { branches } from './connections'
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
@@ -275,9 +276,10 @@ function ClaimEditor({
             onChange={(e) => edit({ ...claim, targetId: e.target.value || undefined })}
           >
             <option value="">เก็บในแฟ้มนี้เท่านั้น</option>
-            {lead.related.map(([id]) => (
-              <option key={id} value={id}>
-                {findLead(id)?.title}
+            {branches(lead).map(({ target, check }) => (
+              <option key={target.id} value={target.id}>
+                {check ? 'ข้ามศาสตร์ · ' : ''}
+                {target.title}
               </option>
             ))}
           </select>
