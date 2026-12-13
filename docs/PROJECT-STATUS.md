@@ -24,4 +24,6 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 
 ## Next task
 
-Wait for founder approval before merging M6 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
+[PR #7](https://github.com/caminoel/world-discovery-engine/pull/7) is ready for review. M6 has only been tested in isolation. The temporary device authorization expired before deployment. No production migration or Worker change was made. The private site remains on M5 and anonymous requests to the root still redirect to Access.
+
+With fresh authorization, verify the prior deployment, Access, existing D1 binding, recovery bookmark and sole pending migration 0004_research.sql. Follow the [M6 release checks](M6-RESEARCH.md#private-data-and-operations), including a private owner reload test. Wait for founder approval before merging M6 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
