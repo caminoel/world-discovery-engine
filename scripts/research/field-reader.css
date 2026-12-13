@@ -1,0 +1,131 @@
+.field .hero {
+  min-height: clamp(325px, 46vh, 490px);
+}
+.field .hero img {
+  object-position: center 42%;
+}
+.field .hero:after {
+  background: linear-gradient(170deg, #122b2b22 7%, #071b1b68 29%, #071e1df7 96%);
+}
+.field nav a {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.field nav a[aria-current],
+.field nav a:hover {
+  font-weight: 650;
+  color: var(--ink);
+}
+.field nav a[aria-current] span {
+  color: var(--rust);
+}
+.field .chapter {
+  scroll-margin-top: 102px;
+}
+.field .reading {
+  text-wrap: pretty;
+}
+.field .intro {
+  margin-top: 16px;
+}
+.field .reading a.ref {
+  font:
+    700 14px/1.4 system-ui,
+    sans-serif;
+  color: #165a53;
+  display: inline-block;
+  margin-inline: 2px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: #e1ede5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  vertical-align: 3px;
+}
+.field .reading a.ref:hover,
+.field .reading a.ref:focus-visible {
+  color: white;
+  background: #125a50;
+}
+.field .interactive[hidden] {
+  display: none;
+}
+.field .interactive h3 {
+  margin-top: 6px;
+}
+.field figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.field .sources {
+  overflow-wrap: anywhere;
+}
+.field .related {
+  margin-block: 38px 56px;
+}
+.field .reading .visit {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 18px 22px;
+}
+.field .visit:hover {
+  text-decoration: underline;
+}
+.field img[src='icefjord.jpg'] {
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .field .hero {
+    min-height: 300px;
+    padding-top: 90px;
+  }
+  .field .intro {
+    font-size: 20px;
+  }
+  .field .reading a.ref {
+    font-size: 13px;
+  }
+}
+.polar {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+.polar[aria-pressed='true'] {
+  cursor: zoom-out;
+}
+.polar img {
+  transform-origin: left bottom;
+}
+.polar[aria-pressed='true'] img {
+  transform: translate(18%, 8%) scale(4);
+}
+.polar span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #0d302ef2;
+  color: white;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 7px 16px;
+  border-radius: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .polar img {
+    transition: transform 0.4s ease;
+  }
+}

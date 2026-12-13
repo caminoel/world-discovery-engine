@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M12.2 single story trial**
+**Current work — M12.3 web research and full story**
+
+[PR #36](https://github.com/caminoel/world-discovery-engine/pull/36) merged at `4bdb1ac`. The [single web research trial](M12-WEB-RESEARCH.md) completed with four searches. A private four-part Greenland and Africa draft at `/deep/field.html` includes editorial corrections, a magnified detail from the 1569 map and a projection comparison. The request budget is closed. Independent review is pending. No deployment, production integration or database changes.
+
+## M12.2 single story trial
 
 [PR #35](https://github.com/caminoel/world-discovery-engine/pull/35) merged at `47cb303`. One authorized [writing trial](M12-FIELDWORK.md) completed with public notes. Its three paragraphs passed the sampled checks and remain a private draft. A separate static proof links back to the illustrated story. No live retry, deployment, new integration or production write. The budget for this experiment is closed.
 
@@ -246,7 +250,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Compare the short reading proof with the full atlas story for pacing, clarity and curiosity. Keep independent fact review in editorial preparation. Distinguish a writing exercise using supplied facts from an evaluation of retrieval and research. Any fresh model call needs a separate cost decision.
+Read the new full story alongside the original at `/deep/#atlas` for pacing, clarity and whether the historical detail makes the reader want to keep exploring. Keep separate records of source selection errors and editorial corrections. Obtain independent review before publication. Any further model request requires fresh cost approval.
 
 ### Earlier open evaluation questions
 
