@@ -64,7 +64,24 @@ function compare(command) {
   return lines.join('\n')
 }
 
-function main([action, raw, ...extra]) {
+function stopped() {
+  const file = '.m11-trial/rehearsal.sqlite'
+  if (!existsSync(file)) return false
+  const db = new DatabaseSync(file, { readOnly: true })
+  try {
+    return db.prepare('SELECT stopped FROM control WHERE id=1').get()?.stopped !== 0
+  } finally {
+    db.close()
+  }
+}
+
+async function main([action, raw, ...extra]) {
+  if (['find', 'prompts', 'sample', 'draft', 'preview'].includes(action)) {
+    if (extra.length || (raw !== undefined && (!raw.trim() || raw.length > 80 || !/[ก-ฮ]/u.test(raw))))
+      throw Error('Use one short Thai search term')
+    const { inquiry } = await import('./inquiry-cli.mjs')
+    return inquiry(action, raw, stopped)
+  }
   const numbered = ['run', 'rollback'].includes(action)
   if (
     extra.length ||
@@ -75,15 +92,7 @@ function main([action, raw, ...extra]) {
     throw Error('Use compare, status, run 1–14, stop, resume or rollback 1–14')
   const memory = action === 'compare'
   const file = '.m11-trial/rehearsal.sqlite'
-  if (memory && existsSync(file)) {
-    const saved = new DatabaseSync(file, { readOnly: true })
-    try {
-      if (saved.prepare('SELECT stopped FROM control WHERE id=1').get()?.stopped !== 0)
-        throw Error('Trial stopped')
-    } finally {
-      saved.close()
-    }
-  }
+  if (memory && stopped()) throw Error('Trial stopped')
   if (!memory) mkdirSync('.m11-trial', { recursive: true, mode: 0o700 })
   const db = new DatabaseSync(memory ? ':memory:' : file)
   try {
@@ -97,7 +106,7 @@ function main([action, raw, ...extra]) {
 }
 
 try {
-  console.log(main(process.argv.slice(2)))
+  console.log(await main(process.argv.slice(2)))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 1

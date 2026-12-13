@@ -98,6 +98,10 @@ test('only the two fixed feeds can produce research questions, one per angle and
     report.picks.every((p) => p.gate === 'research_only' && p.score === null && p.locator && p.check),
   )
   assert.match(report.picks.find((p) => p.angle === 'seam').title, /110 กม/)
+  for (const p of report.picks.filter((item) => item.id.startsWith('EONET_'))) {
+    assert.ok(p.locator.includes(p.entity))
+    assert.doesNotMatch(p.title, /[A-Z]|ละติจูด|ทำภาพเคลื่อนไหว/)
+  }
   assert.doesNotMatch(JSON.stringify(report), /TEST-PRIVATE|ignored.invalid/)
   assert.deepEqual(app.show(), report)
   await assert.rejects(
