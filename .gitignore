@@ -7,3 +7,6 @@ dist/
 *.pem
 *.key
 wrangler.production.jsonc
+
+# Disposable synthetic M11 rehearsal only
+.m11-trial/

@@ -1,10 +1,18 @@
 # Project status
 
-**Current work — M10 synthetic handoff and readiness review**
+**Current work — M11 manual simulation alongside open BUILD acceptance**
+
+The founder approved a development-only [M11 experiment](M11-TRIAL.md) after PR #17. The [14-day sample](M11-EXAMPLE.md) uses the existing ten ranked questions per lens. It covers 20 distinct prompts in ten simulated days and abstains on days 11–14. A simple walk down both rankings covers the same prompts. The trial changes one same-place pairing. No new questions were sourced, and no voluntary use or improvement in relevance is inferred.
+
+Build, 83 tests and Worker dry run passed. The manual exercise covered restart, stop and resume, replay, rollback, a write failure, contention, changed checkpoints and a zero external budget. No trial entry point or ledger is in the deployed app. M16 remains live. No new deployment, scheduled job, owner data read, external delivery or paid service.
+
+## Prior readiness assessment
 
 The founder approved [PR #16](https://github.com/caminoel/world-discovery-engine/pull/16), merged at `cd7c06d`. The founder confirmed no Planner sandbox is available and requested a synthetic assessment. The [operational baseline](OPERATIONAL-BASELINE.md) records the remaining evidence gaps. No new deployment, service, production read or scheduled job. M16 remains live.
 
 ## Readiness checks after the early prototypes
+
+The founder approved [PR #17](https://github.com/caminoel/world-discovery-engine/pull/17), merged at `b8c6669`. Re-running the catalog assessment at that commit reproduced the recorded output. M10 external acceptance and voluntary observations remain open.
 
 - The original rehearsal accepted corrections despite an unresolved or missing predecessor. Reproduced three cases, updated the synthetic sender and receiver, and checked lost receipts, holds, competing revisions, independent brands and review revocation. The proposed rule for skipped packages still needs receiver agreement.
 - All 77 tests passed, along with the build, Worker dry run, local recovery, dependency audit and 25 Chromium walkthroughs across eight scripts. No test ledger, receiver or trial comparison code was found in the release bundles.
@@ -123,4 +131,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
+Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. The M11 simulation is the only authorized Stage 2 experiment. Compare voluntary demand for fresh prompts with interest in following existing questions more deeply. Agree on an evidence threshold, sources, rights, cost and rollback before any live trial. No scheduling or M12 work is authorized.

@@ -142,3 +142,11 @@ Use a separate list with a catalog-order comparison so the founder can judge rel
 Return to M10 and [operational assessment](OPERATIONAL-BASELINE.md) with synthetic data as requested. The local receiver used to allow a correction to reference an absent edition. For this rehearsal, hold a correction until the named predecessor has a confirmed receipt. A receipt lookup can recover missing evidence without resending superseded content. This conservative choice can stall a story after a rejected or deliberately skipped edition. Agree on first delivery and recovery semantics with the Planner owner before adoption. The receiver contract, external trial and live handoff remain open.
 
 Measure tie sensitivity in a development script before changing recommendations. Stable selection among equally eligible detours increases catalog coverage in simulation but does not establish owner interest. Keep the deployed order unchanged and collect voluntary observations privately. No passive measurement or automated discovery.
+
+## M11 manual demonstration after PR #17
+
+The founder approved a manually invoked development simulation with zero external spend. Keep the production Worker, private feedback and Planner outside this exercise. Use the existing rankings and a fourteen-day horizon to expose exhaustion of the ten candidates per lens. Abstain once the pool is empty. This reveals the supply limit without generating unverifiable leads.
+
+Use the built-in Node 24 SQLite module only for disposable rehearsal state. It exercises process restarts and transactional writes without another package or Cloudflare changes. A production scheduler would need its own concurrency, budget and operational review. The separate in-memory comparison reproduces the same frozen input without advancing the saved trial.
+
+Prefer a different location for the second lens when possible. Compared with stepping down both rankings, this changes one day with a common location and adds no unique prompts. Whether variety is preferable to a paired exploration remains an owner decision. Keep the published app unchanged. External M10 acceptance, operational validation and any scheduled pilot remain separate decisions.
