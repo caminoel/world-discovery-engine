@@ -110,11 +110,3 @@
     }
   }
 }
-@media (min-width: 650px) and (max-width: 1199px) {
-  .specialLeads {
-    grid-template-columns: 1fr 1fr;
-  }
-  .specialLeads .samoaLead {
-    grid-column: 1/-1;
-  }
-}

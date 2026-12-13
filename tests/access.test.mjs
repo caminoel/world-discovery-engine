@@ -54,6 +54,7 @@ test('without Access every path is closed, including known asset paths', async (
     '/images/orbit-city.jpg',
     '/images/world-land.svg',
     '/images/world-lakes.svg',
+    '/images/samoa-islands.svg',
     '/assets/main.js',
     '/api/private',
     '/api/curiosity',
@@ -116,6 +117,7 @@ test('verify Access signature and claims before serving the app', async (t) => {
     '/not-found',
     '/assets/app.js.map',
     '/images/arbitrary.svg',
+    '/images/samoa-other.svg',
   ]) {
     assert.equal((await worker.fetch(request(path, valid), config)).status, 404)
   }

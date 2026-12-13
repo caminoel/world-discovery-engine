@@ -22,6 +22,8 @@ import './daily.css'
 import './nile.css'
 import Samoa from './Samoa'
 import './samoa.css'
+import Midnight, { Dial } from './Midnight'
+import './midnight.css'
 import StoryMap from './StoryMap'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
@@ -365,7 +367,9 @@ export default function Daily({ route, go, back }: Props) {
           {fromAtlas ? 'กลับไปที่แผนที่เรื่องเล่า' : branched ? 'ย้อนกลับไปเรื่องก่อนหน้า' : 'กลับไปที่รายการ'}
         </button>
       )}
-      {special === 'samoa' ? (
+      {special === 'midnight' ? (
+        <Midnight go={go} />
+      ) : special === 'samoa' ? (
         <Samoa go={go} />
       ) : special === 'nile' ? (
         <Nile go={go} />
@@ -381,6 +385,8 @@ export default function Daily({ route, go, back }: Props) {
                 <button key={id} className={'islandLead ' + id + 'Lead'} onClick={() => go('daily/' + id)}>
                   {item.image ? (
                     <img width="120" height="80" src={'/images/' + item.image + '.jpg'} alt="" />
+                  ) : id === 'midnight' ? (
+                    <Dial />
                   ) : (
                     <span aria-hidden="true" className="dateCover">
                       <b>29</b>

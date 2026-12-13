@@ -188,3 +188,7 @@ Group the 15 issue entries into four short readings. A single view of all pins w
 ## M11 calendar changes in Samoa
 
 Pair the dates with accounts of shipping and working days. Use a fixed pair of seconds on either side of each change. Browser time zone coverage before 1970 can vary, and a live clock would hide the historical event. Test the four local times against Node’s time zone data. Display Bangkok only for the 2011 comparison. The 1892 clock represents a reconstruction. When following a question, keep just the year and side of midnight with the current history entry. Review the historical interpretation separately from the time conversion.
+
+## M11 one call across the date line
+
+Use Bangkok as the reader’s point of reference and compare two fixed New Year’s Eves. Freezing the offsets limits the supported dates but makes the effect of daylight saving visible without a live time service or a device clock. The 25-hour difference in 2011 does not apply to 2025. Show the towns on an inset, with an explicitly schematic divider. The world view alone cannot separate the islands at phone size. A failed map leaves the clocks and controls available. Carry only the year and selected minute in browser navigation history when following a story. Check whether the same-time comparison helps readers separate the calendar change from daylight saving.
