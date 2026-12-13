@@ -16,7 +16,15 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 
 The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) merged at `7ae7e02`.
 
-[PR #12](https://github.com/caminoel/world-discovery-engine/pull/12) merged into the M10 branch. [PR #11](https://github.com/caminoel/world-discovery-engine/pull/11) then brought the local rehearsal and strategy documents into main at `499e7cf`. The live application remains on M9.
+[PR #12](https://github.com/caminoel/world-discovery-engine/pull/12) merged into the M10 branch. [PR #11](https://github.com/caminoel/world-discovery-engine/pull/11) then brought the local rehearsal and strategy documents into main at `499e7cf`. M9 remained live during the rehearsal.
+
+## Prototype verification
+
+The [walkthrough and scope](DISCOVERY-PROTOTYPES.md) cover the Stage 1 fixes, incoming evidence and cross-disciplinary suggestions. The 23 demonstration questions now have 56 directed choices. Median fresh default hops rose from three to nine across all starts. Guided mode reaches every question from each start. These synthetic checks cannot establish user interest.
+
+- The build, 63 automated tests, Worker dry run and dependency audit passed. Local D1 checks covered isolated owners, title lookup, corrections, moving disputed evidence and erasure.
+- Chromium passed notebook, rankings, atlas, editorial, conflict comparison, private search and graph walkthroughs at 1440, 768 and 390 pixels. Research Lab passed at 1440 and 390 pixels. The save button appeared within the initial 900-pixel viewport across all three tested widths.
+- The prototypes reuse the same Worker and database. No migration, model, tracker, subscription, real Planner delivery or automation was added.
 
 ## Stage 1 initial assessment
 
@@ -24,11 +32,11 @@ The [Thai review and reproduction guide](STAGE-1-REVIEW.md) records a pre-accept
 
 ## Strategic planning boundary
 
-The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 — BUILD at M10. M9 is live. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) describe possible later work. The MVP scope, runtime, integrations and costs are unchanged by this documentation review. Operational validation follows Stage 1 acceptance. The suggested 30, 60 and 90-day reviews carry no fixed dates.
+The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 — BUILD at M10. M9 was live at that review. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) describe possible later work. The MVP scope, runtime, integrations and costs are unchanged by this documentation review. Operational validation follows Stage 1 acceptance. The suggested 30, 60 and 90-day reviews carry no fixed dates.
 
 ## M10 development verification
 
-- The founder authorized [synthetic tests in development](M10-PLANNER.md). M9 remains the live release. There was no external delivery, new dependency, deployment, production migration, account change or additional service.
+- The founder authorized [synthetic tests in development](M10-PLANNER.md). M9 was the live release during these tests. There was no external delivery, new dependency, deployment, production migration, account change or additional service.
 - The full build and 59 tests passed, including 17 Planner scenarios and their parent test. Coverage includes scoped consent, duplicate submissions, lost receipts, bounded retries, signed negative lookup, rejected or malformed responses, concurrent confirmations, corrected editions and revoked evidence.
 - Worker dry run passed. The application and generated Worker artifacts were checked for the test receiver and ledger. Both remain outside the release.
 

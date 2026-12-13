@@ -1,6 +1,6 @@
 # M10 · Planner delivery rehearsal
 
-**Scope approved for this stage** — Synthetic records in the development workspace only. The live site remains on M9. This exercise establishes sender behavior against a local test double. Compatibility with the external Social Media Planner remains open.
+**Scope approved for this stage** — Synthetic records in the development workspace only. The rehearsal stays outside the live release. This exercise establishes sender behavior against a local test double. Compatibility with the external Social Media Planner remains open.
 
 ## ผลทดสอบในพื้นที่พัฒนา
 

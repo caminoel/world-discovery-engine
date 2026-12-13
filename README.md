@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [Stage 1 refinement and M17–M18 prototypes](docs/DISCOVERY-PROTOTYPES.md) add owner-only search, conflict comparison, incoming evidence and cross-disciplinary exploration. Start with `#connections/cross/language`.
+
 The [M10 Planner rehearsal](docs/M10-PLANNER.md) tests signed receipts, retries and corrections with synthetic records in development. Run `npm run test:planner` to repeat it.
 
 The [M9 Editorial Bridge](docs/M9-EDITORIAL.md) creates separate story drafts from a shared case. Review the evidence, rights and approval for each brand privately. No planner connection is active.

@@ -118,3 +118,9 @@ Prefer explicit reconciliation to blind resubmission. Require a signed missing r
 ## Early discovery experiments
 
 The founder approved refinement and two bounded prototypes ahead of automation. Keep M17 before M18 so every new route can be inspected and corrected. Delay personal preference modeling until voluntary choices provide enough signal and the founder approves its use. This tests whether following a question is rewarding before increasing the volume of suggestions. It leaves operational repeatability and M10 receiver acceptance unresolved. Keep milestone IDs stable for traceability. M19, M16 and automation each require a later decision.
+
+## Prototype implementation choices
+
+Keep current titles and incoming references derived from indexed owner revisions. A separate index would need its own correction and erasure logic. On-demand reads increase shared D1 usage and require a fresh view after concurrent changes. Revisit this tradeoff if the catalog grows. Explicit conflict choices preserve the current approval checks and avoid automatic overwrites. Grouped text and asset fields may still need manual reconciliation.
+
+The [M17 and M18 prototypes](DISCOVERY-PROTOTYPES.md) reuse the private case as the authority for a relationship. Handwritten comparisons preserve an inspectable rationale without model calls. A fixed circuit is easy to test and will eventually be familiar. Whether the founder values the detours and wants to explore geographic context next remains open.
