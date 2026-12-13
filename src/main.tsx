@@ -1,3 +1,4 @@
+import { Editorial } from './Editorial'
 import { CaseList, ResearchCase } from './Research'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -9,6 +10,7 @@ import {
   LibraryBig,
   Bookmark,
   BookOpen,
+  BookOpenCheck,
   Bot,
   ScrollText,
   Settings,
@@ -65,6 +67,7 @@ const groups: [string, Destination[]][] = [
       ['library', 'Knowledge Library', LibraryBig],
       ['saved', 'Saved Discoveries', Bookmark],
       ['bank', 'Story Bank', BookOpen],
+      ['editorial', 'Editorial Bridge', BookOpenCheck],
     ],
   ],
   [
@@ -358,7 +361,7 @@ function App() {
           เปิด Research Lab <ArrowRight size={17} />
         </button>
         <div className="locked">
-          <LockKeyhole size={16} /> ยังอนุมัติหรือส่งออกไม่ได้
+          <LockKeyhole size={16} /> หน้านี้ยังอนุมัติหรือส่งออกไม่ได้
         </div>
       </section>
     )
@@ -446,6 +449,26 @@ function App() {
                 <FieldNotes field={field} />
               </section>
             )}
+            <section className="panel">
+              <h2>
+                <BookOpenCheck size={19} /> Editorial Bridge
+              </h2>
+              <button
+                className="link"
+                onClick={() =>
+                  go(
+                    'editorial/' +
+                      l.id +
+                      '/' +
+                      (assigned(l.id, brands[1].id) && !assigned(l.id, brands[0].id)
+                        ? brands[1].id
+                        : brands[0].id),
+                  )
+                }
+              >
+                เปิดโต๊ะเขียน <ArrowRight size={17} />
+              </button>
+            </section>
             {evidence(l)}
             <section className="panel">
               <h2>
@@ -475,6 +498,7 @@ function App() {
         <ResearchCase
           key={item.id}
           lead={item}
+          editorial={() => go('editorial/' + item.id)}
           back={back}
           queue={action(item, 'Save for Research', 'เก็บไว้ค้นคว้า')}
           flag={read(item.id).actions.includes('Not Credible')}
@@ -553,6 +577,7 @@ function App() {
           {cards(leads.filter((l, i) => i !== index && (!filter || l.lens === filters[filter])))}
         </>
       )
+    if (screen === 'editorial') return <Editorial key={route} route={route} go={go} />
     if (screen === 'earth') return <World cards={cards} />
     if (screen === 'connections') return <Connections key={route} route={route} go={go} />
     if (screen === 'lab') {
@@ -743,7 +768,7 @@ function App() {
               <p>{item.title}</p>
               <p>
                 ลบที่คั่นหน้า คิวค้นคว้า ความคิดเห็น การเลือกทั้งสองแบรนด์ และประวัติในสมุดของเรื่องนี้ แฟ้มวิจัยแยกเก็บใน Research
-                Lab ย้อนกลับในแอปไม่ได้ สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
+                Lab ชุดงานยังอยู่แต่ต้องตรวจใหม่ใน Editorial Bridge ย้อนกลับในแอปไม่ได้ สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
               </p>
               <div className="flex justify-end gap-3 mt-5">
                 <button className="chip" onClick={close}>
@@ -774,7 +799,7 @@ function App() {
           ) : modal === 'rules' ? (
             <p>
               ทุกเรื่องยังเป็นคำถามวิจัย คะแนนความสนใจไม่สามารถแทนหลักฐานได้ ต้องตรวจแหล่งข้อมูล สิทธิ์ใช้งาน
-              และรับการอนุมัติก่อนส่งออกใน M9
+              และอนุมัติแยกตามแบรนด์ใน Editorial Bridge ยังไม่มีการส่งออก
             </p>
           ) : (
             <p>

@@ -432,10 +432,12 @@ export function ResearchCase({
   lead,
   back,
   queue,
+  editorial,
   flag,
 }: {
   lead: Lead
   back: () => void
+  editorial: () => void
   queue: ReactNode
   flag: boolean
 }) {
@@ -609,8 +611,11 @@ export function ResearchCase({
         </div>
         <div>
           {queue}
+          <button className="link" onClick={editorial}>
+            เปิด Editorial Bridge
+          </button>
           <span>
-            <LockKeyhole size={14} /> ยังอนุมัติหรือส่งออกไม่ได้
+            <LockKeyhole size={14} /> หน้านี้ยังอนุมัติหรือส่งออกไม่ได้
           </span>
         </div>
       </section>
@@ -802,8 +807,8 @@ export function ResearchCase({
                 {confirm && (
                   <div className="sourceLink">
                     <p>
-                      ลบข้อมูลวิจัยและประวัติทุกรุ่นของเรื่องนี้ถาวรในแอป สมุดส่วนตัวและรอบจัดอันดับจะยังอยู่ สำเนากู้คืนอาจอยู่ได้ถึง 30
-                      วัน
+                      ลบข้อมูลวิจัยและประวัติทุกรุ่นของเรื่องนี้ถาวรในแอป สมุดส่วนตัวและรอบจัดอันดับจะยังอยู่
+                      ชุดงานและสำเนาข้อความใน Editorial Bridge เก็บแยก ต้องลบที่นั่นด้วย สำเนากู้คืนอาจอยู่ได้ถึง 30 วัน
                     </p>
                     <div className="flex gap-2">
                       <button className="chip" onClick={() => setConfirm(false)}>

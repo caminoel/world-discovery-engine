@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — M8 · Knowledge Connections live, awaiting owner walkthrough**
+**Current milestone — M9 · Editorial Bridge live, owner walkthrough passed**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -10,7 +10,19 @@ The founder confirmed that the M6 private case survived a reload. [PR #7](https:
 
 The founder confirmed the M7 map round trip. [PR #8](https://github.com/caminoel/world-discovery-engine/pull/8) merged at `a15ec21`.
 
-## M8 verification
+The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-engine/pull/9) merged at `c8d5b42`.
+
+## M9 verification
+
+- [Editorial Bridge](M9-EDITORIAL.md) creates independently reviewed packages for two brands from shared claims. The private desk supports drafts, revision-specific approval, inspection and erasure. The external planner remains disconnected.
+- Strict build and 41 automated tests passed, including cross-brand corrections, owner isolation, stale assignment, evidence, rights and expert checks. The local migration and restore rehearsal covered five tables and the credibility trigger. npm audit reported no known vulnerabilities.
+- The loopback Chromium walkthrough covered drafts, brand switching, approval, suspension after research erasure and cleanup at 1440, 768 and 390 pixels. Notebook, ranking, map and connections checks passed at the same widths. Research Lab passed on desktop and mobile.
+- [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) tracks M9. Commit `25db561` went live on 2026-12-13 after the Worker dry run and a fresh build. The existing private Worker and D1 database use the previously approved shared quotas and overage rates. No plan or subscription changed.
+- Verified the prior M8 release, saved a D1 recovery bookmark outside Git and applied the sole pending migration `0005_editorial.sql`. Confirmed all five tables, their indexes and the credibility trigger. No synthetic production records were added by the release.
+- Verified M9 serving all traffic with the existing D1 binding, four secrets, CPU limit of 20 ms, disabled previews and unchanged logging settings. Anonymous requests for the app, HTML, JavaScript, CSS, a sample image, both map layers and all five APIs (GET and POST) redirected to Cloudflare Access. Logged out of Wrangler and confirmed the session had closed.
+- The founder confirmed on the private site that a saved draft title survived reloading and appeared only under its original brand.
+
+## Prior M8 verification
 
 - [Knowledge Connections](M8-CONNECTIONS.md) supports all 23 starting questions and 33 directed suggestions. Private claims can be linked explicitly to a destination. The graph keeps the catalog unverified.
 - Strict build, 36 tests, Worker dry run and npm audit passed. Local D1 tests covered target validation, owner isolation and invalidating review when moving a claim. No additional dependency, external provider or migration was needed.
@@ -49,4 +61,4 @@ The founder confirmed the M7 map round trip. [PR #8](https://github.com/caminoel
 
 ## Next task
 
-Confirm that the owner can follow two steps on the live graph and return to the first question. Wait for founder approval before merging PR #9 or starting M9 Editorial Bridge.
+Wait for founder approval to merge PR #10 and start M10. Before M10 agree on the planner contract, test receiver, authentication, retention, cost and correction handling.
