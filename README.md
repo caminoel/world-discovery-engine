@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+Open **Daily Discovery** from Discover or use `#daily` for the [first reading issue](docs/M11-DAILY.md). Compare iceberg positions or forest shares in eight unverified questions. This is a fixed snapshot with no automatic updates.
+
 The [M11 public-source trial](docs/M11-PUBLIC.md) turns selected measurements from NASA EONET and World Bank WDI into [eight Thai research questions](docs/M11-PUBLIC-EXAMPLE.md). This separate development command requires an explicit request and keeps the questions unscored.
 
 The [M11 manual trial](docs/M11-TRIAL.md) compares 14 simulated days using existing demonstration questions. Read the [Thai sample](docs/M11-EXAMPLE.md) or run `npm run --silent trial:discovery -- compare` in development. No scheduler is active.

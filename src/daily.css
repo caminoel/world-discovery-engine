@@ -1,0 +1,366 @@
+.daily {
+  max-width: 1180px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.dailyDate,
+.dailyFilters,
+.dailySwitch,
+.dailyKicker,
+.dailySection,
+.dailyRef,
+.dailyAction,
+.dailyNotes h3,
+.dailyNotes a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dailyDate {
+  color: var(--muted);
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+}
+.dailyDate span {
+  margin-left: auto;
+}
+.dailyFilters {
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.dailyFilters button,
+.dailySwitch button {
+  font-size: 14px;
+  min-height: 42px;
+  padding: 7px 17px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  font-weight: 600;
+}
+.dailyFilters button[aria-pressed='true'],
+.dailySwitch button[aria-pressed='true'] {
+  color: white;
+  background: #174455;
+  border-color: #174455;
+}
+.dailyFeature {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  text-align: left;
+  background: #0d2d43;
+  color: white;
+  width: 100%;
+}
+.dailyFeature.forest {
+  background: #103934;
+}
+.issueArt {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 56%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent, #0004 21%, #000 42%);
+}
+.issueCaption {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  padding: 2px 10px;
+  color: white;
+  font-size: 12px;
+  border-radius: 12px;
+  background: #102735b8;
+}
+.dailyCopy {
+  display: block;
+  position: relative;
+  width: 55%;
+  padding: clamp(25px, 3vw, 45px) 0 clamp(25px, 3vw, 45px) clamp(25px, 3vw, 45px);
+}
+.dailyKicker {
+  font-size: 14px;
+  font-weight: 600;
+  color: #266587;
+}
+.dailyCopy .dailyKicker {
+  color: #aae3e2;
+}
+.dailyCopy strong,
+.dailyRead h2 {
+  display: block;
+  font-size: clamp(23px, 2.15vw, 32px);
+  line-height: 1.45;
+  margin: 13px 0 24px;
+  text-wrap: pretty;
+}
+.dailyAction {
+  display: inline-flex;
+  padding: 10px 18px;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.dailySection,
+.dailyRef {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.dailySection {
+  margin: 30px 0 14px;
+}
+.dailySection h2 {
+  font-size: 21px;
+  color: var(--ink);
+}
+.dailyGrid,
+.dailyColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.dailyTile,
+.dailyChart,
+.dailyNotes {
+  padding: clamp(19px, 2vw, 30px);
+  background: white;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.dailyTile {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  line-height: 1.6;
+}
+.dailyTile strong {
+  font-size: 18px;
+  text-wrap: pretty;
+}
+.forest .dailyKicker {
+  color: #166750;
+}
+.dailyRef {
+  margin-top: auto;
+  width: 100%;
+  font-size: 13px;
+}
+.dailyRef svg,
+.dailyAction svg {
+  transition: transform 0.18s;
+}
+@media (hover: hover) {
+  .dailyTile:hover,
+  .dailyFilters button:hover,
+  .dailySwitch button:hover,
+  .forestRow:hover {
+    border-color: #508279;
+  }
+  .dailyTile:hover .dailyRef svg,
+  .dailyFeature:hover .dailyAction svg {
+    transform: translateX(4px);
+  }
+  .dailyFeature:hover .dailyAction {
+    background: #ffd089;
+  }
+}
+.dailyRead .link {
+  margin: 14px 0 20px;
+  min-height: 40px;
+}
+.dailyRead h2 {
+  max-width: 960px;
+}
+.dailyColumns {
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  align-items: start;
+}
+.dailyColumns h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+.dailyColumns p {
+  line-height: 1.75;
+  margin-top: 9px;
+}
+.dailyColumns p:empty {
+  display: none;
+}
+.dailyColumns small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.dailySwitch {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.dailySwitch button {
+  font-size: 13px;
+  padding: 7px 13px;
+}
+.dailyChart > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  margin: 0 0 12px;
+  overflow: hidden;
+}
+.dailyPoint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 0;
+}
+.dailyPoint b {
+  border-radius: 50%;
+  background: #e5f2f9;
+  text-align: center;
+  width: 26px;
+  line-height: 26px;
+}
+.dailyPoint + .dailyPoint b {
+  background: #ffda98;
+}
+.dailyPoint span {
+  margin-left: auto;
+}
+.dailyChart p[aria-live],
+.dailyDelta {
+  background: #edf6fa;
+  border-radius: 10px;
+  padding: 13px 15px;
+  color: #174455;
+  font-weight: 600;
+}
+.forestRow {
+  display: grid;
+  grid-template-columns: 47px minmax(0, 1fr) 67px;
+  align-items: center;
+  border: 1px solid transparent;
+  gap: 9px;
+  border-radius: 10px;
+  padding: 14px 8px;
+  margin-top: 8px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.forestRow svg {
+  width: 100%;
+  height: 20px;
+}
+.forestRow[aria-pressed='true'] {
+  background: #f2faf6;
+  border-color: #297564;
+}
+.dailyDelta {
+  margin-top: 20px;
+  background: #e1f3ea;
+  color: #115345;
+}
+.dailyNotes h3:not(:first-child) {
+  margin-top: 20px;
+}
+.dailyNotes a {
+  display: inline-flex;
+  color: #155d74;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 8px;
+}
+.dailyNotes small a {
+  margin: 0;
+}
+@media (max-width: 850px) {
+  .dailyColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .dailyDate span {
+    margin: 0;
+    width: 100%;
+  }
+  .dailyFilters {
+    margin: 14px 0;
+    gap: 6px;
+  }
+  .dailyFilters button,
+  .dailySwitch button {
+    font-size: 13px;
+    padding: 6px 11px;
+  }
+  .dailyGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .dailyCopy {
+    width: 100%;
+    padding: 0 20px 22px;
+  }
+  .dailyCopy strong,
+  .dailyRead h2 {
+    font-size: 21px;
+    margin: 8px 0 16px;
+  }
+  .issueArt {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: clamp(155px, 45vw, 230px);
+    mask-image: linear-gradient(to bottom, #000 66%, transparent);
+  }
+  .issueCaption {
+    bottom: auto;
+    top: 12px;
+    right: 12px;
+  }
+  .dailyTile strong {
+    font-size: 17px;
+  }
+  .dailySection {
+    margin-top: 22px;
+    font-size: 13px;
+  }
+  .dailySection h2 {
+    font-size: 18px;
+  }
+  .dailyPoint {
+    font-size: 14px;
+  }
+  .dailySwitch {
+    gap: 5px;
+  }
+  .dailySwitch button {
+    flex: auto;
+    padding-inline: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dailyFilters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .dailyFilters button {
+    grid-column: span 2;
+    padding-inline: 3px;
+  }
+  .dailyFilters button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

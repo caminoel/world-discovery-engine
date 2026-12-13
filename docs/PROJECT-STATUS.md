@@ -1,6 +1,12 @@
 # Project status
 
-**Current work — M11 public-source discovery in development**
+**Current work — M11 Daily Discovery reader**
+
+The founder approved [PR #19](https://github.com/caminoel/world-discovery-engine/pull/19), merged at `88058b7`. The [first reading issue](M11-DAILY.md) separates eight open research questions from the ranked catalog. The reader offers topic and lens filters, a movable map seam and forest comparisons against 2000. No notebook changes, scheduling, feed requests, new paid service or automatic publication.
+
+Build, 94 automated tests, Worker and release dry runs and the dependency audit passed. Chromium covered the reader, M16 and M19 at 1440, 768, 390 and 320 px and the core walkthrough at 1440, 768 and 390 px. The reader test blocked outbound requests and writes. Trial ledgers and the feed client remain outside the release.
+
+## Prior M11 public-source discovery in development
 
 The founder approved [PR #18](https://github.com/caminoel/world-discovery-engine/pull/18), merged at `d79c6cd`, and the next [public-source trial](M11-PUBLIC.md). The first manual batch on 2026-12-13 used 22 eligible iceberg tracks and three forest observations per country across 20 countries. It proposed [eight questions](M11-PUBLIC-EXAMPLE.md), four per lens, with source locators and checks. All remain unscored and research-only. Recurring novelty and usefulness remain open.
 
@@ -139,4 +145,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. The authorized M11 work covers only the manual simulation and the development-only public-source trial. Review the eight leads for distinct angles and independently check the source locators of promising ones. Compare voluntarily chosen questions with the existing catalog. Before a live rollout, review provider terms, rights, cost and rollback and obtain approval. No scheduling or M12 work is authorized.
+Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. Try one question from each topic in Daily Discovery. Check whether changing the view prompts a useful next question. Both M11 acquisition commands remain development-only. Review the eight leads for distinct angles and independently check the source locators of promising ones. Compare voluntarily chosen questions with the existing catalog. Before connecting live feeds, review provider terms, rights, cost and rollback and obtain approval. No scheduling or M12 work is authorized.
