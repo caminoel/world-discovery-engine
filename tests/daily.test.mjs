@@ -1,3 +1,5 @@
+import { paths, detours } from '../src/readingLinks.ts'
+import { stories } from '../src/orbit.ts'
 import { readings } from '../src/dailyStories.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -87,5 +89,25 @@ test('readers see a place, a story and a source for context without needing a tr
     }
     assert.ok(references.length)
     for (const [, link] of references) assert.equal(new URL(link).protocol, 'https:')
+  }
+})
+
+test('the special, all map stories and all photo stories can be reached from each other', () => {
+  const links = new Map(Object.entries(paths))
+  for (const story of stories) links.set(story.id, [detours[story.id], [story.next, story.bridge]])
+  assert.equal(links.size, entries.length + stories.length + 1)
+  for (const start of ['south', ...entries.map((e) => e.id), ...stories.map((s) => s.id)]) {
+    const reached = new Set([start])
+    for (const key of reached) {
+      const choices = links.get(key)
+      assert.equal(choices.length, 2)
+      assert.notEqual(choices[0][0], choices[1][0])
+      for (const [id, question] of choices) {
+        assert.ok(links.has(id) && key !== id)
+        assert.ok(question && !/D33C|A84|A85|B22F|NATICE|EONET/i.test(question))
+        reached.add(id)
+      }
+    }
+    assert.equal(reached.size, links.size, start)
   }
 })

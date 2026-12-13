@@ -173,8 +173,8 @@ main .daily {
     background: #ffd089;
   }
 }
-.dailyRead .link {
-  margin: 14px 0 20px;
+.daily > .link {
+  margin: 8px 0 10px;
   min-height: 40px;
 }
 .dailyRead h2 {
@@ -461,5 +461,201 @@ main .daily {
   }
   .historyJump {
     margin: 6px 0 0;
+  }
+}
+
+.islandLead,
+.dailyPaths button,
+.dailyPaths h3,
+.islandNext {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.islandLead,
+.dailyPaths button {
+  width: 100%;
+  text-align: left;
+  font-weight: 650;
+  line-height: 1.55;
+  font-size: 17px;
+  border-radius: 16px;
+}
+.islandLead {
+  margin: 16px 0;
+  overflow: hidden;
+  background: #10394a;
+  color: white;
+  padding-right: 18px;
+  gap: clamp(12px, 2vw, 24px);
+  font-size: clamp(16px, 1.65vw, 21px);
+}
+.islandLead img {
+  width: clamp(78px, 18vw, 176px);
+  min-height: 100%;
+  height: 100px;
+  object-fit: cover;
+  align-self: stretch;
+}
+.islandLead span {
+  padding-block: 10px;
+}
+.islandLead small,
+.dailyPaths small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #ffcf84;
+}
+.islandLead:hover {
+  background: #17536a;
+}
+.dailyPaths {
+  margin: 24px 0 12px;
+}
+.dailyPaths h3 {
+  font-size: 19px;
+  font-weight: 650;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.dailyPaths > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr));
+  gap: 12px;
+}
+.dailyPaths button {
+  color: var(--ink);
+  background: #eef5f3;
+  padding: 16px 20px;
+  border: 1px solid #c7dcda;
+}
+.dailyPaths small {
+  color: #236074;
+}
+.dailyPaths button:hover {
+  background: #e1efed;
+  border-color: #52878c;
+}
+.dailyPaths button svg,
+.islandLead svg {
+  flex: none;
+  margin-left: auto;
+}
+.islandScene {
+  background: #0a283a;
+  border-radius: 20px;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  overflow: hidden;
+  align-items: center;
+}
+.islandScene figure {
+  margin: 0;
+  background: #041621;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.islandScene figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  display: block;
+}
+.islandScene figcaption,
+.islandScene [role='alert'] {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #c1d6de;
+  padding: 12px 18px;
+}
+.islandText {
+  padding: clamp(20px, 2.4vw, 34px);
+  scroll-margin-top: 90px;
+}
+.islandText [role='group'] {
+  display: flex;
+  gap: 7px;
+}
+.islandText [aria-pressed] {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.45;
+  padding: 6px 2px;
+  border: 1px solid #587585;
+  border-radius: 12px;
+  color: #e3f4f8;
+}
+.islandText small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+.islandText [aria-pressed='true'],
+.islandNext {
+  background: #ffd08a;
+  border-color: #ffd08a;
+  color: #0a283a;
+}
+.islandText h3 {
+  font-size: 24px;
+  line-height: 1.45;
+  color: white;
+  font-weight: 650;
+  margin: 21px 0 9px;
+}
+.islandText p {
+  margin: 0 0 14px;
+  line-height: 1.8;
+  color: #edf7fb;
+  font-size: 17px;
+}
+.islandNext {
+  margin-top: 20px;
+  border-radius: 25px;
+  padding: 11px 20px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.islandText button:hover {
+  border-color: white;
+  filter: brightness(1.08);
+}
+@media (max-width: 900px) {
+  .islandScene {
+    grid-template-columns: 1fr;
+  }
+  .islandScene figure img {
+    max-height: 360px;
+    object-fit: contain;
+  }
+}
+@media (max-width: 540px) {
+  .islandText {
+    padding: 17px;
+  }
+  .islandText p,
+  .dailyPaths button {
+    font-size: 16px;
+  }
+  .islandLead img {
+    height: auto;
+    object-fit: cover;
+    width: 22%;
+  }
+  .islandLead small {
+    font-size: 12px;
+  }
+  .islandLead {
+    padding-right: 10px;
+    gap: 9px;
+  }
+  .islandScene figcaption {
+    font-size: 12px;
   }
 }

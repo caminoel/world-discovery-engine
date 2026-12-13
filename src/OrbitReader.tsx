@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronRight, ExternalLink, Focus, Orbit, RotateCcw } from 'lucide-react'
 import { clocks, stories, type Story } from './orbit'
+import DailyPaths, { type Follow } from './DailyPaths'
 import './orbit.css'
 
 const picture = (name: string) => '/images/orbit-' + name + '.jpg'
@@ -203,14 +204,17 @@ function Panama({ revealed }: { revealed: boolean }) {
   )
 }
 
-type Props = { story: Story; go: (to: string) => void }
+type Props = { story: Story; go: Follow }
 export default function OrbitReader({ story: s, go }: Props) {
-  const [choice, setChoice] = useState<number | null>(null)
+  const [choice, setChoice] = useState<number | null>(() =>
+    history.state?.dailyReveal === true ? -1 : null,
+  )
   const [attempt, setAttempt] = useState(0)
   const [failed, setFailed] = useState(false)
   const shown = choice !== null
   const heading = useRef<HTMLHeadingElement>(null)
   function choose(index: number | null) {
+    if (history.state?.dailyReveal) history.replaceState({ ...history.state, dailyReveal: false }, '')
     if (index === null) {
       setAttempt((a) => a + 1)
       setFailed(false)
@@ -218,7 +222,7 @@ export default function OrbitReader({ story: s, go }: Props) {
     setChoice(index)
   }
   useLayoutEffect(() => {
-    if (attempt === 0 && choice === null) return
+    if (attempt === 0 && (choice === null || history.state?.dailyReveal)) return
     heading.current?.focus({ preventScroll: true })
     const stage = heading.current?.closest('article')
     if (stage && stage.getBoundingClientRect().top < -10) stage.scrollIntoView({ block: 'start' })
@@ -298,6 +302,7 @@ export default function OrbitReader({ story: s, go }: Props) {
           )}
         </div>
       </article>
+      {shown && <DailyPaths from={s.id} go={go} />}
       <details className="skyEvidence">
         <summary>ตรวจที่มาและสิ่งที่ภาพยังบอกไม่ได้</summary>
         <p>{s.limit}</p>

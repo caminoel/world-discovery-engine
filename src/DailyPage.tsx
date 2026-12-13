@@ -13,11 +13,13 @@ import { citation, issue, listPath, mapX, views, years, edition, type Entry } fr
 import OrbitReader from './OrbitReader'
 import { getStory } from './orbit'
 import { readings } from './dailyStories'
+import DailyPaths, { type Follow } from './DailyPaths'
+import SouthGeorgia from './SouthGeorgia'
 import './daily.css'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
 type Forest = Extract<Entry, { kind: 'forest' }>
-type Props = { route: string; go: (to: string) => void; back: () => void }
+type Props = { route: string; go: Follow; back: () => void }
 
 function Cover({ forest }: { forest: boolean }) {
   return (
@@ -283,13 +285,10 @@ function Evidence({ entry }: { entry: Entry }) {
   )
 }
 
-function Reader({ entry, close, go }: { entry: Entry; close: () => void; go: Props['go'] }) {
+function Reader({ entry, go }: { entry: Entry; go: Props['go'] }) {
   const reading = readings[entry.id]
   return (
     <article className="dailyRead">
-      <button className="link" onClick={close}>
-        <ArrowLeft size={17} /> กลับไปที่รายการ
-      </button>
       <div className="dailyKicker">
         <MapPin size={16} /> {reading.place} · รอตรวจสอบ
       </div>
@@ -298,22 +297,20 @@ function Reader({ entry, close, go }: { entry: Entry; close: () => void; go: Pro
         <div className="dailyNotes">
           <p>{reading.account}</p>
           <p>{reading.observation}</p>
-          {entry.id === 'b22f' && (
-            <button className="link" onClick={() => go('daily/sky/islands')}>
-              ลองเลื่อนเวลาของสองเกาะ <ArrowRight size={16} />
-            </button>
-          )}
         </div>
         {entry.kind === 'ice' ? <IceChart entry={entry} /> : <ForestChart entry={entry} />}
       </div>
       <Evidence entry={entry} />
+      <DailyPaths from={entry.id} go={go} />
     </article>
   )
 }
 
 export default function Daily({ route, go, back }: Props) {
   const story = getStory(route)
-  const parsed = issue(story ? 'daily' : route)
+  const south = route === 'daily/south'
+  const branched = history.state?.dailyBranch === true
+  const parsed = issue(story || south ? 'daily' : route)
   if (!parsed)
     return (
       <div className="panel">
@@ -338,15 +335,29 @@ export default function Daily({ route, go, back }: Props) {
           </button>
         )}
       </div>
-      {current ? (
-        <Reader
-          entry={current}
-          go={go}
-          key={current.id}
-          close={() => (history.state?.internal ? back() : go(listPath(view)))}
-        />
+      {(branched || south || current) && (
+        <button
+          className="link"
+          onClick={() => (history.state?.internal ? back() : go(south ? 'daily/history' : listPath(view)))}
+        >
+          <ArrowLeft size={17} /> {branched ? 'ย้อนกลับไปเรื่องก่อนหน้า' : 'กลับไปที่รายการ'}
+        </button>
+      )}
+      {south ? (
+        <SouthGeorgia go={go} />
+      ) : current ? (
+        <Reader entry={current} go={go} key={current.id} />
       ) : (
         <>
+          {(view === 'history' || route === 'daily' || route === 'daily/all') && (
+            <button className="islandLead" onClick={() => go('daily/south')}>
+              <img width="120" height="80" src="/images/south-ridge.jpg" alt="" />
+              <span>
+                <small>เรื่องพิเศษ · เกาะเซาท์จอร์เจีย</small>เกาะเดียวกัน สองเสียงที่ห่างกัน 141 ปี
+              </span>
+              <ArrowRight size={20} />
+            </button>
+          )}
           {story && <OrbitReader key={story.id} story={story} go={go} />}
           <h2 className="issueHeading">เรื่องเล่าจากแผนที่ · {items.length} เรื่อง</h2>
           {!story && (

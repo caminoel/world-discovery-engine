@@ -172,3 +172,7 @@ Use eight same-origin NASA images for private informational reading with attribu
 ## M11 reading order for geography and history
 
 Lead with a place and a question a curious reader can picture. Use a voyage, local practice or surprising observation when supported by a source. Keep identifiers, methods, coordinates and research prompts one step away in expandable source notes. This preserves traceability at the cost of an extra click for specialists. Keep the dates and limits of each comparison visible in the story itself. A modern iceberg observation cannot establish a historical route. National forest shares cannot locate a local change. Check whether a reader can explain the connection unaided before expanding this format.
+
+## M11 connections within a reading issue
+
+Offer two directions after a story. Preserve the existing five-photo sequence and add a detour to it. Handwritten questions can connect people, geography or dates without claiming causation. A fixed set needs manual upkeep but makes the connection legible and testable without ranking, profiling or a new service. Check that each story can reach every other story. Use only browser history for chapter, branch and open-explanation flags. Store no quiz answer. A return restores the explanation, while controls such as the clock can reset. Check privately whether the choices create interest or feel repetitive.
