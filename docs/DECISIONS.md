@@ -256,3 +256,7 @@ After approval of #37, keep the M12.3 writing method fixed for three editor-sele
 ## M12.5 · Reusable story preparation
 
 After approval of #38, separate research selection from writing and rendering. Use public notes already available to build a repeatable offline path before considering further paid inference. Keep a paragraph trace behind the reader, group links after chapters and keep necessary qualifiers visible. A soft density warning preserves useful numbers. An exact draft fingerprint detects edits. Neither signal authorizes publication. Keep the original web trials frozen for comparison.
+
+## M12.6 · A manual issue in the development reader
+
+Exercise the whole path on one fixed, authored public example before enabling new model work. Reuse the M11 relevance weights and M12.5 paragraph checks. Keep selection reasons after the story so the reader can follow the narrative without grading it. For a proposed live evaluation, a single bounded request would combine discovery and writing. This reduces calls and also lets the writer influence the shortlist. Recalculate the scores locally and hold mismatches. An editor still needs to compare the prose with the actual sources. Keep the development compiler separate from any transport, the production Worker, the notebook and publication decisions. A new request requires explicit cost approval.

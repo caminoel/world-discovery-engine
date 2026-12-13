@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import os
 import subprocess
+from threading import BoundedSemaphore
 
 def add_issue(files, *, compare_dust=False):
     base = Path(__file__).resolve().parents[1] / "discovery" / "relevance"
@@ -35,6 +36,13 @@ def add_issue(files, *, compare_dust=False):
         if item.is_symlink() or not item.resolve().is_relative_to(lab):
             raise ValueError("Unexpected link")
         files["/deep/" + item.name] = (types[item.suffix[1:]], item.read_bytes())
+    for name in ("index.html", "harbor.svg", "edition.css"):
+        item = lab / "edition" / name
+        if item.is_symlink() or not item.resolve().is_relative_to(lab):
+            raise ValueError("Unexpected link")
+        public = "edition.html" if name == "index.html" else name
+        files["/deep/" + public] = (types[item.suffix[1:]], item.read_bytes())
+
     # Only compile the pinned public demonstration. No private files or credentials.
     mode = "compare" if compare_dust else "preview"
     result = subprocess.run(
@@ -69,3 +77,23 @@ def add_issue(files, *, compare_dust=False):
         if lab.is_symlink() or item.is_symlink() or not item.resolve().is_relative_to(lab):
             raise ValueError("Unexpected link")
         files["/deep/" + name] = (types[item.suffix[1:]], item.read_bytes())
+
+
+_compiler = BoundedSemaphore()
+
+def demo_edition():
+    """Only fixed public input. No HTTP request parameters enter the compiler."""
+    root = Path(__file__).resolve().parents[2]
+    paths = ("scripts/research", "scripts/deep", "scripts/discovery", "src", "config")
+    command = ["node", "--permission"] + ["--allow-fs-read=./" + path for path in paths]
+    if not _compiler.acquire(blocking=False):
+        return None
+    try:
+        return subprocess.run(
+            command + ["scripts/research/edition/cli.mjs", "demo"], cwd=root,
+            capture_output=True, env={"PATH": os.environ["PATH"]}, timeout=10, check=True,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    finally:
+        _compiler.release()
