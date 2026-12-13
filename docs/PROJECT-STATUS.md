@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — M6 · Research Lab in review**
+**Current milestone — M6 · Research Lab live, awaiting owner walkthrough**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -11,6 +11,9 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 - [Research Lab](M6-RESEARCH.md) adds private cases with claim-level evidence, independent checks, reopening and review history. Demo questions remain unverified. Publication and export remain disabled.
 - Strict build, 26 automated tests, Worker dry run and npm audit passed. Without secrets the local production entry point returned empty 403 responses for the root and all four APIs.
 - Chromium exercised case creation, two original sources, a human review, reload, reopening, reading history and erasure on desktop and mobile. The notebook and ranking walkthrough also passed on tablet. The local recovery test verified the credibility trigger after restoring all four tables.
+- [PR #7](https://github.com/caminoel/world-discovery-engine/pull/7) tracks M6. Commit `914823c` went live on 2026-12-13 on the existing private Worker and D1 database. The same shared allowances and overage rates apply. No additional subscription or account-wide change was needed.
+- Verified the prior M5 deployment and recorded a D1 recovery bookmark outside Git before applying the only pending migration, `0004_research.sql`. Confirmed all four tables, their indexes and the credibility trigger.
+- Verified that the new Worker version serves all traffic with the original D1 binding, four secrets, 20 ms CPU limit, previews disabled and logging settings unchanged. Anonymous requests to the root, HTML, JavaScript, stylesheet, sample image and all four APIs (GET and POST) redirected to Cloudflare Access. Logged out of Wrangler and confirmed the local session was closed.
 
 ## Prior M5 verification
 
@@ -24,6 +27,4 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 
 ## Next task
 
-[PR #7](https://github.com/caminoel/world-discovery-engine/pull/7) is ready for review. M6 has only been tested in isolation. The temporary device authorization expired before deployment. No production migration or Worker change was made. The private site remains on M5 and anonymous requests to the root still redirect to Access.
-
-With fresh authorization, verify the prior deployment, Access, existing D1 binding, recovery bookmark and sole pending migration 0004_research.sql. Follow the [M6 release checks](M6-RESEARCH.md#private-data-and-operations), including a private owner reload test. Wait for founder approval before merging M6 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
+Confirm that the owner can save a trial case and reload it on the private site. Wait for founder approval before merging M6 or starting M7 Interactive Atlas. Review geodata licensing and costs before enabling a new provider.
