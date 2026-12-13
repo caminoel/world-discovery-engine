@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+Try the [M11.5 topic selection preview](docs/M11-RELEVANCE.md) at `/focus/` on the development review server. It includes eight illustrated drafts and a title-only view.
+
 The [M11 reading checkpoint](docs/M11-READINESS.md) covers six sets of three stories, the editorial audit and an optional private seven-day worksheet. The original full issue remains at `#daily/all`.
 
 Open **Daily Discovery** from Discover or use `#daily` for the [first reading issue](docs/M11-DAILY.md). Select **แผนที่เรื่องเล่า** or open `#daily/atlas` to choose one of four themes and locate a story. Zoom to a pin, open the story and return to the same selection. Try raising a ship to Lake Gatun and lowering it again at `#daily/locks`. Try a simulated call at `#daily/midnight` and compare the dates in Bangkok, Apia and Pago Pago on New Year’s Eve in 2011 and 2025. Open `#daily/samoa` and advance one second at midnight to compare a missing Friday with a repeated Monday. Explore the relocation of Abu Simbel and try a schematic water level at `#daily/nile`. Open `#daily/south` to follow Cook and Shackleton across 141 years on South Georgia. Each of the 18 stories offers two ways to continue. Explore five photo stories or choose **อ่านเรื่องประวัติศาสตร์** for historical journeys. Eight map stories open with places and people. Expand the sources for the original observations and research questions. All remain open for review. This is a fixed snapshot with no automatic updates.

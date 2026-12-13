@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>โลกใกล้ตัว · World Discovery</title>
+    <link rel="stylesheet" href="issue.css" />
+    <script type="module" src="reader.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <div class="brand">
+          <svg
+            viewBox="0 0 36 36"
+            width="34"
+            height="34"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="18" cy="18" r="16" />
+            <ellipse cx="18" cy="18" rx="8" ry="16" />
+            <path d="M2 18h32M5 9q13 6 26 0M5 27q13-6 26 0" /></svg
+          >World Discovery
+        </div>
+        <button id="summary">ที่ฉันเลือก <b>0</b></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>โลกใกล้ตัว</h1>
+        <span>ฉบับทดลอง · 8 เรื่อง</span><button id="titles">เลือกจากชื่อเรื่อง →</button>
+      </div>
+      <nav aria-label="เลือกแนวเรื่อง"></nav>
+      <section id="stories" aria-label="เลือกเรื่องที่อยากอ่าน"></section>
+      <p class="fine">เรื่องร่างสำหรับทดลองอ่าน · ภาพวาดประกอบจากจินตนาการ · ตัวเลือกอยู่ในแท็บนี้จนกว่าจะรีโหลด</p>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <button class="close" aria-label="ปิด">×</button>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>

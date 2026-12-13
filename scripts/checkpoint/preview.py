@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mimetypes import guess_type
 from pathlib import Path
+from issue import add_issue
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[2]
@@ -23,6 +24,8 @@ files["/review/thai.woff2"] = (
     (root / "node_modules/@fontsource-variable/noto-sans-thai/files/noto-sans-thai-thai-wght-normal.woff2").read_bytes(),
 )
 
+add_issue(files)
+
 class Preview(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -34,7 +37,7 @@ class Preview(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mime)
         self.send_header("Cache-Control", "no-store, private")
         self.send_header("Referrer-Policy", "no-referrer")
-        connect = "'none'" if path.startswith("/review/") else "'self'"
+        connect = "'none'" if path.startswith(("/review/", "/focus/")) else "'self'"
         self.send_header(
             "Content-Security-Policy",
             "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
