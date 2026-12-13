@@ -1,6 +1,6 @@
 # Project status
 
-**Current milestone — M7 · Interactive Atlas live, owner walkthrough passed**
+**Current milestone — M8 · Knowledge Connections live, awaiting owner walkthrough**
 
 M0 merged in [PR #1](https://github.com/caminoel/world-discovery-engine/pull/1) and M1 in [PR #2](https://github.com/caminoel/world-discovery-engine/pull/2). The founder verified the live M2 sign-in and approved [PR #3](https://github.com/caminoel/world-discovery-engine/pull/3), merged at `a30a5e5`. The founder confirmed M3 on the private site. [PR #4](https://github.com/caminoel/world-discovery-engine/pull/4) merged at `1797408`. The founder approved M4 and [PR #5](https://github.com/caminoel/world-discovery-engine/pull/5) merged at `10d3787`. A GitHub merge does not deploy the Worker.
 
@@ -8,7 +8,17 @@ The founder confirmed M5 on the private site. [PR #6](https://github.com/caminoe
 
 The founder confirmed that the M6 private case survived a reload. [PR #7](https://github.com/caminoel/world-discovery-engine/pull/7) merged at `c68a5c3`.
 
-## M7 verification
+The founder confirmed the M7 map round trip. [PR #8](https://github.com/caminoel/world-discovery-engine/pull/8) merged at `a15ec21`.
+
+## M8 verification
+
+- [Knowledge Connections](M8-CONNECTIONS.md) supports all 23 starting questions and 33 directed suggestions. Private claims can be linked explicitly to a destination. The graph keeps the catalog unverified.
+- Strict build, 36 tests, Worker dry run and npm audit passed. Local D1 tests covered target validation, owner isolation and invalidating review when moving a claim. No additional dependency, external provider or migration was needed.
+- Chromium passed graph, notebook, ranking and atlas checks on desktop, tablet and phone. The graph walkthrough included a disputed trial claim, previous steps, returning from a story, a cycle and an unavailable research API. Research Lab passed on desktop and phone.
+- [PR #9](https://github.com/caminoel/world-discovery-engine/pull/9) tracks M8. Commit `28993b9` went live on 2026-12-13 on the existing private Worker. Deployment used account and user read scopes and Workers script write access. No D1 write scope was requested. Case reads and saves remain subject to the previously approved shared quotas and overages.
+- Verified the prior M7 version and the M8 version serving all traffic. The D1 binding, four secrets, 20 ms CPU limit, disabled previews and logging settings remained unchanged. Anonymous requests to the root, HTML, JavaScript, CSS, a sample photo, both map layers and all four APIs (GET and POST) redirected to Cloudflare Access. Logged out of Wrangler and verified the local session was closed.
+
+## Prior M7 verification
 
 - [Explore Earth](M7-ATLAS.md) connects all ten places and 23 demonstration questions. Reviewable local layers use public domain Natural Earth data and the CC0 Tambora position. Geographic context leaves evidence states unchanged.
 - Strict build, 30 automated tests, Worker dry run and npm audit passed. Projection and cluster checks cover nine viewport widths. Anonymous access tests include both new SVGs. No database migration, map provider account or application dependency was added.
@@ -39,4 +49,4 @@ The founder confirmed that the M6 private case survived a reload. [PR #7](https:
 
 ## Next task
 
-Wait for founder approval before merging PR #8 or starting M8 Knowledge Connections.
+Confirm that the owner can follow two steps on the live graph and return to the first question. Wait for founder approval before merging PR #9 or starting M9 Editorial Bridge.

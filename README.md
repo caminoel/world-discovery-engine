@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M8 Connections graph](docs/M8-CONNECTIONS.md) lets you follow questions, inspect the reasons and evidence for each step and return to the starting point.
+
 The [M7 Interactive Atlas](docs/M7-ATLAS.md) connects ten places to 23 demonstration questions. Explore Earth supports zoom, touch, keyboard controls and a place list. Returning from a discovery restores the map view.
 
 The [M6 Research Lab](docs/M6-RESEARCH.md) links claims to original sources and locators. Record private reviews, reopen disputes and inspect prior revisions.

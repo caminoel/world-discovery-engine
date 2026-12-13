@@ -1,0 +1,524 @@
+.connections {
+  --signal: #ffd084;
+  overflow-wrap: anywhere;
+}
+.connections .disputed,
+.connections .flagged {
+  --signal: #ff9884;
+}
+.connections .reviewed {
+  --signal: #6bd9bd;
+}
+.connections .unavailable {
+  --signal: #bdcbd8;
+}
+.graphTools,
+.graphTools label,
+.networkTop,
+.networkTop span,
+.graphKey,
+.graphKey span,
+.rootNode > div,
+.rootNode span,
+.rootNode button,
+.graphTrail,
+.graphTrail li,
+.nextMoves,
+.lineStatus,
+.lineStatus em,
+.edgeState,
+.pastToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.graphTools,
+.networkTop,
+.rootNode > div,
+.graphKey,
+.pastToggle {
+  justify-content: space-between;
+}
+.graphTools {
+  margin: 0 0 16px;
+  gap: 16px;
+}
+.graphTools label {
+  flex: 1;
+  min-width: 0;
+  color: #475f6a;
+  font-size: 14px;
+  font-weight: 570;
+  white-space: nowrap;
+}
+.graphTools select {
+  flex: 1;
+  min-width: 0;
+  max-width: 680px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d4ddd9;
+  color: #143747;
+  padding: 10px 14px;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  cursor: pointer;
+}
+.graphTools button {
+  flex-shrink: 0;
+}
+.connections button:disabled {
+  cursor: default;
+}
+.networkPanel {
+  overflow: hidden;
+  color: white;
+  border-radius: 19px;
+  background-color: #102f40;
+  background-image:
+    radial-gradient(#e9f4f61a 1px, transparent 1px),
+    radial-gradient(ellipse at 24% 55%, #245460, #0b2435 82%);
+  background-size:
+    18px 18px,
+    auto;
+  box-shadow: 0 6px 16px #1239470d;
+}
+.networkTop,
+.graphKey {
+  padding: 15px 23px;
+  background: #0b2336a6;
+  color: #d0e0e2;
+  font-size: 13px;
+}
+.networkTop span:first-child {
+  letter-spacing: 1.8px;
+  color: #ffce83;
+  font-weight: 600;
+  font-size: 12px;
+}
+.graphTrail {
+  flex-wrap: wrap;
+  padding: 14px 24px 0;
+  font-size: 14px;
+  color: #aac2c9;
+}
+.graphTrail button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #d5e6e8;
+}
+.graphTrail span {
+  color: #ffce83;
+  font-weight: 600;
+}
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% minmax(0, 1.2fr);
+  padding: 30px 4%;
+  align-items: center;
+}
+.rootNode,
+.neighbor {
+  min-width: 0;
+  text-align: left;
+  border-radius: 16px;
+}
+.rootNode {
+  padding: 22px;
+  background: #f8f7ef;
+  box-shadow:
+    0 0 0 7px #b8dfd315,
+    0 10px 30px #051c2c33;
+  color: #102e3e;
+}
+.rootNode > div {
+  flex-wrap: wrap;
+  color: #2a635e;
+}
+.rootNode span,
+.pointName {
+  font-weight: 580;
+  font-size: 14px;
+}
+.rootNode small {
+  font-size: 13px;
+}
+.rootNode h2 {
+  font-size: clamp(18px, 1.65vw, 25px);
+  letter-spacing: -0.25px;
+  margin: 15px 0;
+  line-height: 1.5;
+}
+.rootNode button {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e5456;
+  border-top: 1px solid #d4dcd7;
+  width: 100%;
+  padding-top: 12px;
+}
+.rootNode button:hover {
+  text-decoration: underline;
+}
+.graphFork {
+  position: relative;
+  align-self: stretch;
+}
+.forkLine,
+.forkLine svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.forkLine {
+  opacity: 0.65;
+  color: #c2d7dc;
+}
+.forkLine.highlighted,
+.forkLine.disputed,
+.forkLine.flagged,
+.forkLine.reviewed {
+  opacity: 1;
+  color: var(--signal);
+}
+.forkLine path {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 5 5;
+}
+.forkLine .down {
+  display: none;
+}
+.forkLine span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 31px;
+  height: 31px;
+  font: 600 13px var(--serif);
+  background: #153848;
+}
+.forkLine:first-child:not(:only-child) span {
+  top: 37.5%;
+}
+.forkLine:nth-child(2) span {
+  top: 62.5%;
+}
+.neighbors {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+.neighbor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 16px 19px;
+  background: #16384b;
+  border: 1px solid #76939c;
+  width: 100%;
+  position: relative;
+}
+.neighbor:hover {
+  background: #234d61;
+}
+.neighbor[aria-pressed='true'] {
+  border-color: var(--signal);
+  background: #214452;
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+.pointName {
+  color: #b7d8d6;
+}
+.neighbor strong {
+  font-weight: 550;
+  font-size: clamp(15px, 1.23vw, 18px);
+  line-height: 1.5;
+}
+.lineStatus,
+.edgeState {
+  font-size: 13px;
+  font-weight: 550;
+}
+.lineStatus {
+  color: var(--signal);
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.lineStatus em {
+  font-style: normal;
+  font-size: 12px;
+  color: #dbeced;
+  gap: 4px;
+}
+.lineStatus i,
+.edgeState i {
+  display: block;
+  height: 8px;
+  width: 8px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+.graphKey {
+  padding-block: 11px;
+  flex-wrap: wrap;
+}
+.graphKey i {
+  width: 26px;
+  border-top: 2px dashed var(--signal);
+}
+.inspectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.connections .panel h2 {
+  font-size: 19px;
+  gap: 8px;
+}
+.connections .panel p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.connections .panel h3 {
+  margin: 10px 0;
+  font-weight: 600;
+}
+.linkReason small {
+  display: block;
+  color: #506a70;
+  margin-top: 13px;
+  font-size: 14px;
+}
+.linkReason .reasonText {
+  color: #285956;
+  font-weight: 540;
+}
+.cycleNote {
+  background: #fff4d9;
+  border-radius: 8px;
+  padding: 10px;
+}
+.nextMoves {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 16px;
+}
+.nextMoves .primary,
+.nextMoves .link {
+  margin: 0;
+  font-size: 14px;
+}
+.edgeState {
+  background: #f9efdb;
+  color: #795116;
+  width: fit-content;
+  border-radius: 14px;
+  padding: 4px 10px;
+  margin: 12px 0;
+}
+.edgeState.disputed,
+.edgeState.flagged {
+  background: #ffebe5;
+  color: #913725;
+}
+.edgeState.reviewed {
+  background: #e3f4ec;
+  color: #185f4b;
+}
+.edgeState.unavailable {
+  background: #edf2f5;
+  color: #465764;
+}
+.claimTrace {
+  margin: 12px 0;
+  background: #f5f7f4;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.claimTrace summary,
+.pastToggle {
+  font-weight: 560;
+  cursor: pointer;
+  color: #215360;
+}
+.claimTrace ul {
+  padding-left: 18px;
+  list-style: disc;
+  color: #824a16;
+}
+.traceSource {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  margin: 10px 0;
+}
+.traceSource b {
+  color: #225963;
+}
+.pastToggle {
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pastToggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.earlier {
+  margin: 15px 0;
+}
+.earlier .edgeEvidence {
+  margin: 12px 0;
+  background: #fafbf8;
+}
+@media (max-width: 1180px) {
+  .diagram {
+    padding: 24px;
+    grid-template-columns: minmax(0, 1fr) 12% minmax(0, 1.12fr);
+  }
+  .rootNode {
+    padding: 17px;
+  }
+  .neighbor {
+    padding: 14px;
+  }
+}
+@media (max-width: 820px) {
+  .inspectGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .graphTools label {
+    flex-wrap: wrap;
+  }
+  .graphTools select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .graphTools {
+    align-items: flex-end;
+  }
+  .connections .panel {
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 670px) {
+  .graphTools {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 11px;
+    align-items: center;
+  }
+  .graphTools label {
+    display: contents;
+  }
+  .graphTools select {
+    order: 3;
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .graphTools .chip {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .networkTop,
+  .graphKey {
+    padding: 11px 14px;
+    font-size: 12px;
+  }
+  .networkTop span:first-child {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+  .graphTrail {
+    padding: 10px 14px 0;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 17px 12px;
+  }
+  .rootNode {
+    padding: 14px 15px;
+    box-shadow: none;
+  }
+  .rootNode h2 {
+    font-size: 17px;
+    margin: 9px 0;
+  }
+  .rootNode button {
+    padding-top: 8px;
+  }
+  .graphFork {
+    height: 41px;
+  }
+  .forkLine .across,
+  .forkLine span {
+    display: none;
+  }
+  .forkLine .down {
+    display: block;
+  }
+  .neighbors {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .neighbor {
+    border-radius: 10px;
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .neighbor strong {
+    font-size: 14px;
+  }
+  .pointName {
+    font-size: 12px;
+  }
+  .lineStatus {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .graphKey {
+    gap: 3px;
+  }
+  .connections .panel {
+    padding: 16px;
+  }
+  .connections .panel h2 {
+    font-size: 18px;
+  }
+  .nextMoves .primary {
+    width: fit-content;
+  }
+}
+@media (max-width: 400px) {
+  .networkTop span:first-child {
+    font-size: 9px;
+    letter-spacing: 0.45px;
+  }
+  .networkTop span:first-child svg {
+    display: none;
+  }
+  .networkTop {
+    font-size: 11px;
+  }
+}

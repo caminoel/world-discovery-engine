@@ -1,3 +1,4 @@
+import { linked } from '../src/connections.ts'
 import { findLead, leads } from '../src/catalog.ts'
 import {
   claimTemplate,
@@ -40,7 +41,7 @@ function validDay(s: string) {
 }
 const positive = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v > 0
 const idPattern = /^[a-zA-Z0-9_-]{1,64}$/
-export function validDraft(d: unknown, today: string): d is Draft {
+export function validDraft(d: unknown, today: string, source?: string): d is Draft {
   if (
     !matches(d, emptyCase) ||
     !d.question.trim() ||
@@ -80,8 +81,11 @@ export function validDraft(d: unknown, today: string): d is Draft {
     }
   }
   for (const c of d.claims) {
+    // Existing M6 snapshots omit targetId. Require an explicit catalog edge for new associations.
+    const attached = !!c && Object.hasOwn(c, 'targetId')
     if (
-      !matches(c, claimTemplate) ||
+      !matches(c, attached ? { ...claimTemplate, targetId: '' } : claimTemplate) ||
+      (attached && (!source || c.kind === 'fact' || !linked(source, c.targetId!))) ||
       !add(c.id) ||
       !c.text.trim() ||
       !Object.hasOwn(kinds, c.kind) ||
@@ -211,7 +215,7 @@ export async function researchCases(request: Request, db: D1Database, owner: str
   if (op === 'draft') {
     if (
       !keys('revision', 'draft', 'reason') ||
-      !validDraft(input.draft, stamp()) ||
+      !validDraft(input.draft, stamp(), id) ||
       typeof input.reason !== 'string' ||
       input.reason.length > 500
     )

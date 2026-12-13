@@ -43,7 +43,7 @@ export const claimTemplate = {
   resolution: '',
   evidence: [] as Evidence[],
 }
-export type Claim = typeof claimTemplate
+export type Claim = typeof claimTemplate & { targetId?: string }
 export type Source = typeof sourceTemplate
 export const emptyCase = {
   question: '',
