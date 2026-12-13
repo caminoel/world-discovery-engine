@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit && tsc -p worker && tsc -p planner",
+    "trial:research": "node --permission --allow-fs-read=./scripts/research --allow-fs-read=./scripts/deep --allow-fs-read=./src --allow-fs-read=./worker --allow-fs-read=./config scripts/research/cli.mjs",
     "trial:discovery": "node --permission --allow-fs-read=./scripts/discovery --allow-fs-read=./src --allow-fs-read=./config --allow-fs-read=./.m11-trial --allow-fs-write=./.m11-trial scripts/discovery/cli.mjs",
     "trial:blind": "node --permission --allow-fs-read=./scripts/blind --allow-fs-read=./node_modules/@fontsource-variable/noto-sans-thai/files/noto-sans-thai-thai-wght-normal.woff2 --allow-fs-read=./.m11-trial --allow-fs-write=./.m11-trial scripts/blind/cli.mjs",
     "trial:public": "node --use-env-proxy --permission --allow-fs-read=./scripts/discovery --allow-fs-read=./src --allow-fs-read=./config --allow-fs-read=./.m11-trial --allow-fs-write=./.m11-trial scripts/discovery/public.mjs",

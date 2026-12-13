@@ -200,6 +200,7 @@ function article(s, state) {
   const lh = el(lab, 'h2', 'ตามรอยหลักฐาน')
   entries.push(['ตามรอยหลักฐาน', lh])
   el(lab, 'p', s.lab)
+  link(lab, 'ลองเทียบหลักฐานของเรื่องนี้ →', 'check.html#' + s.id, 'return')
   el(lab, 'p', 'บันทึกวิจัยสำหรับทดลองอ่าน ยังไม่ได้ตรวจยืนยันโดยผู้ทบทวนอิสระ', 'fine')
   const all = disclosure(lab, 'เปิดแหล่งข้อมูลทั้งหมด (' + s.sources.length + ')', 'cite')
   showSources(
