@@ -1,0 +1,322 @@
+.tastePage {
+  --sea: #17584f;
+  overflow-wrap: anywhere;
+}
+.tastePage h2 {
+  font-size: 21px;
+}
+.tastePage p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #4a626b;
+  margin: 6px 0 12px;
+}
+.tasteHero,
+.tasteInputs,
+.tasteSummary {
+  margin-bottom: 20px;
+}
+.tasteHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  border-radius: 20px;
+  padding: 26px;
+  background:
+    repeating-radial-gradient(ellipse at 85% -65%, transparent 0 18px, #d1fff40b 19px 20px),
+    linear-gradient(120deg, #0d2a3f, #184e51);
+  color: #fffdf8;
+}
+.tasteHero small,
+.tastePrivacy strong,
+.tasteActions,
+.tasteActions button,
+.tasteHeading,
+.tasteOptions button,
+.tasteSkipped,
+.tastePick > small,
+.tastePick summary,
+.tasteSummary > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tasteHero small {
+  font-size: 14px;
+  color: #a5e1d4;
+}
+.tasteHero h2 {
+  margin-top: 14px;
+  font-size: clamp(22px, 2.1vw, 32px);
+}
+.tasteHero p {
+  color: #e2edec;
+  font-size: 15px;
+}
+.tasteActions {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.tasteHero button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #96b9b9;
+  font-weight: 570;
+  font-size: 14px;
+}
+.tasteActions button:first-child {
+  color: #113447;
+  background: #ffca76;
+  border-color: transparent;
+}
+.tasteHero button:hover:not(:disabled) {
+  color: #153c40;
+  background: #fff6dc;
+}
+.tasteHero button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tastePrivacy {
+  background: #09293ca8;
+  padding: 20px;
+  border: 1px solid #a1c9c350;
+  border-radius: 14px;
+}
+.tastePrivacy p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 6px 0 8px;
+}
+.tastePrivacy button {
+  background: #e0f1e9;
+  color: #144348;
+  border: none;
+  margin-top: 4px;
+}
+.tasteHeading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tasteHeading > span {
+  color: #20635c;
+  font-size: 14px;
+  font-weight: 580;
+}
+.tasteOptions,
+.tastePicks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tasteOptions button {
+  text-align: left;
+  align-items: flex-start;
+  border: 1px solid #d1dcd8;
+  padding: 14px;
+  border-radius: 12px;
+  line-height: 1.55;
+  font-size: 15px;
+  font-weight: 590;
+}
+.tasteOptions button svg {
+  margin-top: 3px;
+  color: #35665e;
+}
+.tasteOptions button small {
+  display: block;
+  font-weight: 420;
+  color: #4f6470;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.tasteOptions button:hover {
+  border-color: #6a9a90;
+}
+.tasteOptions button[aria-pressed='true'] {
+  background: #e8f4ed;
+  border-color: #388072;
+  color: #104f46;
+  box-shadow: inset 0 0 0 1px #388072;
+}
+.tastePage .link {
+  font-size: 14px;
+  margin: 14px 20px 0 0;
+}
+.tasteInputs details {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.tastePage summary {
+  cursor: pointer;
+  color: var(--sea);
+  font-weight: 560;
+}
+.tasteSkipped {
+  padding: 9px 0;
+  text-align: left;
+}
+.tasteSkipped:hover {
+  text-decoration: underline;
+}
+.tasteSummary {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: linear-gradient(108deg, #e2f0e9, #f6efde);
+  scroll-margin-top: 20px;
+}
+.tasteSummary > div {
+  flex-wrap: wrap;
+}
+.tasteSummary span {
+  font-size: 14px;
+  color: #174a4d;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 5px 13px;
+  border-radius: 24px;
+  background: white;
+}
+.tasteSummary b {
+  background: #164d50;
+  color: #fff;
+  min-width: 23px;
+  text-align: center;
+  line-height: 23px;
+  border-radius: 18px;
+  font-size: 13px;
+}
+.tasteTabs {
+  display: flex;
+  background: #e6ebe8;
+  padding: 4px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.tasteTabs button {
+  border-radius: 9px;
+  padding: 7px 13px;
+}
+.tasteTabs [aria-pressed='true'] {
+  background: white;
+  font-weight: 580;
+  box-shadow: 0 1px 4px #0b323023;
+}
+.tastePicks {
+  align-items: start;
+}
+.tastePick {
+  border-radius: 15px;
+  background: white;
+  border: 1px solid #d7e1dd;
+  overflow: hidden;
+}
+.tastePick > small {
+  padding: 12px 17px;
+  color: #f1f8f5;
+  background: #1d5555;
+  font-weight: 550;
+}
+.tastePick.outside > small {
+  background: #ffcf87;
+  color: #3c321c;
+}
+.tastePick > span,
+.tasteFoot {
+  display: block;
+  font-size: 13px;
+  color: #546875;
+  margin: 16px 17px 10px;
+}
+.tastePick h3 {
+  margin: 0 17px 15px;
+  line-height: 1.6;
+  font-size: 17px;
+}
+.tastePick h3 button {
+  text-align: left;
+}
+.tastePick h3 button:hover {
+  color: #1c6e66;
+  text-decoration: underline;
+}
+.tastePick h3 svg {
+  display: inline-block;
+}
+.tastePick details {
+  margin: 0 17px 14px;
+  border-top: 1px solid #e1e8e6;
+  padding-top: 12px;
+  font-size: 14px;
+}
+.tastePick summary {
+  justify-content: space-between;
+}
+.tastePick details[open] svg,
+.tasteInputs [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.tastePick li {
+  padding: 7px 0;
+  border-top: 1px solid #e6ebe8;
+}
+.tastePick li small {
+  display: block;
+  color: #406759;
+  font-size: 13px;
+}
+.tasteFoot {
+  margin: 0 17px 15px;
+}
+@media (max-width: 1050px) {
+  .tasteOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tasteHero {
+    gap: 18px;
+    padding: 20px;
+  }
+}
+@media (max-width: 750px) {
+  .tasteHero,
+  .tastePicks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tastePage .panel,
+  .tastePrivacy,
+  .tasteSummary {
+    padding: 16px;
+  }
+  .tasteActions {
+    margin-top: 12px;
+  }
+  .tasteHero small {
+    font-size: 13px;
+  }
+  .tastePage .tasteHeading h2 {
+    font-size: 19px;
+  }
+  .tastePicks,
+  .tasteOptions {
+    gap: 9px;
+  }
+  .tasteOptions button {
+    padding: 10px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .tasteOptions button small {
+    font-size: 12px;
+  }
+  .tastePage .tasteHero {
+    padding: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .tasteOptions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M16 Curiosity Profile trial](docs/M16-PROFILE.md) offers explainable recommendations and a different theme at `#taste`. Choose three questions or use the example. Notebook reactions require opt-in each visit after reload.
+
 The [M19 geographic comparison prototype](docs/M19-COMPARISON.md) compares question pairs, study scales and daylight by month. Open `#earth/compare/light/waterline` or choose a pair in Connections.
 
 The [Stage 1 refinement and M17–M18 prototypes](docs/DISCOVERY-PROTOTYPES.md) add owner-only search, conflict comparison, incoming evidence and cross-disciplinary exploration. Start with `#connections/cross/language`.

@@ -4,7 +4,7 @@ The founder's five stages describe where the product could go. Prioritize future
 
 ## Order of experiments
 
-Follow the [approved sequence](ROADMAP.md#founder-approved-prototype-sequence). Stage 1 refinement and early M17 and M18 prototypes come first. The founder tried the first two prototypes and requested the next experiment, [M19](M19-COMPARISON.md). Consider M16 once enough voluntary choices and consent are available. Keep operational validation ahead of M11–M15 automation. The five stages below classify capabilities, independent of trial order. The early prototypes do not complete the full intelligence milestones.
+Follow the [approved sequence](ROADMAP.md#founder-approved-prototype-sequence). Stage 1 refinement and early M17 and M18 prototypes come first. The founder tried the first two prototypes and requested the next experiment, [M19](M19-COMPARISON.md). The [M16 trial](M16-PROFILE.md) follows M19 with manual choices and optional in-tab use of explicit notebook reactions. Keep operational validation ahead of M11–M15 automation. The five stages below classify capabilities, independent of trial order. The early prototypes do not complete the full intelligence milestones.
 
 ## Stage 1 — BUILD · M0–M10
 
