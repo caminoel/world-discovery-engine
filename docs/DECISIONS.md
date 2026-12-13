@@ -130,3 +130,9 @@ The [M17 and M18 prototypes](DISCOVERY-PROTOTYPES.md) reuse the private case as 
 Following the founder’s M17–M18 trial and request to continue, test the next proposed prototype with the existing atlas. Use day length to make one seasonal effect inspectable at every reference point. Keep historical questions anchored in proposed study periods and source checks. Using a typical year avoids live data, provider costs and tracking, at the expense of local terrain, atmospheric conditions and historical detail.
 
 Allow free pairing to test alternatives without adding knowledge claims. Reuse exact direction when a catalog suggestion exists. Isolate the new chart and comparison controls in an on-demand module. This adds static asset requests only when the comparison is opened. Whether the new view improves research judgment remains an open founder question.
+
+## M16 opt-in Curiosity Profile experiment
+
+The founder authorized use of explicit notebook reactions only after activation in the app. The [trial](M16-PROFILE.md) starts with manual choices and a fixed example. Consent and selections expire with the page. The existing notebook remains independent. A persisted model or passive reading history would make it harder to withdraw consent and would retain more personal data.
+
+Use a separate list with a catalog-order comparison so the founder can judge relevance without changing the two scoring engines. Count three distinct inputs as a practical minimum for the prototype. This threshold is uncalibrated. Hand-assigned categories keep each match inspectable but can miss subtler connections. Skip objections at question level because a weak claim says little about interest in a whole topic. Reserve a place for a new category where possible and test whether this preserves surprise. Keep durable learning, automation and any change to ranking outside this decision.

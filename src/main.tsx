@@ -1,3 +1,4 @@
+import type { Trial } from './taste'
 import { compareRoute } from './geo'
 import { crossings } from './crossings'
 import { SearchPanel } from './Search'
@@ -7,6 +8,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'rea
 import { createRoot } from 'react-dom/client'
 import {
   Compass,
+  Sparkles,
   Earth,
   Network,
   FlaskConical,
@@ -63,12 +65,25 @@ const CompareEarth = lazy(() =>
     ),
   })),
 )
+const Taste = lazy(() =>
+  import('./TastePage').catch(() => ({
+    default: () => (
+      <section className="panel">
+        <p role="alert">เปิดหน้าแนะนำไม่ได้</p>
+        <button className="link" onClick={() => location.reload()}>
+          โหลดหน้าใหม่
+        </button>
+      </section>
+    ),
+  })),
+)
 type Destination = [string, string, LucideIcon]
 const groups: [string, Destination[]][] = [
   [
     'Discovery',
     [
       ['discover', 'Discover', Compass],
+      ['taste', 'Curiosity Profile', Sparkles],
       ['curiosity', 'Curiosity Engine', Telescope],
       ['experience', 'Experience Engine', Mountain],
       ['earth', 'Explore Earth', Earth],
@@ -193,6 +208,12 @@ function App() {
   const [travelRanking, setTravelRanking] = useState<Selection<keyof typeof experience.defaults>>({
     run: experience.baseline,
   })
+  const [trial, setTrial] = useState<Trial>({ owner: false, selected: [], muted: [] })
+  useEffect(() => {
+    const clear = () => setTrial({ owner: false, selected: [], muted: [] })
+    window.addEventListener('pagehide', clear)
+    return () => window.removeEventListener('pagehide', clear)
+  }, [])
   const [filter, setFilter] = useState(0)
   const [index, setIndex] = useState(0)
   const [pending, setPending] = useState<number>()
@@ -558,6 +579,17 @@ function App() {
           opportunity={(id) => action(findLead(id)!, 'Product Opportunity', 'โอกาสพัฒนาทริป')}
         />
       )
+    if (screen === 'taste')
+      return (
+        <Suspense fallback={<p role="status">กำลังเปิดหน้าแนะนำ…</p>}>
+          <Taste
+            trial={trial}
+            setTrial={setTrial}
+            read={trial.owner && state === 'ready' ? read : undefined}
+            open={open}
+          />
+        </Suspense>
+      )
     if (screen === 'discover')
       return (
         <>
@@ -577,7 +609,12 @@ function App() {
             <ArrowRight size={20} />
           </button>
           <div className="browse flex items-center justify-between gap-3 flex-wrap">
-            <h2>เรื่องน่าสำรวจ</h2>
+            <div className="flex gap-3 items-center flex-wrap">
+              <h2>เรื่องน่าสำรวจ</h2>
+              <button className="chip" onClick={() => go('taste')}>
+                <Sparkles size={15} /> แนะนำตามความสนใจ
+              </button>
+            </div>
             <div className="filters flex gap-1">
               {filters.map((f, i) => (
                 <button key={f} aria-pressed={i === filter} onClick={() => setFilter(i)}>
