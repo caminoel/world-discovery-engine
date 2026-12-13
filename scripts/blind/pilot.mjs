@@ -46,9 +46,13 @@ export function validQuestion(question) {
     !/แอสตรา|จีพีที|โอเพนเอไอ|คลาวด์แฟลร์/.test(question)
   )
 }
-export function usage(method, { model, input, output }) {
+export function usage(method, { model, input, output }, inputLimit = tokens) {
   const cf = method === methods[0]
-  if (![input, output].every((n) => Number.isSafeInteger(n) && n > 0 && n <= tokens))
+  if (
+    ![input, output].every((n) => Number.isSafeInteger(n) && n > 0) ||
+    input > inputLimit ||
+    output > tokens
+  )
     throw Error('Usage unavailable')
   if (
     typeof model !== 'string' ||
