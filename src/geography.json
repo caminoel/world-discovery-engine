@@ -1,0 +1,137 @@
+{
+  "sources": {
+    "land50": {
+      "version": "4.1.0",
+      "url": "https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_land.zip"
+    },
+    "lakes": {
+      "version": "5.0.0",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip"
+    },
+    "cities": {
+      "version": "5.1.2",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places_simple.zip"
+    },
+    "regions": {
+      "version": "5.0.0",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_regions_polys.zip"
+    },
+    "rivers": {
+      "version": "5.0.0",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip"
+    },
+    "marine": {
+      "version": "5.1.0",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip"
+    }
+  },
+  "points": {
+    "Madagascar": {
+      "source": "regions",
+      "id": 1159104265,
+      "name": "MADAGASCAR",
+      "lon": 46.72,
+      "lat": -18.8
+    },
+    "Tambora": {
+      "source": "gvp",
+      "id": 264040,
+      "name": "Tambora",
+      "lat": -8.25,
+      "lon": 118
+    },
+    "Patagonia": {
+      "source": "regions",
+      "id": 1159104261,
+      "name": "PATAGONIA",
+      "lon": -68.55,
+      "lat": -42.96
+    },
+    "Potosí": {
+      "source": "cities",
+      "id": 1159144841,
+      "name": "Potosí",
+      "lon": -65.75,
+      "lat": -19.57
+    },
+    "Wallace Line": {
+      "source": "marine",
+      "id": 1159116881,
+      "name": "Makassar Strait",
+      "lon": 117.86,
+      "lat": -1.98
+    },
+    "Aral Sea": {
+      "source": "lakes",
+      "id": 1729982865,
+      "name": "North Aral Sea",
+      "lon": 60.63,
+      "lat": 46.43
+    },
+    "Singapore": {
+      "source": "cities",
+      "id": 1159151627,
+      "name": "Singapore",
+      "lon": 103.85,
+      "lat": 1.29
+    },
+    "Samarkand": {
+      "source": "cities",
+      "id": 1159150569,
+      "name": "Samarkand",
+      "lon": 66.94,
+      "lat": 39.67
+    },
+    "Suez Canal": {
+      "source": "rivers",
+      "id": 1159113931,
+      "name": "Suez Canal",
+      "lon": 32.34,
+      "lat": 30.72
+    },
+    "Andes": {
+      "source": "regions",
+      "id": 1159104309,
+      "name": "ANDES",
+      "lon": -66.72,
+      "lat": -21.03
+    }
+  },
+  "ocean": [
+    {
+      "source": "marine",
+      "id": 1159115057,
+      "name": "North Atlantic Ocean",
+      "lon": -28.84,
+      "lat": 34.23
+    },
+    {
+      "source": "marine",
+      "id": 1159115079,
+      "name": "North Pacific Ocean",
+      "lon": -147.39,
+      "lat": 29.19
+    },
+    {
+      "source": "marine",
+      "id": 1159115099,
+      "name": "South Pacific Ocean",
+      "lon": -125.75,
+      "lat": -29.06
+    },
+    {
+      "source": "marine",
+      "id": 1159115123,
+      "name": "INDIAN OCEAN",
+      "lon": 80.12,
+      "lat": -25.1
+    },
+    {
+      "source": "marine",
+      "id": 1159115149,
+      "name": "South Atlantic Ocean",
+      "lon": -16.48,
+      "lat": -30.26
+    }
+  ]
+}

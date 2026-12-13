@@ -33,6 +33,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
+import { World } from './World'
 import { Credits, Illustration, Spotlight, imageDescription } from './Atlas'
 import { curiosity } from './ranker'
 import { experience } from './experience'
@@ -176,7 +177,6 @@ function App() {
     run: experience.baseline,
   })
   const [filter, setFilter] = useState(0)
-  const [place, setPlace] = useState('')
   const [index, setIndex] = useState(0)
   const [pending, setPending] = useState<number>()
   const disabled = state !== 'ready'
@@ -550,20 +550,7 @@ function App() {
           {cards(leads.filter((l, i) => i !== index && (!filter || l.lens === filters[filter])))}
         </>
       )
-    if (screen === 'earth')
-      return (
-        <>
-          <p className="intro">เลือกสถานที่เพื่อสำรวจคำถาม · แผนที่แบบโต้ตอบจะเปิดใน M7</p>
-          <div className="flex gap-2 flex-wrap mb-6">
-            {['', ...Object.keys(places)].map((p) => (
-              <button key={p} className="chip" aria-pressed={place === p} onClick={() => setPlace(p)}>
-                {p || 'ทุกสถานที่'}
-              </button>
-            ))}
-          </div>
-          {cards(leads.filter((l) => !place || l.place === place))}
-        </>
-      )
+    if (screen === 'earth') return <World cards={cards} />
     if (screen === 'connections')
       return (
         <>

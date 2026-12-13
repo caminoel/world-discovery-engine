@@ -1,0 +1,496 @@
+.atlasMap {
+  border-radius: 19px;
+  overflow: hidden;
+  background: #102c3e;
+  color: #f6f3de;
+  box-shadow: 0 5px 14px #132c3612;
+}
+.mapBar,
+.mapFoot,
+.mapBar div,
+.mapBar span,
+.mapBar button,
+.mapFoot span,
+.worldHints,
+.picked,
+.picked h2,
+.earthActions,
+.placeIndex > div:first-child,
+.placeButtons button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mapBar,
+.mapFoot,
+.worldHints,
+.picked,
+.placeIndex > div:first-child,
+.placeButtons button {
+  justify-content: space-between;
+}
+.mapBar {
+  padding: 12px 18px;
+  border-bottom: 1px solid #95b5bc38;
+}
+.mapBar span {
+  color: #ffcc7b;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 2px;
+}
+.mapBar button {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 7px;
+  gap: 6px;
+  color: #bccfd7;
+  border: 1px solid #75919d7a;
+}
+.mapBar button[aria-pressed='true'] {
+  color: white;
+  background: #305568;
+  border-color: #67939c;
+}
+.mapBar button:hover {
+  background: #426579;
+}
+.mapSurface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background: radial-gradient(ellipse at 47% 50%, #225967, #12344d 74%, #112d43);
+}
+.mapSurface:focus-visible {
+  outline: 3px solid #efb859;
+  outline-offset: -3px;
+}
+.mapSurface:active {
+  cursor: grabbing;
+}
+.worldLayers,
+.worldLayers img,
+.worldGrid,
+.ocean,
+.earthPin,
+.earthZoom,
+.mapScale,
+.mapWaiting {
+  position: absolute;
+}
+.worldLayers,
+.worldGrid,
+.mapScale,
+.ocean {
+  pointer-events: none;
+}
+.worldLayers img {
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  inset: 0;
+}
+.worldGrid text {
+  fill: #e5eee8b5;
+  font: 11px var(--serif);
+  paint-order: stroke;
+  stroke: #1231436e;
+  stroke-width: 2px;
+}
+.ocean {
+  transform: translate(-50%, -50%);
+  color: #aad4d6ab;
+  font: italic 14px var(--serif);
+  letter-spacing: 0.8px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.earthPin {
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.earthPin span,
+.mapFoot i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 15px;
+  width: 15px;
+  background: #ffc565;
+  border: 2px solid #fff5ce;
+  box-shadow:
+    0 0 0 6px #fdb84e36,
+    0 2px 5px #101c2799;
+  color: #163249;
+  font: 700 15px var(--serif);
+}
+.earthPin.multi span {
+  height: 30px;
+  width: 30px;
+}
+.earthPin b {
+  position: absolute;
+  bottom: 34px;
+  color: #fffce9;
+  background: #0b2439e0;
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  border-radius: 6px;
+  padding: 3px 9px;
+  opacity: 0;
+  pointer-events: none;
+}
+.earthPin b.below {
+  top: 35px;
+  bottom: auto;
+}
+.earthPin b.always,
+.earthPin:hover b,
+.earthPin:focus-visible b {
+  opacity: 1;
+}
+.earthPin:hover,
+.earthPin:focus-visible,
+.earthPin.chosen {
+  z-index: 2;
+}
+.earthPin:hover span,
+.earthPin:focus-visible span,
+.earthPin.chosen span {
+  background: #ff9c38;
+  box-shadow:
+    0 0 0 5px #fdb84e77,
+    0 0 0 10px #ffc36042;
+}
+.earthPin.chosen b {
+  background: #ffcb77;
+  color: #102b3e;
+}
+.earthZoom {
+  top: 14px;
+  right: 14px;
+  display: grid;
+  overflow: hidden;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px #0d253b4d;
+}
+.earthZoom button,
+.mapWaiting button {
+  display: grid;
+  place-items: center;
+  background: #fafaf6;
+  color: #13364d;
+}
+.earthZoom button {
+  width: 38px;
+  height: 38px;
+}
+.earthZoom button:disabled {
+  color: #92a1a5;
+  cursor: default;
+}
+.earthZoom button + button {
+  border-top: 1px solid #dfe3de;
+}
+.earthZoom button:hover {
+  background: #e6eee7;
+}
+.earthZoom button:focus-visible {
+  outline-offset: -3px;
+}
+.mapScale {
+  right: 12px;
+  bottom: 11px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: #0d2d44cb;
+  border-radius: 5px;
+}
+.mapWaiting {
+  inset: 0;
+  background: #183e53;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+.mapWaiting button {
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+.mapFoot {
+  padding: 10px 19px;
+  font-size: 13px;
+  color: #dbebeb;
+}
+.mapFoot b {
+  font-size: 12px;
+  background: #ffcc7b;
+  color: #163249;
+  padding: 0 6px;
+  border-radius: 14px;
+  margin-left: 6px;
+}
+.mapFoot i {
+  height: 10px;
+  width: 10px;
+  box-shadow: none;
+  border-width: 1px;
+}
+.mapFoot small {
+  font-size: 12px;
+  color: #b2c9cd;
+}
+.worldHints {
+  margin: 12px 0 22px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #4d626e;
+}
+.geoSource summary,
+.world a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #18596b;
+  cursor: pointer;
+}
+.geoSource[open] {
+  width: 100%;
+  background: #eef2ee;
+  padding: 15px;
+  border-radius: 12px;
+}
+.geoSource p {
+  margin: 8px 0;
+}
+.picked:empty {
+  display: none;
+}
+.picked {
+  padding: 18px 22px;
+  background: #e8efea;
+  border-radius: 14px;
+  border-left: 4px solid #518272;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.picked h2 {
+  flex-wrap: wrap;
+}
+.picked small,
+.placeButtons small {
+  font-size: 13px;
+  color: #536772;
+  font-weight: 460;
+  letter-spacing: 0;
+}
+.picked p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+.earthActions button {
+  margin: 0;
+  min-height: 42px;
+}
+.placeIndex > div:first-child {
+  margin-bottom: 12px;
+}
+.placeIndex > div:first-child button {
+  color: #205466;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.placeIndex > div:first-child button[aria-pressed='true'] {
+  background: #e4ece8;
+}
+.placeButtons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.placeButtons button {
+  background: white;
+  border: 1px solid #d9e1e0;
+  border-radius: 12px;
+  padding: 13px 14px;
+  text-align: left;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.placeButtons button:hover {
+  border-color: #72a194;
+  background: #edf4f2;
+}
+.placeButtons small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+}
+.placeButtons b {
+  background: #ecf1f0;
+  line-height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  font-size: 13px;
+  text-align: center;
+  color: #36555b;
+  flex-shrink: 0;
+}
+.placeButtons button[aria-pressed='true'] {
+  background: #153e4a;
+  color: #fff;
+}
+.placeButtons button[aria-pressed='true'] small {
+  color: #cee5e1;
+}
+.placeButtons button[aria-pressed='true'] b {
+  background: #ffc978;
+  color: #132d40;
+}
+.earthResults {
+  margin: 25px 0 15px;
+  scroll-margin-top: 18px;
+}
+@media (max-width: 1200px) {
+  .placeButtons button {
+    padding: 11px 9px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 850px) {
+  .placeButtons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mapSurface {
+    aspect-ratio: 1.65;
+  }
+}
+@media (max-width: 600px) {
+  .mapSurface {
+    aspect-ratio: 1.26;
+  }
+  .world h2 {
+    font-size: 20px;
+  }
+  .placeButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .mapBar {
+    padding: 11px;
+  }
+  .mapBar span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    gap: 5px;
+  }
+  .mapBar button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .mapBar div {
+    gap: 6px;
+  }
+  .mapFoot {
+    padding: 10px 11px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .mapFoot span {
+    gap: 5px;
+  }
+  .mapFoot small {
+    font-size: 10px;
+  }
+  .earthZoom {
+    top: 8px;
+    right: 8px;
+  }
+  .earthZoom button {
+    height: 33px;
+    width: 33px;
+  }
+  .mapScale {
+    bottom: 6px;
+    right: 7px;
+  }
+  .picked {
+    padding: 14px;
+  }
+  .worldHints {
+    margin: 10px 0 17px;
+  }
+  .worldGrid text {
+    font-size: 9px;
+  }
+}
+@media (max-width: 365px) {
+  .mapBar span svg,
+  .mapBar button svg {
+    display: none;
+  }
+  .placeButtons b {
+    display: none;
+  }
+}
+.cityName {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fffef0;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+  text-shadow:
+    0 1px 3px #0a2235,
+    0 0 3px #0a2235;
+}
+.cityName:before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: #fffef0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #19334390;
+}
+@media (max-width: 600px) {
+  .mapSurface {
+    aspect-ratio: 1.35;
+  }
+  .mapBar button svg {
+    display: none;
+  }
+  .mapBar span {
+    letter-spacing: 0.5px;
+  }
+  .mapBar button {
+    padding: 6px 7px;
+  }
+}
+@media (max-width: 370px) {
+  .mapBar span {
+    font-size: 0;
+    gap: 0;
+  }
+  .mapBar span svg {
+    display: block;
+  }
+}

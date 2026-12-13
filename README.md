@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M7 Interactive Atlas](docs/M7-ATLAS.md) connects ten places to 23 demonstration questions. Explore Earth supports zoom, touch, keyboard controls and a place list. Returning from a discovery restores the map view.
+
 The [M6 Research Lab](docs/M6-RESEARCH.md) links claims to original sources and locators. Record private reviews, reopen disputes and inspect prior revisions.
 
 The [M5 Experience Engine](docs/M5-EXPERIENCE.md) explores ten places through a second ranking with seasonal questions, access constraints and potential travel experiences. Its weights and saved runs are independent of Curiosity.
