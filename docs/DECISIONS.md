@@ -156,3 +156,23 @@ Prefer a different location for the second lens when possible. Compared with ste
 The founder authorized public-source discovery after PR #18 with security and prior cost notice. Use two fixed, unauthenticated public data feeds, local calculations and Thai question templates. This avoids arbitrary URL fetching and transmitting private queries. The [source review](M11-PUBLIC.md) records the attribution, known metadata limitations and selection rules. EONET is useful for forming questions about representations on a map. Its point records cannot establish a precise trajectory. The WDI series describes national shares. It cannot establish a local change or its cause.
 
 Keep the previous zero-call simulation intact. The new manual command reserves at most two requests per UTC day and twelve per UTC month per local ledger, with a zero service-fee budget. Charge failures against the request limit and preserve the previous complete batch. A partial report would obscure comparisons across the two sources. Reconsider this tradeoff if one source proves unreliable. No automatic replenishment, scoring, personal feedback use or publication. A distinct prompt is only a candidate until the founder assesses its value and independent review addresses the evidence.
+
+## M11 first reading issue after PR #19
+
+Ship a small, explicitly dated copy of the eight public questions in a separate [reader](M11-DAILY.md). This gives the founder a way to compare two map cuts or three observation years and decide what warrants investigation. The existing ranked catalog drives search, recommendations and persistent notebook IDs. Adding unreviewed leads there would mix evidence states and require decisions about identity, expiry and corrections.
+
+A fixed issue requires another reviewed change to refresh it. Tests compare every displayed observation and citation with the original report. Fetching feeds in the browser would expose requests to third parties and return changing observations. A scheduled Worker would require spend controls, failure recovery and approval. Neither runs here. Keep the existing owner gate and require separate review before live acquisition, saving new IDs, scoring or downstream use.
+
+## M11 photo investigations
+
+The initial data issue concentrated on two themes and several questions already gave away the observation. Test a short trail of five different places with an optional prediction, a source-based explanation, a limitation and a related question. The jump from fishing lights to river color is an editorial invitation. It does not assert a geographic or causal relationship.
+
+Use eight same-origin NASA images for private informational reading with attribution. They add about 1 MB across the trail and remove the need for remote tiles or calls to an image provider in the app. The source links open only on request. The selected guess disappears on leaving the question. Avoid a score, behavioral profile, live feed, new persistence or automatic release. Additional visits use the existing Worker allowance.
+
+## M11 reading order for geography and history
+
+Lead with a place and a question a curious reader can picture. Use a voyage, local practice or surprising observation when supported by a source. Keep identifiers, methods, coordinates and research prompts one step away in expandable source notes. This preserves traceability at the cost of an extra click for specialists. Keep the dates and limits of each comparison visible in the story itself. A modern iceberg observation cannot establish a historical route. National forest shares cannot locate a local change. Check whether a reader can explain the connection unaided before expanding this format.
+
+## M11 connections within a reading issue
+
+Offer two directions after a story. Preserve the existing five-photo sequence and add a detour to it. Handwritten questions can connect people, geography or dates without claiming causation. A fixed set needs manual upkeep but makes the connection legible and testable without ranking, profiling or a new service. Check that each story can reach every other story. Use only browser history for chapter, branch and open-explanation flags. Store no quiz answer. A return restores the explanation, while controls such as the clock can reset. Check privately whether the choices create interest or feel repetitive.

@@ -1,0 +1,412 @@
+.skyHead,
+.skyHead h2,
+.skyControls,
+.skyChoices button,
+.skyNext,
+.skySkip,
+.skyEvidence a,
+.skyTime {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.skyHead,
+.skyChoices button,
+.skyNext,
+.skyTime {
+  justify-content: space-between;
+}
+.skyHead {
+  margin: 20px 0 13px;
+}
+.skyHead h2,
+.issueHeading {
+  font-size: 21px;
+}
+.skyHead > span {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.skyStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  background: #0c2433;
+  color: #fff;
+}
+.skyMedia {
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #061822;
+  padding: 15px;
+  gap: 12px;
+}
+.skyMedia > img,
+.skyMedia > svg,
+.skyWipe svg,
+.skyZoom,
+.skyZoom svg {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.skyMedia > img,
+.skyMedia > svg,
+.skyWipe svg {
+  max-height: 505px;
+  object-fit: contain;
+}
+.skyWipe {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 606px;
+}
+.skyWipe:has(image[href$='old.jpg']) {
+  max-width: 505px;
+}
+.skyWipe input {
+  cursor: ew-resize;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.skyWipe:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.skyZoom {
+  cursor: zoom-in;
+}
+.skyControls {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.skyControls button {
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 24px;
+  padding: 8px 14px;
+  min-height: 42px;
+  color: #ecf6fc;
+  border: 1px solid #375564;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.skyControls button[aria-pressed='true'] {
+  background: #f8ca7b;
+  color: #0d2634;
+  border-color: #f8ca7b;
+}
+.skyCredit,
+.skyLegend {
+  color: #adc3cd;
+  font-size: 12px;
+  text-align: center;
+}
+.skyLegend {
+  color: #ffdfac;
+  font-size: 14px;
+}
+.skyText {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(22px, 2.25vw, 38px);
+}
+.skyPlace {
+  color: #ffc978;
+  font-size: 14px;
+  font-weight: 650;
+}
+.skyPlace span {
+  font-weight: 400;
+  color: #b5cbd5;
+}
+.skyText h3 {
+  font-size: clamp(23px, 2.05vw, 31px);
+  line-height: 1.38;
+  margin: 12px 0;
+  text-wrap: balance;
+  outline: none;
+}
+.skyText p {
+  color: #d5e6eb;
+  font-size: 16px;
+  line-height: 1.72;
+}
+.skyText p.skyHint {
+  font-size: 14px;
+  color: #ffd692;
+  margin-top: 9px;
+}
+.skyChoices {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.skyChoices button {
+  background: #18394a;
+  text-align: left;
+  padding: 11px 15px;
+  border: 1px solid #345566;
+  border-radius: 10px;
+  font-weight: 550;
+}
+.skyChoices svg {
+  color: #f3c37d;
+}
+.skySkip {
+  color: #bcdae5;
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 40px;
+}
+.skyAnswer {
+  color: #ffdd9e;
+  margin-bottom: 12px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.skyNext {
+  text-align: left;
+  width: 100%;
+  background: #f8c16c;
+  color: var(--ink);
+  padding: 12px 16px;
+  font-weight: 650;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+.skyNext small,
+.skyRail small {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+}
+.skyTime {
+  padding: 0 4%;
+  font-variant-numeric: tabular-nums;
+}
+.skyTime b {
+  font-size: 14px;
+  font-weight: 500;
+  color: #b9d3df;
+  text-align: center;
+}
+.skyTime span {
+  display: block;
+  font-size: clamp(16px, 1.45vw, 22px);
+  font-weight: 650;
+  color: #fdd290;
+}
+.skyClock {
+  text-align: center;
+  color: #e0eef1;
+  font-size: 14px;
+}
+.skyClock input {
+  display: block;
+  width: 92%;
+  height: 36px;
+  margin: 0 auto;
+  accent-color: #ffd490;
+}
+.skyEvidence {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 0 20px;
+  border-radius: 0 0 16px 16px;
+}
+.skyEvidence summary {
+  cursor: pointer;
+  color: #285263;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 0;
+}
+.skyEvidence[open] {
+  padding-bottom: 16px;
+}
+.skyEvidence p + p {
+  margin: 6px 0;
+}
+.skyEvidence a {
+  display: inline-flex;
+  color: #155d74;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 8px 20px 0 0;
+  font-size: 14px;
+}
+.skyRail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 17px;
+}
+.skyRail button {
+  border: 1px solid var(--border);
+  background: white;
+  overflow: hidden;
+  border-radius: 13px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+.skyRail button[aria-pressed='true'] {
+  border-color: #1b5163;
+  background: #143949;
+  color: #fff;
+}
+.skyRail img {
+  width: 100%;
+  height: clamp(85px, 8vw, 121px);
+  object-fit: cover;
+}
+.skyRail span {
+  display: block;
+  padding: 10px 12px;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.skyRail small {
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.skyRail button[aria-pressed='true'] small {
+  color: #ffd591;
+}
+.issueHeading {
+  margin: 30px 0 12px;
+}
+@media (hover: hover) {
+  .skyChoices button:hover,
+  .skyControls button:hover,
+  .skyRail button:hover {
+    border-color: #f8ca7b;
+    box-shadow: 0 0 0 1px #f8ca7b;
+  }
+  .skyNext:hover {
+    background: #ffd590;
+  }
+  .skySkip:hover {
+    color: white;
+    text-decoration: underline;
+  }
+}
+@media (max-width: 900px) {
+  .skyStage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skyRail {
+    gap: 8px;
+  }
+  .skyRail span {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .skyText {
+    padding: 21px 24px 16px;
+  }
+  .skyMedia {
+    gap: 10px;
+    padding: 12px;
+  }
+  .skyText h3 {
+    margin: 7px 0 10px;
+  }
+}
+@media (max-width: 640px) {
+  .skyRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skyRail button[aria-pressed='true'] {
+    display: none;
+  }
+  .skyHead {
+    margin: 13px 0 9px;
+  }
+  .skyHead h2,
+  .issueHeading {
+    font-size: 18px;
+  }
+  .skyMedia {
+    padding: 9px;
+    gap: 8px;
+  }
+  .skyControls button {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .skyCredit {
+    font-size: 11px;
+  }
+  .skyText {
+    padding: 16px 17px 10px;
+  }
+  .skyText h3 {
+    font-size: 21px;
+  }
+  .skyText p {
+    font-size: 15px;
+  }
+  .skyChoices {
+    margin-top: 12px;
+  }
+  .skyChoices button {
+    padding: 10px 13px;
+    font-size: 15px;
+  }
+  .skyEvidence {
+    padding: 0 14px;
+  }
+  .skyEvidence summary {
+    font-size: 14px;
+  }
+  .skyTime {
+    padding: 0;
+  }
+  .skyTime span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 370px) {
+  .skyControls button {
+    padding-inline: 7px;
+  }
+  .skyControls button svg {
+    display: none;
+  }
+  .skyText {
+    padding-inline: 13px;
+  }
+}
+
+.skyMedia p[role='alert'] {
+  color: #fcd998;
+  padding: 18px;
+}
+.skyStage {
+  scroll-margin-top: 12px;
+}
+.skyMedia button:focus-visible,
+.skyText button:focus-visible {
+  outline-color: #ffdb92;
+}

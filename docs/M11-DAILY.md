@@ -1,0 +1,79 @@
+# Daily Discovery · โลกจากวงโคจรและเรื่องเล่าจากแผนที่
+
+ฉบับวันที่ 13 ธันวาคม 2026 มีเรื่องพิเศษ 1 เรื่อง เรื่องจากภาพถ่าย 5 เรื่อง และเรื่องเล่าจากแผนที่ 8 เรื่องที่ต่อยอดจาก[คำถามเดิม](M11-PUBLIC-EXAMPLE.md) คัดโดยคน ทุกเรื่องยังรอการตรวจอิสระ ไม่มีการอัปเดตอัตโนมัติ
+
+## เกาะเดียวกัน สองเสียงที่ห่างกัน 141 ปี
+
+เปิดการ์ดเรื่องพิเศษที่ `#daily` หรือไปที่ `#daily/south` เลือกปี 1775 ดูอ่าวจากด้านบน แล้วกด **ข้ามไปปี 1916** ลองหาว่าอะไรขวางคนที่จะเดินจากฝั่งหนึ่งไปอีกฝั่ง กด **รอถึง 07:00 น.** เพื่ออ่านว่าแช็กเคิลตันได้ยินอะไร
+
+![มุมมองภูเขาบนเกาะเซาท์จอร์เจีย](screenshots/south-ridge.jpg)
+
+![เรื่องพิเศษบนมือถือ](screenshots/south-coast.jpg)
+
+ท้ายเรื่องลองตามแช็กเคิลตันย้อนไปที่เรือเอนดูแรนซ์ หรือไปดูทางส่งน้ำบนเกาะมาเดรา กด **ย้อนกลับไปเรื่องก่อนหน้า** เพื่อกลับมายังช่วงเวลาเดิม ทั้ง 14 เรื่องมีทางอ่านต่อสองทาง เรื่องจากภาพถ่ายให้เลือกเมื่อเปิดคำอธิบายแล้ว ข้ามการทายได้เสมอ
+
+### หลักฐานเรื่องพิเศษ
+
+ตรวจเอกสารภาษาอังกฤษเมื่อ 2026-12-13 เรียบเรียงเป็นภาษาไทยเพื่ออ่านส่วนตัว การนำสองเหตุการณ์มาเล่าคู่กันเป็นการเลือกของผู้เรียบเรียง ความเชื่อมโยงคือเกาะเดียวกัน เรื่องยังรอตรวจอิสระ
+
+- [NASA Earth Observatory, Savage South Georgia](https://science.nasa.gov/earth/earth-observatory/savage-south-georgia-144476/) โดย Kasha Patel ย่อหน้าบันทึกเสียงน้ำแข็งและย่อหน้าสุดท้ายเรื่อง Cape Disappointment เทียบปี 1775 กับ[ประวัติเกาะใน Britannica](https://www.britannica.com/place/South-Georgia) การเปรียบเทียบเสียงมาจากบันทึกที่ NASA ยกมา
+- [Ernest Shackleton, South](https://www.gutenberg.org/cache/epub/5199/pg5199-images.html#chap10) ฉบับ Project Gutenberg เลข 5199 ปรับปรุง 2021-07-18 บท IX เล่าการเดินทางด้วยเรือเล็กและการตัดสินใจขึ้นเขา บท X ย่อหน้าที่คณะผ่านช่องเขาตอนหกโมงเช้าให้เวลา 06:30 และ 07:00 น. ตามคำบอกเล่าของผู้เดินทาง บท XI และ XII กล่าวถึงการช่วยเหลือในปี 1916 เทียบระยะทางโดยประมาณและผู้รอดชีวิตของเรือเอนดูแรนซ์กับ[ชีวประวัติใน Britannica](https://www.britannica.com/biography/Ernest-Henry-Shackleton) เวลาของเสียงยังอาศัยเรื่องเล่าจากแหล่งเดียว
+- ภาพสองมุมจาก NASA Earth Observatory โดย Joshua Stevens ใช้ข้อมูล Landsat 8 จาก USGS วันที่ 25 ธ.ค. 2018 ภาพแรกมองจากด้านบน ภาพที่สองใช้ข้อมูลความสูง SRTM ด้วย ไฟล์ต้นทาง `southgeorgia_oli_2018359.jpg` และ `southgeorgia_oli_2018359_oblique_lrg.jpg` ใช้ขนาดย่อจาก NASA ที่ความกว้าง 720 และ 1080 พิกเซล แสดงภูมิประเทศโดยรวม ไม่มีการระบุจุดยืนหรือเส้นทางจริงของนักสำรวจ
+
+## ลองมองก่อนเปิดคำอธิบาย
+
+1. เปิด `#daily` ซูมวงกลมสีทองกลางอ่าวไทย สลับดูแสงกรุงเทพฯ แล้วลองเดาว่าใครเปิดไฟสีเขียว คุณข้ามไปอ่านคำอธิบายได้เลย ไม่มีคะแนน
+2. กด **สำรวจต่อ** เพื่อไปแม่น้ำโขง ลากเส้นตรงกลางภาพเพื่อดูว่าสีเปลี่ยนตรงไหน ลองกดปีเพื่อดูภาพเต็ม จากนั้นไปดูทะเลอารัล เลือกคำตอบแล้วสลับปี 2014 กับ 2018
+3. เปิด `#daily/sky/islands` ลองตอบแล้วเลื่อนเวลาฝั่งอะแลสกาจากตีหนึ่งไปตีสาม มองดูว่าวันที่ฝั่งรัสเซียเปลี่ยนตอนไหน
+4. ลองทายทิศของคลองปานามาแล้วสลับผังกับภาพจริง ทุกเรื่องมีแหล่งอ้างอิง ข้อจำกัด และคำถามให้ตามต่อใต้ภาพ
+
+![ภาพอ่าวไทยจากสถานีอวกาศ](screenshots/orbit-gulf.jpg)
+
+![เทียบสีแม่น้ำโขง](screenshots/orbit-mekong.jpg) ![นาฬิกาสองเกาะ](screenshots/orbit-clock.jpg)
+
+## ที่มาและข้อจำกัดของชุดภาพ
+
+ตรวจหน้าต้นทางภาษาอังกฤษวันที่ 2026-12-13 สรุปคำบรรยายเป็นภาษาไทยสำหรับศึกษาส่วนตัว ภาพเก็บไว้กับเว็บตาม[แนวทางการใช้สื่อ NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) ภาพย่อแสดงเพียงบางส่วน วงซูม เส้นแบ่งภาพ นาฬิกา และผังทิศเป็นส่วนประกอบที่เพิ่มในเว็บ สื่อไม่แสดงการรับรองจากเจ้าของภาพ ต้องทบทวนสิทธิ์และหลักฐานอีกครั้งก่อนใช้ภายนอก
+
+| เรื่อง | แหล่งข้อมูลและตำแหน่งที่ตรวจ | ขอบเขต |
+| --- | --- | --- |
+| อ่าวไทย | NASA Earth Observatory, Laura Phoebus, [One Night in Bangkok](https://science.nasa.gov/earth/earth-observatory/one-night-in-bangkok-148346/) (2021-05-25) ย่อหน้าจุดสีเขียว ภาพ ISS064-E-37842 ของ NASA JSC และ [Fishing in Green, Living in Yellow](https://science.nasa.gov/earth/earth-observatory/fishing-in-green-living-in-yellow-92152/) (2018-05-14) ย่อหน้าห่วงโซ่อาหาร | คนละภาพจากองค์กรเดียวกัน ยังระบุเรือหรือปลายทางของสัตว์น้ำในภาพไม่ได้ |
+| แม่น้ำโขง | NASA Earth Observatory, Kasha Patel, [Mekong Turns from Brown to Blue-Green](https://science.nasa.gov/earth/earth-observatory/mekong-turns-from-brown-to-blue-green-146209/) (2020-01-28) ย่อหน้าห้วยทรายและคำอธิบายของ MRC ภาพ Landsat 8 โดย Lauren Dauphin จากข้อมูล USGS | เทียบ 27 ม.ค. 2015 กับ 25 ม.ค. 2020 คำอธิบายการตกตะกอนมาจากรายงานที่ NASA อ้างถึง ยังไม่ได้ยืนยันจากสถานีวัด |
+| ทะเลอารัล | NASA Earth Observatory, [World of Change](https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/) ชุดภาพ Terra MODIS ปี 2000, 2014 และ 2018 และย่อหน้าโครงการชลประทาน แอ่งตะวันออกและเขื่อน เทียบกับ [The Aral Sea Loses Its Eastern Lobe](https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/) (2014-09-26) | ภาพจากชุดเดียวกัน แอ่งตะวันออกที่แห้งในปี 2014 เป็นส่วนหนึ่งของทะเลอารัลใต้ ยังสรุปการฟื้นตัวระยะยาวไม่ได้ |
+| ไดโอมีด | NASA Earth Observatory, Kathryn Hansen, [Yesterday and Tomorrow Islands](https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/) (2018-01-27) ภาพ Landsat 8 วันที่ 6 มิ.ย. 2017 โดย Joshua Stevens จากข้อมูล USGS และย่อหน้าเส้นแบ่งวัน เทียบ [Britannica](https://www.britannica.com/place/Diomede-Islands) ที่ปัดระยะเป็น 4 กม. | จำลองวันที่ 1 ม.ค. 2026 ตาม IANA [America/Nome](https://data.iana.org/time-zones/tzdb/northamerica) และ [Asia/Anadyr](https://data.iana.org/time-zones/tzdb/europe) เท่านั้น เวลาในภาพถ่ายกับเวลาจำลองเป็นคนละวัน |
+| ปานามา | NASA Earth Observatory, [Panama Canal](https://science.nasa.gov/earth/earth-observatory/panama-canal-3257/) (2003-03-02) ภาพ ISS006-E-23743 โดย NASA JSC และย่อหน้าแรก เทียบ [Britannica](https://www.britannica.com/topic/Panama-Canal) ย่อหน้าว่าด้วยทิศจากโกลอนไปบัลบัว | 40 กม. เป็นองค์ประกอบระยะตามแกนตะวันออกเท่านั้น ผังไม่มีมาตราส่วน ห้ามใช้เดินเรือ |
+
+## ลองอ่านเรื่องเล่าจากแผนที่
+
+1. เปิด `#daily` แล้วกด **อ่านเรื่องประวัติศาสตร์** ลองอ่านเรื่องเรือเอนดูแรนซ์ กัปตันคุก ทางน้ำบนเกาะมาเดรา หรือพรมแดนกลางทะเลระหว่างสองเกาะ
+2. เลือก **ภูเขาน้ำแข็ง** เปิดเรื่องแปซิฟิกใต้ที่ `#daily/ice/b22f` แล้วกด **แปซิฟิกอยู่กลางแผนที่** จุดวันที่ 26 มีนาคมกับ 10 เมษายนจะมาอยู่ใกล้กัน พิกัดเดิมทั้งสองจุดยังบอกไม่ได้ว่าระหว่างนั้นน้ำแข็งลอยผ่านที่ใดบ้าง
+3. กด **กลับไปที่รายการ** เลือก **ป่าไม้** เปิดเรื่องมาเดราที่ `#daily/forest/prt` ลองเทียบปี 2024 และ 2012 กับปี 2000 ตัวเลขเปรียบเทียบเป็นของโปรตุเกสทั้งประเทศ จึงยังใช้ระบุความเปลี่ยนแปลงบนเกาะไม่ได้
+4. เปิด **แหล่งข้อมูลและวิธีตรวจสอบ** เพื่อดูรหัส ตาราง คำถามเดิม และลิงก์ต้นทาง ข้อมูลต้นทางอาจเปลี่ยนหลังวันคัดเรื่อง
+
+![เรื่องประวัติศาสตร์บนคอมพิวเตอร์](screenshots/daily-1440.jpg)
+
+![การ์ดเรื่องรอบแอนตาร์กติกา](screenshots/daily-cards-390.jpg) ![เรือเอนดูแรนซ์กับทะเลเวดเดลล์](screenshots/daily-390.jpg)
+
+## หลักฐานประกอบเรื่องเล่า
+
+ตรวจหน้าต้นทางภาษาอังกฤษวันที่ 2026-12-13 เก็บลิงก์รายเรื่องไว้ใน `src/dailyStories.ts` ข้อมูลแผนที่และตัวเลขเดิมยังแยกไว้ใน `src/daily.ts` ทุกเรื่องรอการตรวจอิสระก่อนนำไปใช้ภายนอก
+
+- [ศูนย์น้ำแข็งแห่งชาติสหรัฐฯ](https://usicecenter.gov/Resources/AntarcticIcebergs) หัวข้อ Naming Convention อธิบายตัวอักษรแรกตามเขตที่พบ ลำดับในเขตนั้น และตัวอักษรท้ายสำหรับชิ้นที่แยกออกมา
+- [แช็กเคิลตัน](https://www.britannica.com/biography/Ernest-Henry-Shackleton) ช่วงการเดินทางด้วยเรือเอนดูแรนซ์ และ[ทะเลเวดเดลล์](https://www.britannica.com/place/Weddell-Sea) ให้บริบทของสถานที่ จุดบนแผนที่เป็นตำแหน่งภูเขาน้ำแข็งปี 2024 เส้นทางของเรืออยู่นอกขอบเขตข้อมูลนี้
+- [Schmidt Ocean Institute](https://schmidtocean.org/thriving-antarctic-ecosystems-found-in-wake-of-recently-detached-iceberg/) ข่าววันที่ 20 มี.ค. 2025 ระบุวันที่น้ำแข็งแยกตัว ขนาด วันที่ทีมไปถึง และสิ่งมีชีวิตที่พบ กลไกส่งอาหารยังเป็นคำถาม
+- [NASA](https://science.nasa.gov/earth/earth-observatory/savage-south-georgia-144476/) ยกบันทึกของคุก เทียบปีเดินทางกับ[ประวัติเกาะ](https://www.britannica.com/place/South-Georgia) ส่วนจุดเดือน ธ.ค. 2026 อยู่ห่างจาก[สถานีบนเกาะ](https://www.bas.ac.uk/polar-operations/sites-and-facilities/facility/king-edward-point/) ราว 494 กม. เมื่อคิดบนทรงกลม ยังสรุปไม่ได้ว่าก้อนนี้ไปถึงเกาะ
+- เรื่องขอบแผนที่เชื่อมไปยังเรื่องเกาะไดโอมีดด้านบนผ่านคำถามเรื่องเส้นแบ่งบนแผนที่ เส้นแบ่งวันจริงมีช่วงที่เบี่ยงจากเส้น 180 องศา
+- คำบรรยายพื้นที่ของ UNESCO ครอบคลุม[ป่าชายแดนเวียดนาม–ลาว](https://whc.unesco.org/en/list/951/) [ป่าฝนมาดากัสการ์](https://whc.unesco.org/en/list/1257/) [ป่าและทางน้ำบนมาเดรา](https://whc.unesco.org/en/list/934/) และ[การผลิตน้ำมันอาร์แกนในโมร็อกโก](https://www.unesco.org/en/mab/arganeraie) แยกตัวอย่างท้องถิ่นออกจากสถิติระดับประเทศทุกครั้ง
+
+## ขอบเขตข้อมูล
+
+- แผนที่ใช้ Natural Earth และตำแหน่งโดยประมาณจาก NASA EONET / NATICE วันตาม UTC แสดงจุดสังเกตเท่านั้น ระยะทางเป็นค่าประมาณบนทรงกลม ผลรวมของ A84 ใช้ 33 ช่วงที่ปัดระยะแยกกัน ห้ามใช้เพื่อการเดินเรือ
+- สัดส่วนป่าต่อพื้นที่ดินจาก FAOSTAT ผ่าน World Bank WDI ตัวชี้วัด `AG.LND.FRST.ZS` รุ่น 2026-11-11 ตาม [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) คัดสามปี ปัดเป็นทศนิยมสองตำแหน่งก่อนหาผลต่าง ยังสรุปชนิดป่าหรือตำแหน่งจากตัวเลขนี้ไม่ได้ ภาพหน้าปกเป็นภาพประกอบที่วาดสำหรับเว็บ
+- เนื้อหาอ่านอย่างเดียว แยกจากการค้นหาและสุ่มในคลังเดิม ไม่มีการให้คะแนน บันทึกลงสมุด ปรับคำแนะนำ ส่งเข้า Planner หรือเผยแพร่
+- แอปหลักยังโหลดสมุดตามปกติเมื่อเปิดหรือกลับเข้าแท็บ หน้าอ่านไม่ได้ใช้เนื้อหาสมุดหรือเพิ่มคำขอ API ข้อมูลการเลือกหน้าอาจอยู่ในประวัติเบราว์เซอร์ การเปิดแหล่งอ้างอิงด้วยตนเองจะไปยังเว็บภายนอกในแท็บใหม่โดยไม่ส่ง referrer
+
+## Verification and recovery
+
+The [photo series](../src/orbit.ts) uses eight local JPEGs from NASA. The app holds the current guess and controls only in React while its question is open. [Tests](../tests/orbit.test.mjs) check the five routes, links and winter clock offsets. The [curated data](../src/daily.ts) ships in a lazy chunk with no live feed access. Its [parity tests](../tests/daily.test.mjs) compare source URLs, observations, questions and checks against the frozen report. Run `npm test` and `npm run check:worker`. Run `python tests/daily.py` against the isolated local Worker on port 8790 with the build and local migrations in place. Chromium checks four widths, both map centers, percentage points, deep links, navigation and CSP. Tests substitute an empty notebook and block all external requests.
+
+No new subscription, scheduler, AI, schema or binding. Loading the page uses existing Workers and asset allowances. The [manual trial](M11-PUBLIC.md) stays in development. Running or rolling it back cannot change the page. For corrections, review a new snapshot and its evidence before release. To withdraw this reader, restore the previous approved Worker and assets together and recheck anonymous Access redirects. No database rollback is needed.

@@ -51,6 +51,7 @@ test('without Access every path is closed, including known asset paths', async (
     '/',
     '/index.html',
     '/images/peaks.jpg',
+    '/images/orbit-city.jpg',
     '/images/world-land.svg',
     '/images/world-lakes.svg',
     '/assets/main.js',

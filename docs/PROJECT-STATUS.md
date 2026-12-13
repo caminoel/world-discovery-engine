@@ -1,6 +1,30 @@
 # Project status
 
-**Current work — M11 public-source discovery in development**
+**Current work — M11 connected reading**
+
+[Daily Discovery](M11-DAILY.md) opens a South Georgia feature with two NASA views and accounts from 1775 and 1916. The eight map stories and the feature each offer two onward questions. Each photo answer offers a detour alongside its original next story. The link test checks reachability from all 14 starting points. Browser navigation can restore the chapter and return to an open photo explanation without recording the chosen answer. All 98 automated tests, build, Worker dry runs, isolation checks and audit passed. Chromium exercised forward and return navigation, image failure and keyboard or touch input at 1440, 768, 390 and 320 px. This is private review material in PR #20. No new runtime service or production data.
+
+## M11 geography and history reader
+
+[PR #20](https://github.com/caminoel/world-discovery-engine/pull/20) adds a history shortcut and eight place-led stories. The reader can follow a voyage or explore a landscape before opening the original observations and methods. New checks cover reading copy, history navigation, source disclosure and the original evidence. All 97 automated tests passed. The private Worker still serves the first issue at `7f5a448`. The new stories await review and deployment.
+
+## M11 Daily Discovery photo series
+
+[Five linked questions](M11-DAILY.md) add a choice of guessing or reading directly, a magnified ISS photo, two comparisons across years, a two-zone clock and a canal direction diagram. All eight earlier questions remain available. The photos and prompts are hand-picked. No new service, production data, automated feed, AI or downstream publication.
+
+The build, all 96 automated tests, npm audit, Worker dry runs and isolation checks passed. Chromium exercised the new trail and previous issue at 1440, 768, 390 and 320 px with synthetic notebook reads and all writes and third-party requests blocked. The checks cover photo failures, the year slider, retry, navigation, clock rollover and keyboard interaction.
+
+## First M11 reader release
+
+The founder approved [PR #19](https://github.com/caminoel/world-discovery-engine/pull/19), merged at `88058b7`. The [first reading issue](M11-DAILY.md) separates eight open research questions from the ranked catalog. The reader offers topic and lens filters, a movable map seam and forest comparisons against 2000. No notebook changes, scheduling, feed requests, new paid service or automatic publication.
+
+Build, 94 automated tests, Worker and release dry runs and the dependency audit passed. Chromium covered the reader, M16 and M19 at 1440, 768, 390 and 320 px and the core walkthrough at 1440, 768 and 390 px. The reader test blocked outbound requests and writes. Trial ledgers and the feed client remain outside the release.
+
+[PR #20](https://github.com/caminoel/world-discovery-engine/pull/20) tracks the private reader. On 2026-12-13 commit `7f5a448` went live at `#daily` after device authorization. The rebuilt assets matched the tested files byte for byte. Worker version `ff6a7192-1126-4d28-88ac-4a2553577f3f` serves all traffic. The previous M16 version `9a3445e0-03b8-4b08-802d-88ba482e8d66` is the rollback target.
+
+Before and after release, anonymous requests for the page, four scripts, four stylesheets, a photo, both map layers and five APIs (GET and POST) redirected to Access. The existing D1 binding, four secret names, 20 ms CPU limit, disabled previews and logging settings were confirmed. No D1 scope or migration was used. Wrangler logout was verified.
+
+## Prior M11 public-source discovery in development
 
 The founder approved [PR #18](https://github.com/caminoel/world-discovery-engine/pull/18), merged at `d79c6cd`, and the next [public-source trial](M11-PUBLIC.md). The first manual batch on 2026-12-13 used 22 eligible iceberg tracks and three forest observations per country across 20 countries. It proposed [eight questions](M11-PUBLIC-EXAMPLE.md), four per lens, with source locators and checks. All remain unscored and research-only. Recurring novelty and usefulness remain open.
 
@@ -139,4 +163,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. The authorized M11 work covers only the manual simulation and the development-only public-source trial. Review the eight leads for distinct angles and independently check the source locators of promising ones. Compare voluntarily chosen questions with the existing catalog. Before a live rollout, review provider terms, rights, cost and rollback and obtain approval. No scheduling or M12 work is authorized.
+Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. Try the South Georgia feature and follow either onward question. Check whether the island connection is clear and whether returning to the same chapter works. Open the history shortcut and try retelling the ship story without source notes. Check that readers recognize the map shows a modern iceberg. Try zooming in on the Gulf of Thailand and following the link to the Mekong. Check whether a surprising observation prompts a second investigation without the quiz. Try one question from each topic in Daily Discovery. Check whether changing the view prompts a useful next question. Both M11 acquisition commands remain development-only. Review the eight leads for distinct angles and independently check the source locators of promising ones. Compare voluntarily chosen questions with the existing catalog. Before connecting live feeds, review provider terms, rights, cost and rollback and obtain approval. No scheduling or M12 work is authorized.

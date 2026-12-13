@@ -75,7 +75,10 @@ export function useTrail() {
     return () => window.removeEventListener('popstate', restore)
   }, [route])
   const mayLeave = () => window.dispatchEvent(new Event('leave-research', { cancelable: true }))
-  function go(to: string, initial?: { comparison: { month: number; overview: boolean } }) {
+  function go(
+    to: string,
+    initial?: { comparison: { month: number; overview: boolean } } | { dailyBranch: true },
+  ) {
     if (!mayLeave()) return
     const focus = document.activeElement?.closest('button')
     history.replaceState(

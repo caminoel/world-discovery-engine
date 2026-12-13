@@ -9,6 +9,7 @@ import { createRoot } from 'react-dom/client'
 import {
   Compass,
   Sparkles,
+  Newspaper,
   Earth,
   Network,
   FlaskConical,
@@ -65,6 +66,18 @@ const CompareEarth = lazy(() =>
     ),
   })),
 )
+const Daily = lazy(() =>
+  import('./DailyPage').catch(() => ({
+    default: () => (
+      <section className="panel">
+        <p role="alert">เปิดชุดคำถามไม่ได้</p>
+        <button className="link" onClick={() => location.reload()}>
+          โหลดหน้าใหม่
+        </button>
+      </section>
+    ),
+  })),
+)
 const Taste = lazy(() =>
   import('./TastePage').catch(() => ({
     default: () => (
@@ -83,6 +96,7 @@ const groups: [string, Destination[]][] = [
     'Discovery',
     [
       ['discover', 'Discover', Compass],
+      ['daily', 'Daily Discovery', Newspaper],
       ['taste', 'Curiosity Profile', Sparkles],
       ['curiosity', 'Curiosity Engine', Telescope],
       ['experience', 'Experience Engine', Mountain],
@@ -196,7 +210,7 @@ function App() {
   const { route, go, back } = useTrail()
   const { read, sync, state, assigned, inBank } = useNotebook()
   const [screen, slug, fromBrand] = route.split('/')
-  const item = screen === 'connections' ? undefined : findLead(slug)
+  const item = screen === 'connections' || screen === 'daily' ? undefined : findLead(slug)
   const detail = screen === 'topic' || screen === 'case'
   const page = screen === 'case' ? 'lab' : screen === 'topic' ? 'discover' : screen
   const section = screens.find(([key]) => key === page)
@@ -579,6 +593,12 @@ function App() {
           opportunity={(id) => action(findLead(id)!, 'Product Opportunity', 'โอกาสพัฒนาทริป')}
         />
       )
+    if (screen === 'daily')
+      return (
+        <Suspense fallback={<p role="status">กำลังเปิดชุดคำถาม…</p>}>
+          <Daily route={route} go={go} back={back} />
+        </Suspense>
+      )
     if (screen === 'taste')
       return (
         <Suspense fallback={<p role="status">กำลังเปิดหน้าแนะนำ…</p>}>
@@ -611,6 +631,9 @@ function App() {
           <div className="browse flex items-center justify-between gap-3 flex-wrap">
             <div className="flex gap-3 items-center flex-wrap">
               <h2>เรื่องน่าสำรวจ</h2>
+              <button className="chip" onClick={() => go('daily')}>
+                <Newspaper size={16} /> Daily Discovery
+              </button>
               <button className="chip" onClick={() => go('taste')}>
                 <Sparkles size={15} /> แนะนำตามความสนใจ
               </button>
@@ -721,7 +744,7 @@ function App() {
           <h1 tabIndex={-1}>{title}</h1>
           <button className="demo" onClick={() => select('about')}>
             <i />
-            ข้อมูลสาธิต
+            {screen === 'daily' ? 'รอตรวจ' : 'ข้อมูลสาธิต'}
           </button>
           <div className="tools">
             <button
@@ -766,7 +789,7 @@ function App() {
           <button onClick={() => select('about')}>
             <Info size={15} /> เครดิตภาพและแผนที่
           </button>
-          <span>{demoNote}</span>
+          <span>{screen === 'daily' ? 'ชุดอ่านส่วนตัว · ไม่มีการบันทึกประวัติการอ่านในแอป' : demoNote}</span>
         </footer>
       </main>
 
@@ -832,7 +855,14 @@ function App() {
             </>
           ) : modal === 'about' ? (
             <>
-              <p>{demoNote} ทุกหัวข้อเป็นคำถามที่ยังไม่ยืนยัน</p>
+              {screen === 'daily' ? (
+                <p>
+                  ภาพจาก NASA Earth Observatory และคำถามจาก NASA EONET และ FAOSTAT ผ่าน World Bank ยังรอการตรวจอิสระ
+                  ดูเครดิตภาพและแหล่งข้อมูลในแต่ละเรื่อง
+                </p>
+              ) : (
+                <p>{demoNote} ทุกหัวข้อเป็นคำถามที่ยังไม่ยืนยัน</p>
+              )}
               <Credits />
             </>
           ) : modal === 'ai' ? (
