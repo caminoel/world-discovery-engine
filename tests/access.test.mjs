@@ -55,6 +55,7 @@ test('without Access every path is closed, including known asset paths', async (
     '/api/private',
     '/api/curiosity',
     '/api/experience',
+    '/api/research',
     '/mark.svg',
   ]) {
     const res = await worker.fetch(request(path), env)
@@ -160,7 +161,7 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
     .join('\n')
   await DB.batch(
     sql
-      .split(';')
+      .split(/;(?=\s*(?:--|CREATE|$))/i)
       .filter((s) => s.trim())
       .map((s) => DB.prepare(s)),
   )
@@ -243,6 +244,64 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
     assert.deepEqual(await inquiry(), old)
     assert.deepEqual(await call(), {})
   })
+  await t.test(
+    'research revision checks, owner isolation, reopening, credibility and erasure',
+    async () => {
+      const { fixture } = await import('./research-fixture.mjs')
+      const { draft, review } = fixture()
+      const id = 'harvest'
+      const research = (body, jwt = valid, status = 200, headers = {}) =>
+        call(body && { id, ...body }, jwt, headers, status, '/api/research')
+      const start = { op: 'draft', draft, revision: 0, reason: '' }
+      await research(start, valid, 403, { Origin: 'https://foreign.invalid' })
+      await research({ ...start, owner: 'fake' }, valid, 400)
+      await research({ ...start, review }, valid, 400)
+      await research({ ...start, oversize: 'a'.repeat(99000) }, valid, 413)
+      const first = (await research(start)).record
+      assert.equal(first.assessment.ready, false)
+      assert.equal((await research({ op: 'read' }, other)).record.seq, 0)
+      assert.deepEqual(await research(undefined, other), [])
+      await research({ op: 'read', seq: first.seq }, other, 404)
+      await research({ op: 'erase', revision: first.seq }, other, 409)
+      await research(start, valid, 409)
+      const accept = { op: 'review', review, revision: first.seq }
+      await research({ ...accept, review: { ...review, confirmed: ['forged'] } }, valid, 400)
+      const reviewed = (await research(accept)).record
+      await research({ ...accept, revision: reviewed.seq }, valid, 409)
+      await research({ ...start, revision: reviewed.seq }, valid, 400)
+      assert.ok(reviewed.assessment.checksComplete)
+      await research(accept, valid, 409)
+      const reopened = (await research({ op: 'reopen', revision: reviewed.seq, reason: 'TEST-RECHECK' }))
+        .record
+      assert.equal(reopened.review, null)
+      assert.ok(!reopened.assessment.ready)
+      const next = (await research({ ...accept, revision: reopened.seq })).record
+      const flag = { id, action: 'Not Credible', revision: 0 }
+      const notebook = await call(flag)
+      const blocked = (await research({ op: 'read' })).record
+      assert.equal(blocked.action, 'flag')
+      assert.ok(!blocked.assessment.ready)
+      await research({ ...accept, revision: blocked.seq }, valid, 409)
+      await call({ ...flag, revision: notebook[id].revision })
+      assert.equal((await research({ op: 'read' })).record.review, null)
+      await research({ ...accept, revision: next.seq }, valid, 409)
+      const checked = (await research({ ...accept, revision: blocked.seq })).record
+      draft.claims[0].label = 'disputed'
+      const contested = (await research({ ...start, revision: checked.seq, reason: 'TEST-CONFLICT' }))
+        .record
+      assert.equal(contested.assessment.claims[0].state, 'disputed')
+      assert.equal(contested.review, null)
+      const prior = await research({ op: 'read', seq: reviewed.seq })
+      assert.deepEqual(prior.record.review, review)
+      assert.equal(prior.history[0].seq, contested.seq)
+      assert.equal((await research())[0].lead, id)
+      await research({ op: 'erase', revision: reviewed.seq }, valid, 409)
+      assert.equal((await research({ op: 'erase', revision: contested.seq })).history.length, 0)
+      assert.deepEqual(await research(), [])
+      const existing = await call()
+      await call({ id, action: 'clear', revision: existing[id].revision })
+    },
+  )
   const initial = { id: 'language', action: 'bookmark', revision: 0 }
   await t.test('same-origin JSON, allowlisted fields, actions and known leads only', async () => {
     await call(initial, valid, { Origin: 'https://other.invalid' }, 403)
