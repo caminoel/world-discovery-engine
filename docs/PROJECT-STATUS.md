@@ -1,6 +1,8 @@
 # Project status
 
-**Current work — Stage 1 refinement and M17–M18 prototypes**
+**Current work — M19 geographic comparison prototype**
+
+[PR #14](https://github.com/caminoel/world-discovery-engine/pull/14) merged at `adb5e6e` with founder approval after the private trial. The [M19 experiment](M19-COMPARISON.md) compares catalog questions from Explore Earth and Connections. The founder can inspect study areas, time scales and uncertainty without a brand or a saved case.
 
 [PR #13](https://github.com/caminoel/world-discovery-engine/pull/13) merged at `dac2795`. The founder approved the [revised experiment order](ROADMAP.md#founder-approved-prototype-sequence). M10 external integration is pending.
 
@@ -18,7 +20,15 @@ The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery
 
 [PR #12](https://github.com/caminoel/world-discovery-engine/pull/12) merged into the M10 branch. [PR #11](https://github.com/caminoel/world-discovery-engine/pull/11) then brought the local rehearsal and strategy documents into main at `499e7cf`. M9 remained live during the rehearsal.
 
-## Prototype verification
+## M19 prototype verification
+
+- Build, 66 automated tests, release dry run and npm audit passed. Coverage includes all 506 ordered pairs of different prompts, all ten reference points in both views, near and coincident markers, day-length calculations and unchanged graph membership.
+- Chromium passed comparison entry, changing months, swapping, returning, malformed pairs, layer failures and retry under a restrictive content policy at 1440, 768, 390 and 320 pixels. Atlas, Connections, notebook and ranking walkthroughs passed at the first three widths.
+- No new runtime package, location permission, data store, external map request, profile, automation or migration. Existing owner and Worker controls apply. Daylight is a model at representative coordinates. The study periods are suggestions for research.
+
+[PR #15](https://github.com/caminoel/world-discovery-engine/pull/15) tracks M19. Commit `15c868c` went live on 2026-12-13 with founder authorization. Verified the previous release and then M19 serving all traffic. The D1 binding, four secret names, 20 ms CPU limit, disabled previews and logging configuration stayed unchanged. All anonymous requests tested for HTML, both JavaScript files, both stylesheets, a photo, the two atlas layers and the five APIs (GET and POST) redirected to Access. No D1 write scope was requested. Wrangler logout was verified.
+
+## M17–M18 prototype verification
 
 The [walkthrough and scope](DISCOVERY-PROTOTYPES.md) cover the Stage 1 fixes, incoming evidence and cross-disciplinary suggestions. The 23 demonstration questions now have 56 directed choices. Median fresh default hops rose from three to nine across all starts. Guided mode reaches every question from each start. These synthetic checks cannot establish user interest.
 
@@ -93,4 +103,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Test the refined Stage 1 workflows and the M17 and M18 prototypes. Gather a small private sample of voluntary use before deciding whether to try M19 or M16. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.
+Review whether M19 changes a follow-up question or makes a misleading comparison easier to spot. Gather voluntary choices privately and seek consent before any M16 profile experiment. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. No Stage 2 work is authorized.

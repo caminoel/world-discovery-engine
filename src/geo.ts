@@ -124,3 +124,5 @@ export function clusters(cam: Camera, size: Size) {
   }
   return groups
 }
+
+export const compareRoute = (a: string, b: string) => 'earth/compare/' + a + '/' + b

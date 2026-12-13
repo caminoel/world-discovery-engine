@@ -1,3 +1,4 @@
+import { compareRoute } from './geo'
 import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
@@ -5,6 +6,7 @@ import {
   BookOpen,
   ChevronRight,
   FlaskConical,
+  Earth,
   GitBranch,
   Network,
   RotateCcw,
@@ -451,6 +453,9 @@ function NetworkView({ path, go, cross }: { path: Lead[]; go: Go; cross: boolean
             <button className="primary" onClick={() => go(routeFor(next))}>
               {visited >= 0 ? 'ย้อนถึงคำถามนี้' : 'ตามไปคำถามนี้'}
               {visited >= 0 ? <CornerUpLeft size={17} /> : <ArrowRight size={17} />}
+            </button>
+            <button className="link" onClick={() => go(compareRoute(current.id, selected.target.id))}>
+              <Earth size={16} /> เทียบพื้นที่และเวลา
             </button>
             {path.length > 1 && (
               <button className="link" onClick={() => go(routeFor(path.slice(0, -1)))}>

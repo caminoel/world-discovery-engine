@@ -124,3 +124,9 @@ The founder approved refinement and two bounded prototypes ahead of automation. 
 Keep current titles and incoming references derived from indexed owner revisions. A separate index would need its own correction and erasure logic. On-demand reads increase shared D1 usage and require a fresh view after concurrent changes. Revisit this tradeoff if the catalog grows. Explicit conflict choices preserve the current approval checks and avoid automatic overwrites. Grouped text and asset fields may still need manual reconciliation.
 
 The [M17 and M18 prototypes](DISCOVERY-PROTOTYPES.md) reuse the private case as the authority for a relationship. Handwritten comparisons preserve an inspectable rationale without model calls. A fixed circuit is easy to test and will eventually be familiar. Whether the founder values the detours and wants to explore geographic context next remains open.
+
+## M19 comparison experiment
+
+Following the founder’s M17–M18 trial and request to continue, test the next proposed prototype with the existing atlas. Use day length to make one seasonal effect inspectable at every reference point. Keep historical questions anchored in proposed study periods and source checks. Using a typical year avoids live data, provider costs and tracking, at the expense of local terrain, atmospheric conditions and historical detail.
+
+Allow free pairing to test alternatives without adding knowledge claims. Reuse exact direction when a catalog suggestion exists. Isolate the new chart and comparison controls in an on-demand module. This adds static asset requests only when the comparison is opened. Whether the new view improves research judgment remains an open founder question.

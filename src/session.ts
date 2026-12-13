@@ -75,7 +75,7 @@ export function useTrail() {
     return () => window.removeEventListener('popstate', restore)
   }, [route])
   const mayLeave = () => window.dispatchEvent(new Event('leave-research', { cancelable: true }))
-  function go(to: string) {
+  function go(to: string, initial?: { comparison: { month: number; overview: boolean } }) {
     if (!mayLeave()) return
     const focus = document.activeElement?.closest('button')
     history.replaceState(
@@ -88,7 +88,7 @@ export function useTrail() {
       },
       '',
     )
-    history.pushState({ internal: true }, '', '#' + to)
+    history.pushState({ internal: true, ...initial }, '', '#' + to)
     setRoute(to)
     requestAnimationFrame(() => {
       window.scrollTo(0, 0)
