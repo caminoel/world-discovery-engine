@@ -522,3 +522,26 @@
     font-size: 11px;
   }
 }
+.incoming {
+  margin-top: 16px;
+}
+.incomingSource {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  margin-top: 10px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.incomingSource span,
+.incomingSource small {
+  color: #31615f;
+  font-size: 14px;
+}
+.incomingSource:hover,
+.incomingSource[aria-expanded='true'] {
+  background: #edf6f3;
+  border-color: #467875;
+}
