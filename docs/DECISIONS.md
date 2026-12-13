@@ -224,3 +224,7 @@ The [rehearsal](M11-INQUIRY.md) uses deterministic selection and authored exampl
 ## M11.5 · Shared shortlist for the relevance trial
 
 Use the [same six new briefs](M11-RELEVANCE-TRIAL.md) across providers, pooling nominations before drafting. This caps the experiment at twelve requests and permits comparisons within a topic. It does not isolate prompt effects or measure internet search. Keep the original handwritten examples and the two earlier comparisons separate. The one-off budget confers no permanent access.
+
+## M11.6 · Read three full stories before deciding on M12
+
+The founder approved a private [three-story reading prototype](M11-DEEP.md). Use authored chapters, local attributed photographs and small interactive illustrations. This allows the founder to assess reading depth separately from the existing AI question trial. A simplified water section avoids unsupported flood predictions. The Partition chronology omits disputed map geometry. The Thai food piece keeps the missing local evidence visible. Use static source notes for this review, leaving any Research Lab write, automation or paid generation for a separate decision. No publication or deployment.

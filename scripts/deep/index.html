@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>โลกในรายละเอียด · World Discovery</title>
+    <link rel="icon" href="mills.jpg" />
+    <link rel="stylesheet" href="reader.css" />
+    <script type="module" src="reader.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="#home"
+          ><svg
+            viewBox="0 0 36 36"
+            width="33"
+            height="33"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="18" cy="18" r="16" />
+            <ellipse cx="18" cy="18" rx="8" ry="16" />
+            <path d="M2 18h32M5 9q13 6 26 0M5 27q13-6 26 0" /></svg
+          >World Discovery</a
+        >
+        <a class="back" href="#home" hidden>← ทุกเรื่อง</a>
+        <span class="edition">ฉบับทดลองอ่าน</span>
+      </div>
+      <progress aria-label="ความคืบหน้าการอ่าน" value="0" max="100" hidden></progress>
+    </header>
+    <main tabindex="-1"><noscript>เปิด JavaScript เพื่ออ่านและลองสำรวจภาพประกอบ</noscript></main>
+    <footer class="wrap">World Discovery Engine <span>ต้นฉบับทดลอง · รอตรวจทานก่อนเผยแพร่</span></footer>
+    <template id="water">
+      <svg
+        class="cut"
+        viewBox="0 0 540 268"
+        role="img"
+        aria-label="ภาพตัดขวางจากบ้านและคูน้ำที่ต่ำทางซ้าย ผ่านเครื่องยกน้ำ ไปยังที่พักน้ำ ประตูกั้นและแม่น้ำทางขวา"
+      >
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#c3e0e0" />
+            <stop offset="1" stop-color="#fff8db" />
+          </linearGradient>
+          <linearGradient id="blue" x2="0" y2="1">
+            <stop stop-color="#4ca7ae" />
+            <stop offset="1" stop-color="#137080" />
+          </linearGradient>
+          <pattern id="earth" width="29" height="17" patternUnits="userSpaceOnUse">
+            <path d="M2 6h6m10 7h8" stroke="#995730" stroke-width="2" opacity=".25" />
+          </pattern>
+          <marker id="tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+            <path d="M0 0L5 3L0 6" fill="#ffed9c" />
+          </marker>
+          <g id="sail">
+            <path d="M0 0v-67h-14v46H0" fill="#fff6d7" stroke="#423d32" stroke-width="2" />
+            <path d="M0 -29h-14m0 -8h14m0 -8h-14m0 -8h14m0 -8h-14" stroke="#8c7759" />
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H540V268H0Z" />
+        <circle cx="466" cy="54" r="30" fill="#f8ca73" />
+        <path
+          fill="#fffdf2"
+          d="M25 70a24 24 0 0 1 22-21a26 26 0 0 1 50 4q20-3 27 17Z M332 44q3-12 15-11q14-28 33-3q15-7 23 14"
+        />
+        <g fill="none" stroke="#267481" stroke-width="2" class="rain">
+          <path
+            d="M32 78l-6 14m28-14-6 14m29-14-6 14m30-14-6 14m-52 5-5 13m28-13-5 13m29-13-5 13m25-13-5 13"
+          />
+        </g>
+        <path fill="#96ad75" d="M0 159Q107 170 179 144T340 129L540 115V220H0" />
+        <path fill="#efe0bb" d="M30 148H94V195H30Z" />
+        <path fill="#ab502f" d="M15 149L42 119H82L108 149Z" />
+        <path fill="#324f4a" d="M43 169H58V193H43ZM69 158H82V173H69Z" />
+        <path fill="#c99260" d="M0 191H100L130 228H189L225 148H394L411 104H444L459 213H540V268H0Z" />
+        <path fill="url(#earth)" d="M0 191H100L130 228H189L225 148H394L411 104H444L459 213H540V268H0Z" />
+        <path
+          d="M0 191H100L130 228H189L225 148H394L411 104H444"
+          stroke="#61844a"
+          stroke-width="7"
+          fill="none"
+        />
+        <path d="M108 200H197L188 225H129Z M263 122H399L390 145H263Z" fill="url(#blue)" />
+        <path d="M220 148L230 69H256L266 148Z" fill="#825b43" />
+        <path d="M220 74Q243 30 266 74Z" fill="#243b39" />
+        <g transform="translate(244,70) rotate(39)">
+          <use href="#sail" />
+          <use href="#sail" transform="rotate(90)" />
+          <use href="#sail" transform="rotate(180)" />
+          <use href="#sail" transform="rotate(270)" />
+          <circle r="6" fill="#ae572f" />
+        </g>
+        <path d="M161 213H205L244 134H415" fill="none" stroke="#264c47" stroke-width="13" />
+        <path d="M412 86H441V156H412Z" fill="#3a5353" />
+        <path d="M396 84h60" stroke="#293736" stroke-width="6" />
+        <g class="high">
+          <path d="M444 93H540V213H455Z" fill="url(#blue)" />
+          <path d="M427 99V145" stroke="#ffc976" stroke-width="5" />
+          <path d="M165 213H205L244 134H326" class="flow" />
+        </g>
+        <g class="low">
+          <path d="M451 169H540V213H455Z" fill="url(#blue)" />
+          <path d="M402 134H447L467 183H540" fill="none" stroke="#268593" stroke-width="13" />
+          <path d="M165 213H205L244 134H447L467 183H508" class="flow" />
+        </g>
+        <g class="dry">
+          <path d="M444 106H540V213H455Z" fill="url(#blue)" />
+          <path d="M400 135H514" stroke="#277c84" stroke-width="13" />
+          <path d="M509 134H244L205 213H152" class="flow" />
+        </g>
+        <g text-anchor="middle" font-size="21" font-weight="600" fill="#193f39">
+          <text x="155" y="251">คูน้ำ</text>
+          <text x="354" y="111">แอ่งพักน้ำ</text>
+          <text x="491" y="247">แม่น้ำ</text>
+          <text x="426" y="72">ประตู</text>
+        </g>
+      </svg>
+    </template>
+    <template id="border">
+      <div class="diagram">
+        <div class="axis"><span>← ตะวันตก</span><span>ตะวันออก →</span></div>
+        <div class="regions"><span>ปัญจาบ</span><span>เบงกอล</span></div>
+        <div class="lands"><b></b><b></b><b></b><b></b></div>
+        <p class="legend"></p>
+      </div>
+    </template>
+    <template id="chilli">
+      <svg class="herbs" viewBox="0 0 500 165" aria-hidden="true">
+        <defs>
+          <g id="chile">
+            <path
+              d="M-14 38Q-7 8 32 22Q70 35 105 32Q152 29 178 2Q155 44 84 56Q-8 75-14 38"
+              fill="currentColor"
+            />
+            <path d="M6 28Q50 47 103 40" stroke="white" opacity=".36" fill="none" stroke-width="5" />
+            <path d="M-49 4Q-19 2-7 23L10 19L-1 31L4 47L-16 40L-23 56L-21 28Q-26 14-52 13Z" fill="#405c34" />
+          </g>
+        </defs>
+        <circle cx="251" cy="82" r="74" fill="#ebd9b6" />
+        <g
+          class="ginger"
+          fill="#da9b4d"
+          stroke="#855827"
+          stroke-width="2"
+          transform="translate(230 66) rotate(-23)"
+        >
+          <path
+            d="M-98 34Q-114 8-83 3L-53 9Q-75-27-51-30Q-32-34-24 2L6-1Q3-23 24-23Q43-23 42-8Q71-17 72 4Q76 26 39 30Q55 53 34 58Q10 65 1 38Q-10 49-39 41Q-70 60-98 34Z"
+          />
+          <path
+            d="M-53 9Q-38 22-39 41M6-1Q-5 20 1 38M-55-10L-37-16M-29 8Q-14 29-22 39M17 1Q9 22 21 32"
+            fill="none"
+          />
+        </g>
+        <g class="red" color="#ba4522" transform="translate(184 58) rotate(-12)"><use href="#chile" /></g>
+        <g class="green" color="#557f3c" transform="translate(221 84) rotate(-18)">
+          <use href="#chile" />
+          <g fill="#fff6dc" stroke="#aa7d4d">
+            <circle cx="-50" cy="20" r="10" />
+            <circle cx="-28" cy="28" r="10" />
+            <circle cx="-45" cy="44" r="10" />
+          </g>
+        </g>
+      </svg>
+    </template>
+  </body>
+</html>
