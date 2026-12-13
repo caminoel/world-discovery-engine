@@ -341,6 +341,103 @@ test('owner-scoped D1 notebook on the local Workers runtime', async (t) => {
     await send({ op: 'erase', revision: moved.seq })
   })
   const initial = { id: 'language', action: 'bookmark', revision: 0 }
+  await t.test(
+    'Editorial approvals bind the verified research, assignment, revision and brand',
+    async () => {
+      const { fixture } = await import('./research-fixture.mjs')
+      const { story, decision } = await import('../src/editorial.ts')
+      const { draft, review } = fixture()
+      const id = 'language',
+        a = 'connected-world',
+        b = 'patourlogy'
+      const lab = (params) => call({ id, ...params }, valid, {}, 200, '/api/research')
+      const ed = (brand, params, status = 200, token = valid) =>
+        call({ id, brand, ...params }, token, {}, status, '/api/editorial')
+      const read = (brand) => ed(brand, { op: 'read' })
+      const basis = ({ seq, assignment, research }) => ({ seq, assignment, research })
+      const save = (brand, row, draft, status) => ed(brand, { op: 'save', ...basis(row), draft }, status)
+      const accept = (brand, row, status) =>
+        ed(brand, { op: 'approve', ...basis(row), decision: { ...decision, confirmed: true } }, status)
+      await ed(a, { op: 'read' }, 403, await signed({ email: 'nobody@example.invalid' }))
+      await ed('other', { op: 'read' }, 400)
+      const start = await lab({ op: 'draft', revision: 0, draft, reason: '' })
+      const checked = await lab({ op: 'review', revision: start.record.seq, review })
+      const d = {
+        ...story,
+        real: true,
+        title: 'TEST',
+        angle: 'TEST-A',
+        question: 'TEST',
+        pillar: 'maps',
+        purpose: 'TEST',
+        proof: 'TEST',
+        expires: '2099-01-01',
+        sections: [{ text: 'TEST', claimIds: ['test'] }],
+      }
+      const unassigned = await save(a, await read(a), d)
+      await accept(a, unassigned, 409)
+      let revision = 0
+      async function toggle(brand) {
+        revision = (await call({ id, revision, action: 'brand:' + brand }))[id].revision
+      }
+      await toggle(a)
+      await toggle(b)
+      await save(a, unassigned, d, 409)
+      const initial = await read(a)
+      for (const invalid of [
+        { snapshot: 'TEST' },
+        { sections: [null] },
+        { assets: [{}] },
+        { sections: [{ text: 'TEST', claimIds: ['test', 'test'] }] },
+      ])
+        await save(a, initial, { ...d, ...invalid }, 400)
+      const saved = await save(a, initial, d)
+      assert.deepEqual(saved.issues, [])
+      assert.deepEqual(saved.savedLeads, [id])
+      assert.deepEqual((await read(b)).savedLeads, [])
+      await ed(a, { op: 'approve', ...basis(saved), decision }, 409)
+      const first = await accept(a, saved)
+      await accept(a, saved, 409)
+      assert.equal(first.status, 'approved')
+      const pkg = JSON.parse(first.snapshot)
+      assert.equal(pkg.sourceReferences.length, 2)
+      assert.equal(pkg.verifiedClaims[0].revision, checked.record.seq)
+      assert.equal(pkg.brandAssignment.brandId, a)
+      assert.doesNotMatch(first.snapshot, /TEST-(NOTE|REVIEWER|REASON|RELEVANCE)/)
+      assert.equal(first.snapshot, (await read(a)).snapshot)
+      const { createHash } = await import('node:crypto')
+      assert.equal(first.digest, createHash('sha256').update(first.snapshot).digest('hex'))
+      assert.equal((await ed(a, { op: 'read' }, 200, other)).seq, 0)
+      const second = await save(b, await read(b), { ...d, pillar: 'destinations' })
+      await accept(b, second, 409)
+      const ready = await save(b, second, { ...second.draft, angle: 'TEST-B' })
+      const otherBrand = await accept(b, ready)
+      const peer = JSON.parse(otherBrand.snapshot)
+      assert.notEqual(pkg.storyId, peer.storyId)
+      assert.notEqual(pkg.packageId, peer.packageId)
+      assert.deepEqual(pkg.verifiedClaims, peer.verifiedClaims)
+      const update = await save(a, first, { ...d, title: 'TEST-REVISION' })
+      assert.equal(update.snapshot, null)
+      const correction = await accept(a, update)
+      const revised = JSON.parse(correction.snapshot)
+      assert.equal(revised.storyId, pkg.storyId)
+      assert.equal(revised.previousPackageId, pkg.packageId)
+      assert.equal(revised.revision, pkg.revision + 1)
+      await toggle(a)
+      await toggle(a)
+      assert.equal((await read(a)).status, 'suspended')
+      assert.equal((await read(a)).snapshot, null)
+      assert.equal((await read(b)).status, 'approved')
+      const reopened = await lab({ op: 'reopen', revision: checked.record.seq, reason: 'TEST' })
+      assert.equal((await read(b)).status, 'suspended')
+      await ed(a, { op: 'erase', seq: first.seq }, 409)
+      await ed(a, { op: 'erase', seq: correction.seq }, 409, other)
+      assert.equal((await ed(a, { op: 'erase', seq: correction.seq })).seq, 0)
+      assert.equal((await ed(b, { op: 'erase', seq: otherBrand.seq })).seq, 0)
+      await lab({ op: 'erase', revision: reopened.record.seq })
+      await call({ id, revision, action: 'clear' })
+    },
+  )
   await t.test('same-origin JSON, allowlisted fields, actions and known leads only', async () => {
     await call(initial, valid, { Origin: 'https://other.invalid' }, 403)
     await call(initial, valid, { 'Content-Type': 'text/plain' }, 415)

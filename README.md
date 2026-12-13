@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M9 Editorial Bridge](docs/M9-EDITORIAL.md) creates separate story drafts from a shared case. Review the evidence, rights and approval for each brand privately. No planner connection is active.
+
 The [M8 Connections graph](docs/M8-CONNECTIONS.md) lets you follow questions, inspect the reasons and evidence for each step and return to the starting point.
 
 The [M7 Interactive Atlas](docs/M7-ATLAS.md) connects ten places to 23 demonstration questions. Explore Earth supports zoom, touch, keyboard controls and a place list. Returning from a discovery restores the map view.

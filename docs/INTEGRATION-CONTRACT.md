@@ -4,6 +4,10 @@
 
 World Discovery Engine supplies upstream intelligence. The separate planner owns social accounts, channel scheduling, graphic production, publishing and analytics. No account credentials, scheduled times or posting commands cross this boundary. A saved discovery requires no export.
 
+## M9 inspection
+
+[Editorial Bridge](M9-EDITORIAL.md) implements version `1.0` for private inspection. The current research revision identifies the claim and review version. `rightsStopAt` is an exclusive UTC date. `previousPackageId` is null for the first edition. Approval metadata and the SHA-256 digest are kept outside the package. Delivery, receipt and retry checks are deferred to M10.
+
 ## Proposed v1 package
 
 Build one immutable UTF-8 JSON snapshot per approved story revision, brand and target. Start with manual inspection in M9. Add transport in M10. Names below are proposed wire keys. No endpoint is live.

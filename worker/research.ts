@@ -20,7 +20,7 @@ import {
 } from '../src/research.ts'
 import { readPost } from './notebook.ts'
 
-function matches<T extends object>(input: unknown, template: T): input is T {
+export function matches<T extends object>(input: unknown, template: T): input is T {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return false
   const record = input as Record<string, unknown>
   return (

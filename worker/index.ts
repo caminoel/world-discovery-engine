@@ -1,3 +1,4 @@
+import { editorial } from './editorial.ts'
 import { researchCases } from './research.ts'
 import { curiosityRuns, experienceRuns } from './runs.ts'
 import { notebook } from './notebook.ts'
@@ -72,6 +73,7 @@ const apiRoutes = new Map([
   ['/api/experience', experienceRuns],
   ['/api/notebook', notebook],
   ['/api/research', researchCases],
+  ['/api/editorial', editorial],
 ])
 
 export default {
