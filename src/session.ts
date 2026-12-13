@@ -77,7 +77,8 @@ export function useTrail() {
   const mayLeave = () => window.dispatchEvent(new Event('leave-research', { cancelable: true }))
   function go(
     to: string,
-    initial?: { comparison: { month: number; overview: boolean } } | { dailyBranch: true },
+    initial?:
+      { comparison: { month: number; overview: boolean } } | { dailyBranch: true } | { dailyAtlas: true },
   ) {
     if (!mayLeave()) return
     const focus = document.activeElement?.closest('button')

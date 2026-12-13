@@ -1,5 +1,7 @@
+import { midnights } from '../src/samoaDates.ts'
 import { photos, scenes, waterline } from '../src/nileStory.ts'
-import { paths, detours, specials, isSpecial } from '../src/readingLinks.ts'
+import { journeys, selection, layout, anchors } from '../src/journeys.ts'
+import { paths, detours, specials, isSpecial, destination } from '../src/readingLinks.ts'
 import { stories } from '../src/orbit.ts'
 import { readings } from '../src/dailyStories.ts'
 import { test } from 'node:test'
@@ -141,3 +143,88 @@ test('the Nile feature has four attributed local photos and strict special route
     assert.ok(photo.credit && photo.alt && photo.file.endsWith('.jpg'))
   }
 })
+
+test('the story map reaches each existing question exactly once, with a reference for each pin', () => {
+  const stops = journeys.flatMap((j) => j.stops)
+  const expected = [...entries, ...stories]
+    .map((e) => e.id)
+    .concat(Object.keys(specials))
+    .sort()
+  assert.deepEqual(stops.map((s) => s.id).sort(), expected)
+  assert.deepEqual(Object.keys(anchors).sort(), expected)
+  for (const { id, hook } of stops) {
+    const { theme, index } = selection(id)
+    assert.equal(theme.stops[index].id, id)
+    const { lat, lon, url, source, meaning } = anchors[id]
+    assert.ok(Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && source && meaning)
+    assert.equal(new URL(url).protocol, 'https:')
+    const { route, title } = destination(id)
+    assert.ok(title && hook)
+    assert.doesNotMatch(hook + title, /D33C|A84|A85|B22F|NATICE|EONET/i)
+    if (isSpecial(id)) assert.equal(route, 'daily/' + id)
+    else if (Object.hasOwn(detours, id)) assert.equal(route, 'daily/sky/' + id)
+    else assert.equal(issue(route).current.id, id)
+  }
+  for (const invalid of ['__proto__', 'constructor', 'unknown', null, {}])
+    assert.deepEqual(selection(invalid), selection())
+})
+
+test('map targets stay apart at narrow widths and retain the true position under each label', () => {
+  for (const { stops } of journeys) {
+    for (const width of [220, 260, 284, 320, 340, 354, 390, 600, 710, 950, 1100]) {
+      const world = layout(stops, width)
+      for (const [i, stop] of stops.entries()) {
+        const b = world.badges[i]
+        assert.ok(b.x >= 22 && b.y >= 22 && b.x <= width - 22 && b.y <= world.height - 22)
+        for (const other of world.badges.slice(i + 1)) {
+          assert.ok(Math.abs(b.x - other.x) >= 44 || Math.abs(b.y - other.y) >= 44)
+        }
+        for (const dot of world.dots) assert.ok(Math.hypot(dot.x - b.x, dot.y - b.y) >= 30)
+        const pin = anchors[stop.id]
+        assert.ok(Math.abs((world.dots[i].x - world.left) / world.scale - 180 - pin.lon) < 1e-6)
+        assert.ok(Math.abs(90 - (world.dots[i].y - world.top) / world.scale - pin.lat) < 1e-6)
+        const zoom = layout(stops, width, i)
+        assert.equal(zoom.badges.filter(Boolean).length, 1)
+        assert.ok(Math.abs(zoom.dots[i].x - width / 2) < 1e-6)
+        assert.ok(zoom.dots[i].y >= 0 && zoom.dots[i].y <= zoom.height)
+      }
+    }
+  }
+})
+
+for (const [year, utc] of [
+  [1892, '1892-07-04T11:26:56Z'],
+  [2011, '2011-12-30T10:00:00Z'],
+]) {
+  test('Samoa calendar agrees with tzdb for the seconds around midnight in ' + year, () => {
+    const local = (timeZone, instant) =>
+      Object.fromEntries(
+        new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
+          timeZone,
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric',
+          weekday: 'long',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23',
+        })
+          .formatToParts(instant)
+          .map(({ type, value }) => [type, value]),
+      )
+    const clock = (d) => [d.hour, d.minute, d.second].join(':')
+    for (const [i, date] of midnights[year].entries()) {
+      const instant = Date.parse(utc) + (i - 1) * 1000
+      const apia = local('Pacific/Apia', instant)
+      assert.deepEqual(
+        [Number(apia.year), Number(apia.month), Number(apia.day), apia.weekday, clock(apia)],
+        [year, year === 2011 ? 12 : 7, date.day, 'วัน' + date.weekday, date.time],
+      )
+      if (year === 2011) {
+        const thai = local('Asia/Bangkok', instant)
+        assert.deepEqual([thai.day, thai.weekday, clock(thai)], ['30', 'วันศุกร์', date.bangkok])
+      }
+    }
+  })
+}

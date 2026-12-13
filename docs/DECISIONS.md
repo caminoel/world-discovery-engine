@@ -180,3 +180,11 @@ Offer two directions after a story. Preserve the existing five-photo sequence an
 ## M11 historical comparisons
 
 Use photographs with individual credits and a schematic to compare the two sites at Abu Simbel. A single before-and-after wipe would suggest that historical photographs share the same viewpoint. The diagram sacrifices physical scale so that both places stay readable on a phone. Label it as illustrative in the control and the caption. Keep the step, diagram position and selected side in the current browser entry when following a question. No reader state goes to the notebook. Recheck visual rights, engineering details and community accounts before any external use.
+
+## M11 story map and reading order
+
+Group the 15 issue entries into four short readings. A single view of all pins would put several polar stories under the same control on a small phone. Keep a fixed geographic dot, displace its numbered control when necessary and offer the same locations as buttons. Show an individual region on zoom. Keep each reference's meaning next to the question and avoid joining different centuries into an apparent travel route. Reuse the local M7 base layers and existing sources. Store the selected ID and zoom flag only in the current history entry when opening a story. Review whether the numbered order helps exploration without obscuring free choice.
+
+## M11 calendar changes in Samoa
+
+Pair the dates with accounts of shipping and working days. Use a fixed pair of seconds on either side of each change. Browser time zone coverage before 1970 can vary, and a live clock would hide the historical event. Test the four local times against Node’s time zone data. Display Bangkok only for the 2011 comparison. The 1892 clock represents a reconstruction. When following a question, keep just the year and side of midnight with the current history entry. Review the historical interpretation separately from the time conversion.

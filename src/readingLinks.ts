@@ -1,14 +1,16 @@
 import type { Entry } from './daily'
-import type { Story } from './orbit'
+import { stories, type Story } from './orbit.ts'
+import { readings } from './dailyStories.ts'
 
 type MapId = Entry['id']
 type PhotoId = Story['id']
 export const specials = {
+  samoa: { title: 'ถ้าวันนี้เป็นวันพฤหัสบดี พรุ่งนี้เป็นวันเสาร์ได้ไหม?', place: 'ซามัว · แปซิฟิกใต้', image: null },
   nile: { title: 'ถ้าวิหารแกะอยู่ในภูเขา จะย้ายหนีน้ำได้อย่างไร?', place: 'อาบูซิมเบล · อียิปต์', image: 'nile-lift' },
   south: { title: 'เกาะเดียวกัน สองเสียงที่ห่างกัน 141 ปี', place: 'เกาะเซาท์จอร์เจีย', image: 'south-ridge' },
 } as const
 type Special = keyof typeof specials
-type Destination = MapId | PhotoId | Special
+export type Destination = MapId | PhotoId | Special
 export function isSpecial(id: string): id is Special {
   return Object.hasOwn(specials, id)
 }
@@ -16,6 +18,10 @@ type Turn = readonly [Destination, string]
 
 // Each question invites a comparison. It makes no claim of a common cause.
 export const paths = {
+  samoa: [
+    ['b22f', 'ถ้าขยับขอบแผนที่โลกแทนเส้นแบ่งวัน อะไรที่เคยอยู่ไกลกันจะกลับมาอยู่ใกล้กัน?'],
+    ['panama', 'เรือสินค้าเคยเปลี่ยนปฏิทินของซามัว แล้วคลองสายเดียวเปลี่ยนเส้นทางเรือทั่วโลกได้อย่างไร?'],
+  ],
   nile: [
     ['aral', 'ถ้าผันน้ำไปเลี้ยงไร่ฝ้ายแทนที่จะปล่อยให้ไหลลงทะเลสาบ จะเกิดอะไรขึ้น?'],
     ['panama', 'จากเขื่อนที่เปลี่ยนแม่น้ำ ไปดูคลองที่เปลี่ยนเส้นทางเดินเรือข้ามโลก'],
@@ -63,6 +69,20 @@ export const detours = {
   gulf: ['mar', 'ตามของในครัวไปถึงป่าอาร์แกน'],
   mekong: ['vnm', 'ตามแนวป่าข้ามพรมแดนเวียดนาม–ลาว'],
   aral: ['prt', 'ตามทางน้ำเลาะหน้าผาบนเกาะมาเดรา'],
-  islands: ['b22f', 'ลองย้ายเส้นแบ่งขอบแผนที่โลก'],
+  islands: ['samoa', 'ถ้าอยู่บนเกาะเดิม จะข้ามวันศุกร์ไปทั้งวันได้ไหม?'],
   panama: ['d33c', 'ปีที่คลองเปิด ใครพยายามข้ามแอนตาร์กติกา?'],
 } as const satisfies Record<PhotoId, Turn>
+
+export function isPhoto(key: Destination): key is PhotoId {
+  return Object.hasOwn(detours, key)
+}
+
+export function destination(id: Destination) {
+  if (isSpecial(id)) return { ...specials[id], route: 'daily/' + id }
+  if (isPhoto(id)) {
+    const { place, title, cover } = stories.find((s) => s.id === id)!
+    return { place, title, image: 'orbit-' + cover, route: 'daily/sky/' + id }
+  }
+  const { place, title } = readings[id]
+  return { place, title, image: null, route: 'daily/all/' + id }
+}
