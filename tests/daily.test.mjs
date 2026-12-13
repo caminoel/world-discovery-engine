@@ -1,3 +1,4 @@
+import { callAt } from '../src/callTime.ts'
 import { midnights } from '../src/samoaDates.ts'
 import { photos, scenes, waterline } from '../src/nileStory.ts'
 import { journeys, selection, layout, anchors } from '../src/journeys.ts'
@@ -228,3 +229,39 @@ for (const [year, utc] of [
     }
   })
 }
+
+test('all three clocks match tzdb for every selectable minute of both New Year’s Eves', () => {
+  const zones = { apia: 'Pacific/Apia', bangkok: 'Asia/Bangkok', pago: 'Pacific/Pago_Pago' }
+  for (const [key, timeZone] of Object.entries(zones)) {
+    const format = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+    for (const year of [2011, 2025]) {
+      for (let minute = 0; minute <= 180; minute++) {
+        const instant = Date.UTC(year, 11, 31, 9, minute)
+        const parts = Object.fromEntries(format.formatToParts(instant).map((p) => [p.type, p.value]))
+        const { date, time } = callAt(year, minute)[key]
+        assert.equal(date, [parts.year, parts.month, parts.day].join('-'))
+        assert.equal(time, [parts.hour, parts.minute].join(':'))
+      }
+    }
+  }
+})
+
+test('the three-date window lasts exactly one hour in 2011 and disappears in 2025', () => {
+  for (let i = 0; i <= 180; i++) {
+    assert.equal(callAt(2011, i).threeDays, i >= 60 && i < 120)
+    assert.equal(callAt(2025, i).threeDays, false)
+  }
+  for (const invalid of [-1, 181, 1.5, Infinity, NaN])
+    assert.throws(() => callAt(2011, invalid), RangeError)
+  const svg = readFileSync(new URL('../public/images/samoa-islands.svg', import.meta.url), 'utf8')
+  assert.equal(svg.match(/M[0-9]/g).length, 3)
+  assert.doesNotMatch(svg, /script|href|foreignObject/i)
+})

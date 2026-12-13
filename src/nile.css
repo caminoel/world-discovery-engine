@@ -1,7 +1,7 @@
 .specialLeads {
   margin: 16px 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 .specialLeads .islandLead {
@@ -116,6 +116,11 @@
   }
   .reservoir svg {
     width: 100%;
+  }
+}
+@media (max-width: 670px) {
+  .specialLeads {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 500px) {

@@ -1,0 +1,155 @@
+.specialLeads .midnightLead {
+  background: #263b63;
+}
+.specialLeads .midnightLead:hover {
+  background: #385182;
+}
+.dialCover {
+  flex: 0 0 24%;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  background: repeating-radial-gradient(circle, #1b3658 0 11px, #375585 12px 13px);
+}
+.islandLead .dialCover svg {
+  margin: 0;
+  color: #ffda93;
+}
+.callBoard {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #103346;
+  color: #fafbf1;
+}
+.callScene {
+  background: radial-gradient(ellipse at top left, #195559, transparent 75%), #0a253b;
+  align-content: center;
+}
+.islandPair {
+  display: block;
+  width: 100%;
+}
+.callScene [role='alert'] {
+  padding: 24px;
+}
+.callClocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  font-size: clamp(15px, 1.35vw, 18px);
+  padding: 12px 0 25px;
+  scroll-margin-top: 100px;
+}
+.callClocks > div + div {
+  border-left: 1px solid #467072;
+}
+.callClocks > div:nth-child(2) {
+  color: #ffda93;
+}
+.callClocks time,
+.callClocks strong {
+  display: block;
+}
+.callClocks strong {
+  font-size: clamp(25px, 3vw, 38px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.callDesk {
+  padding: clamp(18px, 2vw, 30px);
+  align-self: start;
+}
+.callYears,
+.callPresets,
+.callJump,
+.callDesk label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.callDesk [aria-pressed] {
+  border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  flex: 1;
+  border: 1px solid #7397a4;
+}
+.callDesk [aria-pressed='true'] {
+  background: #ffda93;
+  border-color: #ffda93;
+  color: #10273c;
+}
+.callDesk button:hover {
+  border-color: white;
+}
+.callDesk label {
+  margin-top: 18px;
+  font-size: 16px;
+}
+.callDesk label b {
+  margin-left: auto;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  color: #ffda93;
+}
+.callDesk input {
+  display: block;
+  width: 100%;
+  accent-color: #ffcf72;
+  cursor: pointer;
+  height: 44px;
+}
+.callDesk h3 {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 21px 0 8px;
+}
+.midnight .callBoard p {
+  color: #edf7fb;
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+.callJump {
+  color: #ffda93;
+  font-weight: 650;
+  min-height: 44px;
+  text-align: left;
+}
+@media (max-width: 980px) {
+  .callBoard {
+    grid-template-columns: 1fr;
+  }
+  .islandPair {
+    max-width: 560px;
+    margin: auto;
+  }
+  .callClocks {
+    padding: 6px 0 16px;
+  }
+}
+@media (max-width: 480px) {
+  .callClocks {
+    font-size: 14px;
+  }
+  .callClocks span {
+    display: block;
+  }
+  .callDesk {
+    padding: 15px;
+  }
+  .callDesk label {
+    font-size: 15px;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .callDesk label b {
+    font-size: 19px;
+  }
+  .callDesk h3 {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+}
