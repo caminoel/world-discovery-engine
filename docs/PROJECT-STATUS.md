@@ -14,6 +14,10 @@ The founder approved M8 and [PR #9](https://github.com/caminoel/world-discovery-
 
 The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery-engine/pull/10) merged at `7ae7e02`.
 
+## Strategic planning boundary
+
+The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 — BUILD at M10. M9 is live. The [long-term vision](LONG-TERM-VISION.md), [future roadmap](FUTURE-ROADMAP.md) and [ecosystem strategy](ECOSYSTEM-STRATEGY.md) describe possible later work. The MVP scope, runtime, integrations and costs are unchanged by this documentation review. Operational validation follows Stage 1 acceptance. The suggested 30, 60 and 90-day reviews carry no fixed dates.
+
 ## M10 development verification
 
 - The founder authorized [synthetic tests in development](M10-PLANNER.md). M9 remains the live release. There was no external delivery, new dependency, deployment, production migration, account change or additional service.
@@ -69,4 +73,4 @@ The founder approved M9 and [PR #10](https://github.com/caminoel/world-discovery
 
 ## Next task
 
-Review the M10 local rehearsal. Keep the external connection disabled until the planner owner confirms the proposed contract, authorizes a test receiver and agrees on security, retention, correction handling and costs. M10 external acceptance and M11 remain open.
+Review the strategy documents and the [M10 local rehearsal](https://github.com/caminoel/world-discovery-engine/pull/11) separately. Keep the external connection disabled until the planner owner confirms the proposed contract, authorizes a test receiver and agrees on security, retention, correction handling and costs. M10 external acceptance and M11 remain open.
