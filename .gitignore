@@ -8,5 +8,5 @@ dist/
 *.key
 wrangler.production.jsonc
 
-# Disposable synthetic M11 rehearsal only
+# Private M11 development state, reservations and review packets
 .m11-trial/
