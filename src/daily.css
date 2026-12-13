@@ -1,4 +1,4 @@
-.daily {
+main .daily {
   max-width: 1180px;
   margin: auto;
   overflow-wrap: anywhere;
@@ -10,8 +10,8 @@
 .dailySection,
 .dailyRef,
 .dailyAction,
-.dailyNotes h3,
-.dailyNotes a {
+.dailySources h3,
+.dailySources a {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -181,7 +181,7 @@
   max-width: 960px;
 }
 .dailyColumns {
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.1fr);
   align-items: start;
 }
 .dailyColumns h3 {
@@ -195,6 +195,7 @@
 .dailyColumns p:empty {
   display: none;
 }
+.dailySources small,
 .dailyColumns small {
   display: block;
   font-size: 13px;
@@ -236,9 +237,6 @@
 .dailyPoint + .dailyPoint b {
   background: #ffda98;
 }
-.dailyPoint span {
-  margin-left: auto;
-}
 .dailyChart p[aria-live],
 .dailyDelta {
   background: #edf6fa;
@@ -272,17 +270,17 @@
   background: #e1f3ea;
   color: #115345;
 }
-.dailyNotes h3:not(:first-child) {
+.dailySources h3:not(:first-child) {
   margin-top: 20px;
 }
-.dailyNotes a {
+.dailySources a {
   display: inline-flex;
   color: #155d74;
   text-decoration: underline;
   text-underline-offset: 3px;
   margin-top: 8px;
 }
-.dailyNotes small a {
+.dailySources small a {
   margin: 0;
 }
 @media (max-width: 850px) {
@@ -346,7 +344,7 @@
     gap: 5px;
   }
   .dailySwitch button {
-    flex: auto;
+    flex: 1 1 125px;
     padding-inline: 5px;
   }
 }
@@ -360,7 +358,108 @@
     grid-column: span 2;
     padding-inline: 3px;
   }
-  .dailyFilters button:nth-child(n + 4) {
-    grid-column: span 3;
+}
+
+.dailyTeaser {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.dailyRef > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dailyRef {
+  font-size: 14px;
+  font-weight: 600;
+  color: #195369;
+}
+.dailyNotes p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--ink);
+  margin: 0;
+}
+.dailyNotes p + p {
+  margin-top: 15px;
+}
+.dailyNotes .link {
+  margin-bottom: 0;
+}
+.dailySources {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0 18px;
+  background: white;
+}
+.dailySources summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 0;
+  color: #205065;
+}
+.dailySources[open] {
+  padding-bottom: 20px;
+}
+.dailySources a {
+  display: flex;
+  width: fit-content;
+  font-size: 15px;
+}
+.dailySources p {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.dailySources h3:first-of-type {
+  margin-top: 4px;
+}
+@media (max-width: 480px) {
+  .dailyFilters button {
+    font-size: 13px;
+  }
+  .dailyNotes p {
+    font-size: 16px;
+  }
+  .dailySwitch button {
+    font-size: 12px;
+  }
+}
+
+.dailyCopy strong {
+  margin-bottom: 8px;
+}
+.dailyIntro {
+  display: block;
+  line-height: 1.7;
+  font-size: 16px;
+  color: #e3f2f6;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+.historyJump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #15556b;
+  border: 1px solid #c1d5d7;
+  background: #f3fbfa;
+  border-radius: 25px;
+  padding: 7px 13px;
+  font-weight: 600;
+  min-height: 41px;
+  margin-left: 8px;
+}
+.historyJump:hover {
+  background: #dbeeed;
+}
+@media (max-width: 700px) {
+  .dailyIntro {
+    font-size: 15px;
+  }
+  .historyJump {
+    margin: 6px 0 0;
   }
 }

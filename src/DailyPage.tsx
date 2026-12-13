@@ -6,12 +6,13 @@ import {
   Trees,
   Snowflake,
   CalendarDays,
-  ScanSearch,
+  BookOpen,
   MapPin,
 } from 'lucide-react'
 import { citation, issue, listPath, mapX, views, years, edition, type Entry } from './daily'
 import OrbitReader from './OrbitReader'
 import { getStory } from './orbit'
+import { readings } from './dailyStories'
 import './daily.css'
 
 type Ice = Extract<Entry, { kind: 'ice' }>
@@ -86,13 +87,13 @@ function IceChart({ entry }: { entry: Ice }) {
   const [failed, setFailed] = useState(false)
   return (
     <section className="dailyChart">
-      <h3>เทียบตำแหน่งสองวัน</h3>
+      <h3>ภูเขาน้ำแข็งก้อนเดียวกันในสองวัน</h3>
       <div className="dailySwitch">
         <button aria-pressed={!pacific} onClick={() => setPacific(false)}>
-          กึ่งกลางที่ 0°
+          แผนที่โลกแบบเดิม
         </button>
         <button aria-pressed={pacific} onClick={() => setPacific(true)}>
-          กึ่งกลางที่ 180°
+          แปซิฟิกอยู่กลางแผนที่
         </button>
       </div>
       <svg
@@ -145,23 +146,36 @@ function IceChart({ entry }: { entry: Ice }) {
           )
         })}
       </svg>
-      {failed && <p role="alert">โหลดแผ่นดินไม่ได้ ดูพิกัดด้านล่างได้</p>}
+      {failed && <p role="alert">โหลดแผนที่ไม่ได้ ดูพิกัดในส่วนแหล่งข้อมูลได้</p>}
       {entry.points.map((p, i) => (
         <div key={p.date} className="dailyPoint">
           <b>{i ? 'B' : 'A'}</b>
-          <time>{p.date}</time>{' '}
-          <span>
-            {p.lat}°, {p.lon}°
-          </span>
+          <time dateTime={p.date}>
+            {new Date(p.date).toLocaleDateString('th-TH-u-ca-gregory', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'UTC',
+            })}
+          </time>
         </div>
       ))}
-      <small>วันที่ UTC · ละติจูด, ลองจิจูด · แผนที่ Natural Earth</small>
-      {'note' in entry && <p>{entry.note} ระยะย่อยปัดทีละ 10 กม.</p>}
+      <small>จุด A และ B แสดงตำแหน่งโดยประมาณ · แผนที่ Natural Earth</small>
+      {entry.id === 'd33c' && <p>จุดทั้งสองแสดงภูเขาน้ำแข็งในปี 2024 เส้นทางเรือเอนดูแรนซ์ไม่ได้แสดงบนแผนที่นี้</p>}
+      {entry.id === 'a85' && (
+        <p>จุด B อยู่ห่างจากสถานีบนเกาะเซาท์จอร์เจียราว 500 กม. ไม่มีหลักฐานจากสองจุดนี้ว่าก้อนน้ำแข็งไปถึงเกาะ</p>
+      )}
+      {entry.id === 'a84' && (
+        <p>
+          สองจุดนี้บันทึกหลังน้ำแข็งแยกตัวแล้ว สองจุดห่างกันราว 620 กม. แต่ถ้าลากเส้นเชื่อมจุดที่บันทึกไว้ทั้ง 34 จุดทีละช่วง
+          จะได้ระยะรวมราว 2,650 กม.
+        </p>
+      )}
       <p aria-live="polite">
         {entry.id === 'b22f' &&
           (pacific
             ? 'เมื่อย้ายขอบแผนที่ จุดทั้งสองจะอยู่ใกล้กัน ลองสลับกลับเพื่อเทียบ'
-            : 'ลองย้ายเส้น 180° มาไว้กลางแผนที่ แล้วดูว่าจุด A กับ B อยู่ตรงไหน')}
+            : 'ลองกด “แปซิฟิกอยู่กลางแผนที่” แล้วดูว่าจุด A กับ B อยู่ตรงไหน')}
       </p>
     </section>
   )
@@ -172,8 +186,8 @@ function ForestChart({ entry }: { entry: Forest }) {
   const delta = entry.values[selected] - entry.values[0]
   return (
     <section className="dailyChart">
-      <h3>สัดส่วนพื้นที่ป่าต่อพื้นที่ดิน</h3>
-      <p>เลือกปีเพื่อเทียบกับปี 2000</p>
+      <h3>ถ้าแบ่งที่ดินทั้งประเทศเป็น 100 ส่วน</h3>
+      <p>มีป่าอยู่กี่ส่วน? แตะปีเพื่อเทียบกับปี 2000</p>
       {entry.values.map((v, i) => (
         <button key={i} className="forestRow" aria-pressed={i === selected} onClick={() => setSelected(i)}>
           <b>{years[i]}</b>
@@ -186,7 +200,7 @@ function ForestChart({ entry }: { entry: Forest }) {
       ))}
       <div className="dailyDelta" role="status">
         {selected === 0
-          ? 'ปี 2000 · ปีฐาน'
+          ? 'ปี 2000 · ใช้เป็นปีเริ่มต้นในการเทียบ'
           : 'ปี ' +
             years[selected] +
             ' เทียบปี 2000 · ' +
@@ -199,51 +213,100 @@ function ForestChart({ entry }: { entry: Forest }) {
   )
 }
 
-function Reader({ entry, close }: { entry: Entry; close: () => void }) {
+function Evidence({ entry }: { entry: Entry }) {
   const source = citation(entry)
-  const ice = entry.kind === 'ice'
+  const reading = readings[entry.id]
+  return (
+    <details className="dailySources">
+      <summary>แหล่งข้อมูลและวิธีตรวจสอบ{entry.kind === 'ice' ? ' · ดูรหัสภูเขาน้ำแข็ง' : ''}</summary>
+      <h3>ที่มาของเรื่อง</h3>
+      {reading.references.map(([label, url]) => (
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+          {label} <ExternalLink size={15} />
+        </a>
+      ))}
+      {entry.kind === 'ice' ? (
+        <>
+          <h3>รหัสภูเขาน้ำแข็ง {entry.subject}</h3>
+          <p>
+            ศูนย์น้ำแข็งแห่งชาติสหรัฐฯ ตั้งรหัสไว้ติดตามแต่ละก้อน ตัวแรกบอกเขตที่พบครั้งแรก ตัวเลขบอกลำดับการตั้งชื่อในเขตนั้น
+            {entry.subject.length === 4
+              ? ' ส่วน ' +
+                entry.subject.slice(-1) +
+                ' ท้ายรหัสใช้แยกชิ้นที่แตกออกจากก้อน ' +
+                entry.subject.slice(0, -1)
+              : ''}
+          </p>
+          <a
+            href="https://usicecenter.gov/Resources/AntarcticIcebergs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            วิธีตั้งชื่อของศูนย์น้ำแข็งแห่งชาติสหรัฐฯ <ExternalLink size={15} />
+          </a>
+          <h3>ตำแหน่งที่บันทึกไว้</h3>
+          <p>วันที่ตามเวลาสากล · ละติจูด, ลองจิจูด</p>
+          {entry.points.map((p, i) => (
+            <p key={p.date}>
+              {i ? 'B' : 'A'} · {p.date} · {p.lat}°, {p.lon}°
+            </p>
+          ))}
+          {entry.id === 'a85' && (
+            <p>คำนวณระยะจาก B ถึงสถานีคิงเอ็ดเวิร์ดพอยต์ (−54.283333°, −36.5°) บนโลกทรงกลมได้ประมาณ 494 กม.</p>
+          )}
+          {'note' in entry && <p>{entry.note} ปัดระยะแต่ละช่วงทีละ 10 กม.</p>}
+          <p>จุดสองจุดยังบอกเส้นทางจริงระหว่างวันไม่ได้ แผนที่ยืดพื้นที่ใกล้ขั้วโลก ห้ามใช้เพื่อการเดินเรือ</p>
+        </>
+      ) : (
+        <>
+          <h3>ตัวเลขทั้งประเทศ</h3>
+          <p>
+            กราฟแสดงสัดส่วนป่าต่อพื้นที่ดินของประเทศในสามปีที่เลือกมา จึงระบุตำแหน่ง ชนิดป่า หรือการเปลี่ยนแปลงของพื้นที่เฉพาะแห่งไม่ได้
+          </p>
+        </>
+      )}
+      <a href={source.url} target="_blank" rel="noopener noreferrer">
+        {source.name} <ExternalLink size={15} />
+      </a>
+      <small>{source.locator} · เปิดในแท็บใหม่</small>
+      {entry.kind === 'forest' && (
+        <small>
+          คัดเลือกและปัดค่าจากข้อมูลภายใต้{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>
+        </small>
+      )}
+      <h3>วิธีตรวจข้อมูลต่อ</h3>
+      <p>{entry.check}</p>
+    </details>
+  )
+}
+
+function Reader({ entry, close, go }: { entry: Entry; close: () => void; go: Props['go'] }) {
+  const reading = readings[entry.id]
   return (
     <article className="dailyRead">
       <button className="link" onClick={close}>
         <ArrowLeft size={17} /> กลับไปที่รายการ
       </button>
       <div className="dailyKicker">
-        {entry.lens} · {ice ? 'ภูเขาน้ำแข็ง ' : ''}
-        {entry.subject} · รอตรวจสอบ
+        <MapPin size={16} /> {reading.place} · รอตรวจสอบ
       </div>
-      <h2>{entry.title}</h2>
+      <h2>{reading.title}</h2>
       <div className="dailyColumns">
-        {ice ? <IceChart entry={entry} /> : <ForestChart entry={entry} />}
         <div className="dailyNotes">
-          <h3>
-            <ScanSearch /> วิธีตรวจต่อ
-          </h3>
-          <p>{entry.check}</p>
-          <h3>ข้อจำกัด</h3>
-          <p>
-            {ice
-              ? 'ตำแหน่งเป็นค่าประมาณจาก NASA EONET ยังบอกเส้นทางจริงระหว่างจุดไม่ได้ แผนที่ยืดพื้นที่ใกล้ขั้วโลก ห้ามใช้เพื่อการเดินเรือ'
-              : 'ข้อมูลระดับประเทศสามปีบอกไม่ได้ว่าป่าอยู่ตรงไหน เป็นป่าชนิดใด หรือเกิดการเปลี่ยนแปลงในปีใด'}
-          </p>
-          <h3>ข้อมูลต้นทาง</h3>
-          <a href={source.url} target="_blank" rel="noopener noreferrer">
-            {source.name} <ExternalLink size={15} />
-          </a>
-          <small>{source.locator} · เปิดในแท็บใหม่</small>
-          {!ice && (
-            <small>
-              คัดเลือกและปัดค่าจากข้อมูลภายใต้{' '}
-              <a
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                CC BY 4.0
-              </a>
-            </small>
+          <p>{reading.account}</p>
+          <p>{reading.observation}</p>
+          {entry.id === 'b22f' && (
+            <button className="link" onClick={() => go('daily/sky/islands')}>
+              ลองเลื่อนเวลาของสองเกาะ <ArrowRight size={16} />
+            </button>
           )}
         </div>
+        {entry.kind === 'ice' ? <IceChart entry={entry} /> : <ForestChart entry={entry} />}
       </div>
+      <Evidence entry={entry} />
     </article>
   )
 }
@@ -269,17 +332,23 @@ export default function Daily({ route, go, back }: Props) {
         <CalendarDays size={16} />
         <time dateTime={edition}>13 ธันวาคม 2026</time>
         <span>ฉบับคัดพิเศษ · ยังไม่อัปเดตอัตโนมัติ</span>
+        {story && (
+          <button className="historyJump" onClick={() => go('daily/history')}>
+            <BookOpen size={15} /> อ่านเรื่องประวัติศาสตร์
+          </button>
+        )}
       </div>
       {current ? (
         <Reader
           entry={current}
+          go={go}
           key={current.id}
           close={() => (history.state?.internal ? back() : go(listPath(view)))}
         />
       ) : (
         <>
           {story && <OrbitReader key={story.id} story={story} go={go} />}
-          <h2 className="issueHeading">สำรวจจากชุดข้อมูล · 8 เรื่อง</h2>
+          <h2 className="issueHeading">เรื่องเล่าจากแผนที่ · {items.length} เรื่อง</h2>
           {!story && (
             <button className="link" onClick={() => go('daily')}>
               กลับไปดูโลกจากวงโคจร
@@ -298,16 +367,17 @@ export default function Daily({ route, go, back }: Props) {
             <span className="dailyCopy">
               <span className="dailyKicker">
                 <MapPin size={15} />
-                {first.subject} · {first.lens}
+                {readings[first.id].place}
               </span>
-              <strong>{first.title}</strong>
+              <strong>{readings[first.id].title}</strong>
+              <span className="dailyIntro">{readings[first.id].teaser}</span>
               <span className="dailyAction">
-                เปิดดูข้อมูล <ArrowRight size={17} />
+                เปิดอ่านเรื่องนี้ <ArrowRight size={17} />
               </span>
             </span>
           </button>
           <div className="dailySection">
-            <h2>คำถามอื่นในฉบับ</h2>
+            <h2>เรื่องอื่นที่น่าสำรวจ</h2>
             <span>{others.length} เรื่อง · รอตรวจสอบ</span>
           </div>
           <div className="dailyGrid">
@@ -317,11 +387,14 @@ export default function Daily({ route, go, back }: Props) {
                 <button key={p.id} className={'dailyTile ' + p.kind} onClick={() => open(p)}>
                   <span className="dailyKicker">
                     <Icon size={19} />
-                    {p.subject} · {p.lens}
+                    {readings[p.id].place}
                   </span>
-                  <strong>{p.title}</strong>
+                  <strong>{readings[p.id].title}</strong>
+                  <span className="dailyTeaser">{readings[p.id].teaser}</span>
                   <span className="dailyRef">
-                    {citation(p).name}
+                    <span>
+                      <BookOpen size={15} /> อ่านต่อ
+                    </span>
                     <ArrowRight size={18} />
                   </span>
                 </button>

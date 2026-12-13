@@ -1,3 +1,4 @@
+import { readings } from '../src/dailyStories.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -38,7 +39,7 @@ test('view-specific links round-trip and malformed or mismatched paths fail clos
     const { items } = issue(listPath(view))
     assert.equal(items.length, view === 'all' ? 8 : 4)
     for (const p of items) {
-      assert.ok(view === 'all' || view === p.kind || view === p.lens.toLowerCase())
+      assert.ok(view === 'history' || view === 'all' || view === p.kind || view === p.lens.toLowerCase())
       assert.equal(issue('daily/' + view + '/' + p.id).current, p)
     }
   }
@@ -67,5 +68,24 @@ test('moving the map seam preserves longitudes and reveals the B22F pair', () =>
   for (const p of entries.filter((p) => p.kind === 'ice')) {
     for (const { lon } of p.points)
       assert.ok(Math.abs(Math.abs(mapX(lon, false) - mapX(lon, true)) - 360) < 1e-8)
+  }
+})
+
+test('readers see a place, a story and a source for context without needing a tracking code', () => {
+  const history = issue('daily/history')
+  assert.deepEqual(
+    history.items.map((e) => e.id),
+    ['d33c', 'a85', 'prt', 'b22f'],
+  )
+  assert.equal(issue('daily/history/a84'), null)
+  assert.deepEqual(Object.keys(readings).sort(), entries.map((e) => e.id).sort())
+  for (const entry of entries) {
+    const { title, teaser, place, account, observation, references } = readings[entry.id]
+    for (const line of [title, teaser, place, account, observation]) {
+      assert.ok(line.length > 0)
+      assert.doesNotMatch(line, /D33C|A84|A85|B22F|EONET|NATICE|Curiosity|Experience/i)
+    }
+    assert.ok(references.length)
+    for (const [, link] of references) assert.equal(new URL(link).protocol, 'https:')
   }
 })

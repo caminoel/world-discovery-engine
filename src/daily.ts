@@ -99,12 +99,15 @@ export const entries = [
 ] as const
 export type Entry = (typeof entries)[number]
 
+const historyPicks: Entry['id'][] = ['d33c', 'a85', 'prt', 'b22f']
+
 export const views = [
   ['all', 'ทั้งหมด'],
   ['ice', 'ภูเขาน้ำแข็ง'],
   ['forest', 'ป่าไม้'],
-  ['curiosity', 'Curiosity'],
-  ['experience', 'Experience'],
+  ['history', 'ประวัติศาสตร์'],
+  ['curiosity', 'ไขปริศนา'],
+  ['experience', 'มุมคนเดินทาง'],
 ] as const
 
 export function listPath(view: string) {
@@ -113,7 +116,10 @@ export function listPath(view: string) {
 export function issue(route: string) {
   const [page, view = 'all', id, ...extra] = route.split('/')
   if (page !== 'daily' || extra.length || !views.some(([name]) => name === view)) return null
-  const items = entries.filter((p) => view === 'all' || view === p.kind || view === p.lens.toLowerCase())
+  const items =
+    view === 'history'
+      ? historyPicks.map((key) => entries.find((p) => p.id === key)!)
+      : entries.filter((p) => view === 'all' || view === p.kind || view === p.lens.toLowerCase())
   const current = items.find((p) => p.id === id)
   if (id !== undefined && !current) return null
   return { items, view, current }

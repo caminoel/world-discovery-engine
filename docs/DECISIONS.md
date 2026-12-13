@@ -168,3 +168,7 @@ A fixed issue requires another reviewed change to refresh it. Tests compare ever
 The initial data issue concentrated on two themes and several questions already gave away the observation. Test a short trail of five different places with an optional prediction, a source-based explanation, a limitation and a related question. The jump from fishing lights to river color is an editorial invitation. It does not assert a geographic or causal relationship.
 
 Use eight same-origin NASA images for private informational reading with attribution. They add about 1 MB across the trail and remove the need for remote tiles or calls to an image provider in the app. The source links open only on request. The selected guess disappears on leaving the question. Avoid a score, behavioral profile, live feed, new persistence or automatic release. Additional visits use the existing Worker allowance.
+
+## M11 reading order for geography and history
+
+Lead with a place and a question a curious reader can picture. Use a voyage, local practice or surprising observation when supported by a source. Keep identifiers, methods, coordinates and research prompts one step away in expandable source notes. This preserves traceability at the cost of an extra click for specialists. Keep the dates and limits of each comparison visible in the story itself. A modern iceberg observation cannot establish a historical route. National forest shares cannot locate a local change. Check whether a reader can explain the connection unaided before expanding this format.

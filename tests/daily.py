@@ -33,7 +33,7 @@ def exercise(browser, width):
         assert not errors, errors
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert p.evaluate("!localStorage.length && !sessionStorage.length")
-        for link in find(".dailyNotes a, .skyEvidence a").all():
+        for link in find(".dailySources a, .skyEvidence a").all():
             expect(link).to_have_attribute("target", "_blank")
             expect(link).to_have_attribute("rel", "noopener noreferrer")
 
@@ -103,7 +103,14 @@ def exercise(browser, width):
     expect(p).to_have_url(BASE + "#daily/sky/gulf")
     expect(find(".skyAnswer")).to_have_count(0)
     expect(find(".skyMedia [role=alert]")).to_have_count(0)
+    press("อ่านเรื่องประวัติศาสตร์")
+    expect(p).to_have_url(BASE + "#daily/history")
+    expect(find(".dailyFeature")).to_contain_text("10 เดือน")
+    expect(tiles).to_have_count(3)
+    layout()
     press("ภูเขาน้ำแข็ง")
+    for code in ("D33C", "A84", "A85", "B22F", "NATICE", "EONET", "Curiosity", "Experience"):
+        assert code not in find("main .daily").inner_text()
     expect(tiles).to_have_count(3)
     for index, slug in enumerate(["b22f", "d33c", "a84", "a85"]):
         origin = tiles.nth(index - 1) if index else find(".dailyFeature")
@@ -111,11 +118,15 @@ def exercise(browser, width):
         y = p.evaluate("scrollY")
         click(origin)
         expect(p).to_have_url(BASE + "#daily/ice/" + slug)
-        expect(find(".dailyRead h2")).to_contain_text(slug.upper())
+        expect(find(".dailyRead h2")).to_contain_text(["ขอบแผนที่","10 เดือน","ใต้ทะเล","กัปตันคุก"][index])
+        assert slug.upper() not in find(".dailyRead").inner_text()
+        click(find(".dailySources summary"))
+        expect(find(".dailySources")).to_contain_text("รหัสภูเขาน้ำแข็ง " + slug.upper())
+        expect(find(".dailySources")).to_contain_text("ลำดับการตั้งชื่อ")
         expect(find(".dailyPoint")).to_have_count(2)
-        assert find(".dailyNotes a, .skyEvidence a").get_attribute("href").startswith("https://eonet.gsfc.nasa.gov/")
+        assert find('.dailySources a[href^="https://eonet.gsfc.nasa.gov/"]').count() == 1
         for center in ["0", "180"]:
-            press("กึ่งกลางที่ " + center + "°")
+            press("แผนที่โลกแบบเดิม" if center == "0" else "แปซิฟิกอยู่กลางแผนที่")
             expect(find(".dailyChart image")).to_have_count(1 if center == "0" else 2)
             coords = find(".dailyChart g").evaluate_all("""
                 gs => gs.map(g=>[...g.querySelectorAll('circle')].map(c=>c.cx.baseVal.value))""")
@@ -137,15 +148,15 @@ def exercise(browser, width):
     click(rows.nth(1))
     expect(delta).to_contain_text("เพิ่มขึ้น 5.69")
     click(rows.first)
-    expect(delta).to_contain_text("ปีฐาน")
-    expect(find(".dailyNotes a, .skyEvidence a").first).to_have_attribute(
+    expect(delta).to_contain_text("ใช้เป็นปีเริ่มต้น")
+    expect(find('.dailySources a[href^="https://data.worldbank.org/"]')).to_have_attribute(
         "href", "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=VN")
     layout()
     p.go_back()
     expect(p).to_have_url(BASE + "#daily/forest")
-    for lens in ("Curiosity", "Experience"):
+    for lens in ("ไขปริศนา", "มุมคนเดินทาง"):
         press(lens)
-        expect(find(".dailyKicker").filter(has_text=lens)).to_have_count(4)
+        expect(find(".dailyKicker")).to_have_count(4)
     assert reads == [BASE + "api/notebook"], reads
 
     p.goto(BASE + "#daily/forest/prt")
