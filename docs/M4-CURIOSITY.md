@@ -4,6 +4,8 @@ Open **Curiosity Engine** from the sidebar or the Discover → Curiosity shortcu
 
 ## Founder review
 
+[Desktop preview](screenshots/curiosity-1440.jpg) · [Mobile preview](screenshots/curiosity-390.jpg). Both captures use synthetic local data.
+
 1. Open **ทำไมได้คะแนนนี้** under Madagascar. The five creative marks are 5/5. Evidence is 0/5, yielding 90/100. Read the reasons and next check, then open the question and follow a related lead. Returning restores the active ranking.
 2. Set **การเชื่อมโยง** to 100%. The first result becomes the Suez question. Several questions now tie at 100. Their IDs determine order. Each remains research-only, including when the reliability weight is zero. A current credibility flag from the notebook is an additional warning.
 3. Choose **บันทึกรอบนี้**, then **ค่าเริ่มต้น**. Reload, open **รอบที่บันทึก** and select the saved timestamp. Compare the arrows to the default order. Moving a slider creates an unsaved preview. Saving creates a separate immutable record. Delete an unwanted run with the trash button and confirm. A run contains no notebook choices. Deleting a run leaves bookmarks and feedback untouched.
