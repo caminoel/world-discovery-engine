@@ -1139,3 +1139,6 @@ button:disabled {
 .erase {
   color: #a02c21;
 }
+dialog .relations {
+  overflow-wrap: anywhere;
+}

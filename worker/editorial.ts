@@ -75,6 +75,28 @@ export async function editorial(request: Request, db: D1Database, owner: string,
   if (new URL(request.url).search) return reject(400)
   const input = await readPost(request, headers, 98304)
   if (input instanceof Response) return input
+  // On demand only. Titles from the latest indexed revision of each owner-scoped key.
+  if (input.op === 'titles' && Object.keys(input).length === 1) {
+    const ids = JSON.stringify(leads.map((l) => l.id))
+    const rows = await db
+      .prepare(
+        `
+      SELECT lead,NULL AS brand,json_extract(draft,'$.question') AS title
+      FROM research_revisions WHERE owner=? AND seq IN (
+        SELECT (SELECT seq FROM research_revisions WHERE owner=? AND lead=item.value ORDER BY seq DESC LIMIT 1)
+        FROM json_each(?) item
+      )
+      UNION ALL
+      SELECT lead,brand,json_extract(draft,'$.title') AS title
+      FROM editorial_revisions WHERE owner=? AND seq IN (
+        SELECT (SELECT seq FROM editorial_revisions WHERE owner=? AND lead=item.value AND brand=b.value ORDER BY seq DESC LIMIT 1)
+        FROM json_each(?) item CROSS JOIN json_each(?) b
+      )`,
+      )
+      .bind(owner, owner, ids, owner, owner, ids, JSON.stringify(Object.keys(pillars)))
+      .all()
+    return Response.json(rows.results, { headers })
+  }
   const { id, brand, op, seq } = input
   if (
     typeof id !== 'string' ||

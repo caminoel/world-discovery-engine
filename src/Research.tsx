@@ -569,12 +569,17 @@ export function ResearchCase({
   const revision = record.seq
   const reviewed = !!record.review
   const reviewAllowed = revision > 0 && !dirty && !reviewed && !flagged && !past
-  const draftAllowed =
-    dirty &&
-    (!reviewed || reason.trim()) &&
-    draft.question.trim() &&
-    draft.sources.every((s) => s.title.trim() && (s.kind !== 'copy' || s.derivedFrom)) &&
-    draft.claims.every((c) => c.text.trim())
+  const missing = [
+    reviewed && !reason.trim() && 'เหตุผลการแก้ไข',
+    !draft.question.trim() && 'คำถามวิจัย',
+    ...draft.sources.map((s, i) =>
+      !s.title.trim()
+        ? 'ชื่อแหล่งที่ ' + (i + 1)
+        : s.kind === 'copy' && !s.derivedFrom && 'ต้นฉบับของแหล่งที่ ' + (i + 1),
+    ),
+    ...draft.claims.map((c, i) => !c.text.trim() && 'ข้อความข้อกล่าวอ้างที่ ' + (i + 1)),
+  ].filter(Boolean)
+  const draftAllowed = dirty && !missing.length
   const canReview =
     reviewAllowed &&
     review.reviewer.trim() &&
@@ -877,9 +882,7 @@ export function ResearchCase({
               >
                 บันทึกแฟ้ม
               </button>
-              {dirty && !draftAllowed && (
-                <p>กรอกคำถาม ชื่อแหล่ง และข้อความของทุกรายการที่เพิ่ม{reviewed ? ' พร้อมเหตุผลที่แก้ไขผลเดิม' : ''}</p>
-              )}
+              {dirty && !draftAllowed && <p>ยังขาด {missing.join(' · ')}</p>}
               <p role="status">{busy ? 'กำลังบันทึก…' : changed ? 'มีข้อมูลที่ยังไม่บันทึก' : notice}</p>
               <button className="link" disabled={busy} onClick={reload}>
                 โหลดแฟ้มล่าสุด

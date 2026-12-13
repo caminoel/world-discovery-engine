@@ -204,3 +204,27 @@
   border-left: 3px solid var(--gold);
   white-space: pre-wrap;
 }
+.compareDraft {
+  margin-top: 16px;
+  padding: 15px;
+  background: #f2f6f4;
+  border-radius: 12px;
+}
+.compareDraft fieldset {
+  min-width: 0;
+  margin-block: 16px;
+}
+.compareDraft legend {
+  font-weight: 650;
+}
+.compareDraft label {
+  display: block;
+  cursor: pointer;
+}
+.compareDraft input {
+  margin-right: 8px;
+}
+.compareDraft pre {
+  overflow-wrap: anywhere;
+  font: inherit;
+}

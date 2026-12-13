@@ -1,3 +1,4 @@
+import { CompareDraft } from './CompareDraft'
 import { useState, useEffect } from 'react'
 import { BookOpenCheck, ShieldCheck, Feather, Globe, Mountain, ArrowRight, LockKeyhole } from 'lucide-react'
 import { brands, leads, places, findLead } from './catalog'
@@ -55,9 +56,11 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [latest, setLatest] = useState<Desk>()
   const [expired, setExpired] = useState(false)
   const api = (input: object) => query<Desk>({ id, brand, ...input }, '/api/editorial')
   function show(value: Desk) {
+    setLatest(undefined)
     setDesk(value)
     setDraft(value.draft)
     setSign(decision)
@@ -112,6 +115,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
     }
   }, [desk, draft.expires])
   function edit(change: Partial<Story>) {
+    setLatest(undefined)
     setDraft({ ...draft, ...change })
     setDirty(true)
     setMessage('')
@@ -128,6 +132,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
       return
     if (op === 'save' && desk.status === 'approved' && !confirm('บันทึกรุ่นใหม่และหยุดใช้ชุดงานที่อนุมัติไว้?')) return
     if (op === 'read' && (dirty || sign !== decision) && !confirm('โหลดใหม่และทิ้งการแก้ไขที่ยังไม่บันทึก?')) return
+    setLatest(undefined)
     setBusy(true)
     setMessage('')
     setError('')
@@ -156,6 +161,18 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
       )
     } catch (e) {
       setExpired(true)
+      if (op === 'save' && e instanceof Error && e.message === '409') {
+        try {
+          const current = await api({ op: 'read' })
+          if (current.seq || !desk.seq) {
+            setLatest(current)
+            setError('ข้อมูลเปลี่ยนไป ร่างในแท็บนี้ยังอยู่ เลือกส่วนที่จะเก็บด้านล่าง')
+          } else setError('ไม่พบร่างเดิมแล้ว ตรวจการลบก่อนโหลดใหม่ ข้อความในแท็บนี้ยังอยู่')
+        } catch {
+          setError('เทียบรุ่นไม่ได้ ร่างในแท็บนี้ยังอยู่ ลองบันทึกอีกครั้ง')
+        }
+        return
+      }
       setError(
         e instanceof Error && e.message === '409'
           ? 'ข้อมูลเปลี่ยนหรือการรับรองไม่ครบ ตรวจวันที่และโหลดข้อมูลล่าสุด'
@@ -501,6 +518,18 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
             </div>
             <div role="status">{busy ? 'กำลังตรวจข้อมูล…' : message}</div>
             {error && <p role="alert">{error}</p>}
+            {latest && (
+              <CompareDraft
+                mine={draft}
+                latest={latest}
+                apply={(merged) => {
+                  show(latest)
+                  setDraft(merged)
+                  setDirty(true)
+                  setMessage('รวมร่างแล้ว ยังไม่ได้บันทึก')
+                }}
+              />
+            )}
           </section>
         </div>
         <div>
@@ -527,7 +556,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
                   ' ข้อ'
                 : 'ยังไม่มีแฟ้ม เริ่มร่างก่อนได้'}
             </p>
-            <button className="chip" onClick={() => go('case/' + id)}>
+            <button className="chip" onClick={() => go('case/' + id + '/' + brand)}>
               เปิด Research Lab
             </button>
             {score != null && (
