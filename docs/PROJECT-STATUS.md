@@ -26,9 +26,13 @@ The [walkthrough and scope](DISCOVERY-PROTOTYPES.md) cover the Stage 1 fixes, in
 - Chromium passed notebook, rankings, atlas, editorial, conflict comparison, private search and graph walkthroughs at 1440, 768 and 390 pixels. Research Lab passed at 1440 and 390 pixels. The save button appeared within the initial 900-pixel viewport across all three tested widths.
 - The prototypes reuse the same Worker and database. No migration, model, tracker, subscription, real Planner delivery or automation was added.
 
+## Private prototype release
+
+[PR #14](https://github.com/caminoel/world-discovery-engine/pull/14) tracks the prototypes. Commit `cadaff8` went live on 2026-12-13 after founder authorization. Verified the M9 deployment before release and the new version serving all traffic afterward. The D1 binding, four secrets, 20 ms CPU limit, disabled previews and logging settings stayed unchanged. Anonymous requests for HTML, JavaScript, CSS, a sample photo, both map layers and all five APIs (GET and POST) redirected to Cloudflare Access. Deployment used Workers script access without D1 write scope. Logged out and verified the Wrangler session closed. Existing shared quota and overage terms apply.
+
 ## Stage 1 initial assessment
 
-The [Thai review and reproduction guide](STAGE-1-REVIEW.md) records a pre-acceptance assessment of the application and synthetic workflows. Brand context can change on a return from Research Lab, some discovery paths are short, and retrieving work and resolving draft conflicts require manual steps. The report separates these observations from founder judgments and private usage data. No new tracking, implementation or production change was made. The proposed operational review period after BUILD remains separate.
+The [Thai review and reproduction guide](STAGE-1-REVIEW.md) records a pre-acceptance assessment of the application and synthetic workflows. Before refinement, brand context could change on return from Research Lab, some discovery paths were short, and retrieving work and resolving draft conflicts required manual steps. The report separates these observations from founder judgments and private usage data. The assessment itself introduced no tracking or production changes. The proposed operational review period after BUILD remains separate.
 
 ## Strategic planning boundary
 
