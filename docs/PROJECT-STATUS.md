@@ -1,6 +1,14 @@
 # Project status
 
-**Current work — M11 manual simulation alongside open BUILD acceptance**
+**Current work — M11 public-source discovery in development**
+
+The founder approved [PR #18](https://github.com/caminoel/world-discovery-engine/pull/18), merged at `d79c6cd`, and the next [public-source trial](M11-PUBLIC.md). The first manual batch on 2026-12-13 used 22 eligible iceberg tracks and three forest observations per country across 20 countries. It proposed [eight questions](M11-PUBLIC-EXAMPLE.md), four per lens, with source locators and checks. All remain unscored and research-only. Recurring novelty and usefulness remain open.
+
+The two fixed feeds require no paid key. The new command reserves two calls per run with a ceiling of two per UTC day and twelve per UTC month in this workspace. No deployment, new service subscription, private data access, provider billing, AI request or scheduling. The live site stays on M16.
+
+Build, 91 tests, Worker dry run and release isolation checks passed. Replaying the saved public batch reproduced the Thai report. The original 14-day simulation still matches its frozen report. The new tests use synthetic responses and isolated SQLite.
+
+## Prior M11 manual simulation
 
 The founder approved a development-only [M11 experiment](M11-TRIAL.md) after PR #17. The [14-day sample](M11-EXAMPLE.md) uses the existing ten ranked questions per lens. It covers 20 distinct prompts in ten simulated days and abstains on days 11–14. A simple walk down both rankings covers the same prompts. The trial changes one same-place pairing. No new questions were sourced, and no voluntary use or improvement in relevance is inferred.
 
@@ -131,4 +139,4 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. The M11 simulation is the only authorized Stage 2 experiment. Compare voluntary demand for fresh prompts with interest in following existing questions more deeply. Agree on an evidence threshold, sources, rights, cost and rollback before any live trial. No scheduling or M12 work is authorized.
+Collect voluntary observations privately against the [baseline](OPERATIONAL-BASELINE.md). Check whether repeated detours or research effort actually interrupt exploration. Confirm how the receiver will handle skipped approvals before external M10 trials. The [operational review](STAGE-1-REVIEW.md) suggests five voluntary sessions over several days, separate from scripted checks. No usage tracking or new data collection is enabled. Keep external delivery disabled until the planner owner confirms the contract, test receiver, security, retention, correction handling and costs. M10 external acceptance remains open. The authorized M11 work covers only the manual simulation and the development-only public-source trial. Review the eight leads for distinct angles and independently check the source locators of promising ones. Compare voluntarily chosen questions with the existing catalog. Before a live rollout, review provider terms, rights, cost and rollback and obtain approval. No scheduling or M12 work is authorized.

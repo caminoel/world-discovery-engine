@@ -2,6 +2,8 @@
 
 **Discovery before Content.** Follow a map, ask a question and trace the evidence behind an unexpected connection. A discovery can stay private forever.
 
+The [M11 public-source trial](docs/M11-PUBLIC.md) turns selected measurements from NASA EONET and World Bank WDI into [eight Thai research questions](docs/M11-PUBLIC-EXAMPLE.md). This separate development command requires an explicit request and keeps the questions unscored.
+
 The [M11 manual trial](docs/M11-TRIAL.md) compares 14 simulated days using existing demonstration questions. Read the [Thai sample](docs/M11-EXAMPLE.md) or run `npm run --silent trial:discovery -- compare` in development. No scheduler is active.
 
 The [operational baseline](docs/OPERATIONAL-BASELINE.md) compares exploration, research effort and the synthetic Planner handoff after M16–M19. Run `node tests/readiness.mjs` to reproduce the catalog measurements without a notebook.
