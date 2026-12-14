@@ -108,6 +108,7 @@ for (const name of [
   'outline.mjs',
   'calendar-model.mjs',
   'paths.mjs',
+  'feedback.mjs',
   'journey.mjs',
   'journey.css',
   'library.mjs',

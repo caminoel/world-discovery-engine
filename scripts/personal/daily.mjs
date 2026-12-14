@@ -1,4 +1,5 @@
 import { hub, continueStory, personalize, loadPaths } from './journey.mjs'
+import { readingSet } from './feedback.mjs'
 import { preference, themes } from './paths.mjs'
 import { request, dateOf } from './client.mjs'
 const main = document.querySelector('main')
@@ -210,24 +211,17 @@ function show(issue, p, archive, profile) {
   link(tools, 'library.html', 'อ่านเรื่องยาวในคลัง', 'tag')
   main.append(paths)
   if (profile.mode !== 'off' && profile.signals.length) {
-    const picks = profile.items
-      .filter(
-        (s) =>
-          !issue.stories.some((a) => a.id === s.id) &&
-          !profile.signals.some((a) => a.topic === s.id) &&
-          rank(s) > 0,
-      )
-      .sort((a, b) => rank(b) - rank(a))
-      .slice(0, 3)
+    const { picks } = readingSet(profile, { exclude: issue.stories.map((s) => s.id) })
     if (picks.length) {
       add(main, 'h2', 'อ่านต่อตามความสนใจ')
-      for (const item of picks) {
-        const a = link(main, item.href, '', 'tile')
-        add(a, 'div', 'จากหมวด ' + themes[item.theme], 'meta')
-        add(a, 'h2', item.title)
+      for (const { s, fresh } of picks) {
+        const a = link(main, s.href, '', 'tile')
+        add(a, 'div', (fresh ? 'ลองข้ามหมวด · ' : '') + themes[s.theme], 'meta')
+        add(a, 'h2', s.title)
       }
     }
   }
+  link(add(main, 'div', '', 'tools'), '/#feedback', 'อ่านอะไรต่อดี?', 'action')
   add(
     main,
     'p',
@@ -285,7 +279,7 @@ async function render(scroll = true) {
       return
     }
     const target = id.split('/')[1]
-    if (['map', 'study', 'research', 'explore', 'studio', 'rank', 'visit'].includes(route)) {
+    if (['map', 'study', 'research', 'explore', 'studio', 'rank', 'visit', 'feedback'].includes(route)) {
       const profile = await loadPaths(target, route)
       if (seq !== turn) return
       main.replaceChildren()
