@@ -1,4 +1,4 @@
-import { hub, continueStory, personalize, loadPaths } from './journey.mjs'
+import { hub, pairUI, continueStory, personalize, loadPaths } from './journey.mjs'
 import { readingSet } from './feedback.mjs'
 import { preference, themes } from './paths.mjs'
 import { request, dateOf } from './client.mjs'
@@ -278,12 +278,16 @@ async function render(scroll = true) {
       }
       return
     }
-    const target = id.split('/')[1]
-    if (['map', 'study', 'research', 'explore', 'studio', 'rank', 'visit', 'feedback'].includes(route)) {
-      const profile = await loadPaths(target, route)
+    const [, target, peer] = id.split('/')
+    if (['map', 'study', 'research', 'explore', 'studio', 'rank', 'visit', 'feedback', 'pair'].includes(route)) {
+      const [profile, pair] = await Promise.all([
+        loadPaths(target, route, peer),
+        route === 'pair' ? import('./pair.mjs') : null,
+      ])
       if (seq !== turn) return
       main.replaceChildren()
-      hub(main, route, target, profile)
+      if (pair) pair.renderPair(main, profile, id, pairUI)
+      else hub(main, route, target, profile)
       document.title = (main.querySelector('h1')?.textContent || 'สำรวจ') + ' · World Discovery'
       if (scroll) {
         main.focus({ preventScroll: true })

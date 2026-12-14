@@ -27,7 +27,7 @@ if (host) {
           ? 'explore'
           : ['study', 'research'].includes(route)
             ? 'research'
-            : ['explore', 'map', 'rank', 'visit'].includes(route)
+            : ['explore', 'map', 'rank', 'visit', 'pair'].includes(route)
               ? 'explore'
               : route === 'feedback'
                 ? 'saved'

@@ -15,7 +15,9 @@ export function linked(source: string, target: string) {
 export function pathFor(route: string): Lead[] | null {
   if (route === 'connections') return [leads[0]]
   if (!route.startsWith('connections/') || route.length > 1024) return null
-  const ids = route.split('/').slice(route.startsWith('connections/cross/') ? 2 : 1)
+  const review = route.startsWith('connections/review/')
+  const ids = route.split('/').slice(review || route.startsWith('connections/cross/') ? 2 : 1)
+  if (review && ids.length !== 2) return null
   if (ids.length > leads.length || new Set(ids).size !== ids.length) return null
   const path: Lead[] = []
   for (const id of ids) {

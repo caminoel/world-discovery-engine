@@ -118,6 +118,17 @@ for (const name of [
   'guide.txt',
 ])
   add(name, read(dir + name))
+// Ship the same geography calculations and crossing prompts used by Explore.
+const pair = await build({
+  configFile: false,
+  envFile: false,
+  logLevel: 'error',
+  publicDir: false,
+  build: { write: false, lib: { entry: dir + 'pair.mjs', formats: ['es'] } },
+})
+const pairOutput = [pair].flat()[0].output
+if (pairOutput.length !== 1 || pairOutput[0].imports.length) throw Error('Unexpected pair bundle')
+add('pair.mjs', pairOutput[0].code)
 const parts = await build({
   configFile: false,
   define: { __COPY_WINDOW__: JSON.stringify(process.argv.includes('--transfer')) },

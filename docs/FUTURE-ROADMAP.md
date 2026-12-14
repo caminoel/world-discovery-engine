@@ -50,7 +50,7 @@ Test whether accumulated research improves later investigations. Start with stru
 | M17 — Expanding Evidence-backed Knowledge Graph | Can a reviewer trace and correct a factual link across cases without losing contrary evidence? |
 | M18 — Cross-topic and Cross-disciplinary Discovery | Can a surprising connection generate a useful new question while keeping hypotheses visible? |
 | M19 — Geographic Knowledge Intelligence | Can location, scale, period and uncertainty explain why a comparison is meaningful? |
-| M20 — AI Model Evaluation and Optimization | Do model changes improve novelty, accuracy, brand fit or review effort at an acceptable cost on fresh cases? |
+| M20 — AI Model Evaluation and Optimization | Do model changes improve novelty, accuracy, brand fit or review effort at an acceptable cost on [fresh cases](M20-READINESS.md)? |
 
 ## Stage 4 — BUSINESS EXPANSION · M21–M25
 

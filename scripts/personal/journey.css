@@ -338,3 +338,112 @@
 .thread-record a {
   border-bottom: 0;
 }
+
+.journey.pair {
+  width: min(100%, 960px);
+}
+.pair-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.pair label {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  min-width: 0;
+}
+.pair select {
+  min-width: 0;
+  width: 100%;
+  padding: 0.8rem;
+  background: #fffdf6;
+  color: #18423b;
+  font: 500 1.04rem Thai, system-ui;
+  border: 1px solid #93a797;
+  border-radius: 10px;
+}
+.pair-question,
+.pair-place,
+.pair-sun {
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+  border-radius: 16px;
+}
+.pair-question {
+  margin: 1.35rem 0;
+  color: #fffdf7;
+  background:
+    linear-gradient(105deg, #103d39 12%, #103d39e6 60%, #103d39ba),
+    url(/images/world-land.svg) right center / auto 140% no-repeat #153e3b;
+}
+.pair-question small,
+.pair-question a,
+.pair-question a:hover {
+  color: #ffe09c;
+}
+.pair h2 {
+  margin: 0.45rem 0 0.8rem;
+  text-wrap: pretty;
+}
+.pair-place {
+  border: 1px solid var(--line);
+  background: #fffef9;
+  min-width: 0;
+}
+.pair-place small {
+  color: #944022;
+  font-weight: 620;
+}
+.pair-title {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 670;
+  line-height: 1.52;
+  margin: 0.4rem 0;
+}
+.pair details,
+.pair details p,
+.pair details a {
+  margin-top: 0.65rem;
+}
+.pair details a,
+.pair-sun > a {
+  display: block;
+  text-decoration: underline;
+}
+.pair-sun {
+  background: #e6efe5;
+  margin-top: 1.3rem;
+}
+.pair-sun label {
+  margin: 0.9rem 0;
+}
+.pair-sun select {
+  max-width: 14rem;
+}
+.pair-hours {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.pair-sun meter {
+  width: 100%;
+  display: block;
+  height: 1.45rem;
+  margin-bottom: 0.6rem;
+}
+.pair-sun meter::-webkit-meter-bar {
+  background: #cadacc;
+  border: none;
+}
+.pair-sun meter::-webkit-meter-optimum-value {
+  background: #176455;
+}
+.pair-sun > p {
+  margin-block: 0.5rem;
+}
+@media (max-width: 720px) {
+  .pair-picks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
