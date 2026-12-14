@@ -1,3 +1,4 @@
+import readerFiles from '../config/reader-assets.json' with { type: 'json' }
 import { editorial } from './editorial.ts'
 import { researchCases } from './research.ts'
 import { curiosityRuns, experienceRuns } from './runs.ts'
@@ -68,6 +69,7 @@ async function authorized(request: Request, env: Env) {
   )
 }
 
+const readerPaths = new Set(readerFiles.map((name) => '/deep/' + name))
 const apiRoutes = new Map([
   ['/api/curiosity', curiosityRuns],
   ['/api/experience', experienceRuns],
@@ -100,8 +102,11 @@ export default {
     const { method } = request
     if (method !== 'GET' && method !== 'HEAD') return reject(405)
 
-    const path = url.pathname === '/' ? '/index.html' : url.pathname
+    const path =
+      url.pathname === '/' || url.pathname === '/deep/' ? url.pathname + 'index.html' : url.pathname
+    const reader = readerPaths.has(path)
     if (
+      !reader &&
       !['/images/world-land.svg', '/images/world-lakes.svg', '/images/samoa-islands.svg'].includes(path) &&
       !/^\/(index\.html|mark\.svg|third-party\.txt|(assets|images)\/[a-zA-Z0-9_-]+\.(js|css|woff2|webp|jpg))$/.test(
         path,
@@ -115,7 +120,17 @@ export default {
       const result = await env.ASSETS.fetch(new Request(url.origin + path, { method }))
       if (result.status !== 200) return reject(result.status === 404 ? 404 : 503)
       const headers = new Headers(securityHeaders)
-      headers.set('Content-Type', result.headers.get('Content-Type') || 'application/octet-stream')
+      if (reader) {
+        headers.set(
+          'Content-Security-Policy',
+          securityHeaders['Content-Security-Policy'].replace("connect-src 'self'", "connect-src 'none'"),
+        )
+      }
+      const type =
+        reader && path.endsWith('.mjs')
+          ? 'text/javascript; charset=utf-8'
+          : result.headers.get('Content-Type')
+      headers.set('Content-Type', type || 'application/octet-stream')
       return new Response(method === 'HEAD' ? null : result.body, { headers })
     } catch {
       return reject(503)

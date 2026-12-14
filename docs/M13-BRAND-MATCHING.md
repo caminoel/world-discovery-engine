@@ -24,3 +24,11 @@ The M13 IDs are outside the M9 lead catalog. The adapter keeps versions in memor
 The comparison uses rules and authored questions. It makes no inference calls and learns nothing from the session. All choices and edits live in page memory. Reloading clears them. The only navigation out is voluntary reading or attribution. The preview uses no notebook data, stores no drafts outside page memory, and cannot assign a brand, approve a claim, export, schedule or publish. [M9 checks](M9-EDITORIAL.md) remain independent. The example images are reader assets, with the original credits or illustration labels, and grant no further clearance.
 
 Run `node --test tests/brand-matching.test.mjs tests/editorial-bridge.test.mjs` for local rule, override and configuration checks.
+
+## Private reader release
+
+The owner-only static reading edition can be opened through ChatGPT sign-in. It contains only the six authored examples, illustrations, library, reader, matching desk, writing form and local attributions. No notebook or production endpoint is connected. Keep the owner link and provider identifiers outside the repository. The two releases are independent. Updating GitHub or Workers does not refresh an existing static edition.
+
+For the existing protected Worker, run `npm run build` with Node 24 and Python 3. The offline step stages the explicit [manifest](../config/reader-assets.json) under `dist/deep`. It builds the fixed Dejima demonstration once and omits all research reports, previous provider responses, private comparisons, review forms and development fixtures. A missing or extra asset stops the build. Never deploy the development preview server or upload the entire application as an unprotected static site.
+
+The existing Access and owner checks apply before the Worker serves any reader path. The reader cannot call APIs under its content security policy. Check `/deep/`, `/deep/angles.html`, the imported modules and the existing private app separately. Follow the [release and rollback checks](M2-DEPLOYMENT.md) and preserve all four secrets, the D1 binding and disabled preview URLs. The reader needs no new database or migration. Each additional Worker request counts toward the existing plan.

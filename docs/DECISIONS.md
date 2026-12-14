@@ -268,3 +268,7 @@ Following the merges of #39 and #40, skip the proposed paid M12.6 request and pr
 ## M13.2 · Share the writing form and keep the development revisions separate
 
 After approval and merge of #41, connect selected angles directly to the existing Editorial Bridge writing fields and Story type. The six development stories have no matching private lead IDs. A generic route would open an unrelated lead and risk edits to the wrong story. Use page-memory revisions keyed by story and brand, with explicit preview, save and opening replacement. This gives up persistence on reload and prevents the development reader from writing to private cases. Continue to require separate review of evidence, access, identifiers and cost before a live connection. No provider request or publishing decision is authorized by a draft.
+
+## Online access after M13.2
+
+Keep the reader and temporary writing desk separable from the authenticated owner notebook. Use an owner-only static edition for direct access through ChatGPT and retain the existing Cloudflare Access and JWT checks on the full application. The static edition is a snapshot and has no way to read, write or sync the private database. The Worker package uses a fixed allowlist, compiles the authored example offline and keeps the research comparison tooling in development. Neither publication changes a draft's review status.

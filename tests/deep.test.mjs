@@ -35,15 +35,27 @@ test('Each deep read has a working evidence trail, a distinct visual and two onw
     assert.ok(s.next.every(([id]) => ids.includes(id) && id !== s.id))
   }
 })
-test('Reader photography is local, attributed and outside the Worker build', () => {
+test('Reader photography is local, attributed and identical in the private reader', () => {
   for (const s of stories) {
     for (const [id, alt, author, source, license] of [s.cover, ...Object.values(s.images || {})]) {
       assert.ok(alt && author && source && license)
       const bytes = readFileSync('scripts/deep/' + id + '.jpg')
       assert.equal(bytes.readUInt16BE(), 0xffd8)
       assert.ok(bytes.length < 700000)
-      assert.equal(existsSync('dist/deep/' + id + '.jpg'), false)
+      assert.deepEqual(readFileSync('dist/deep/' + id + '.jpg'), bytes)
     }
   }
-  assert.equal(existsSync('dist/deep/index.html'), false)
+  assert.ok(existsSync('dist/deep/index.html'))
+  for (const name of ['angles.html', 'bridge.mjs', 'wind.html', 'edition-story.html'])
+    assert.ok(existsSync('dist/deep/' + name))
+  for (const name of [
+    'report.mjs',
+    'check.html',
+    'draft.json',
+    'quarantine.json',
+    'series.html',
+    'field.html',
+    'run.mjs',
+  ])
+    assert.ok(!existsSync('dist/deep/' + name))
 })

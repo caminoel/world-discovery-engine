@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M13.2 · Editorial Bridge drafts**
+**Current work — Private reader release**
+
+[PR #42](https://github.com/caminoel/world-discovery-engine/pull/42) merged at `1b1674a`. The [private reader](M13-BRAND-MATCHING.md#private-reader-release) is packaged independently of the development server. The Cloudflare build links Daily Discovery to the full library and angle desk. The release does not migrate private data or persist temporary drafts. Confirm the active Worker version separately from this source change.
+
+## M13.2 · Editorial Bridge drafts
 
 [PR #41](https://github.com/caminoel/world-discovery-engine/pull/41) merged at `8e5c20c`. [M13.2](M13-BRAND-MATCHING.md#m132--drafts-in-editorial-bridge) connects selected angles to the M9 writing form at `/deep/angles.html` in the development preview. A preview precedes each manual save. Versions are separate by story and brand and last for the page only. No production API, deployment, live inference, approval or publication.
 
