@@ -43,6 +43,23 @@ def add_issue(files, *, compare_dust=False):
         public = "edition.html" if name == "index.html" else name
         files["/deep/" + public] = (types[item.suffix[1:]], item.read_bytes())
 
+    matching = reader.parent / "matching"
+    for name in ("angles.html", "angles.css", "angles.mjs", "model.mjs"):
+        item = matching / name
+        if matching.is_symlink() or item.is_symlink() or not item.resolve().is_relative_to(matching):
+            raise ValueError("Unexpected link")
+        files["/deep/" + name] = (types[item.suffix[1:]], item.read_bytes())
+    # Pass only the selected public records, never a path supplied by the reader.
+    catalog = subprocess.run(
+        ["node", "--permission", "--allow-fs-read=./scripts/matching", "--allow-fs-read=./scripts/deep",
+         "--allow-fs-read=./scripts/research", "--allow-fs-read=./scripts/discovery",
+         "--allow-fs-read=./config", "--allow-fs-read=./src",
+         "--input-type=module", "-e",
+         "import {catalog} from './scripts/matching/catalog.mjs'; process.stdout.write(JSON.stringify(catalog))"],
+        cwd=reader.parents[1], env={"PATH": os.environ["PATH"]}, capture_output=True, timeout=10, check=True,
+    )
+    files["/deep/angle-data.mjs"] = ("text/javascript", b"export default " + catalog.stdout)
+
     # Only compile the pinned public demonstration. No private files or credentials.
     mode = "compare" if compare_dust else "preview"
     result = subprocess.run(

@@ -71,6 +71,7 @@ export function render(
  <div class="layout wrap"><aside><nav aria-label="สารบัญ"><div class="kicker">ในเรื่องนี้</div>${nav}</nav></aside>
  <div class="reading"><div class="kicker">${demo ? 'ฉบับสาธิต · เรียบเรียงจากเอกสารสาธารณะ · รอตรวจทาน' : 'ฉบับทดลอง · รอผู้เชี่ยวชาญตรวจทาน'}</div>${article}
  <details class="cite"><summary>เปิดแหล่งข้อมูลทั้งหมด</summary><ol class="sources">${sources}</ol></details>${selection}
+ ${demo || dust ? `<a class="extra-story" href="angles.html#${demo ? 'dejima' : 'dust'}">ลองเลือกมุมเล่าเรื่องนี้ →</a>` : ''}
  <div class="related"><a class="visit" href="${compare ? 'series.html' : './'}">${compare ? 'กลับไปเลือกเรื่องในชุดสามเรื่องข้ามพรมแดน' : 'เลือกเรื่องอ่านต่อ'} →</a></div>
  </div></div></article></main></body></html>`
 }
