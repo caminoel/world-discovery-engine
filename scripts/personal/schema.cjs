@@ -151,3 +151,22 @@ module.exports.queue = sqliteTable(
   },
   key,
 )
+
+// Monthly editorial ideas are independent of the publication calendar.
+module.exports.outlines = sqliteTable(
+  'editorial_outlines',
+  {
+    owner: text('owner').notNull(),
+    month: text('month').notNull(),
+    brand: text('brand').notNull(),
+    channel: text('channel').notNull(),
+    version: text('version').notNull(),
+    picks: text('picks').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.owner, t.month, t.brand, t.channel] })],
+)
+module.exports.sourceVisits = sqliteTable(
+  'source_visits',
+  { ...scoped(), checked: text('checked').notNull(), fingerprint: text('fingerprint').notNull() },
+  key,
+)

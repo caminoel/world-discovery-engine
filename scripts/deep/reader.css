@@ -8,6 +8,7 @@
   box-sizing: border-box;
 }
 :root {
+  scrollbar-gutter: stable;
   --paper: #faf8f1;
   --ink: #173933;
   --muted: #546c63;
@@ -111,8 +112,9 @@ footer,
   font-weight: 600;
   text-decoration: none;
 }
-progress {
+header > progress {
   position: absolute;
+  inset-inline-start: 0;
   bottom: -2px;
   border: 0;
   height: 3px;
@@ -121,13 +123,13 @@ progress {
   accent-color: var(--rust);
   background: transparent;
 }
-progress::-webkit-progress-value {
+header > progress::-webkit-progress-value {
   background: var(--rust);
 }
-progress::-webkit-progress-bar {
+header > progress::-webkit-progress-bar {
   background: transparent;
 }
-progress::-moz-progress-bar {
+header > progress::-moz-progress-bar {
   background: var(--rust);
 }
 footer {

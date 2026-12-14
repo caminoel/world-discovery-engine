@@ -1,3 +1,4 @@
+import { calendar } from './calendar.mjs'
 import { journal, assignment, context } from './journal.mjs'
 import { fixedStories } from './catalog.mjs'
 import { revisionBook } from '../matching/transfer.ts'
@@ -118,6 +119,7 @@ export async function api(req, db, library, now = new Date()) {
     const all = async (...p) => (await q(...p).all()).results
     const mode = async () =>
       (await q("SELECT mode FROM delivery WHERE setting='daily'").first())?.mode || 'on'
+    if (path === 'calendar') return await calendar({ q, all, library, url, b, owner, check, reply, today })
     if (path === 'paths') return await journal({ q, all, library, url, b, owner, check, reply })
     if (service) {
       check(post === (path === 'issue'), 405)

@@ -15,6 +15,8 @@ header .bar .logo {
 header .world-tabs {
   position: static;
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: clamp(1rem, 2.5vw, 2.2rem);

@@ -12,6 +12,7 @@ function setup() {
   const sql = new DatabaseSync(':memory:')
   sql.exec(readFileSync('scripts/personal/drizzle/0000_reader.sql', 'utf8'))
   sql.exec(readFileSync('scripts/personal/drizzle/0003_paths.sql', 'utf8'))
+  sql.exec(readFileSync('scripts/personal/drizzle/0004_calendar.sql', 'utf8'))
   const db = {
     batch: (statements) => statements.map((s) => s.run()),
     prepare(query) {
@@ -112,6 +113,15 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
   const shelf = await call('shelf', 'alice')
   assert.equal(shelf.titles[topic.id].title, topic.title)
   assert.equal(shelf.drafts.length, 2)
+  for (const item of items) {
+    const board = await call(calendarPath({ brand: item.brand }), 'alice')
+    assert.equal(board.items.find((s) => s.id === topic.id).draft, item.draft.pillar)
+    assert(!JSON.stringify(board).includes('private test title'))
+    assert.equal(
+      (await call(calendarPath({ brand: item.brand }), 'bob')).items.find((s) => s.id === topic.id).draft,
+      undefined,
+    )
+  }
   assert.equal((await call('shelf', 'bob')).drafts.length, 0)
   assert.equal((await call('shelf', 'bob')).stars.length, 0)
   assert.equal(
@@ -218,4 +228,104 @@ test('all fixed entries have documented pins and reading paths, comparisons resp
   assert.equal(ranked(p.items, p, 'visit', 0)[0].s.id, first)
   p.mode = 'personal'
   assert.equal(ranked(p.items, p, 'visit', 0)[0].s.id, 'special-locks')
+})
+
+import {
+  fill,
+  suggestions,
+  balance,
+  freshness,
+  shift,
+  category,
+  timing,
+} from '../scripts/personal/calendar-model.mjs'
+const scope = { month: '2026-12', brand: 'connected-world', channel: 'facebook' }
+const calendarPath = (fields) => 'calendar?' + new URLSearchParams({ ...scope, ...fields })
+
+test('monthly ideas use only eligible stories, dated hooks and separate brand/channel mixes', async () => {
+  const call = setup()
+  await call('issue', null, { day, stories })
+  assert.equal(shift('2026-12', 1), '2027-01')
+  assert.equal(shift('2027-01', -1), '2026-12')
+  for (const brand of ['connected-world', 'patourlogy'])
+    for (const channel of ['facebook', 'instagram']) {
+      const data = await call(calendarPath({ brand, channel }), 'a')
+      assert.equal(data.status, 200)
+      assert.equal(data.items.length, 51)
+      assert(!data.items.some((s) => s.id === 'border'))
+      assert.equal(
+        data.pillars.reduce((sum, p) => sum + p[channel], 0),
+        100,
+      )
+      assert(data.items.every((s) => data.pillars.some((p) => p.id === category(s, brand))))
+      const picks = fill(data)
+      assert.equal(new Set(picks.map((p) => p.id)).size, 4)
+      assert.equal(
+        balance(data, picks).reduce((sum, p) => sum + p.share, 0),
+        100,
+      )
+      assert(picks.some((p) => p.id === 'special-samoa' || p.id === 'special-midnight'))
+      const light = data.items.find((s) => s.id === 'lead-light')
+      assert.equal(timing(light, data.month).kind, 'solar')
+      assert(light.light > light.opposite)
+      assert.equal(
+        timing(
+          data.items.find((s) => s.id === 'special-samoa'),
+          '2026-06',
+        ).kind,
+        'any',
+      )
+      const other = { ...data, previous: picks }
+      assert(!fill(other).some((p) => picks.some((x) => x.id === p.id)))
+      assert.equal(suggestions(data, picks).length, 47)
+    }
+})
+test('calendar saves are explicit, versioned, separated by owner, brand, month and channel', async () => {
+  const call = setup()
+  const path = calendarPath()
+  assert.equal((await call(path)).status, 403)
+  const data = await call(path, 'a')
+  const body = { ...scope, op: 'save', version: '', picks: fill(data) }
+  assert.equal((await call('calendar', 'a', body, { origin: 'https://other.test' })).status, 403)
+  assert.equal((await call('calendar', null, body)).status, 403)
+  for (const patch of [
+    { month: '2026-13' },
+    { brand: '__proto__' },
+    { channel: 'other' },
+    { picks: [...body.picks, body.picks[0]] },
+    { picks: [body.picks[0], body.picks[0]] },
+    { picks: [{ id: 'border', pillar: 'history' }] },
+    { picks: [{ id: 'day-20270101-2', pillar: 'maps' }] },
+    { picks: [{ id: 'atlas', pillar: 'art' }] },
+  ]) {
+    assert.equal((await call('calendar', 'a', { ...body, ...patch })).status, 400)
+  }
+  const saved = await call('calendar', 'a', body)
+  assert.equal(saved.status, 200)
+  assert.equal((await call('calendar', 'a', body)).status, 409)
+  assert.deepEqual((await call(path, 'a')).picks, body.picks)
+  assert.deepEqual((await call(path, 'b')).picks, [])
+  for (const change of [{ brand: 'patourlogy' }, { month: '2027-01' }, { channel: 'instagram' }])
+    assert.deepEqual((await call(calendarPath(change), 'a')).picks, [])
+  assert.deepEqual((await call(calendarPath({ month: '2027-01' }), 'a')).previous, body.picks)
+  const edited = await call('calendar', 'a', { ...body, picks: body.picks.slice(1), version: saved.version })
+  assert.equal(edited.status, 200)
+  assert.equal((await call('calendar', 'a', { ...body, picks: [], version: saved.version })).status, 409)
+  assert.equal((await call('calendar', 'a', { ...body, picks: [], version: edited.version })).status, 200)
+  assert.deepEqual((await call(path, 'a')).picks, [])
+})
+test('source reminders use Bangkok review dates, separate from the morning brief and private records', async () => {
+  const call = setup(),
+    path = calendarPath()
+  const review = { op: 'review', topic: 'water', on: true, checked: '2099-01-01' }
+  const get = async (owner) => (await call(path, owner)).items.find((s) => s.id === 'water')
+  assert.equal(freshness(await get('a'), day, scope.month), 'unknown')
+  const before = await call('brief')
+  assert.equal((await call('calendar', 'a', review)).checked, day)
+  assert.equal(freshness(await get('a'), day, scope.month), 'recent')
+  assert.equal(freshness(await get('a'), day, '2027-03'), 'due')
+  assert.equal((await get('b')).checked, null)
+  assert.deepEqual(await call('brief'), before)
+  assert.equal((await call('calendar', 'a', { ...review, on: false })).checked, null)
+  assert.equal((await get('a')).checked, null)
 })

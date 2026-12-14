@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M13.7 through M13.10**
+**Current work — M14 · Content Calendar Intelligence**
+
+The [private Studio](M14-CALENDAR.md) proposes monthly stories by brand and channel, shows timing cues and source review reminders, and saves only explicit selections. The scope is editorial advice. The existing morning task and external Planner are unchanged. [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29) merged at `215d177` before this work.
+
+## M13.7 through M13.10
 
 [Reading paths](M13-READING-PATHS.md) connect the five main sections, the existing explorer and daily editions. Each story has a place, historical context, comparisons and a private research file. Explicit follow-ups share the existing five-story edition. Personalization is off by default. [PR #46](https://github.com/caminoel/world-discovery-engine/pull/46) merged via [PR #45](https://github.com/caminoel/world-discovery-engine/pull/45) at `fe355b1`. No changes to Cloudflare production.
 
@@ -290,7 +294,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Check the signed-in reading path from a daily story to its map and back to a saved file. Observe the first unattended edition for geographic sources, link relevance and editorial quality. Review mobile navigation when browser preview is available. Keep publishing approval separate. Paid APIs, Planner acceptance and M14 remain outside this release.
+Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, publishing and M15 remain outside this release.
 
 ### Earlier open evaluation questions
 
