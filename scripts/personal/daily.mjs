@@ -271,6 +271,19 @@ async function render(scroll = true) {
   const topic = /^day-\d{8}-[1-5]$/.test(id)
   const day = archive ? id.slice(6) : topic ? dateOf(id) : ''
   try {
+    if (route === 'calendar') {
+      const { loadOutline, outline } = await import('./outline.mjs')
+      const data = await loadOutline(id)
+      if (seq !== turn) return
+      main.replaceChildren()
+      outline(main, data)
+      document.title = 'แผนเรื่องรายเดือน · World Discovery'
+      if (scroll) {
+        main.focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+      }
+      return
+    }
     const target = id.split('/')[1]
     if (['map', 'study', 'research', 'explore', 'studio', 'rank', 'visit'].includes(route)) {
       const profile = await loadPaths(target, route)
@@ -305,6 +318,12 @@ async function render(scroll = true) {
     }
   } catch {
     if (seq !== turn) return
+    if (route === 'calendar') {
+      main.textContent = 'เปิดแผนเดือนนี้ไม่ได้ในขณะนี้ '
+      link(main, '/#studio', 'กลับสตูดิโอ', 'tag')
+      button(main, 'ลองใหม่', () => {})
+      return
+    }
     main.textContent = 'เปิดสมุดไม่ได้ในขณะนี้ '
     link(main, 'library.html', 'อ่านจากคลังเรื่อง', 'tag')
     button(main, 'ลองใหม่', () => {})

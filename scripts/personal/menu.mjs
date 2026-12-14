@@ -20,17 +20,18 @@ if (host) {
   host.append(nav)
   function paint() {
     const route = location.hash.slice(1).split('/')[0]
-    const tab = location.pathname.endsWith('angles.html')
-      ? 'studio'
-      : host.classList.contains('mast')
-        ? 'explore'
-        : ['study', 'research'].includes(route)
-          ? 'research'
-          : ['explore', 'map', 'rank', 'visit'].includes(route)
-            ? 'explore'
-            : ['saved', 'studio'].includes(route)
-              ? route
-              : ''
+    const tab =
+      location.pathname.endsWith('angles.html') || route === 'calendar'
+        ? 'studio'
+        : host.classList.contains('mast')
+          ? 'explore'
+          : ['study', 'research'].includes(route)
+            ? 'research'
+            : ['explore', 'map', 'rank', 'visit'].includes(route)
+              ? 'explore'
+              : ['saved', 'studio'].includes(route)
+                ? route
+                : ''
     for (const a of nav.children) {
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page')
       else a.removeAttribute('aria-current')

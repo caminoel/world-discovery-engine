@@ -1,0 +1,406 @@
+.outline {
+  padding: 1.7rem 0 3rem;
+  overflow-wrap: anywhere;
+}
+.cal-head,
+.cal-promo {
+  display: block;
+  color: #fffcf1;
+  background:
+    linear-gradient(100deg, #103f3b 25%, #103f3bf0 52%, #154d48aa 92%),
+    url(/images/world-land.svg) right 35% / auto 185% no-repeat,
+    #123e48;
+  border-radius: 18px;
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  isolation: isolate;
+}
+.cal-home,
+.cal-promo small {
+  display: inline-block;
+  color: #ffd792;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.cal-head h1 {
+  font:
+    680 clamp(2rem, 4.6vw, 3.3rem)/1.32 Thai,
+    system-ui;
+  margin: 0.6rem 0;
+}
+.cal-head p,
+.cal-promo span {
+  max-width: 39em;
+  line-height: 1.7;
+}
+.cal-promo {
+  margin: 1rem 0 1.5rem;
+}
+.cal-promo strong {
+  display: block;
+  margin: 0.35rem 0;
+  font-size: 1.55rem;
+}
+.cal-promo:hover {
+  color: white;
+  text-decoration: none;
+  background-color: #115754;
+}
+.cal-promo:hover strong {
+  text-decoration: underline;
+}
+.cal-bar,
+.cal-line,
+.cal-tools,
+.cal-month,
+.cal-tabs,
+.cal-status,
+.cal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.cal-bar,
+.cal-line,
+.cal-month,
+.cal-status {
+  justify-content: space-between;
+}
+.cal-bar {
+  padding: 1.5rem 0 1.15rem;
+  border-bottom: 1px solid var(--line);
+  gap: 1rem;
+}
+.cal-month {
+  gap: 1rem;
+}
+.cal-month h2 {
+  font-size: 1.48rem;
+  white-space: nowrap;
+}
+.cal-month a,
+.cal-links a,
+.cal-review-link,
+.cal-stats details a {
+  font-size: 0.96rem;
+  font-weight: 620;
+  color: #8d381d;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.cal-month a {
+  padding: 0.55rem 0.1rem;
+}
+.cal-tabs {
+  padding: 4px;
+  background: #e5ebe0;
+  gap: 0;
+  border-radius: 24px;
+  max-width: 100%;
+}
+.cal-tabs a {
+  font-weight: 620;
+  font-size: 0.96rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 22px;
+}
+.cal-tabs a[aria-current] {
+  background: #174a41;
+  color: white;
+}
+.cal-status {
+  padding: 1.25rem 0;
+  gap: 0.8rem;
+}
+.cal-tools {
+  gap: 0.45rem;
+}
+.cal-tools .cal-primary {
+  background: #174a41;
+  color: white;
+  border-color: #174a41;
+}
+.cal-tools .cal-primary:hover {
+  background: #206550;
+}
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: start;
+}
+.cal-cards {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+}
+.cal-card,
+.cal-stats {
+  padding: clamp(1.1rem, 2vw, 1.7rem);
+  border: 1px solid #d8dece;
+  background: #fffef9;
+  border-radius: 15px;
+  min-width: 0;
+}
+.cal-card:focus {
+  outline: 2px solid #9a471b;
+}
+.cal-card select {
+  appearance: none;
+  max-width: 100%;
+  font:
+    600 0.95rem Thai,
+    system-ui;
+  color: #18423b;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 0.53rem 2rem 0.53rem 0.75rem;
+  background:
+    linear-gradient(45deg, transparent 50%, #18423b 50%) calc(100% - 16px) center/6px 6px no-repeat,
+    linear-gradient(135deg, #18423b 50%, transparent 50%) calc(100% - 10px) center/6px 6px no-repeat,
+    #e3eddf;
+}
+.cal-card button {
+  font-size: 0.94rem;
+  padding: 0.48rem 0.75rem;
+}
+.cal-card .cal-line .cal-tools button:last-child {
+  border-color: transparent;
+  color: #914224;
+}
+.cal-card .cal-line .cal-tools button:last-child:hover {
+  background: #f4e4da;
+}
+.cal-place {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #96603b;
+  margin: 1rem 0 0.35rem;
+}
+.cal-title {
+  display: block;
+  font-size: clamp(1.24rem, 2vw, 1.58rem);
+  line-height: 1.48;
+  font-weight: 680;
+  text-wrap: pretty;
+}
+.cal-why {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  margin: 0.6rem 0 0.1rem;
+}
+.cal-warn {
+  color: #924421;
+  font-weight: 550;
+  margin-top: 0.35rem;
+}
+.cal-links {
+  margin: 1rem 0;
+  gap: 1rem;
+}
+.cal-links a {
+  color: #165a4c;
+}
+.cal-sources,
+.cal-stats details {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+  margin-top: 1rem;
+  font-size: 0.96rem;
+}
+.cal-sources summary,
+.cal-stats summary {
+  color: #355d52;
+  font-weight: 600;
+}
+.cal-sources p,
+.cal-stats p {
+  margin: 0.6rem 0;
+}
+.cal-muted,
+.cal-review-link small,
+.cal-option span {
+  color: #50645e;
+  font-size: 0.95rem;
+  font-weight: 440;
+  line-height: 1.65;
+}
+.cal-sources .cal-tools {
+  margin-top: 0.8rem;
+}
+.cal-review-link {
+  display: block;
+  padding: 0.44rem 0;
+}
+.cal-review-link small {
+  display: block;
+  margin: 0.2rem 0;
+}
+.cal-stats {
+  background: #edf1e7;
+  border: 0;
+}
+.cal-stats > summary {
+  font-size: 1.25rem;
+  font-weight: 660;
+  color: var(--ink);
+}
+.cal-stats h3 {
+  margin-top: 1.55rem;
+  font-size: 1.12rem;
+}
+.cal-measure {
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.cal-measure progress {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  height: 7px;
+  border: 0;
+  background: #cfdbcd;
+  accent-color: #286653;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cal-measure progress::-webkit-progress-bar {
+  background: #cfdbcd;
+}
+.cal-measure progress::-webkit-progress-value {
+  background: #286653;
+}
+.cal-note {
+  padding: 0.9rem 1.1rem;
+  background: #fffef8;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+.cal-stats .cal-note {
+  margin-top: 1.4rem;
+}
+.cal-dialog {
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  width: min(92vw, 660px);
+  padding: 1.5rem;
+  border-radius: 18px;
+}
+.cal-dialog::backdrop {
+  background: #0a2e2acc;
+}
+.cal-dialog input {
+  font: inherit;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid #839d8a;
+  margin: 1rem 0;
+  padding: 0.7rem;
+}
+.cal-results {
+  max-height: 55vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cal-option {
+  font-size: 1rem;
+  line-height: 1.6;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  width: 100%;
+  padding: 1rem 0.6rem;
+}
+.cal-option:hover {
+  color: var(--ink);
+  background: #e9efdf;
+}
+.cal-option strong,
+.cal-option small,
+.cal-option span {
+  display: block;
+}
+.cal-option strong {
+  margin: 0.24rem 0;
+  font-size: 1.1rem;
+}
+.cal-option small {
+  color: #8d381d;
+  font-size: 0.92rem;
+}
+@media (max-width: 860px) {
+  .cal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cal-month {
+    width: 100%;
+  }
+  .cal-bar {
+    gap: 0.6rem;
+  }
+  .cal-stats {
+    grid-row: 1;
+  }
+  .cal-stats {
+    padding: 0.8rem 1rem;
+  }
+  .cal-stats > summary {
+    font-size: 1.07rem;
+  }
+}
+@media (max-width: 570px) {
+  .outline {
+    padding-top: 1rem;
+  }
+  .cal-month {
+    gap: 0.28rem;
+  }
+  .cal-month h2 {
+    font-size: 1.18rem;
+  }
+  .cal-month a,
+  .cal-tabs a {
+    font-size: 0.93rem;
+  }
+  .cal-tabs {
+    width: 100%;
+    justify-content: center;
+  }
+  .cal-tabs a {
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 0.45rem;
+  }
+  .cal-tools button {
+    padding: 0.45rem 0.72rem;
+  }
+  .cal-card .cal-tools {
+    gap: 0;
+  }
+  .cal-status .cal-tools {
+    width: 100%;
+  }
+  .cal-card .cal-line {
+    gap: 0.4rem;
+  }
+  .cal-links {
+    gap: 0.74rem;
+  }
+  .cal-dialog {
+    padding: 1.1rem;
+  }
+}
+
+.cal-hook {
+  margin: 0.75rem 0;
+  padding: 0.2rem 0.85rem;
+  border-left: 3px solid #b77a40;
+  color: #315348;
+  font-size: 1.02rem;
+}

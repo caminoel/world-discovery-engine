@@ -526,6 +526,10 @@ export function hub(main, route, id, p) {
   if (route === 'rank' || route === 'visit') ranking(root, p, s, route === 'visit' ? 'visit' : 'later')
   if (route === 'studio') {
     heading(root, 'STUDIO', 'อยากเล่าเรื่องไหนต่อ?')
+    const promo = link(root, '/#calendar', '', 'cal-promo')
+    el(promo, 'small', 'แผนเรื่องรายเดือน')
+    el(promo, 'strong', 'เดือนนี้เล่าอะไรดี?')
+    el(promo, 'span', 'ดูเรื่องที่เข้ากับฤดูกาล เช็กหัวข้อซ้ำ แล้วเลือกเก็บไว้ให้แต่ละแบรนด์')
     for (const [href, title, desc] of [
       ['/angles.html', 'เขียนจากบทอ่าน', 'เลือกมุมเล่าให้หมอๆ ตะลุยโลก หรือ Patourlogy'],
       ['/#saved', 'กลับไปเขียนร่างที่บันทึก', 'เปิดร่างล่าสุดของแต่ละแบรนด์'],

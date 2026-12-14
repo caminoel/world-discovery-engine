@@ -35,7 +35,7 @@ Aim for sustainable discovery and editorial work while preserving human approval
 | M11 — Automated Daily Discovery | Would a bounded daily run surface worthwhile new leads? Require duplicate checks, cost ceilings, a stop control, recovery and rollback before a trial. |
 | M12 — Automated Research Workflows | Which collection or comparison steps save time while preserving source traces, independent review and expert checks? |
 | M13 — Editorial Intelligence and Brand Matching | Can an editor explain, reject or change a suggested match, including keeping a discovery unassigned? |
-| M14 — Content Calendar Intelligence | Would suggestions about seasonality, topic balance or evidence freshness help the editor? The planner owns the publishing calendar and scheduling. |
+| M14 — Content Calendar Intelligence | Do the [monthly Studio suggestions](M14-CALENDAR.md) about seasonality, topic balance and evidence freshness help the editor? The planner owns the publishing calendar and scheduling. |
 | M15 — Performance Feedback and Optimization | Which permitted feedback improves discovery and originality without displacing founder judgment? The planner owns social analytics. |
 
 Scheduled discovery requires explicit authorization, cost controls and human review. No milestone authorizes automatic publication.

@@ -1,7 +1,7 @@
 import { isDaily, dayOf, themes } from './paths.mjs'
 import { fixedStories, compact } from './catalog.mjs'
 const queue = 'SELECT topic FROM reading_queue WHERE result IS NULL ORDER BY rowid LIMIT 1'
-async function entry(q, library, id) {
+export async function entry(q, library, id) {
   if (typeof id !== 'string') return
   if (!isDaily(id)) return fixedStories(library).find((s) => s.id === id)
   const row = await q('SELECT payload FROM issues WHERE day=?', dayOf(id)).first()
