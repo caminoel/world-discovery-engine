@@ -503,5 +503,15 @@ export function Connections({ route, go }: { route: string; go: Go }) {
         </button>
       </section>
     )
+  if (route.startsWith('connections/review/'))
+    return (
+      <section className="panel pastEdges">
+        <h1>ตรวจเส้นเชื่อมจากแฟ้มต้นทาง</h1>
+        <Earlier source={path[0]} target={path[1]} go={go} />
+        <button className="link" onClick={() => go('connections/' + path[0].id + '/' + path[1].id)}>
+          สำรวจเส้นทางต่อ
+        </button>
+      </section>
+    )
   return <NetworkView path={path} go={go} cross={route.startsWith('connections/cross/')} />
 }

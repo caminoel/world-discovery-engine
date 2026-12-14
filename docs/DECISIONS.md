@@ -302,3 +302,9 @@ Use monthly shortlists under Studio and leave publication timing to the Social M
 ## M15 · Private reading feedback
 
 Reuse existing explicit reactions on the private Site and compare with a deterministic selection from the same catalog. Keep one place for a theme without votes when possible. A list sorted only by existing interests could narrow exploration. The tradeoff is a smaller set when themes run out. Show a route back to the source choice, support removal and keep social analytics with the Planner. This first version tests whether these suggestions help the reader. It neither measures audience performance nor changes the morning writer, consent defaults or monthly editorial plan.
+
+## Stage 3 · Reader integration before model evaluation
+
+Fix the documented M16 tie bias before attributing variety to a new model. Keep the existing two nearby recommendations and change only an equally ranked detour. Reusing the original M17 evidence view avoids copying private assessments into shared reading metadata. Selecting another pair or month changes the comparison only. Preserve the difference between curated questions, directional claims and geographic estimates.
+
+Freeze three public prompts for an offline evaluation rehearsal. Keep individual missing scores visible in the paired sample counts. A weighted overall winner could conceal a fabricated source or an unreviewed answer, so the tool reports separate metrics and explicit blockers. [M20 readiness](M20-READINESS.md) does not authorize a paid request or training.

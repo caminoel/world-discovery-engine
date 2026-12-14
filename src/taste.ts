@@ -93,14 +93,25 @@ function suggest(seeds: Seed[], excluded: Set<string>) {
     const fresh = labels.filter((tag) => !counts.some((t) => t.theme === tag))
     return { lead, matches, fresh }
   })
-  // Reserve a different theme first. Stable ties preserve catalog order.
-  const detour = candidates
+  // Preserve the two nearby slots. Rotate only equally good detours.
+  const options = candidates
     .filter((c) => c.fresh.length)
-    .sort((a, b) => b.fresh.length - a.fresh.length || a.matches.length - b.matches.length)[0]
+    .sort((a, b) => b.fresh.length - a.fresh.length || a.matches.length - b.matches.length)
+  const first = options[0]
   const near = candidates
-    .filter((c) => c !== detour && c.matches.length)
+    .filter((c) => c !== first && c.matches.length)
     .sort((a, b) => b.matches.length - a.matches.length)
   suggestions.push(...near.slice(0, 2))
+  const tied = options.filter(
+    (c) =>
+      c.fresh.length === first.fresh.length &&
+      c.matches.length === first.matches.length &&
+      !suggestions.includes(c),
+  )
+  // The same selection produces the same result in any order, without storing a seed.
+  let offset = 0
+  for (const ch of [...used].sort().join('|')) offset = (Math.imul(offset, 31) + ch.charCodeAt(0)) >>> 0
+  const detour = tied.length ? tied[offset % tied.length] : undefined
   if (detour) suggestions.push(detour)
   return { baseline, suggestions, counts, detour }
 }

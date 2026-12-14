@@ -1,6 +1,12 @@
 # Project status
 
-**Current work — M15 · Performance Feedback and Optimization**
+**Current work — M16–M19 integration and M20.0 offline evaluation preparation**
+
+[Stage 3 readiness](M20-READINESS.md) connects the private reader to the original evidence inspector, cross-disciplinary questions and geographic comparisons. The in-tab trial now rotates equally ranked detours deterministically. Three M20 questions and a local paired comparator are ready. No live model run or budget has been authorized for M20.
+
+## M15 · Performance Feedback and Optimization
+
+[PR #49](https://github.com/caminoel/world-discovery-engine/pull/49) merged at `ed2d214`.
 
 [Internal reading feedback](M15-FEEDBACK.md) gives the owner up to three suggestions from different themes, a comparison without reactions and a way to withdraw individual choices. The release adds no data collection or provider. Planner integration and performance analytics remain out of scope.
 
@@ -300,7 +306,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Compare the M15 personal set and neutral set for relevance and surprise. Confirm undo and opt-out on the private Site. Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, audience analytics and social publishing remain outside this release.
+Try the two-story view, verify direction and source limits, and compare the detours. Before a live M20 pilot, agree on the methods, prices and one-time budget. Compare the M15 personal set and neutral set for relevance and surprise. Confirm undo and opt-out on the private Site. Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, audience analytics and social publishing remain outside this release.
 
 ### Earlier open evaluation questions
 

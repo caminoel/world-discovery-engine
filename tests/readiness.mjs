@@ -1,6 +1,5 @@
 // Development-only checkpoint. Read the checked-in prompts and rules, never a notebook.
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { leads } from '../src/catalog.ts'
 import { branches, recommend } from '../src/connections.ts'
 import { curiosity } from '../src/ranker.ts'
@@ -57,7 +56,7 @@ function routes(withCrossings) {
 function manualTrial() {
   const frequency = Object.fromEntries(leads.map(({ id }) => [id, 0]))
   const eligible = new Set()
-  const alternate = { ...frequency }
+  const original = { ...frequency }
   let triples = 0,
     ties = 0,
     unchangedFirst = 0,
@@ -83,16 +82,12 @@ function manualTrial() {
           const shared = selected.filter((s) => tags[s].some((t) => tags[id].includes(t)))
           return fresh.length === detour.fresh.length && shared.length === detour.matches.length
         })
-        assert.equal(tied[0], detour.lead)
+        assert.ok(tied.includes(detour.lead))
+        original[tied[0].id]++
         for (const lead of tied) eligible.add(lead.id)
         if (tied.length > 1) ties++
-        // Simulate only the detour slot. Keep both nearby picks and their order unchanged.
-        const near = suggestions.filter((s) => s !== detour).map((s) => s.lead)
-        const digest = createHash('sha256').update(JSON.stringify(selected.toSorted())).digest()
-        const pool = tied.filter((lead) => !near.includes(lead))
-        const pick = pool[digest.readUInt32BE(0) % pool.length]
-        assert.ok(!selected.includes(pick.id) && !near.includes(pick))
-        alternate[pick.id]++
+        assert.ok(!selected.includes(detour.lead.id))
+        assert.equal(new Set(suggestions.map((s) => s.lead)).size, suggestions.length)
       }
     }
   }
@@ -105,8 +100,8 @@ function manualTrial() {
     eligible: eligible.size,
     picked: Object.values(frequency).filter(Boolean).length,
     frequency,
-    alternatePicked: Object.values(alternate).filter(Boolean).length,
-    alternate,
+    originalPicked: Object.values(original).filter(Boolean).length,
+    original,
   }
 }
 

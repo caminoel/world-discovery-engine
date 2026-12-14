@@ -40,6 +40,7 @@ export async function journal({ q, all, library, url, b, owner, check, reply }) 
     const wanted = new Set(
       [
         id,
+        view === 'pair' ? url.searchParams.get('peer') : null,
         ...studies.map((s) => s.topic),
         ...signals.map((s) => s.topic),
         ...requests.flatMap((s) => [s.topic, s.result]),

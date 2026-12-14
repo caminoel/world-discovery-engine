@@ -63,6 +63,7 @@ test('all 1771 distinct triples have transparent matches, an unseen category if 
     assert.equal(new Set(t).size, 2)
     assert.ok(t.every((id) => Object.hasOwn(themes, id)))
   }
+  const detours = new Set()
   let checked = 0
   for (const [i, a] of leads.entries())
     for (const [j, b] of leads.entries())
@@ -76,6 +77,8 @@ test('all 1771 distinct triples have transparent matches, an unseen category if 
           )
           assert.equal(new Set([...inputs, ...ids(p)]).size, 6)
           assert.ok(p.detour.fresh.length)
+          detours.add(p.detour.lead.id)
+          assert.deepEqual(ids(p), ids(choose(...inputs.toReversed())))
           const used = new Set(inputs.flatMap((id) => tags[id]))
           assert.ok(p.detour.fresh.every((t) => !used.has(t)))
           assert.deepEqual(p.baseline, leads.filter((l) => !inputs.includes(l.id)).slice(0, 3))
@@ -89,6 +92,7 @@ test('all 1771 distinct triples have transparent matches, an unseen category if 
           checked++
         }
   assert.equal(checked, 1771)
+  assert.equal(detours.size, leads.length)
   assert.equal(JSON.stringify(leads), before)
 })
 test('exhausted themes and catalog do not produce fictional novelty', () => {

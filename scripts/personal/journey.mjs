@@ -4,9 +4,10 @@ import { themes, related, interests, preference, ranked, isDaily } from './paths
 const find = (p, id) => p.items.find((s) => s.id === id)
 const url = (route, id) => '/#' + route + (id ? '/' + id : '')
 const write = (op, topic, fields) => request('paths', { op, topic, ...fields })
-export async function loadPaths(id, view = '') {
+export async function loadPaths(id, view = '', peer) {
   const query = new URLSearchParams({ view })
   if (id) query.set('topic', id)
+  if (view === 'pair' && peer) query.set('peer', peer)
   return request('paths?' + query)
 }
 function el(parent, tag, text, cls) {
@@ -269,6 +270,7 @@ function feedback(root, p) {
         const why = el(card, 'p', '', 'thread-why')
         el(why, 'span', (reason === 'linked' ? 'เชื่อมกับเรื่อง' : 'อยู่ในหมวดเดียวกับเรื่อง') + 'ที่คุณกด “' + labels[kind] + '” ')
         link(why, source.href, source.title)
+        link(card, '/#pair/' + source.id + '/' + s.id, 'เทียบสองเรื่องนี้', 'path-minor')
       }
       if (personal) {
         const actions = group(card)
@@ -318,6 +320,7 @@ export function continueStory(root, s, p) {
   el(pane, 'div', s.era, 'time-note')
   const row = group(pane)
   link(row, url('study', s.id), 'ค้นคว้าต่อ', 'path-primary')
+  if (!s.hold) link(row, url('pair', s.id), 'มองสองเรื่องพร้อมกัน')
   link(row, url('rank', s.id), 'เทียบเรื่องน่าอ่าน')
   link(row, url('visit', s.id), 'เทียบจุดหมาย')
   const next = document.createElement('div')
@@ -398,9 +401,11 @@ function explore(root, p) {
   heading(root, 'EXPLORE', 'อยากเริ่มจากที่ไหน?')
   const row = group(root)
   for (const [href, title] of [
+    ['/#pair', 'มองสองเรื่องพร้อมกัน'],
     ['/explore#earth', 'แผนที่สำรวจโลก'],
     ['/library.html', 'คลังเรื่องยาว'],
     ['/explore#discover', 'คำถามชวนคิด'],
+    ['/explore#taste', 'ลองเลือก 3 คำถามในแท็บนี้'],
     ['/explore#connections', 'โยงข้ามเรื่อง'],
     ['/explore#daily', 'เรื่องเล่าบนแผนที่'],
   ])
@@ -480,6 +485,7 @@ function study(root, s, p) {
     for (const r of s.sources) link(more, r.url, r.title, 'path-entry')
   }
   if (s.id.startsWith('lead-')) link(group(root), '/explore#case/' + s.id.slice(5), 'เปิดแฟ้มใน Research Lab')
+  if (!s.hold) link(group(root), url('pair', s.id), 'ลองโยงกับอีกเรื่อง')
   const task = p.requests.find((t) => t.topic === s.id)
   if (!s.hold) {
     const area = el(root, 'section', '', 'morning')
@@ -622,6 +628,7 @@ function ranking(root, p, s, kind) {
   range.oninput = draw
   draw()
 }
+export const pairUI = { el, link, group }
 export function hub(main, route, id, p) {
   const root = el(main, 'div', '', 'journey ' + (route === 'explore' ? 'wide' : ''))
   const s = find(p, id)
