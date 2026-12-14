@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — Private reader release**
+**Current work — M13.3 to M13.5**
+
+[PR #43](https://github.com/caminoel/world-discovery-engine/pull/43) merged at `65bae81`. [Private Daily Discovery](M13-DAILY.md) adds persistent owner favorites, preferences, brand-specific drafts and a linked ChatGPT research task to the existing private Site. The first five-story issue was written and read back on 14 December 2026. The daily schedule is enabled for 06:00 Asia/Bangkok starting 15 December. Scheduled delivery and a signed-in cross-device walkthrough remain unobserved. The legacy Worker and its private data are unchanged.
+
+## Private reader release
 
 [PR #42](https://github.com/caminoel/world-discovery-engine/pull/42) merged at `1b1674a`. The [private reader](M13-BRAND-MATCHING.md#private-reader-release) is packaged independently of the development server. The Cloudflare build links Daily Discovery to the full library and angle desk. The release does not migrate private data or persist temporary drafts. Confirm the active Worker version separately from this source change.
 
@@ -274,7 +278,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Decide whether M13 stories should have persistent draft identities and how to connect them with research and brand assignments. Preserve held stories, revision history and private reading. Review cost and privacy before enabling any live API. Planner acceptance and the operational review remain open.
+Check the first unattended edition for freshness, source quality, relevance and readable prose. Confirm persistence in an owner session when available. Keep approval and publication separate. Planner acceptance, historical data migration, paid APIs and further milestones remain outside this release.
 
 ### Earlier open evaluation questions
 

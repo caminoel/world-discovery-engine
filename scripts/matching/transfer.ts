@@ -58,6 +58,8 @@ const copy: Record<string, Record<Brand, [string, string]>> = {
 export interface Topic {
   id: string
   title: string
+  paragraphs?: string[]
+  encounter?: string
   hold?: string
   care?: string
   limit: string
@@ -71,10 +73,11 @@ const norm = (v: string) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\p{P}\p{Z}\p{C}\s]/gu, '')
+const daily = (id: string) => /^day-\d{8}-[1-5]$/.test(id)
 export function propose(topic: Topic, pick: PickState): Proposal[] {
   if (pick.personal || !pick.choices.length || topic.hold) return []
   if (
-    !Object.hasOwn(copy, topic.id) ||
+    (!Object.hasOwn(copy, topic.id) && !(daily(topic.id) && topic.paragraphs?.length && topic.encounter)) ||
     pick.choices.length > 2 ||
     new Set(pick.choices).size !== pick.choices.length
   )
@@ -95,14 +98,19 @@ export function propose(topic: Topic, pick: PickState): Proposal[] {
     )
       throw Error('Invalid selection')
     seen.add(norm(hook))
-    const [title, second] = copy[topic.id][brand]
+    const [title, ...body] = daily(topic.id)
+      ? [
+          topic.title,
+          ...(brand === 'connected-world' ? topic.paragraphs! : [topic.encounter!, ...topic.paragraphs!]),
+        ]
+      : copy[topic.id][brand]
     const draft = {
       ...structuredClone(story),
       title,
       question: topic.title,
       angle: angle.suggested ? angle.reason : hook,
       pillar: angle.pillar,
-      sections: [hook, second].map((text) => ({ text, claimIds: [] })),
+      sections: [hook, ...body].map((text) => ({ text, claimIds: [] })),
     }
     return {
       name,
@@ -114,8 +122,8 @@ export function propose(topic: Topic, pick: PickState): Proposal[] {
 }
 
 export type Revision = { revision: number; draft: Story }
-export function revisionBook() {
-  const editions = new Map<string, Revision[]>()
+export function revisionBook(seed: [string, Revision[]][] = []) {
+  const editions = new Map<string, Revision[]>(structuredClone(seed))
   function history(id: string, brand: Brand) {
     return structuredClone(editions.get(id + '/' + brand) ?? [])
   }
@@ -123,7 +131,7 @@ export function revisionBook() {
     const rows = history(id, brand)
     if (rows.length !== revision) throw Error('ร่างเปลี่ยนไปแล้ว โปรดเปิดใหม่')
     if (
-      !Object.hasOwn(copy, id) ||
+      (!Object.hasOwn(copy, id) && !daily(id)) ||
       !Object.hasOwn(pillars, brand) ||
       value.real ||
       !pillars[brand].some((p) => p.id === value.pillar) ||

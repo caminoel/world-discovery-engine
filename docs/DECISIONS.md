@@ -272,3 +272,9 @@ After approval and merge of #41, connect selected angles directly to the existin
 ## Online access after M13.2
 
 Keep the reader and temporary writing desk separable from the authenticated owner notebook. Use an owner-only static edition for direct access through ChatGPT and retain the existing Cloudflare Access and JWT checks on the full application. The static edition is a snapshot and has no way to read, write or sync the private database. The Worker package uses a fixed allowlist, compiles the authored example offline and keeps the research comparison tooling in development. Neither publication changes a draft's review status.
+
+## M13.3–M13.5 · One owner entry point, separate research and writing
+
+Use the existing private Site for the library, daily issues and two-brand writing desk. Sites D1 allows cross-device drafts with no new account credentials. Keep the original Cloudflare application isolated because the two identity systems do not provide a verified data migration. The small per-topic revision book trades a bounded document size and conservative cross-brand conflicts for atomic saves and version checks.
+
+Use a linked ChatGPT schedule for discovery, research and writing. This uses existing plan allowances and avoids new metered model calls. Initial timing is 06:00 Bangkok time, with five stories per edition. Explicit interests affect ordering only. A daily task cannot read private preferences or drafts. Research may finish late, skip a day or make mistakes. Preserve dated archives, source links and manual control of publication. Revisit the delivery window and acceptance rate after live operation.

@@ -1,0 +1,99 @@
+import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync } from 'node:fs'
+import { resolve, basename } from 'node:path'
+import { build } from 'vite'
+import catalog from '../../dist/deep/angle-data.mjs'
+
+const output = resolve(process.argv[2] || 'dist/personal')
+const dir = 'scripts/personal/'
+const files = {}
+const mimes = {
+  jpg: 'image/jpeg',
+  svg: 'image/svg+xml',
+  woff2: 'font/woff2',
+  html: 'text/html',
+  mjs: 'text/javascript',
+  css: 'text/css',
+  txt: 'text/plain',
+}
+function add(name, contents) {
+  const type = mimes[name.split('.').at(-1)]
+  if (!type || !contents.length) throw Error(name)
+  files['/' + name] = [
+    type + (type.startsWith('text/') ? '; charset=utf-8' : ''),
+    Buffer.from(contents).toString('base64'),
+  ]
+}
+const library = Object.fromEntries(
+  catalog.entries.map(({ id, title, hold, href }) => [
+    id,
+    { title, hold, href: href.replace('./#', 'library.html#') },
+  ]),
+)
+for (let name of JSON.parse(read('config/reader-assets.json'))) {
+  if (basename(name) !== name) throw Error('Unexpected path')
+  let data = read('dist/deep/' + name)
+  if (name === 'index.html') {
+    name = 'library.html'
+    data = data
+      .toString()
+      .replace('class="brand" href="#home"', 'class="brand" href="/"')
+      .replace('<span class="edition">ฉบับทดลองอ่าน</span>', '<a class="edition" href="/#saved">สมุดของฉัน</a>')
+  } else if (name === 'reader.mjs') {
+    data =
+      "import './library.mjs'\n" +
+      data
+        .toString()
+        .replace('สี่คำถามจากแผนที่ บ้าน พรมแดน และอาหารในจานเรา', 'หกเรื่องจากแผนที่ อาหาร พรมแดน และโลกที่เชื่อมถึงกัน')
+        .replace('DEEP DISCOVERY   /   VOL. 02', 'WORLD DISCOVERY ENGINE')
+  } else if (name === 'angles.mjs') {
+    data = "import './client.mjs'\n" + data
+  } else if (name === 'field-reader.mjs') {
+    data = "import './library.mjs'\n" + data
+  } else if (name === 'angle-data.mjs') {
+    data = data.toString().replaceAll('./#', 'library.html#')
+  }
+  if (name.endsWith('.html')) {
+    data = data
+      .toString()
+      .replaceAll('href="./">คลังเรื่อง', 'href="library.html">คลังเรื่อง')
+      .replaceAll('href="./">เลือกเรื่อง', 'href="library.html">เลือกเรื่อง')
+      .replace(
+        'ใช้เฉพาะหน้านี้ รีโหลดแล้วเริ่มใหม่ · ไม่มีการส่งเข้า Story Bank หรือเผยแพร่',
+        'กดบันทึกร่างในโต๊ะเขียนเพื่อเก็บข้ามเครื่อง · การเลือกมุมชั่วคราวจะหายเมื่อรีโหลด',
+      )
+      .replace('ทั้งหกเรื่องยังรอตรวจทาน', 'ยังรอตรวจทาน')
+      .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">สมุดของฉัน</a>')
+  }
+  if (['reader.mjs', 'angles.mjs'].includes(name) || name.endsWith('.html'))
+    data = data.toString().replace(/[ ←→↗]*[←→↗] */g, '')
+  add(name, data)
+}
+for (const name of ['mark.svg', 'third-party.txt', 'images/world-land.svg']) add(name, read('public/' + name))
+for (const name of ['index.html', 'daily.css', 'daily.mjs', 'library.mjs', 'client.mjs', 'guide.txt'])
+  add(name, read(dir + name))
+const parts = await build({
+  configFile: false,
+  envFile: false,
+  logLevel: 'error',
+  publicDir: false,
+  build: { write: false, minify: false, lib: { entry: dir + 'worker.mjs', formats: ['es'] } },
+})
+const result = [parts].flat()[0]
+const code = result.output[0].code
+if (!code.includes('function reader(') || result.output.length !== 1) throw Error('Unexpected bundle')
+mkdirSync(output + '/dist/server', { recursive: true })
+write(
+  output + '/dist/server/index.js',
+  code + '\nexport default reader(' + JSON.stringify(files) + ',' + JSON.stringify(library) + ')\n',
+)
+cpSync(dir + 'drizzle', output + '/drizzle', { recursive: true })
+cpSync(dir + 'drizzle', output + '/dist/drizzle', { recursive: true })
+const manifest = process.argv[3]
+if (manifest) {
+  const { project_id, ...hosting } = JSON.parse(read(manifest))
+  if (!project_id || hosting.d1 !== 'DB' || hosting.static)
+    throw Error('Expected existing owner Site with binding DB')
+  mkdirSync(output + '/dist/.openai', { recursive: true })
+  cpSync(manifest, output + '/dist/.openai/hosting.json')
+}
+console.log(Object.keys(files).length + ' assets')
