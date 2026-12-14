@@ -6,7 +6,7 @@ const stories = catalog.entries.map((t) => match(t, catalog.brands, catalog.pill
 const drafts = new Map(stories.map((s) => [s.id, fresh(s)]))
 const controls = new Map()
 const current = () => drafts.get(story.id)
-let story
+let story, bridge
 
 function add(root, tag, text, cls) {
   const el = document.createElement(tag)
@@ -131,6 +131,11 @@ function status() {
   const warning = issue(state)
   $('#status').textContent = description(story, state) + (warning ? ' · ' + warning : '')
   $('#status').classList.toggle('alert', !!warning)
+  $('#transfer').hidden = !state.choices.length || state.personal || !!warning || !!story.hold
+  $('#transfer-error').hidden = true
+  const saved = bridge?.savedLabels(story) ?? []
+  $('#revisions').hidden = !saved.length
+  $('#revisions').textContent = 'ร่างในหน้านี้ · ' + saved.join(' · ') + ' · เลือกแบรนด์เดิมเพื่อเปิดอีกครั้ง'
   const list = $('#summary div')
   list.replaceChildren()
   let count = 0
@@ -166,6 +171,21 @@ function render() {
   story.angles.forEach(makePanel)
   $('#accept').hidden = !story.angles.some((a) => a.suggested)
   status()
+}
+$('#write').onclick = async () => {
+  const topic = story
+  const snapshot = structuredClone(current())
+  $('#write').disabled = true
+  try {
+    bridge = await import('./bridge.mjs')
+    if (story === topic && JSON.stringify(snapshot) === JSON.stringify(current()))
+      bridge.openBridge(topic, snapshot, status)
+  } catch {
+    $('#transfer-error').hidden = false
+    $('#transfer-error').textContent = 'เปิดโต๊ะเขียนไม่ได้ มุมเล่ายังอยู่ ลองอีกครั้ง'
+  } finally {
+    $('#write').disabled = false
+  }
 }
 $('#accept').onclick = () => apply('suggestion')
 $('#personal').onclick = () => apply('personal')

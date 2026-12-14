@@ -264,3 +264,7 @@ Exercise the whole path on one fixed, authored public example before enabling ne
 ## M13 · Let the reader choose the angle
 
 Following the merges of #39 and #40, skip the proposed paid M12.6 request and proceed with the M13 development comparison. Start with annotated public examples and transparent criteria. This keeps sources shared, avoids transmitting private drafts, and lets the reader reject the recommendation. It requires manual annotation for new subjects and leaves recommendation accuracy on unseen stories open. Keep the edit state in the page, accepting loss on reload to avoid writing into real assignments or altering approvals. Continuing to M13 does not validate the M12 automated workflow, enable scheduled work or authorize a deployment.
+
+## M13.2 · Share the writing form and keep the development revisions separate
+
+After approval and merge of #41, connect selected angles directly to the existing Editorial Bridge writing fields and Story type. The six development stories have no matching private lead IDs. A generic route would open an unrelated lead and risk edits to the wrong story. Use page-memory revisions keyed by story and brand, with explicit preview, save and opening replacement. This gives up persistence on reload and prevents the development reader from writing to private cases. Continue to require separate review of evidence, access, identifiers and cost before a live connection. No provider request or publishing decision is authorized by a draft.

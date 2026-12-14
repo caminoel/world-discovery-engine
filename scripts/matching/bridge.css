@@ -1,0 +1,185 @@
+body:has(#bridge[open]) {
+  overflow: hidden;
+}
+#bridge {
+  --border: var(--line);
+  --tone: #12665b;
+  width: min(760px, 96vw);
+  max-width: 96vw;
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  overscroll-behavior: contain;
+}
+#bridge::backdrop {
+  background: #0c262cc4;
+}
+#bridge .topline,
+#bridge .save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 24px;
+  position: sticky;
+  z-index: 1;
+}
+#bridge .topline {
+  top: 0;
+  background: var(--ink);
+  color: white;
+}
+#bridge .topline strong {
+  font:
+    bold 22px Georgia,
+    serif;
+}
+#bridge .topline button {
+  color: #ffdda6;
+  font-size: 15px;
+  padding-block: 6px;
+}
+#bridge .inside {
+  padding: 16px 26px 0;
+}
+#bridge .note,
+#bridge .warning,
+#bridge .incoming,
+#bridge details p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+#bridge .note {
+  color: var(--muted);
+}
+#bridge .warning,
+#bridge .incoming {
+  padding: 12px 16px;
+  background: #f5ebd7;
+  border-radius: 10px;
+  color: #763416;
+  margin-bottom: 14px;
+}
+#bridge .incoming summary {
+  padding: 0;
+}
+#bridge .brand-row {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+#bridge .brand-row button {
+  flex: 1;
+  border-radius: 12px;
+  font-weight: 650;
+  border: 1px solid var(--line);
+  padding: 10px 6px;
+}
+#bridge .brand-row span {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+}
+#bridge .brand-row button[aria-pressed='true'] {
+  border-color: var(--tone);
+  background: #dfece3;
+  color: var(--ink);
+}
+#bridge .edSteps {
+  display: flex;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+#bridge .edSteps button {
+  flex: 1;
+  padding: 10px 3px;
+  min-height: 44px;
+}
+#bridge .edSteps button[aria-pressed='true'] {
+  background: var(--ink);
+}
+#bridge .paper {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 26px;
+  white-space: pre-wrap;
+}
+#bridge .category {
+  color: var(--rust);
+  font:
+    italic 17px Georgia,
+    serif;
+}
+#bridge h2 {
+  font-size: clamp(22px, 3vw, 27px);
+  margin: 10px 0;
+}
+#bridge p + p,
+#bridge details p,
+#bridge h2 + p {
+  margin-top: 12px;
+}
+#bridge .save-row {
+  bottom: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+#bridge .save {
+  white-space: nowrap;
+  padding: 10px 22px;
+  border-radius: 50px;
+  background: var(--tone);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+#bridge .link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+  margin: 10px 10px 10px 0;
+}
+#bridge .history-row {
+  padding: 16px;
+  background: white;
+  margin-bottom: 16px;
+}
+#bridge input,
+#bridge select,
+#bridge textarea {
+  font-family: inherit;
+  scroll-margin-block: 90px;
+}
+#bridge button:focus-visible,
+#bridge input:focus-visible,
+#bridge textarea:focus-visible {
+  outline: 3px solid #dc842f;
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  #bridge .inside,
+  #bridge .topline,
+  #bridge .save-row {
+    padding: 12px 15px;
+  }
+  #bridge .topline strong {
+    font-size: 18px;
+  }
+  #bridge .topline button {
+    font-size: 14px;
+  }
+  #bridge .paper {
+    padding: 14px 16px;
+  }
+  #bridge .brand-row button {
+    font-size: 15px;
+  }
+  #bridge .save-row {
+    font-size: 14px;
+  }
+}

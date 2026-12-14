@@ -1,39 +1,16 @@
+import { EditorialWriting, field } from './EditorialWriting'
 import { CompareDraft } from './CompareDraft'
 import { useState, useEffect } from 'react'
-import { BookOpenCheck, ShieldCheck, Feather, Globe, Mountain, ArrowRight, LockKeyhole } from 'lucide-react'
+import { BookOpenCheck, ShieldCheck, Globe, Mountain, ArrowRight, LockKeyhole } from 'lucide-react'
 import { brands, leads, places, findLead } from './catalog'
 import { curiosity } from './ranker'
 import { experience } from './experience'
 import { query } from './session'
-import {
-  asset,
-  mapBrief,
-  section,
-  decision,
-  pillars,
-  story,
-  type Story,
-  type Desk,
-  type Brand,
-} from './editorial'
+import { asset, mapBrief, decision, story, type Story, type Desk, type Brand } from './editorial'
 import './editorial.css'
 
 const steps = ['มุมเล่า', 'ต้นฉบับ', 'ภาพและแผนที่', 'ตรวจชุดงาน']
 const states = { draft: 'ฉบับร่าง', approved: 'อนุมัติแล้ว', suspended: 'ระงับชุดงาน' }
-function field(label: string, value: string, change: (s: string) => void, type = 'text', hint = '') {
-  const props = {
-    value,
-    onChange: (e: { target: { value: string } }) => change(e.target.value),
-    maxLength: 3000,
-    placeholder: hint,
-  }
-  return (
-    <label className="edField">
-      {label}
-      {type === 'area' ? <textarea rows={3} {...props} /> : <input type={type} {...props} />}
-    </label>
-  )
-}
 function check(label: string, on: boolean, toggle: () => void) {
   return (
     <label className="edCheck">
@@ -104,10 +81,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
     function invalidate() {
       setExpired(true)
     }
-    const timer = setTimeout(
-      invalidate,
-      Math.min(60000, Math.max(0, Date.parse(draft.expires) - Date.now())),
-    )
+    const timer = setTimeout(invalidate, Math.min(60000, Math.max(0, Date.parse(draft.expires) - Date.now())))
     document.addEventListener('visibilitychange', invalidate)
     return () => {
       clearTimeout(timer)
@@ -125,9 +99,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
     if (!desk || busy) return
     if (
       op === 'erase' &&
-      !confirm(
-        'ลบฉบับร่างและชุดงานทุกรุ่นของแบรนด์นี้สำหรับเรื่องนี้ถาวร? แฟ้มวิจัยและอีกแบรนด์จะยังอยู่ สำเนากู้คืนอาจอยู่ได้ถึง 30 วัน',
-      )
+      !confirm('ลบฉบับร่างและชุดงานทุกรุ่นของแบรนด์นี้สำหรับเรื่องนี้ถาวร? แฟ้มวิจัยและอีกแบรนด์จะยังอยู่ สำเนากู้คืนอาจอยู่ได้ถึง 30 วัน')
     )
       return
     if (op === 'save' && desk.status === 'approved' && !confirm('บันทึกรุ่นใหม่และหยุดใช้ชุดงานที่อนุมัติไว้?')) return
@@ -281,70 +253,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
             ))}
           </div>
           <section className="panel">
-            {step === 0 && (
-              <>
-                <h2>
-                  <Feather size={20} />
-                  เล่าเรื่องนี้อย่างไร
-                </h2>
-                <p>
-                  {travel
-                    ? 'เริ่มจากประสบการณ์เฉพาะถิ่น ระบุฤดูกาลและข้อจำกัด เลี่ยงการขายและการรับประกันสิ่งที่จะพบ'
-                    : 'เริ่มด้วยสิ่งที่ชวนสงสัย อธิบายความเชื่อมโยงด้วยภาษาง่าย ระบุช่วงเวลาและสิ่งที่ยังไม่รู้'}
-                </p>
-                {field('ชื่อเรื่อง', draft.title, (title) => edit({ title }), 'text', 'ตั้งชื่อฉบับของแบรนด์นี้')}
-                <label className="edField">
-                  หมวดเนื้อหา
-                  <select value={draft.pillar} onChange={(e) => edit({ pillar: e.target.value })}>
-                    <option value="">เลือกหมวด</option>
-                    {pillars[brand].map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} · FB {p.facebook}% / IG {p.instagram}%
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {field('คำถามของผู้อ่าน', draft.question, (question) => edit({ question }))}
-                {field(
-                  'มุมเล่า',
-                  draft.angle,
-                  (angle) => edit({ angle }),
-                  'area',
-                  travel ? 'อะไรทำให้ประสบการณ์นี้พิเศษ และมีเงื่อนไขอะไรบ้าง' : 'สิ่งใดเชื่อมโยงกัน และเรารู้ได้อย่างไร',
-                )}
-              </>
-            )}
-            {step === 1 && (
-              <>
-                <h2>ต้นฉบับภาษาไทย</h2>
-                <p>เขียนทีละประเด็น เลือกข้อยืนยันที่รองรับทุกประโยค แยกข้อจำกัดออกจากข้อเท็จจริง</p>
-                {draft.sections.map((s, i) => {
-                  const change = (patch: Partial<typeof section>) =>
-                    edit({ sections: draft.sections.map((v, j) => (j === i ? { ...v, ...patch } : v)) })
-                  return (
-                    <div key={i}>
-                      {field('ย่อหน้า ' + (i + 1), s.text, (text) => change({ text }), 'area')}
-                      {cite(s.claimIds, (claimIds) => change({ claimIds }))}
-                      {draft.sections.length > 1 && (
-                        <button
-                          className="link"
-                          onClick={() => edit({ sections: draft.sections.filter((_, j) => j !== i) })}
-                        >
-                          ลบย่อหน้า
-                        </button>
-                      )}
-                    </div>
-                  )
-                })}
-                <button
-                  className="chip"
-                  disabled={draft.sections.length >= 30}
-                  onClick={() => edit({ sections: [...draft.sections, section] })}
-                >
-                  + เพิ่มย่อหน้า
-                </button>
-              </>
-            )}
+            {step < 2 && <EditorialWriting draft={draft} brand={brand} edit={edit} step={step} cite={cite} />}
             {step === 2 && (
               <>
                 <h2>ภาพและแผนที่</h2>
@@ -362,9 +271,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
                       ประเภทภาพ
                       <select
                         value={a.kind}
-                        onChange={(e) =>
-                          changeAsset({ kind: e.target.value, authentic: false, aiLabel: '' })
-                        }
+                        onChange={(e) => changeAsset({ kind: e.target.value, authentic: false, aiLabel: '' })}
                       >
                         <option value="photo">ภาพถ่ายจริง</option>
                         <option value="illustration">ภาพอธิบาย</option>
@@ -454,9 +361,7 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
                             {desk.expertRequired && (
                               <>
                                 <h3>การทบทวนรุ่นนี้โดยผู้เชี่ยวชาญ</h3>
-                                {field('รหัสผู้เชี่ยวชาญ', sign.expert, (expert) =>
-                                  setSign({ ...sign, expert }),
-                                )}
+                                {field('รหัสผู้เชี่ยวชาญ', sign.expert, (expert) => setSign({ ...sign, expert }))}
                                 {field('คุณสมบัติ', sign.qualification, (qualification) =>
                                   setSign({ ...sign, qualification }),
                                 )}
@@ -472,10 +377,8 @@ export function Editorial({ route, go }: { route: string; go: (path: string) => 
                                 )}
                               </>
                             )}
-                            {check(
-                              'ฉันตรวจทุกข้อความ ภาพ สิทธิ์ เครดิต และข้อมูลส่วนตัวของรุ่นนี้แล้ว',
-                              sign.confirmed,
-                              () => setSign({ ...sign, confirmed: !sign.confirmed }),
+                            {check('ฉันตรวจทุกข้อความ ภาพ สิทธิ์ เครดิต และข้อมูลส่วนตัวของรุ่นนี้แล้ว', sign.confirmed, () =>
+                              setSign({ ...sign, confirmed: !sign.confirmed }),
                             )}
                             <button
                               className="primary"

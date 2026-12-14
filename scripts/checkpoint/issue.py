@@ -49,6 +49,13 @@ def add_issue(files, *, compare_dust=False):
         if matching.is_symlink() or item.is_symlink() or not item.resolve().is_relative_to(matching):
             raise ValueError("Unexpected link")
         files["/deep/" + name] = (types[item.suffix[1:]], item.read_bytes())
+    bundle = subprocess.run(
+        ["node", "scripts/matching/build.mjs"], cwd=reader.parents[1],
+        env={"PATH": os.environ["PATH"]}, capture_output=True, timeout=30, check=True,
+    )
+    editor = json.loads(bundle.stdout)
+    files["/deep/bridge.mjs"] = ("text/javascript", editor["js"].encode())
+    files["/deep/bridge.css"] = ("text/css", editor["css"].encode())
     # Pass only the selected public records, never a path supplied by the reader.
     catalog = subprocess.run(
         ["node", "--permission", "--allow-fs-read=./scripts/matching", "--allow-fs-read=./scripts/deep",
