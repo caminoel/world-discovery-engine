@@ -2,38 +2,58 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EditorialWriting } from '../../src/EditorialWriting'
 import { pillars, type Story } from '../../src/editorial'
-import { revisionBook, propose, type Topic, type Proposal, type Revision } from './transfer'
+import {
+  revisionBook,
+  propose,
+  type Topic,
+  type Proposal,
+  type Revision,
+  type WritingDraft,
+} from './transfer'
 import '../../src/editorial.css'
 import './bridge.css'
+import { postFor, usePost } from './posts'
+import { PostEditor } from './PostEditor'
 
 type History = [string, Revision[]][]
 type Shelf = {
   load(id: string): Promise<History>
-  save(id: string, brand: string, draft: Story): Promise<History>
+  save(id: string, brand: string, draft: WritingDraft): Promise<History>
 }
 const shelf = (globalThis as typeof globalThis & { readerShelf?: Shelf }).readerShelf
 let book = revisionBook()
 let initial: History = []
 const differs = (a: Story, b: Story) => JSON.stringify(a) !== JSON.stringify(b)
-function start(topic: Topic, p: Proposal) {
+function start(topic: Topic, p: Proposal, posts: boolean) {
   const rows = book.history(topic.id, p.brand)
-  const draft = rows.at(-1)?.draft ?? p.draft
-  return { rows, draft, step: 0, message: '', error: '', changed: false }
+  const post = posts && postFor(topic, p.brand)
+  const draft: WritingDraft = rows.at(-1)?.draft ?? (post ? usePost(p, post) : p.draft)
+  return { rows, draft, baseline: draft, step: posts ? 3 : 0, message: '', error: '', changed: false }
 }
-function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; dialog: HTMLDialogElement }) {
+function Workbench({
+  topic,
+  items,
+  dialog,
+  posts,
+}: {
+  posts: boolean
+  topic: Topic
+  items: Proposal[]
+  dialog: HTMLDialogElement
+}) {
   const [busy, setBusy] = useState(false)
   const [active, activate] = useState(0)
-  const [copies, setCopies] = useState(() => items.map((p) => start(topic, p)))
+  const [copies, setCopies] = useState(() => items.map((p) => start(topic, p, posts)))
   const item = items[active]
   const { brand, warning } = item
   const { rows, draft, step, message, error, changed } = copies[active]
   const previous = rows.at(-1)
-  const baseline = previous?.draft ?? item.draft
+  const baseline = previous?.draft ?? copies[active].baseline
   const editing = copies.some((c) => c.changed)
   function update(patch: Partial<ReturnType<typeof start>>) {
     setCopies((all) => all.map((current, i) => (i === active ? { ...current, ...patch } : current)))
   }
-  function edit(change: Partial<Story>) {
+  function edit(change: Partial<WritingDraft>) {
     const next = { ...draft, ...change }
     update({ draft: next, message: '', error: '', changed: differs(next, baseline) })
   }
@@ -41,7 +61,8 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
     setBusy(true)
     try {
       const candidate = shelf ? revisionBook(initial) : book
-      let records = candidate.save(topic.id, brand, rows.length, draft)
+      const value = step === 3 ? { ...draft, sections: draft.sections.filter((s) => s.text.trim()) } : draft
+      let records = candidate.save(topic.id, brand, rows.length, value)
       if (shelf) {
         initial = await shelf.save(topic.id, brand, records.at(-1)!.draft)
         book = revisionBook(initial)
@@ -49,6 +70,7 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
       }
       update({
         rows: records,
+        draft: records.at(-1)!.draft,
         error: '',
         changed: false,
         message: 'บันทึกร่างรุ่น ' + records.length + (shelf ? ' ในสมุดแล้ว' : ' ในหน้านี้แล้ว'),
@@ -78,12 +100,12 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
       window.removeEventListener('beforeunload', leave)
     }
   }, [editing, busy])
-  const switches = ['ดูตัวอย่าง', 'มุมเล่า', 'ต้นฉบับ']
+  const switches = ['ดูตัวอย่าง', 'มุมเล่า', 'ต้นฉบับ', 'โพสต์']
   return (
     <div className="ed">
       <div className="topline">
         <strong id="bridge-name" lang="en">
-          Editorial Bridge
+          {step === 3 ? 'Content Studio' : 'Editorial Bridge'}
         </strong>
         <button onClick={close} aria-label="กลับไปเลือกมุมเล่า">
           กลับไปเลือกมุมเล่า ×
@@ -92,7 +114,7 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
       <div className="inside" inert={busy}>
         <p className="note">
           {shelf
-            ? 'ร่างส่วนตัว · บันทึกแยกตามแบรนด์ ยังไม่เผยแพร่'
+            ? 'ร่างส่วนตัว · บันทึกแยกแบรนด์ ยังไม่อนุมัติหรือส่งไป Planner'
             : 'ร่างทดลอง · บันทึกแยกทีละแบรนด์ในหน้านี้ รีโหลดแล้วร่างจะหาย'}
         </p>
         <div className="brand-row">
@@ -117,7 +139,7 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
           ))}
         </div>
         {warning && <p className="warning">{warning}</p>}
-        {previous && item.draft.sections[0].text !== draft.sections[0].text && (
+        {step !== 3 && previous && item.draft.sections[0].text !== draft.sections[0].text && (
           <details key={brand + '-incoming'} className="incoming">
             <summary>ประโยคเปิดที่เลือกต่างจากร่างนี้</summary>
             <p>{item.draft.sections[0].text}</p>
@@ -129,7 +151,9 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
             </button>
           </details>
         )}
-        {step === 0 ? (
+        {step === 3 ? (
+          <PostEditor key={brand} topic={topic} item={item} draft={draft} edit={edit} />
+        ) : step === 0 ? (
           <div className="paper">
             <div className="category">
               {pillars[brand].find((p) => p.id === draft.pillar)?.name ?? 'ยังไม่เลือกหมวด'}
@@ -138,6 +162,12 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
             {draft.sections.map((s, i) => (
               <p key={i}>{s.text}</p>
             ))}
+            {draft.instagram && (
+              <details>
+                <summary>Instagram</summary>
+                <p>{draft.instagram}</p>
+              </details>
+            )}
             <details key={brand}>
               <summary>คำถามและมุมเล่า</summary>
               <p>{draft.question}</p>
@@ -177,6 +207,12 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
                   {r.draft.sections.map((s, i) => (
                     <p key={i}>{s.text}</p>
                   ))}
+                  {r.draft.instagram && (
+                    <>
+                      <b>Instagram</b>
+                      <p className="ig-history">{r.draft.instagram}</p>
+                    </>
+                  )}
                   <button
                     className="link"
                     disabled={!differs(draft, r.draft)}
@@ -216,7 +252,12 @@ export function savedLabels(topic: Topic) {
     return count ? [a.name + ' รุ่น ' + count] : []
   })
 }
-export async function openBridge(topic: Topic, pick: Parameters<typeof propose>[1], onClose: () => void) {
+export async function openBridge(
+  topic: Topic,
+  pick: Parameters<typeof propose>[1],
+  onClose: () => void,
+  posts = false,
+) {
   const items = propose(topic, pick)
   if (!items.length) return
   if (shelf) {
@@ -237,6 +278,6 @@ export async function openBridge(topic: Topic, pick: Parameters<typeof propose>[
     },
     { once: true },
   )
-  root.render(<Workbench topic={topic} items={items} dialog={dialog} />)
+  root.render(<Workbench topic={topic} items={items} dialog={dialog} posts={posts} />)
   dialog.showModal()
 }

@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M16–M19 integration and M20.0 offline evaluation preparation**
+**Current work — M10 · Private content for หมอๆ ตะลุยโลก and Patourlogy**
+
+The founder paused the timeline at M20. [Studio](M10-PLANNER.md#private-content-preparation) now gives the owner two stories with separate Facebook and Instagram copy per brand. The owner can adapt other reader drafts in the same editor. M10 external delivery is still open. No paid model run, publication or new integration is enabled.
+
+## M16–M19 integration and M20 preparation on hold
 
 [Stage 3 readiness](M20-READINESS.md) connects the private reader to the original evidence inspector, cross-disciplinary questions and geographic comparisons. The in-tab trial now rotates equally ranked detours deterministically. Three M20 questions and a local paired comparator are ready. No live model run or budget has been authorized for M20.
 
@@ -305,6 +309,10 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 [PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a`. The [reader review](M11-READINESS.md) covers the existing 18 stories in six groups and an optional private worksheet. It runs separately from the model comparison in [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29). The reading changes leave the held-out prompts untouched. No live results or founder votes are inferred. No production release or M12 transition.
 
 ## Next task
+
+Work from one owner-selected story through the two brand edits. Use that outcome to choose the next content batch. For any external delivery, first identify the intended Planner receiver, permissions, approval and correction workflow. Keep all live handoff disabled pending agreement. M20 model work remains paused.
+
+### Parked evaluation work
 
 Try the two-story view, verify direction and source limits, and compare the detours. Before a live M20 pilot, agree on the methods, prices and one-time budget. Compare the M15 personal set and neutral set for relevance and surprise. Confirm undo and opt-out on the private Site. Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, audience analytics and social publishing remain outside this release.
 

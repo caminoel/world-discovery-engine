@@ -183,3 +183,73 @@ body:has(#bridge[open]) {
     font-size: 14px;
   }
 }
+#bridge .post-editor {
+  margin-top: 16px;
+}
+#bridge .channels {
+  display: flex;
+  gap: 4px;
+  background: #e4ece7;
+  padding: 4px;
+  border-radius: 12px;
+}
+#bridge .channels button {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 2px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+#bridge .channels button[aria-pressed='true'] {
+  background: white;
+  color: var(--tone);
+  box-shadow: 0 1px 4px #103b3b17;
+}
+#bridge .post-editor .note {
+  margin-block: 10px;
+}
+#bridge .post-editor textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: white;
+  resize: vertical;
+  line-height: 1.8;
+  font-size: 17px;
+  max-height: 47dvh;
+}
+#bridge .post-editor textarea:focus {
+  outline: 2px solid var(--tone);
+}
+#bridge .copy-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+#bridge .post-editor ol {
+  padding-inline-start: 24px;
+}
+#bridge .post-editor li + li {
+  margin-top: 8px;
+}
+#bridge .ig-history {
+  white-space: pre-wrap;
+}
+#bridge .inside,
+#bridge .save-row {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  #bridge .edSteps button {
+    font-size: 14px;
+    min-width: 0;
+  }
+}

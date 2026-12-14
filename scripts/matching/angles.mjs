@@ -179,14 +179,15 @@ function render() {
   $('#accept').hidden = !story.angles.some((a) => a.suggested)
   status()
 }
-$('#write').onclick = async () => {
+$('#write').onclick = () => write(false)
+async function write(posts) {
   const topic = story
   const snapshot = structuredClone(current())
   $('#write').disabled = true
   try {
     bridge = await import('./bridge.mjs')
     if (story === topic && JSON.stringify(snapshot) === JSON.stringify(current()))
-      await bridge.openBridge(topic, snapshot, status)
+      await bridge.openBridge(topic, snapshot, status, posts)
   } catch {
     $('#transfer-error').hidden = false
     $('#transfer-error').textContent = 'เปิดโต๊ะเขียนไม่ได้ มุมเล่ายังอยู่ ลองอีกครั้ง'
@@ -213,7 +214,15 @@ render()
 
 if (shelf) {
   const resume = new URLSearchParams(location.search).get('resume')
-  if (location.hash === '#' + story.id && story.angles.some((a) => a.id === resume) && !story.hold) {
+  if (
+    location.hash === '#' + story.id &&
+    !story.hold &&
+    new URLSearchParams(location.search).get('posts') === 'both' &&
+    story.angles.every((a) => a.suggested)
+  ) {
+    apply('suggestion')
+    await write(true)
+  } else if (location.hash === '#' + story.id && story.angles.some((a) => a.id === resume) && !story.hold) {
     apply(resume)
     $('#write').click()
   }

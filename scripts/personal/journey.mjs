@@ -650,6 +650,18 @@ export function hub(main, route, id, p) {
   if (route === 'rank' || route === 'visit') ranking(root, p, s, route === 'visit' ? 'visit' : 'later')
   if (route === 'studio') {
     heading(root, 'STUDIO', 'อยากเล่าเรื่องไหนต่อ?')
+    el(root, 'h2', 'เรื่องเดียว สองแบรนด์')
+    el(root, 'p', 'เปิดอ่านและแก้โพสต์ Facebook กับ Instagram สลับแบรนด์ได้ในหน้าเดียว ถ้าเคยบันทึกไว้จะเห็นร่างล่าสุดก่อน')
+    listItem(
+      root,
+      { title: 'ทำไมกังหันลมต้องยกน้ำขึ้นสูง?', href: '/angles.html?posts=both#water' },
+      'คินเดอร์ไดก์ · ตามทางน้ำ หรือเดินดูว่าแถวกังหันซ่อนอะไรไว้',
+    )
+    listItem(
+      root,
+      { title: 'ถ้าข่าวต่างประเทศต้องรอเรือเข้า', href: '/angles.html?posts=both#dejima' },
+      'เดจิมะ · ตามข่าวไปถึงโชกุน หรือเดินตามขอบเกาะที่หายไป',
+    )
     const promo = link(root, '/#calendar', '', 'cal-promo')
     el(promo, 'small', 'แผนเรื่องรายเดือน')
     el(promo, 'strong', 'เดือนนี้เล่าอะไรดี?')

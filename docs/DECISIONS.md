@@ -308,3 +308,11 @@ Reuse existing explicit reactions on the private Site and compare with a determi
 Fix the documented M16 tie bias before attributing variety to a new model. Keep the existing two nearby recommendations and change only an equally ranked detour. Reusing the original M17 evidence view avoids copying private assessments into shared reading metadata. Selecting another pair or month changes the comparison only. Preserve the difference between curated questions, directional claims and geographic estimates.
 
 Freeze three public prompts for an offline evaluation rehearsal. Keep individual missing scores visible in the paired sample counts. A weighted overall winner could conceal a fabricated source or an unreviewed answer, so the tool reports separate metrics and explicit blockers. [M20 readiness](M20-READINESS.md) does not authorize a paid request or training.
+
+## M10 · Return to brand content
+
+**Confirmed** — Pause at M20 and prioritize content for หมอๆ ตะลุยโลก and Patourlogy.
+
+**Implementation** — Use the existing private book and the two channels already in the pillar mix. Share the master paragraphs with Facebook to avoid two drifting versions of the same text. Store the optional Instagram caption in the same brand revision. Saving and restoring act on both channels together. The owner can still use the reading library without choosing any brand.
+
+A separate publication queue would require agreement on the external receiver and controls. Keep the simulated adapter outside the reader. A clipboard draft is explicitly marked internal and conveys no approval. Rights, source checks and an approved package remain prerequisites to external delivery.

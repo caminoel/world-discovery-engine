@@ -94,7 +94,7 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
     topic: topic.id,
     version: '',
     brand: items[0].brand,
-    draft: { ...items[0].draft, title: 'private test title' },
+    draft: { ...items[0].draft, title: 'private test title', instagram: 'private IG caption' },
   }
   assert.equal((await call('shelf')).status, 403)
   assert.equal((await call('book', 'alice', payload, { origin: 'https://other.test' })).status, 403)
@@ -109,10 +109,16 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
     draft: items[1].draft,
   })
   assert.equal(second.history.length, 2)
+  const saved = (await call('book?topic=' + topic.id, 'alice')).history
+  assert.equal(saved[0][1][0].draft.instagram, payload.draft.instagram)
+  assert.equal(saved[1][1][0].draft.instagram, undefined)
+  assert.deepEqual((await call('book?topic=' + topic.id, 'bob')).history, [])
+  assert.ok(!JSON.stringify(await call('brief')).includes(payload.draft.instagram))
   await call('favorite', 'alice', { topic: topic.id, on: true })
   const shelf = await call('shelf', 'alice')
   assert.equal(shelf.titles[topic.id].title, topic.title)
   assert.equal(shelf.drafts.length, 2)
+  assert.ok(!JSON.stringify(shelf).includes(payload.draft.instagram))
   for (const item of items) {
     const board = await call(calendarPath({ brand: item.brand }), 'alice')
     assert.equal(board.items.find((s) => s.id === topic.id).draft, item.draft.pillar)

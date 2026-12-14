@@ -121,13 +121,14 @@ export function propose(topic: Topic, pick: PickState): Proposal[] {
   })
 }
 
-export type Revision = { revision: number; draft: Story }
+export type WritingDraft = Story & { instagram?: string }
+export type Revision = { revision: number; draft: WritingDraft }
 export function revisionBook(seed: [string, Revision[]][] = []) {
   const editions = new Map<string, Revision[]>(structuredClone(seed))
   function history(id: string, brand: Brand) {
     return structuredClone(editions.get(id + '/' + brand) ?? [])
   }
-  function save(id: string, brand: Brand, revision: number, value: Story) {
+  function save(id: string, brand: Brand, revision: number, value: WritingDraft) {
     const rows = history(id, brand)
     if (rows.length !== revision) throw Error('ร่างเปลี่ยนไปแล้ว โปรดเปิดใหม่')
     if (
@@ -140,7 +141,12 @@ export function revisionBook(seed: [string, Revision[]][] = []) {
       value.sections.some((s) => s.claimIds.length)
     )
       throw Error('ตรวจหมวดเนื้อหาและย่อหน้าของร่างทดลอง')
-    const { title, question, angle, pillar, sections } = value
+    const { title, question, angle, pillar, sections, instagram } = value
+    if (
+      instagram !== undefined &&
+      (typeof instagram !== 'string' || instagram.length > 2200 || (instagram && !norm(instagram)))
+    )
+      throw Error('ตรวจคำบรรยาย Instagram และจำกัดความยาวไว้ที่ 2,200 ตัวอักษร')
     if (
       ![title, question, angle, ...sections.map((s) => s.text)].every(
         (t) => typeof t === 'string' && norm(t) && t.length <= 3000,
@@ -153,11 +159,14 @@ export function revisionBook(seed: [string, Revision[]][] = []) {
       question,
       angle,
       pillar,
+      ...(instagram ? { instagram } : {}),
       sections: sections.map(({ text }) => ({ text, claimIds: [] })),
     }
     const peer = history(id, brand === 'connected-world' ? 'patourlogy' : 'connected-world').at(-1)
     if (peer && norm(peer.draft.sections[0].text) === norm(draft.sections[0].text))
       throw Error('ประโยคเปิดซ้ำกับร่างที่บันทึกของอีกแบรนด์')
+    if (peer?.draft.instagram && instagram && norm(peer.draft.instagram) === norm(instagram))
+      throw Error('คำบรรยาย Instagram ซ้ำกับร่างที่บันทึกของอีกแบรนด์')
     editions.set(id + '/' + brand, [...rows, { revision: revision + 1, draft }])
     return history(id, brand)
   }

@@ -2,6 +2,26 @@
 
 **Scope approved for this stage** — Synthetic records in the development workspace only. The rehearsal stays outside the live release. This exercise establishes sender behavior against a local test double. Compatibility with the external Social Media Planner remains open.
 
+## Private content preparation
+
+Open Studio at `/#studio` and choose a story under **เรื่องเดียว สองแบรนด์**. On the owner Site, the following links open both brands in **โพสต์**.
+
+| Story | หมอๆ ตะลุยโลก | Patourlogy |
+| --- | --- | --- |
+| `/angles.html?posts=both#water` | Water moving uphill and the dry season | Why two rows of eight mills look different |
+| `/angles.html?posts=both#dejima` | How overseas news reached Edo | Read a former island in the modern city |
+
+Select the brand and channel. A previously saved revision takes precedence. Open **เปิดดูร่างตั้งต้น** to compare the authored starter and optionally replace only the visible channel after confirmation. For a different reading or morning story, choose the desired angles, open Editorial Bridge and select **โพสต์**. Those items start with the existing master text and a blank Instagram field unless previously saved. No inference runs.
+
+Facebook edits the master paragraphs. A blank line separates paragraphs. Instagram has its own optional caption of up to 2,200 UTF-16 units. Save one brand at a time, both channels together. Earlier revisions without a caption still open. Restoring an older revision includes its caption state. The owner book checks its version before writing. No automatic saves, new tables or backfills.
+
+Internal copy includes the brand, channel, draft warning and visible text only. The optional three-frame briefs contain no licensed assets. Keep access, authenticity and image rights under review. None of these drafts enter the M9 approval store, delivery ledger, planner or social channels. The rehearsal below remains synthetic.
+
+### Source notes for these drafts
+
+- [Kinderdijk water management](https://kinderdijk.nl/en/water-management/) describes seasonal operation. [Mills and pumping stations](https://kinderdijk.nl/en/windmills-pumping-stations/) describes the Nederwaard basin and the two alignments. [UNESCO](https://whc.unesco.org/en/list/818/) gives the landscape context. The flooded garden is an imagined situation.
+- [Dejima history](https://nagasakidejima.jp/english/history/) covers the fan shape, reclamation timeline and Dutch Report on World Events. [National Diet Library](https://www.ndl.go.jp/nichiran/e/s1/s1_2.html) section 3 describes translation and transmission to Edo. [Japan Guide](https://www.japan-guide.com/e/e4408.html) describes the present setting and reconstructions. The phone alert and alternate narrator are thought experiments.
+
 ## ผลทดสอบในพื้นที่พัฒนา
 
 | สถานการณ์จำลอง | ผลที่ตรวจได้ |
