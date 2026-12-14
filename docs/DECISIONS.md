@@ -308,3 +308,7 @@ Reuse existing explicit reactions on the private Site and compare with a determi
 Fix the documented M16 tie bias before attributing variety to a new model. Keep the existing two nearby recommendations and change only an equally ranked detour. Reusing the original M17 evidence view avoids copying private assessments into shared reading metadata. Selecting another pair or month changes the comparison only. Preserve the difference between curated questions, directional claims and geographic estimates.
 
 Freeze three public prompts for an offline evaluation rehearsal. Keep individual missing scores visible in the paired sample counts. A weighted overall winner could conceal a fabricated source or an unreviewed answer, so the tool reports separate metrics and explicit blockers. [M20 readiness](M20-READINESS.md) does not authorize a paid request or training.
+
+## M20.1 · Compare equivalent research workflows
+
+Use Astra High as the prior full-story reference and Sol High as the lower-price challenger. Compare identical public questions and search allowances. A comparison with a model limited to supplied source notes would also change the research task. The [pilot](M20-PILOT.md) isolates response quality, reading flow, verification effort and cost. Randomize A/B labels per case and keep the reader's voluntary judgment separate. Previous topic preferences or test fixtures cannot substitute for a real reading comparison. No production change follows from a rehearsal.

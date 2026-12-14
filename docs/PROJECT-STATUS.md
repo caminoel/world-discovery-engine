@@ -1,8 +1,14 @@
 # Project status
 
-**Current work — M16–M19 integration and M20.0 offline evaluation preparation**
+**Current work — M20.1 model pilot**
 
-[Stage 3 readiness](M20-READINESS.md) connects the private reader to the original evidence inspector, cross-disciplinary questions and geographic comparisons. The in-tab trial now rotates equally ranked detours deterministically. Three M20 questions and a local paired comparator are ready. No live model run or budget has been authorized for M20.
+[Offline rehearsal and cost estimate](M20-PILOT.md) compare two planned research and writing methods using the same public questions. Synthetic execution tests spending checks, isolation, abstention and blind review. No real API charge or model-quality judgment is part of this rehearsal.
+
+## M16–M19 integration and M20.0 offline evaluation preparation
+
+[PR #50](https://github.com/caminoel/world-discovery-engine/pull/50) merged at `4410fb6`.
+
+[Stage 3 readiness](M20-READINESS.md) connects the private reader to the original evidence inspector, cross-disciplinary questions and geographic comparisons. The in-tab trial now rotates equally ranked detours deterministically. Three M20 questions and a local paired comparator are ready. Previous one-time model budgets cannot be reused.
 
 ## M15 · Performance Feedback and Optimization
 
@@ -306,7 +312,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Try the two-story view, verify direction and source limits, and compare the detours. Before a live M20 pilot, agree on the methods, prices and one-time budget. Compare the M15 personal set and neutral set for relevance and surprise. Confirm undo and opt-out on the private Site. Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, audience analytics and social publishing remain outside this release.
+Try the two-story view, verify direction and source limits, and compare the detours. Before a live M20 pilot, review the proposed USD 8.20 allowance for six requests. Reconcile usage and review evidence before any provider decision. Compare the M15 personal set and neutral set for relevance and surprise. Confirm undo and opt-out on the private Site. Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, audience analytics and social publishing remain outside this release.
 
 ### Earlier open evaluation questions
 

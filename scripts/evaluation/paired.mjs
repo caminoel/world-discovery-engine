@@ -5,7 +5,7 @@ import manifest from '../../config/m20-cases.json' with { type: 'json' }
 
 export const fingerprint = createHash('sha256').update(JSON.stringify(manifest)).digest('hex')
 const ids = manifest.cases.map((c) => c.id)
-const scores = ['novelty', 'accuracy', 'connectedWorldFit', 'patourlogyFit', 'founderInterest']
+const scores = ['novelty', 'readability', 'accuracy', 'connectedWorldFit', 'patourlogyFit', 'founderInterest']
 const metrics = [...scores, 'reviewMinutes', 'costUSD']
 const missing = (x) => x == null
 function median(values) {
