@@ -2,7 +2,7 @@
 
 **Current work — M13.7 through M13.10**
 
-[Reading paths](M13-READING-PATHS.md) connect the five main sections, the existing explorer and daily editions. Each story has a place, historical context, comparisons and a private research file. Explicit follow-ups share the existing five-story edition. Personalization is off by default. This work is stacked on [PR #45](https://github.com/caminoel/world-discovery-engine/pull/45). No changes to Cloudflare production.
+[Reading paths](M13-READING-PATHS.md) connect the five main sections, the existing explorer and daily editions. Each story has a place, historical context, comparisons and a private research file. Explicit follow-ups share the existing five-story edition. Personalization is off by default. [PR #46](https://github.com/caminoel/world-discovery-engine/pull/46) merged via [PR #45](https://github.com/caminoel/world-discovery-engine/pull/45) at `fe355b1`. No changes to Cloudflare production.
 
 ## M13.6
 
@@ -63,6 +63,10 @@
 ## M11.5 topic selection
 
 [PR #30](https://github.com/caminoel/world-discovery-engine/pull/30) merged at `e687d77`. The [relevance preview](M11-RELEVANCE.md) adds eight authored research leads, a title-only view and offline nomination and writing checks. The one-off M11.4 comparison was completed separately. Its private packet stays outside Git. No paid requests, deployment or saved votes in this iteration.
+
+## M11.4 comparison archive
+
+[PR #29](https://github.com/caminoel/world-discovery-engine/pull/29) preserves the [offline paired rehearsal](M11-ROUND-TWO.md) alongside M11.5. The six-option review and the later three-option review share the private viewer. The original live round is complete and its authorization is spent. The rehearsal uses synthetic replies only.
 
 ## M11 evidence search and question drafting
 

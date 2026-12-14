@@ -1,5 +1,5 @@
 const root = document.querySelector('main')
-const letters = ['ก', 'ข', 'ค']
+let letters
 const marks = ['มุมใหม่', 'เคยเห็นแล้ว', 'สงสัยข้อมูล']
 let votes
 let survey
@@ -29,9 +29,21 @@ function start() {
   root.focus()
   window.scrollTo(0, 0)
 }
-function source(parent, r) {
+function source(parent, r, v) {
   const d = add(parent, 'details', '')
   add(d, 'summary', 'อ่านข้อมูลตั้งต้นและตรวจแหล่งที่มา')
+  if (v && survey.paired) {
+    add(d, 'p', 'หลังดูหลักฐานแล้ว คุณยังอยากค้นต่อไหม?', 'note')
+    const flags = add(d, 'div', '', 'flags')
+    for (const label of ['อยากค้นต่อ', 'พอแล้ว']) {
+      const b = button(flags, label, () => {
+        v.follow = v.follow === label ? null : label
+        for (const child of flags.children)
+          child.setAttribute('aria-pressed', String(child.textContent === v.follow))
+      })
+      b.setAttribute('aria-pressed', String(v.follow === label))
+    }
+  }
   add(d, 'p', r.facts)
   if (r.check) add(d, 'p', 'ขอบเขตหลักฐาน · ' + r.check, 'note')
   for (const ref of r.refs ?? [r]) {
@@ -53,7 +65,9 @@ function show(i) {
     'p',
     survey.demo
       ? 'รอบซ้อมนี้ใช้คำถามที่เขียนไว้ล่วงหน้า ลองเลือกหนึ่งข้อหรือข้ามได้'
-      : 'เลือกหนึ่งข้อจากคำถามที่ AI เขียน หรือข้ามได้ ชื่อรุ่นจะเปิดหลังยืนยันครบทุกเรื่อง',
+      : survey.paired
+        ? 'เลือกข้อที่คุณอยากเปิดอ่านที่สุดหรือข้ามได้ หลังยืนยันจึงเห็นชื่อรุ่นและวิธีเขียน'
+        : 'เลือกหนึ่งข้อจากคำถามที่ AI เขียน หรือข้ามได้ ชื่อรุ่นจะเปิดหลังยืนยันครบทุกเรื่อง',
     'intro',
   )
   const choices = add(root, 'section', '')
@@ -84,10 +98,11 @@ function show(i) {
       f.setAttribute('aria-pressed', String(v.flags[k].has(j)))
     })
   })
-  button(choices, 'ยังไม่อยากอ่านสักข้อ', () => select(3), 'pick none')
+  button(choices, 'ยังไม่อยากอ่านสักข้อ', () => select(letters.length), 'pick none')
   add(root, 'p', 'ป้ายใต้คำถามเลือกได้หลายป้าย หรือเว้นไว้ก็ได้', 'note')
-  const evidence = source(root, r)
-  evidence.hidden = !!survey.relevance
+  if (survey.paired) add(root, 'p', 'เลือกหรือข้ามก่อน แล้วเปิดดูเบาะแสทั้งสองชิ้นได้', 'note')
+  const evidence = source(root, r, v)
+  evidence.hidden = (survey.paired || survey.relevance) && v.choice === null
   const nav = add(root, 'nav', '')
   const back = button(nav, '← ย้อนกลับ', () => show(i - 1))
   back.disabled = !i
@@ -117,10 +132,12 @@ function summary({ scores, order, selection = [] }) {
   add(
     root,
     'h1',
-    'คุณเลือกอ่าน ' + votes.filter((v) => v.choice !== 3).length + ' จาก ' + votes.length + ' เรื่อง',
+    'คุณเลือกอ่าน ' + votes.filter((v) => v.choice !== letters.length).length + ' จาก ' + votes.length + ' เรื่อง',
   )
   add(root, 'p', 'จำนวนข้อที่เลือกได้อาจต่างกัน ข้อที่ขาดไปไม่ถือว่าแพ้ และทุกคำถามยังต้องตรวจข้อเท็จจริง', 'intro')
   const money = (n) => 'US$' + (n / 1e6).toFixed(6)
+  // M11.5 includes nomination costs in each model's score already.
+  const costs = survey.paired ? [...scores, ...selection] : scores
   const list = add(root, 'section', '', 'totals')
   scores.forEach(({ name, microUSD, skipped, invalid }, j) => {
     const card = add(list, 'article', '')
@@ -143,14 +160,21 @@ function summary({ scores, order, selection = [] }) {
       root,
       'p',
       'ประมาณการรอบที่ได้ผลครบ ' +
-        money(scores.reduce((sum, x) => sum + x.microUSD, 0)) +
+        money(costs.reduce((sum, x) => sum + x.microUSD, 0)) +
         ' จากโทเคนตามราคาปกติ ยอดเรียกเก็บจริงอาจต่างออกไป',
       'note',
     )
   if (selection.length) {
     add(root, 'h2', 'เรื่องที่แต่ละรุ่นคัดไว้')
     for (const s of selection)
-      add(root, 'p', s.name + ' · ' + (s.invalid ? 'ผลคัดเลือกไม่สมบูรณ์' : s.places.join(' → ') || 'งดเสนอ'))
+      add(
+        root,
+        'p',
+        s.name +
+          ' · ' +
+          (s.invalid ? 'ผลคัดเลือกไม่สมบูรณ์' : s.places.join(' → ') || 'งดเสนอ') +
+          (survey.paired ? ' · ' + money(s.microUSD) : ''),
+      )
   }
   survey.rounds.forEach((r, i) => {
     add(root, 'h2', r.place)
@@ -163,6 +187,7 @@ function summary({ scores, order, selection = [] }) {
       )
       add(p, 'p', q || 'ไม่มีคำถามที่ผ่านรูปแบบ')
     })
+    if (votes[i].follow) add(root, 'p', 'หลังดูหลักฐาน · ' + votes[i].follow, 'note')
     source(root, r)
   })
   if (survey.demo) button(root, 'เริ่มซ้อมใหม่', () => location.reload(), 'primary')
@@ -170,6 +195,8 @@ function summary({ scores, order, selection = [] }) {
 load('survey')
   .then((data) => {
     survey = data
+    if (survey.paired) marks.push('อ่านง่าย', 'เชื่อมสถานที่กับอดีต')
+    letters = survey.paired ? ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'] : ['ก', 'ข', 'ค']
     votes = survey.rounds.map(() => ({ choice: null, flags: letters.map(() => new Set()) }))
     if (survey.relevance) marks.push('ใกล้ตัว', 'ไกลตัวไป')
     document.querySelector('#mode').textContent = survey.demo ? 'ซ้อมเลือก · ไม่มีค่าใช้จ่าย' : 'ทดสอบปิดชื่อรุ่น'

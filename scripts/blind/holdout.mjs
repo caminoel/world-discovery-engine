@@ -1,0 +1,88 @@
+// Frozen public paraphrases for the second blind trial, checked 2026-12-13.
+// Keep links and locators in the private review, outside model inputs.
+export const holdout = [
+  {
+    seed: {
+      id: 'g0',
+      place: 'กรีนิช · อังกฤษ',
+      anchor: 'กรีนิช',
+      query: 'ยืนตรงเส้นเดิม',
+      fact: 'ปี 1884 ที่ประชุมเลือกเส้นผ่านกล้องดูดาวที่กรีนิชเป็นเส้นลองจิจูดศูนย์องศาของโลก',
+      source: 'https://www.rmg.co.uk/stories/time/what-prime-meridian-why-it-greenwich',
+      locator: 'Royal Museums Greenwich · การประชุมปี 1884 และกล้อง Airy Transit Circle',
+    },
+    detail: {
+      id: 'g1',
+      facet: 'เครื่องมือสองยุค',
+      focus: ['ศูนย์', 'มือถือ', 'ดาวเทียม', 'เส้น'],
+      spoilers: ['ตะวันออก', 'ร้อยเมตร'],
+      fact: 'จากเส้นเก่าบนพื้น นักท่องเที่ยวต้องเดินไปทางตะวันออกราว 102 เมตรจึงถึงเส้นศูนย์องศาตามระบบนำทางดาวเทียม',
+      check: 'ระยะเป็นค่าประมาณ ไม่รับประกันค่าบนเครื่องแต่ละเครื่อง',
+      source: 'https://doi.org/10.1007/s00190-015-0844-y',
+      locator: 'Malys et al. · Why the Greenwich meridian moved · Abstract',
+    },
+  },
+  {
+    seed: {
+      id: 'e0',
+      place: 'เกาะเอลลิส · สหรัฐอเมริกา',
+      anchor: 'เอลลิส',
+      query: 'เขตแดนกับชายฝั่ง',
+      fact: 'ข้อตกลงปี 1834 ระบุว่าเกาะเอลลิสในสมัยนั้นอยู่ในเขตรัฐนิวยอร์ก แม้เกาะจะอยู่ฝั่งนิวเจอร์ซีย์ของแม่น้ำ',
+      source: 'https://www.law.cornell.edu/supct/html/120ORIG.ZS.html',
+      locator: 'ศาลสูงสุดสหรัฐฯ · New Jersey v. New York (1998) · Syllabus ย่อหน้าแรก',
+    },
+    detail: {
+      id: 'e1',
+      facet: 'เปลี่ยนเขตโดยไม่ข้ามน้ำ',
+      focus: ['รัฐ', 'เขต', 'ถม', 'ฝั่ง'],
+      spoilers: ['นิวเจอร์ซีย์', 'สองรัฐ'],
+      fact: 'ปัจจุบันอาคารหลักอยู่ในเขตรัฐนิวยอร์ก แต่พื้นที่ถมเพิ่มส่วนใหญ่อยู่ในเขตรัฐนิวเจอร์ซีย์',
+      check: 'แยกเขตรัฐจากกรรมสิทธิ์ของรัฐบาลกลาง ห้ามระบุจุดข้ามเขตที่แน่นอน',
+      source: 'https://www.nps.gov/elis/faqs.htm',
+      locator: 'National Park Service · Is Ellis Island in New York or New Jersey?',
+    },
+  },
+  {
+    seed: {
+      id: 'h0',
+      place: 'เกาะเฮย์มาเอย์ · ไอซ์แลนด์',
+      anchor: 'เฮย์มาเอย์',
+      query: 'ทางออกของเกาะ',
+      fact: 'ปี 1973 ภูเขาไฟบนเกาะเฮย์มาเอย์ปะทุ ชาวเกาะต้องอพยพกลางดึก',
+      source: 'https://www.eldheimar.is/?lang=en',
+      locator: 'พิพิธภัณฑ์ Eldheimar · The dramatic volcanic eruption',
+    },
+    detail: {
+      id: 'h1',
+      facet: 'ช่องทางที่เกือบปิด',
+      focus: ['เรือ', 'ท่า', 'ลาวา'],
+      spoilers: ['สามสิบ', 'เกือบปิด'],
+      fact: 'รายงานสถานการณ์วันที่ 9 มีนาคมระบุว่าลาวาไหลลงทะเล อีกเพียงราว 30 เมตรก็จะปิดทางเข้าท่าเรือ',
+      check: 'เป็นรายงานภายหลังการอพยพ ห้ามสรุปว่าท่าเรือปิดจริงหรือใช้ระยะนี้ในคืนอพยพ',
+      source: 'https://volcano.si.edu/volcano.cfm?vn=372010',
+      locator: 'Smithsonian Global Volcanism Program · Vestmannaeyjar · Card 1582, 12 March 1973',
+    },
+  },
+  {
+    seed: {
+      id: 't0',
+      place: 'ทาวเวอร์บริดจ์ · ลอนดอน',
+      anchor: 'ทาวเวอร์บริดจ์',
+      query: 'ข้ามแม่น้ำตอนสะพานเปิด',
+      fact: 'วันที่ 9 กรกฎาคม 1894 ทาวเวอร์บริดจ์เปิดให้คนเดินเท้าข้าม และยกสะพานให้เรือผ่านถึง 13 ครั้ง',
+      source: 'https://www.towerbridge.org.uk/stories/timeline-the-construction-of-tower-bridge',
+      locator: 'Tower Bridge · Timeline · 9 July 1894',
+    },
+    detail: {
+      id: 't1',
+      facet: 'ทางข้ามอีกระดับ',
+      focus: ['เรือ', 'ยก', 'เดิน', 'ข้าม'],
+      spoilers: ['ทางเดินสูง', 'ระหว่างหอ', 'ด้านบน', 'ชั้นบน'],
+      fact: 'ทางเดินคู่ที่เชื่อมหอสะพานด้านบนออกแบบไว้ให้คนเดินข้ามได้แม้ตอนยกสะพาน',
+      check: 'อธิบายเจตนาการออกแบบเท่านั้น ห้ามเดาว่าคนวันนั้นเลือกใช้ทางไหน',
+      source: 'https://www.britannica.com/topic/Tower-Bridge',
+      locator: 'Britannica · Tower Bridge · ย่อหน้า The bridge was completed in 1894',
+    },
+  },
+]

@@ -211,6 +211,12 @@ The six displayable questions cover three places. An opening repeated across two
 
 The founder requested editorial review, a Daily Discovery improvement and criteria before M12. Present the same issue as six manually switchable groups. A date-based rotation could imply fresh acquisition and hide some stories. Keep the full reader directly reachable. The private worksheet takes manual answers, so it can distinguish skipping from absence without click tracking. Optional file transfer leaves retention with the reader. The [review thresholds](M11-READINESS.md) are proposed, independent from AI evaluation and production approval.
 
+## M11.4 · Separate story choice from question writing
+
+The founder approved preparation after PR #28 and requested a cost notice before live requests. A shared shortlist gives all three models the same questions to tackle. Letting each write only its own picks would mix subject preference with writing quality. Pool nominations, retain individual ranks, allow abstentions, freeze both prompt variants and show their names only after the reader confirms. Extra writing calls increase the [proposed budget](M11-ROUND-TWO.md). Different format checks and clues complicate interpretation, so report omissions separately and inspect matched pairs. Keep the old paid run closed. No permanent model, schedule, infrastructure or M12 decision follows.
+
+Keep the paired review for reproducibility. M11.4 accounts for nominations separately, while M11.5 already includes nominations in model totals. Keep both modes outside the production bundle.
+
 ## M11.5 editorial relevance
 
 Use relevance and significance to filter the research queue before drafting. Clever phrasing alone leaves the topic unchanged. The [trial](M11-RELEVANCE.md) uses the proposed six weights and experimental minimum scores. Its eight examples and scores are editorial judgements. Showing multiple themes gives a broader first screen at the cost of strict score order. Keep choices ephemeral and visible to the reader. This precludes longitudinal measurement and protects private interests. Hold publication, model selection and automation pending separate evidence and approval.
