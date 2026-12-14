@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M13 editorial intelligence and brand matching**
+**Current work — M13.2 · Editorial Bridge drafts**
+
+[PR #41](https://github.com/caminoel/world-discovery-engine/pull/41) merged at `8e5c20c`. [M13.2](M13-BRAND-MATCHING.md#m132--drafts-in-editorial-bridge) connects selected angles to the M9 writing form at `/deep/angles.html` in the development preview. A preview precedes each manual save. Versions are separate by story and brand and last for the page only. No production API, deployment, live inference, approval or publication.
+
+## M13 editorial intelligence and brand matching
 
 [PR #39](https://github.com/caminoel/world-discovery-engine/pull/39) and [PR #40](https://github.com/caminoel/world-discovery-engine/pull/40) merged into main. The proposed M12.6 live run was skipped. [M13](M13-BRAND-MATCHING.md) opens at `/deep/angles.html` in the development preview. Six public drafts support independent recommendations, overrides and private reading. Changes last for the page only. No live model, production data access, publishing or deployment.
 
@@ -266,7 +270,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Continue M13 by assessing whether these editing choices should be reusable in Editorial Bridge. Preserve separate brand revisions and carry no changes into private drafts without an explicit choice and a clear preview. M10 acceptance and the operational review remain open. Expense approval is required before live inference.
+Decide whether M13 stories should have persistent draft identities and how to connect them with research and brand assignments. Preserve held stories, revision history and private reading. Review cost and privacy before enabling any live API. Planner acceptance and the operational review remain open.
 
 ### Earlier open evaluation questions
 

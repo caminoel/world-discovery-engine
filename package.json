@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc --noEmit && tsc -p worker && tsc -p planner",
+    "typecheck": "tsc --noEmit && tsc -p scripts/matching && tsc -p worker && tsc -p planner",
     "story:edition": "node --permission --allow-fs-read=./scripts/research --allow-fs-read=./scripts/deep --allow-fs-read=./scripts/discovery --allow-fs-read=./src --allow-fs-read=./config scripts/research/edition/cli.mjs",
     "story:desk": "node --permission --allow-fs-read=./scripts/research --allow-fs-read=./scripts/deep scripts/research/desk/cli.mjs",
     "trial:research": "node --permission --allow-fs-read=./scripts/research --allow-fs-read=./scripts/deep --allow-fs-read=./src --allow-fs-read=./worker --allow-fs-read=./config scripts/research/cli.mjs",

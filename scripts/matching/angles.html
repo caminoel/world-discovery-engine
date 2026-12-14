@@ -8,6 +8,7 @@
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="reader.css" />
     <link rel="stylesheet" href="angles.css" />
+    <link rel="stylesheet" href="bridge.css" />
     <script type="module" src="angles.mjs"></script>
   </head>
   <body>
@@ -32,9 +33,15 @@
       <div class="actions">
         <button id="accept">เลือกตามคำแนะนำ</button>
         <button id="personal" aria-pressed="false">เก็บไว้อ่านเอง</button>
-        <button id="reset">เริ่มเรื่องนี้ใหม่</button>
+        <button id="reset">ล้างการเลือก</button>
       </div>
       <div id="status" role="status" aria-live="polite"></div>
+      <div id="transfer" hidden>
+        <button id="write">เปิดใน Editorial Bridge →</button>
+        <p class="hint">ดูตัวอย่างและแก้ร่างแยกแบรนด์ก่อนบันทึก</p>
+      </div>
+      <p id="revisions" class="hint" hidden></p>
+      <p id="transfer-error" role="alert" hidden></p>
       <p class="hint">ใช้เฉพาะหน้านี้ รีโหลดแล้วเริ่มใหม่ · ไม่มีการส่งเข้า Story Bank หรือเผยแพร่</p>
       <details id="summary">
         <summary>ดูรายการที่เลือก</summary>

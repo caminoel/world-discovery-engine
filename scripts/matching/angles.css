@@ -305,3 +305,26 @@ li {
     margin: 0;
   }
 }
+#transfer {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+#write {
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #963e1d;
+  color: white;
+  font-weight: 650;
+}
+#write:hover {
+  background: #792e11;
+}
+#write:disabled {
+  opacity: 0.65;
+}
+#transfer-error {
+  color: var(--rust);
+}
