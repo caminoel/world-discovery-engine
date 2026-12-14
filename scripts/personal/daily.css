@@ -163,7 +163,7 @@ footer {
   gap: 0.65rem;
   margin: 1.2rem 0;
 }
-button,
+main button,
 .action {
   font:
     600 0.98rem Thai,
@@ -175,18 +175,18 @@ button,
   background: transparent;
   padding: 0.52rem 1rem;
 }
-button[aria-pressed='true'],
+main button[aria-pressed='true'],
 .action {
   background: var(--ink);
   color: white;
 }
-button:hover,
+main button:hover,
 .action:hover {
   background: #266054;
   color: white;
   text-decoration: none;
 }
-button:disabled {
+main button:disabled {
   opacity: 0.55;
 }
 .row {

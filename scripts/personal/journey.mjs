@@ -311,7 +311,7 @@ function choice(root, s, p, onChange) {
   }
   draw()
 }
-export function continueStory(root, s, p) {
+export function continueStory(root, s, p, hasStudyLink = false) {
   if (!s) return
   const pane = el(root, 'section', '', 'path-panel')
   el(pane, 'div', themes[s.theme], 'path-kicker')
@@ -319,7 +319,7 @@ export function continueStory(root, s, p) {
   map(pane, s, p)
   el(pane, 'div', s.era, 'time-note')
   const row = group(pane)
-  link(row, url('study', s.id), 'ค้นคว้าต่อ', 'path-primary')
+  if (!hasStudyLink) link(row, url('study', s.id), 'ค้นคว้าต่อ', 'path-primary')
   if (!s.hold) link(row, url('pair', s.id), 'มองสองเรื่องพร้อมกัน')
   link(row, url('rank', s.id), 'เทียบเรื่องน่าอ่าน')
   link(row, url('visit', s.id), 'เทียบจุดหมาย')

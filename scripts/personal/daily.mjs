@@ -1,3 +1,4 @@
+import { storyActions } from './actions.mjs'
 import { hub, pairUI, continueStory, personalize, loadPaths } from './journey.mjs'
 import { readingSet } from './feedback.mjs'
 import { preference, themes } from './paths.mjs'
@@ -161,11 +162,9 @@ function article(s, issue, p, profile) {
     a.rel = 'noopener noreferrer'
     add(li, 'div', ref.locator, 'hint')
   }
-  const tools = add(page, 'div', '', 'tools')
-  star(tools, s.id, p)
-  link(tools, openDesk(s.id), 'เลือกมุมเล่าเพื่อเขียนต่อ', 'action')
+  storyActions(page, s, star(page, s.id, p))
   const node = profile.items.find((t) => t.id === s.id)
-  continueStory(page, node, profile)
+  continueStory(page, node, profile, true)
 }
 function show(issue, p, archive, profile) {
   const bar = add(main, 'div', '', 'mastline')

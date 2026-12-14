@@ -4,6 +4,10 @@
 
 ## Private content preparation
 
+At the end of a morning article or library story, use **คุณอยากทำอะไรกับเรื่องนี้?**. Save the story for reading or choose **อยากรู้ลึกกว่านี้** to open its own research file. Requesting a follow-up still takes a separate action there.
+
+Select **หมอๆ ตะลุยโลก**, **Patourlogy** or **ทั้งสองแบรนด์** to open **โพสต์** over the article. Close with **กลับไปอ่าน**. The editor restores previous work first. Unfinished changes prompt before closing. A held topic keeps the reading and research actions but withholds writing. **เลือกมุมเล่าเอง** keeps the longer workflow available. Saved reader drafts and calendar writing links also enter the post tab.
+
 Open Studio at `/#studio` and choose a story under **เรื่องเดียว สองแบรนด์**. On the owner Site, the following links open both brands in **โพสต์**.
 
 | Story | หมอๆ ตะลุยโลก | Patourlogy |

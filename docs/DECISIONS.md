@@ -316,3 +316,7 @@ Freeze three public prompts for an offline evaluation rehearsal. Keep individual
 **Implementation** — Use the existing private book and the two channels already in the pillar mix. Share the master paragraphs with Facebook to avoid two drifting versions of the same text. Store the optional Instagram caption in the same brand revision. Saving and restoring act on both channels together. The owner can still use the reading library without choosing any brand.
 
 A separate publication queue would require agreement on the external receiver and controls. Keep the simulated adapter outside the reader. A clipboard draft is explicitly marked internal and conveys no approval. Rights, source checks and an approved package remain prerequisites to external delivery.
+
+### M10 · Start with the article
+
+The founder asked for simpler navigation. Reuse the private writing dialog inside the reader so the owner can close it and keep reading. A click chooses one or both angles explicitly. Retain manual angle selection and block writing on held topics. Opening research or writing never queues a follow-up, stores a draft, calls a provider or sends a package. The cost of this choice is that reading pages load the shared angle catalog and editor styles. The editor code and saved revisions load only on demand.

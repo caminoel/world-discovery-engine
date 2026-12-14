@@ -2,7 +2,7 @@
 
 **Current work — M10 · Private content for หมอๆ ตะลุยโลก and Patourlogy**
 
-The founder paused the timeline at M20. [Studio](M10-PLANNER.md#private-content-preparation) now gives the owner two stories with separate Facebook and Instagram copy per brand. The owner can adapt other reader drafts in the same editor. M10 external delivery is still open. No paid model run, publication or new integration is enabled.
+The founder paused the timeline at M20. [Studio](M10-PLANNER.md#private-content-preparation) now gives the owner two stories with separate Facebook and Instagram copy per brand. Morning and library articles now offer inline brand writing, saving for later and a link to research. The owner can adapt other reader drafts in the same editor. M10 external delivery is still open. No paid model run, publication or new integration is enabled.
 
 ## M16–M19 integration and M20 preparation on hold
 

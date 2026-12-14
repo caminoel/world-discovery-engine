@@ -20,6 +20,8 @@ const mimes = {
 function add(name, contents) {
   const type = name === 'explore' ? mimes.html : mimes[name.split('.').at(-1)]
   if (type === mimes.html && name !== 'explore') {
+    if (['index.html', 'library.html', 'edition-story.html', 'wind.html'].includes(name))
+      contents = contents.toString().replace('</head>', '<link rel="stylesheet" href="/bridge.css"></head>')
     contents = contents
       .toString()
       .replace(
@@ -104,6 +106,7 @@ for (const name of [
   'index.html',
   'daily.css',
   'daily.mjs',
+  'actions.mjs',
   'calendar.css',
   'outline.mjs',
   'calendar-model.mjs',

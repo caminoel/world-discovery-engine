@@ -224,6 +224,6 @@ if (shelf) {
     await write(true)
   } else if (location.hash === '#' + story.id && story.angles.some((a) => a.id === resume) && !story.hold) {
     apply(resume)
-    $('#write').click()
+    await write(true)
   }
 }

@@ -35,7 +35,9 @@ function Workbench({
   items,
   dialog,
   posts,
+  fromStory,
 }: {
+  fromStory: boolean
   posts: boolean
   topic: Topic
   items: Proposal[]
@@ -81,9 +83,10 @@ function Workbench({
       setBusy(false)
     }
   }
+  const back = fromStory ? 'กลับไปอ่าน' : 'กลับไปเลือกมุมเล่า'
   function close() {
     if (busy) return
-    if (!editing || confirm('ทิ้งการแก้ไขที่ยังไม่บันทึกและกลับไปเลือกมุมเล่า?')) dialog.close()
+    if (!editing || confirm('ทิ้งการแก้ไขที่ยังไม่บันทึกและ' + back + '?')) dialog.close()
   }
   useEffect(() => {
     const cancel = (e: Event) => {
@@ -107,8 +110,8 @@ function Workbench({
         <strong id="bridge-name" lang="en">
           {step === 3 ? 'Content Studio' : 'Editorial Bridge'}
         </strong>
-        <button onClick={close} aria-label="กลับไปเลือกมุมเล่า">
-          กลับไปเลือกมุมเล่า ×
+        <button onClick={close} aria-label={back}>
+          {back} ×
         </button>
       </div>
       <div className="inside" inert={busy}>
@@ -257,6 +260,7 @@ export async function openBridge(
   pick: Parameters<typeof propose>[1],
   onClose: () => void,
   posts = false,
+  trigger?: HTMLButtonElement,
 ) {
   const items = propose(topic, pick)
   if (!items.length) return
@@ -264,6 +268,7 @@ export async function openBridge(
     initial = await shelf.load(topic.id)
     book = revisionBook(initial)
   }
+  if (trigger && !trigger.isConnected) return
   const dialog = document.createElement('dialog')
   dialog.id = 'bridge'
   dialog.setAttribute('aria-labelledby', 'bridge-name')
@@ -278,6 +283,6 @@ export async function openBridge(
     },
     { once: true },
   )
-  root.render(<Workbench topic={topic} items={items} dialog={dialog} posts={posts} />)
+  root.render(<Workbench topic={topic} items={items} dialog={dialog} posts={posts} fromStory={!!trigger} />)
   dialog.showModal()
 }
