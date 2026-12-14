@@ -1,3 +1,5 @@
+import { journal, assignment, context } from './journal.mjs'
+import { fixedStories } from './catalog.mjs'
 import { revisionBook } from '../matching/transfer.ts'
 
 const lenses = ['history', 'exchange', 'landscape', 'map']
@@ -34,7 +36,7 @@ function reference(r) {
   )
   return { url: u.href, title: text(r.title, 150), locator: text(r.locator, 230) }
 }
-export function validate(stories, day, previous) {
+export function validate(stories, day, previous, known = new Set(), follow = null) {
   check(Array.isArray(stories) && stories.length === 5)
   const norm = (v) =>
     v
@@ -65,6 +67,8 @@ export function validate(stories, day, previous) {
       invitation = text(s.invitation, 180)
     check(norm(question) !== norm(invitation))
     return {
+      ...context(s, text, check, known),
+      ...(s.parent ? { parent: s.parent } : {}),
       id: 'day-' + day.replaceAll('-', '') + '-' + (i + 1),
       title,
       label: text(s.label, 45),
@@ -80,6 +84,8 @@ export function validate(stories, day, previous) {
     }
   })
   check(new Set(result.map((s) => s.lens)).size >= 3)
+  const parents = result.filter((s) => s.parent)
+  check(parents.length === (follow ? 1 : 0) && (!follow || parents[0].parent === follow.id), 409)
   return result
 }
 export async function api(req, db, library, now = new Date()) {
@@ -112,6 +118,7 @@ export async function api(req, db, library, now = new Date()) {
     const all = async (...p) => (await q(...p).all()).results
     const mode = async () =>
       (await q("SELECT mode FROM delivery WHERE setting='daily'").first())?.mode || 'on'
+    if (path === 'paths') return await journal({ q, all, library, url, b, owner, check, reply })
     if (service) {
       check(post === (path === 'issue'), 405)
       const recent = await all(
@@ -121,14 +128,43 @@ export async function api(req, db, library, now = new Date()) {
         ...Object.values(library).map((s) => s.title),
         ...recent.flatMap((r) => JSON.parse(r.titles)),
       ]
-      if (!post) return reply({ today, mode: await mode(), ready: recent[0]?.day === today, titles })
+      const active = await mode()
+      const ready = recent[0]?.day === today
+      if (!post && (active === 'off' || ready)) return reply({ today, mode: active, ready, titles })
+      const plan = await assignment(q, library)
+      const targets = fixedStories(library).map((s) => [s.id, s.title])
+      for (const r of recent.slice(0, 10))
+        JSON.parse(r.titles).forEach((title, i) =>
+          targets.push(['day-' + r.day.replaceAll('-', '') + '-' + (i + 1), title]),
+        )
+      if (!post) return reply({ today, mode: active, ready, titles, targets, ...plan })
       check(b.day === today, 400)
-      const stories = validate(b.stories, today, titles)
-      const inserted = await q(
+      const stories = validate(b.stories, today, titles, new Set(targets.map((t) => t[0])), plan.follow)
+      const insert = q(
         "INSERT OR IGNORE INTO issues(day,payload) SELECT ?,? WHERE NOT EXISTS (SELECT 1 FROM delivery WHERE setting='daily' AND mode='off')",
         today,
         JSON.stringify(stories),
-      ).run()
+      )
+      const child = stories.find((s) => s.parent)
+      const inserted = child
+        ? (
+            await db.batch([
+              q(
+                "INSERT OR IGNORE INTO issues(day,payload) SELECT ?,? WHERE NOT EXISTS (SELECT 1 FROM delivery WHERE setting='daily' AND mode='off') AND (SELECT topic FROM reading_queue WHERE result IS NULL ORDER BY rowid LIMIT 1)=?",
+                today,
+                JSON.stringify(stories),
+                child.parent,
+              ),
+              q(
+                'UPDATE reading_queue SET result=? WHERE topic=? AND result IS NULL AND EXISTS (SELECT 1 FROM issues WHERE day=? AND payload=?)',
+                child.id,
+                child.parent,
+                today,
+                JSON.stringify(stories),
+              ),
+            ])
+          )[0]
+        : await insert.run()
       check(inserted.meta.changes === 1, 409)
       return reply({ day: today, count: stories.length }, 201)
     }

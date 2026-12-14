@@ -118,3 +118,36 @@ module.exports.receipt = sqliteTable('discovery_copy', {
   recipient: text('recipient').notNull(),
   visitor: text('visitor'),
 })
+
+// Separate explicit reader signals from private research and the public follow-up queue.
+module.exports.study = sqliteTable(
+  'reading_study',
+  {
+    ...scoped(),
+    version: text('version').notNull(),
+    question: text('question').notNull(),
+    notes: text('notes').notNull(),
+  },
+  key,
+)
+module.exports.signals = sqliteTable(
+  'reading_signals',
+  {
+    ...scoped(),
+    kind: text('kind').notNull(),
+    theme: text('theme').notNull(),
+  },
+  key,
+)
+module.exports.mode = sqliteTable('reading_mode', {
+  owner: text('owner').primaryKey(),
+  mode: text('mode').notNull(),
+})
+module.exports.queue = sqliteTable(
+  'reading_queue',
+  {
+    ...scoped(),
+    result: text('result'),
+  },
+  key,
+)
