@@ -2,6 +2,34 @@
 
 **Scope approved for this stage** — Synthetic records in the development workspace only. The rehearsal stays outside the live release. This exercise establishes sender behavior against a local test double. Compatibility with the external Social Media Planner remains open.
 
+## Private content preparation
+
+### M10.3 and M10.4 · Read
+
+The owner reader keeps four primary destinations. **วันนี้** opens the latest available edition. The magazine lead follows the existing preference order and locates the story on the local Natural Earth layer. The other four stories remain visible. **สำรวจโลก** includes the map, long reads and research files. **โลกของฉัน** leads with favorites and retains opt-in settings. Existing research, calendar and explorer URLs remain valid.
+
+At the end of a morning article or library story, choose **เก็บไว้อ่าน**, **อยากรู้ลึกกว่านี้** or a brand. Research opens a file and requires a separate action to queue a request. A held story still blocks writing. **เลือกมุมเล่าเอง** retains manual selection.
+
+### M10.5 and M10.6 · Write
+
+Open **งานเขียน** at `/#studio`. Resume one brand or both under **ร่างของฉัน**. **เริ่มเรื่องใหม่** offers the current edition and available library stories. The month plan, idea bank and M9 research drafts retain their own routes. Prior work opens first, including older daily issues. The two authored starting sets remain available through these links.
+
+| Story | หมอๆ ตะลุยโลก | Patourlogy |
+| --- | --- | --- |
+| `/angles.html?posts=both#water` | Water moving uphill and the dry season | Why two rows of eight mills look different |
+| `/angles.html?posts=both#dejima` | How overseas news reached Edo | Read a former island in the modern city |
+
+Select the brand and channel. A previously saved revision takes precedence. Open **เปิดดูร่างตั้งต้น** to compare the authored starter and optionally replace only the visible channel after confirmation. Other readings and morning stories start with the existing master text and a blank Instagram field unless previously saved. No inference runs.
+
+Facebook edits the master paragraphs. A blank line separates paragraphs. Instagram has its own optional caption of up to 2,200 UTF-16 units. The editor retains the current channel while switching brands. **ดูตัวอย่าง** shows the selected text. **แก้ข้อความ** returns to editing. The save button names the pending brand or offers **บันทึกทั้ง 2 แบรนด์** when both are new or edited. Both channels save in the same brand revision. Untouched saved versions stay unchanged. Closing a changed draft asks before discard. Earlier revisions without a caption still open. Restoring an older revision includes its caption state. The owner book checks its version before writing. No automatic saves, new tables or backfills.
+
+Internal copy includes the brand, channel, draft warning and visible text only. The optional three-frame briefs contain no licensed assets. Keep access, authenticity and image rights under review. None of these drafts enter the M9 approval store, delivery ledger, planner or social channels. The rehearsal below remains synthetic.
+
+### Source notes for these drafts
+
+- [Kinderdijk water management](https://kinderdijk.nl/en/water-management/) describes seasonal operation. [Mills and pumping stations](https://kinderdijk.nl/en/windmills-pumping-stations/) describes the Nederwaard basin and the two alignments. [UNESCO](https://whc.unesco.org/en/list/818/) gives the landscape context. The flooded garden is an imagined situation.
+- [Dejima history](https://nagasakidejima.jp/english/history/) covers the fan shape, reclamation timeline and Dutch Report on World Events. [National Diet Library](https://www.ndl.go.jp/nichiran/e/s1/s1_2.html) section 3 describes translation and transmission to Edo. [Japan Guide](https://www.japan-guide.com/e/e4408.html) describes the present setting and reconstructions. The phone alert and alternate narrator are thought experiments.
+
 ## ผลทดสอบในพื้นที่พัฒนา
 
 | สถานการณ์จำลอง | ผลที่ตรวจได้ |

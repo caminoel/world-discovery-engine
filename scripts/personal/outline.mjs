@@ -74,7 +74,7 @@ export function outline(root, data) {
   const monthName = (m) => months[Number(m.slice(-2)) - 1] + ' ' + m.slice(0, 4)
   const shell = add(root, 'div', '', 'outline')
   const head = add(shell, 'div', '', 'cal-head')
-  a(head, 'สตูดิโอ', '/#studio', 'cal-home')
+  a(head, 'งานเขียน', '/#studio', 'cal-home')
   add(head, 'h1', 'เดือนนี้เล่าอะไรดี?')
   add(head, 'p', 'เลือกได้ถึง 4 เรื่องต่อเดือน เก็บเป็นแผนส่วนตัว ไม่มีการตั้งเวลาโพสต์')
   const bar = add(shell, 'div', '', 'cal-bar')

@@ -1,3 +1,4 @@
+import { storyActions } from './actions.mjs'
 import { loadPaths, continueStory } from './journey.mjs'
 import { request } from './client.mjs'
 
@@ -8,17 +9,19 @@ function mount() {
   const topic = a.hash.slice(1)
   const b = document.createElement('button')
   b.id = 'favorite'
-  b.className = 'extra-story'
   b.textContent = 'เก็บไว้อ่าน'
-  a.before(b)
   const related = document.createElement('div')
-  a.after(related)
+  const actions = document.createElement('div')
+  storyActions(actions, topic, b)
+  if (!actions.childElementCount) return
+  a.replaceWith(actions, related)
   loadPaths(topic)
     .then((p) =>
       continueStory(
         related,
         p.items.find((s) => s.id === topic),
         p,
+        true,
       ),
     )
     .catch(() => {
@@ -33,7 +36,6 @@ function mount() {
       await request('favorite', { topic, on: true })
       const link = document.createElement('a')
       link.href = '/#saved'
-      link.className = b.className
       link.id = 'favorite'
       link.textContent = 'เก็บแล้ว · เปิดโลกของฉัน'
       b.replaceWith(link)

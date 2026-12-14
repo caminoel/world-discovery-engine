@@ -22,6 +22,10 @@ See [project status](PROJECT-STATUS.md) for live and development results. The [l
 
 M1–M5 keep unsupported work in research-only status. Before M6, use manual checks or block eligibility if required evidence cannot be represented. M4 and M5 can use curated candidates without paid providers. Full expert and rights controls precede any handoff. Evaluate discovery quality before considering orchestration and validate simple ranking before fine-tuning.
 
+## Current priority
+
+The founder paused at M20 to use discoveries for both brands. The [M10 private content workspace](M10-PLANNER.md#private-content-preparation) covers writing before handoff. External acceptance still requires the receiver and checks in the M10 row.
+
 ## Founder-approved prototype sequence
 
 Keep the strategic milestone IDs. The founder approved steps 1–3 for early testing and asked to continue after trying the prototypes. After M19 the founder authorized an opt-in M16 trial. M10 acceptance remains open. This changes the order of experiments. Completion of a prototype leaves the corresponding full milestone open.

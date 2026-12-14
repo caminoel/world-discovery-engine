@@ -1,6 +1,6 @@
 import { readingSet } from './feedback.mjs'
 import { request } from './client.mjs'
-import { themes, related, interests, preference, ranked, isDaily } from './paths.mjs'
+import { themes, related, interests, preference, ranked } from './paths.mjs'
 const find = (p, id) => p.items.find((s) => s.id === id)
 const url = (route, id) => '/#' + route + (id ? '/' + id : '')
 const write = (op, topic, fields) => request('paths', { op, topic, ...fields })
@@ -311,7 +311,7 @@ function choice(root, s, p, onChange) {
   }
   draw()
 }
-export function continueStory(root, s, p) {
+export function continueStory(root, s, p, hasStudyLink = false) {
   if (!s) return
   const pane = el(root, 'section', '', 'path-panel')
   el(pane, 'div', themes[s.theme], 'path-kicker')
@@ -319,7 +319,7 @@ export function continueStory(root, s, p) {
   map(pane, s, p)
   el(pane, 'div', s.era, 'time-note')
   const row = group(pane)
-  link(row, url('study', s.id), 'ค้นคว้าต่อ', 'path-primary')
+  if (!hasStudyLink) link(row, url('study', s.id), 'ค้นคว้าต่อ', 'path-primary')
   if (!s.hold) link(row, url('pair', s.id), 'มองสองเรื่องพร้อมกัน')
   link(row, url('rank', s.id), 'เทียบเรื่องน่าอ่าน')
   link(row, url('visit', s.id), 'เทียบจุดหมาย')
@@ -334,7 +334,6 @@ export function continueStory(root, s, p) {
 }
 export function personalize(root, p) {
   const area = el(root, 'section', '', 'path-panel')
-  root.querySelector('h1').after(area)
   el(area, 'h2', 'เลือกว่าจะให้เว็บเรียนรู้อะไร')
   el(
     area,
@@ -398,9 +397,10 @@ export function personalize(root, p) {
   draw()
 }
 function explore(root, p) {
-  heading(root, 'EXPLORE', 'อยากเริ่มจากที่ไหน?')
+  heading(root, 'สำรวจโลก', 'อยากเริ่มจากที่ไหน?')
   const row = group(root)
   for (const [href, title] of [
+    ['/#research', 'แฟ้มและคิวค้นคว้า'],
     ['/#pair', 'มองสองเรื่องพร้อมกัน'],
     ['/explore#earth', 'แผนที่สำรวจโลก'],
     ['/library.html', 'คลังเรื่องยาว'],
@@ -648,21 +648,4 @@ export function hub(main, route, id, p) {
   if (route === 'research') research(root, p)
   if (route === 'study' && s) study(root, s, p)
   if (route === 'rank' || route === 'visit') ranking(root, p, s, route === 'visit' ? 'visit' : 'later')
-  if (route === 'studio') {
-    heading(root, 'STUDIO', 'อยากเล่าเรื่องไหนต่อ?')
-    const promo = link(root, '/#calendar', '', 'cal-promo')
-    el(promo, 'small', 'แผนเรื่องรายเดือน')
-    el(promo, 'strong', 'เดือนนี้เล่าอะไรดี?')
-    el(promo, 'span', 'ดูเรื่องที่เข้ากับฤดูกาล เช็กหัวข้อซ้ำ แล้วเลือกเก็บไว้ให้แต่ละแบรนด์')
-    for (const [href, title, desc] of [
-      ['/angles.html', 'เขียนจากบทอ่าน', 'เลือกมุมเล่าให้หมอๆ ตะลุยโลก หรือ Patourlogy'],
-      ['/#saved', 'กลับไปเขียนร่างที่บันทึก', 'เปิดร่างล่าสุดของแต่ละแบรนด์'],
-      ['/explore#bank', 'คลังไอเดีย', 'เรื่องที่เลือกไว้สำหรับแบรนด์และการเดินทาง'],
-      ['/explore#editorial', 'Editorial Bridge', 'เขียนและตรวจชุดงานจากแฟ้มวิจัย'],
-    ])
-      listItem(root, { title, href }, desc)
-    el(root, 'h2', 'เลือกจากฉบับเช้า')
-    for (const s of p.items.filter((s) => isDaily(s.id)).slice(0, 5))
-      listItem(root, s, 'เริ่มร่าง · ' + s.pin, '/angles.html#' + s.id)
-  }
 }

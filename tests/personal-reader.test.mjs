@@ -94,7 +94,7 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
     topic: topic.id,
     version: '',
     brand: items[0].brand,
-    draft: { ...items[0].draft, title: 'private test title' },
+    draft: { ...items[0].draft, title: 'private test title', instagram: 'private IG caption' },
   }
   assert.equal((await call('shelf')).status, 403)
   assert.equal((await call('book', 'alice', payload, { origin: 'https://other.test' })).status, 403)
@@ -109,10 +109,16 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
     draft: items[1].draft,
   })
   assert.equal(second.history.length, 2)
+  const saved = (await call('book?topic=' + topic.id, 'alice')).history
+  assert.equal(saved[0][1][0].draft.instagram, payload.draft.instagram)
+  assert.equal(saved[1][1][0].draft.instagram, undefined)
+  assert.deepEqual((await call('book?topic=' + topic.id, 'bob')).history, [])
+  assert.ok(!JSON.stringify(await call('brief')).includes(payload.draft.instagram))
   await call('favorite', 'alice', { topic: topic.id, on: true })
   const shelf = await call('shelf', 'alice')
   assert.equal(shelf.titles[topic.id].title, topic.title)
   assert.equal(shelf.drafts.length, 2)
+  assert.ok(!JSON.stringify(shelf).includes(payload.draft.instagram))
   for (const item of items) {
     const board = await call(calendarPath({ brand: item.brand }), 'alice')
     assert.equal(board.items.find((s) => s.id === topic.id).draft, item.draft.pillar)
@@ -328,4 +334,54 @@ test('source reminders use Bangkok review dates, separate from the morning brief
   assert.deepEqual(await call('brief'), before)
   assert.equal((await call('calendar', 'a', { ...review, on: false })).checked, null)
   assert.equal((await get('a')).checked, null)
+})
+
+test('a paired save checks both drafts before committing one version of the owner book', async () => {
+  const call = setup()
+  const topic = match(
+    catalog.entries.find((t) => t.id === 'water'),
+    catalog.brands,
+    catalog.pillars,
+  )
+  const changes = propose(topic, decide(topic, fresh(topic), 'suggestion')).map(({ brand, draft }) => ({
+    brand,
+    draft: { ...draft, instagram: 'คำบรรยาย ' + brand },
+  }))
+  const payload = { topic: topic.id, version: '', changes }
+  const read = () => call('book?topic=water', 'owner')
+  const save = async (p) => call('book', 'owner', p)
+  assert.equal((await call('book', null, payload)).status, 403)
+  assert.equal((await call('book', 'owner', payload, { origin: 'https://other.test' })).status, 403)
+  assert.equal((await save({ ...payload, topic: 'border' })).status, 404)
+  const invalid = structuredClone(changes)
+  invalid[1].draft.title = ''
+  for (const rejected of [[], [changes[0], changes[0]], invalid, [...changes, changes[0]]]) {
+    assert.equal((await save({ ...payload, changes: rejected })).status, 400)
+    assert.deepEqual((await read()).history, [])
+  }
+  const first = await save(payload)
+  assert.equal(first.status, 200)
+  assert.equal(first.history.length, 2)
+  assert.equal((await save(payload)).status, 409)
+  assert.deepEqual((await call('book?topic=water', 'other')).history, [])
+  const version = first.version
+  const duplicate = structuredClone(changes)
+  duplicate[1].draft.instagram = duplicate[0].draft.instagram
+  assert.equal((await save({ ...payload, version, changes: duplicate })).status, 400)
+  assert.equal((await save({ ...payload, version, erase: true, brand: changes[0].brand })).status, 400)
+  assert.deepEqual(await read(), first)
+  const swapped = structuredClone(changes)
+  swapped[0].draft.instagram = changes[1].draft.instagram
+  swapped[1].draft.instagram = changes[0].draft.instagram
+  const second = await save({ ...payload, version, changes: swapped })
+  assert.equal(second.status, 200)
+  assert.notEqual(second.version, version)
+  for (const [i, [key, rows]] of second.history.entries()) {
+    assert.equal(key, 'water/' + changes[i].brand)
+    assert.equal(rows.length, 2)
+    assert.deepEqual(rows[0], first.history[i][1][0])
+    assert.equal(rows[1].draft.instagram, swapped[i].draft.instagram)
+  }
+  assert.equal((await save({ ...payload, version })).status, 409)
+  assert.deepEqual(await read(), second)
 })

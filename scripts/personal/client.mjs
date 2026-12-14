@@ -24,8 +24,8 @@ globalThis.readerShelf = {
     version = data.version
     return data.history
   },
-  async save(topic, brand, draft) {
-    const data = await request('book', { topic, brand, version, draft })
+  async save(topic, changes) {
+    const data = await request('book', { topic, version, ...(changes.length === 1 ? changes[0] : { changes }) })
     version = data.version
     return data.history
   },
