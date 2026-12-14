@@ -55,3 +55,12 @@ export function issue(state) {
   if (new Set(words).size !== words.length) return 'สองแบรนด์ใช้ประโยคเปิดซ้ำกัน ลองเปลี่ยนมุมเล่าของแบรนด์หนึ่ง'
   return ''
 }
+
+// Opening an editor is an explicit choice, independent of favorites or the morning queue.
+export function postChoices(topic) {
+  if (topic.hold) return []
+  const picks = topic.angles.map(({ id, name }) => ({ name, pick: decide(topic, fresh(topic), id) }))
+  const pair = topic.angles.reduce((pick, angle) => decide(topic, pick, angle.id), fresh(topic))
+  if (pair.choices.length === 2) picks.push({ name: 'ทั้งสองแบรนด์', pick: pair })
+  return picks.filter(({ pick }) => !issue(pick))
+}

@@ -7,13 +7,20 @@ export function PostEditor({
   item,
   draft,
   edit,
+  channel,
+  switchTo,
+  preview,
+  setPreview,
 }: {
+  channel: 'Facebook' | 'Instagram'
+  switchTo: (channel: 'Facebook' | 'Instagram') => void
+  preview: boolean
+  setPreview: (on: boolean) => void
   topic: Topic
   item: Proposal
   draft: WritingDraft
   edit: (change: Partial<WritingDraft>) => void
 }) {
-  const [channel, switchTo] = useState<'Facebook' | 'Instagram'>('Facebook')
   const [receipt, setReceipt] = useState<{ copy: string; ok: boolean }>()
   const fb = channel === 'Facebook'
   const post = postFor(topic, item.brand)
@@ -30,39 +37,56 @@ export function PostEditor({
   }
   return (
     <section className="post-editor">
-      <div className="channels">
-        {(['Facebook', 'Instagram'] as const).map((c) => (
-          <button
-            key={c}
-            aria-pressed={channel === c}
-            onClick={() => {
-              switchTo(c)
-              setReceipt(undefined)
-            }}
-          >
-            {c}
-          </button>
-        ))}
+      <div className="post-tools">
+        <div className="channels">
+          {(['Facebook', 'Instagram'] as const).map((c) => (
+            <button
+              key={c}
+              aria-pressed={channel === c}
+              onClick={() => {
+                switchTo(c)
+                setReceipt(undefined)
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+        <button className="toggle-preview" aria-pressed={preview} onClick={() => setPreview(!preview)}>
+          {preview ? 'แก้ข้อความ' : 'ดูตัวอย่าง'}
+        </button>
       </div>
-      <p className="note">
-        {fb
-          ? 'แก้ข้อความนี้แล้วต้นฉบับจะเปลี่ยนตาม เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่'
-          : 'เขียนคำบรรยายแยกจาก Facebook ทั้งสองช่องบันทึกพร้อมกันในแบรนด์นี้'}
-      </p>
-      <textarea
-        aria-label={channel + ' · ' + item.name}
-        rows={fb ? 13 : 8}
-        maxLength={fb ? undefined : 2200}
-        placeholder="เริ่มจากรายละเอียดเล็ก ๆ ในภาพที่อยากให้คนหยุดดู"
-        value={value}
-        onChange={(e) => {
-          setReceipt(undefined)
-          edit(fb ? { sections: paragraphs(e.target.value) } : { instagram: e.target.value })
-        }}
-      />
+      {preview ? (
+        <section className="paper channel-preview" aria-label={'ตัวอย่าง ' + channel}>
+          <b>
+            {item.name} · {channel}
+          </b>
+          <p>{value.trim() || 'ยังไม่มีข้อความสำหรับ ' + channel}</p>
+        </section>
+      ) : (
+        <>
+          <p className="note">
+            {fb
+              ? 'แก้ข้อความนี้แล้วต้นฉบับจะเปลี่ยนตาม เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่'
+              : 'เขียนคำบรรยายแยกจาก Facebook ทั้งสองช่องบันทึกพร้อมกันในแบรนด์นี้'}
+          </p>
+          <textarea
+            aria-label={channel + ' · ' + item.name}
+            key={channel}
+            rows={fb ? 11 : 7}
+            maxLength={fb ? undefined : 2200}
+            placeholder="เริ่มจากรายละเอียดเล็ก ๆ ในภาพที่อยากให้คนหยุดดู"
+            value={value}
+            onChange={(e) => {
+              setReceipt(undefined)
+              edit(fb ? { sections: paragraphs(e.target.value) } : { instagram: e.target.value })
+            }}
+          />
+        </>
+      )}
       <div className="copy-row">
         <small>
-          {value.length.toLocaleString('th-TH')}
+          {item.name} · {channel} · {value.length.toLocaleString('th-TH')}
           {fb ? '' : ' / 2,200'} ตัวอักษร
         </small>
         <button className="chip" disabled={!copy} onClick={copyDraft}>

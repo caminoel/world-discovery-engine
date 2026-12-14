@@ -1,7 +1,7 @@
 import { calendar } from './calendar.mjs'
 import { journal, assignment, context } from './journal.mjs'
 import { fixedStories } from './catalog.mjs'
-import { revisionBook } from '../matching/transfer.ts'
+import { stageDrafts } from '../matching/transfer.ts'
 
 const lenses = ['history', 'exchange', 'landscape', 'map']
 const brands = ['connected-world', 'patourlogy']
@@ -248,19 +248,19 @@ export async function api(req, db, library, now = new Date()) {
       version = old?.version || ''
     if (!post) return reply({ history, version })
     check(b.version === version, 409)
-    check(brands.includes(b.brand))
-    const key = id + '/' + b.brand
-    const next = history.filter(([k]) => k !== key)
-    if (b.erase === true) check(history.length > next.length, 409)
-    else {
-      const book = revisionBook(history)
-      let rows
+    let next
+    if (b.erase === true) {
+      check(brands.includes(b.brand) && b.changes === undefined)
+      next = history.filter(([key]) => key !== id + '/' + b.brand)
+      check(history.length > next.length, 409)
+    } else {
+      const batch = b.changes !== undefined
+      if(batch) check(b.brand === undefined && b.draft === undefined && Array.isArray(b.changes))
       try {
-        rows = book.save(id, b.brand, book.history(id, b.brand).length, b.draft)
+        next = stageDrafts(id, history, batch ? b.changes : [{brand:b.brand, draft:b.draft}])
       } catch {
         check(false)
       }
-      next.push([key, rows])
     }
     const token = crypto.randomUUID(),
       payload = JSON.stringify(next)

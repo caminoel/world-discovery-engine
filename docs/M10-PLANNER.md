@@ -4,16 +4,24 @@
 
 ## Private content preparation
 
-Open Studio at `/#studio` and choose a story under **เรื่องเดียว สองแบรนด์**. On the owner Site, the following links open both brands in **โพสต์**.
+### M10.3 and M10.4 · Read
+
+The owner reader keeps four primary destinations. **วันนี้** opens the latest available edition. The magazine lead follows the existing preference order and locates the story on the local Natural Earth layer. The other four stories remain visible. **สำรวจโลก** includes the map, long reads and research files. **โลกของฉัน** leads with favorites and retains opt-in settings. Existing research, calendar and explorer URLs remain valid.
+
+At the end of a morning article or library story, choose **เก็บไว้อ่าน**, **อยากรู้ลึกกว่านี้** or a brand. Research opens a file and requires a separate action to queue a request. A held story still blocks writing. **เลือกมุมเล่าเอง** retains manual selection.
+
+### M10.5 and M10.6 · Write
+
+Open **งานเขียน** at `/#studio`. Resume one brand or both under **ร่างของฉัน**. **เริ่มเรื่องใหม่** offers the current edition and available library stories. The month plan, idea bank and M9 research drafts retain their own routes. Prior work opens first, including older daily issues. The two authored starting sets remain available through these links.
 
 | Story | หมอๆ ตะลุยโลก | Patourlogy |
 | --- | --- | --- |
 | `/angles.html?posts=both#water` | Water moving uphill and the dry season | Why two rows of eight mills look different |
 | `/angles.html?posts=both#dejima` | How overseas news reached Edo | Read a former island in the modern city |
 
-Select the brand and channel. A previously saved revision takes precedence. Open **เปิดดูร่างตั้งต้น** to compare the authored starter and optionally replace only the visible channel after confirmation. For a different reading or morning story, choose the desired angles, open Editorial Bridge and select **โพสต์**. Those items start with the existing master text and a blank Instagram field unless previously saved. No inference runs.
+Select the brand and channel. A previously saved revision takes precedence. Open **เปิดดูร่างตั้งต้น** to compare the authored starter and optionally replace only the visible channel after confirmation. Other readings and morning stories start with the existing master text and a blank Instagram field unless previously saved. No inference runs.
 
-Facebook edits the master paragraphs. A blank line separates paragraphs. Instagram has its own optional caption of up to 2,200 UTF-16 units. Save one brand at a time, both channels together. Earlier revisions without a caption still open. Restoring an older revision includes its caption state. The owner book checks its version before writing. No automatic saves, new tables or backfills.
+Facebook edits the master paragraphs. A blank line separates paragraphs. Instagram has its own optional caption of up to 2,200 UTF-16 units. The editor retains the current channel while switching brands. **ดูตัวอย่าง** shows the selected text. **แก้ข้อความ** returns to editing. The save button names the pending brand or offers **บันทึกทั้ง 2 แบรนด์** when both are new or edited. Both channels save in the same brand revision. Untouched saved versions stay unchanged. Closing a changed draft asks before discard. Earlier revisions without a caption still open. Restoring an older revision includes its caption state. The owner book checks its version before writing. No automatic saves, new tables or backfills.
 
 Internal copy includes the brand, channel, draft warning and visible text only. The optional three-frame briefs contain no licensed assets. Keep access, authenticity and image rights under review. None of these drafts enter the M9 approval store, delivery ledger, planner or social channels. The rehearsal below remains synthetic.
 

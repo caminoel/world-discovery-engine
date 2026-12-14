@@ -1,8 +1,8 @@
 # Project status
 
-**Current work — M10 · Private content for หมอๆ ตะลุยโลก and Patourlogy**
+**Current work — M10.3–M10.6 · Reading and writing**
 
-The founder paused the timeline at M20. [Studio](M10-PLANNER.md#private-content-preparation) now gives the owner two stories with separate Facebook and Instagram copy per brand. The owner can adapt other reader drafts in the same editor. M10 external delivery is still open. No paid model run, publication or new integration is enabled.
+The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) now has four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. No automatic inference, publication or Planner delivery is enabled.
 
 ## M16–M19 integration and M20 preparation on hold
 
@@ -310,7 +310,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Work from one owner-selected story through the two brand edits. Use that outcome to choose the next content batch. For any external delivery, first identify the intended Planner receiver, permissions, approval and correction workflow. Keep all live handoff disabled pending agreement. M20 model work remains paused.
+Review the reading and writing flow with the owner. Verify the desktop and mobile layout when managed preview is available. M10.7 writing assistance and M10.8 external delivery remain proposals. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 
 ### Parked evaluation work
 

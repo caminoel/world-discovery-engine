@@ -20,6 +20,8 @@ const mimes = {
 function add(name, contents) {
   const type = name === 'explore' ? mimes.html : mimes[name.split('.').at(-1)]
   if (type === mimes.html && name !== 'explore') {
+    if (['index.html', 'library.html', 'edition-story.html', 'wind.html'].includes(name))
+      contents = contents.toString().replace('</head>', '<link rel="stylesheet" href="/bridge.css"></head>')
     contents = contents
       .toString()
       .replace(
@@ -84,6 +86,7 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
         'กดบันทึกร่างในโต๊ะเขียนเพื่อเก็บข้ามเครื่อง · การเลือกมุมชั่วคราวจะหายเมื่อรีโหลด',
       )
       .replace('ทั้งหกเรื่องยังรอตรวจทาน', 'ยังรอตรวจทาน')
+      .replace('เปิดใน Editorial Bridge', 'เปิดร่างโพสต์')
       .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">โลกของฉัน</a>')
   }
   if (['reader.mjs', 'angles.mjs'].includes(name) || name.endsWith('.html'))
@@ -104,6 +107,8 @@ for (const name of [
   'index.html',
   'daily.css',
   'daily.mjs',
+  'actions.mjs',
+  'writing.mjs',
   'calendar.css',
   'outline.mjs',
   'calendar-model.mjs',

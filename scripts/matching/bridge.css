@@ -253,3 +253,87 @@ body:has(#bridge[open]) {
     min-width: 0;
   }
 }
+#bridge .topline strong {
+  font:
+    650 clamp(16px, 2.5vw, 20px)/1.45 Thai,
+    system-ui;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#bridge .topline button {
+  flex-shrink: 0;
+  min-height: 44px;
+  font-family: Thai, system-ui;
+}
+#bridge .topline {
+  padding-block: 9px;
+}
+#bridge .brand-row {
+  margin: 12px 0;
+}
+#bridge .post-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+#bridge .post-tools .channels {
+  flex: 1 1 225px;
+}
+#bridge .toggle-preview {
+  border: 1px solid #91aca0;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  min-height: 44px;
+}
+#bridge .toggle-preview[aria-pressed='true'] {
+  background: #dfece3;
+}
+#bridge .channel-preview {
+  margin-top: 12px;
+}
+#bridge .channel-preview b {
+  color: var(--tone);
+  font-size: 15px;
+}
+#bridge .channel-preview p {
+  margin: 12px 0 0;
+  line-height: 1.8;
+}
+#bridge .save-row {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#bridge .save-row span {
+  flex: 1 1 135px;
+}
+#bridge .save-row [role='alert'] {
+  color: #923712;
+}
+#bridge .save {
+  white-space: normal;
+}
+#bridge .save:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 480px) {
+  #bridge .save {
+    width: 100%;
+  }
+  #bridge .save-row {
+    gap: 5px;
+    padding-block: 9px;
+  }
+  #bridge .toggle-preview {
+    flex-grow: 1;
+  }
+  #bridge .post-tools .channels {
+    flex-basis: 194px;
+  }
+}
