@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#93bec3"/><stop offset=".5" stop-color="#ffdda3"/><stop offset="1" stop-color="#ed9973"/></linearGradient>
+<linearGradient id="bay" x2=".15" y2="1"><stop stop-color="#79b3ad"/><stop offset="1" stop-color="#21536a"/></linearGradient>
+<g id="store">
+<path fill="#dba461" d="M3 0h116v47H3z"/><path fill="#ffe2a8" d="M90 0l14-15 15 15v47H90z"/>
+<path stroke="#603c32" stroke-width="5" d="M5 0v47m82 0V0M1 28h87m7 2h20"/>
+<path fill="#19414a" d="M-10 10Q12-4 24-25h83l18 35q-18-7-21-22L91 10Z"/><path fill="#b04f37" d="M24-25h85v4H24z"/>
+<path stroke="#87583b" stroke-width="10" stroke-dasharray="7 5" d="M15 19h61"/>
+</g>
+<pattern id="village" width="129" height="74" patternUnits="userSpaceOnUse"><use href="#store" transform="translate(5 26)"/></pattern>
+<g id="sail"><path stroke="#2b363c" stroke-width="4" d="M0 0v190m-38-147h81m-95 53H59"/><path fill="#fcdfaa" d="M-36 44h74Q18 64 39 87L-47 91ZM-47 98H54q-22 31-4 73-56-21-108 4z"/><path fill="#bb492c" d="m0 4-49 11 49 4z"/></g>
+<pattern id="stripe" width="126" height="11" patternUnits="userSpaceOnUse"><path d="M0 0h63m22 5h38" stroke="#ffecc7" opacity=".3" stroke-width="2"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v580H0z"/>
+<circle fill="#d95637" cx="772" cy="166" r="90"/>
+<path fill="#fff0cb" d="M410 117h275q-2-10-32-11h-69q-21-23-51-12l-17 11h-73zm366 49h390l-23-12H963q-24-21-63-9H803z"/>
+<path fill="#84a79c" d="M0 220l165-98 77 10 59-32 83 73 74 3 85 55 98-24 84 24 112-35 57 2 134-92 52 13 120-80v324H0z"/>
+<path fill="#43757a" d="M0 86l112 29 139 115 84-27 86 34 113 38 166 5 162-33 89 4 168-121 81-22v232H0z"/>
+<path fill="#16465c" d="M0 168l141 35 76 73 210-18 143 56 151 5 128-23 122-18 143-62 86-8v190H0z"/>
+<path fill="url(#bay)" d="M0 289h1200v291H0z"/>
+<path fill="url(#stripe)" d="M0 294h1200v286H0z"/>
+<path fill="#f6cc91" opacity=".66" d="M705 290h171l-132 16 110 15-97 10 40 5-200 19 125-20-45-9 79-14-84-5z"/>
+<path d="M830 352q155-20 370-11v168L870 471z" fill="#143847"/>
+<path d="M830 352q155-69 370-52v159l-332-25z" fill="#d3aa6a"/>
+<path d="M861 356q104-75 339-56v135l-314-18z" fill="url(#village)"/>
+<g transform="translate(318 106)">
+ <path d="M8 175 101 0 207 33 314 179 90 171 206 39 201 182 102 6" stroke="#234454" stroke-width="2" fill="none"/>
+ <use href="#sail" transform="translate(102 0)"/><use href="#sail" transform="translate(211 33) scale(.81)"/>
+ <path fill="#fbddac" d="m34 163 43-112-11 92zM247 97l48 67-51-7z"/>
+ <path fill="#193843" d="M0 174q170 22 314-9l-48 55H38Z"/><path d="M26 194q152 23 267-10" stroke="#c36842" stroke-width="10" fill="none"/>
+</g>
+<g transform="translate(83 170) scale(.8)"><use href="#sail"/><path fill="#152f42" d="m-70 173 170 4-35 31H-41Z"/></g>
+<path fill="#0f3846" d="m346 422 165 10-43 9-78-4zm357-47 101 2-27 9-52-1zM0 436q335 137 825 98l375-34v80H0z"/>
+<g transform="translate(15 469) scale(1.9)"><use href="#store"/><use href="#store" x="122"/><use href="#store" x="244"/></g>
+<g transform="translate(856 440) scale(1.4)"><use href="#store"/><use href="#store" x="123"/></g>
+</svg>

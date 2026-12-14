@@ -5,7 +5,8 @@ import { getStory, stories, clocks } from '../src/orbit.ts'
 
 test('the photo series is one connected walk, with fixed links, distinct choices and local photography', () => {
   const seen = new Set()
-  let current = getStory('daily')
+  assert.equal(getStory('daily'), undefined)
+  let current = getStory('daily/all')
   for (let i = 0; i < 5; i++) {
     assert.ok(current && !seen.has(current.id))
     seen.add(current.id)

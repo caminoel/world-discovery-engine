@@ -1,0 +1,69 @@
+header .bar,
+header .mast {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header .mast {
+  padding-block: 0.85rem;
+}
+header .mast .brand,
+header .bar .logo {
+  margin-right: auto;
+}
+header .world-tabs {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+  font:
+    550 1rem Thai,
+    system-ui;
+}
+.world-tabs a {
+  display: block;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.48rem 0;
+  border-bottom: 2px solid transparent;
+}
+.world-tabs a[aria-current],
+.world-tabs a:hover {
+  color: #973d1e;
+  text-decoration: none;
+  border-color: currentColor;
+}
+@media (max-width: 950px) {
+  header .bar,
+  header .mast {
+    gap: 0.2rem;
+    padding-block: 0.55rem 0.1rem;
+    justify-content: space-between;
+  }
+  header .bar .logo {
+    margin: auto;
+    font-size: 1.24rem;
+  }
+  header .mast .brand {
+    font-size: 1.2rem;
+  }
+  header .mast .back,
+  header .mast .edition {
+    font-size: 0.92rem;
+  }
+  header .world-tabs {
+    flex: 1 0 100%;
+    gap: 0.25rem;
+    font-size: clamp(0.86rem, 3.85vw, 1rem);
+  }
+  header .world-tabs a {
+    padding: 0.52rem 0;
+  }
+}
+@media (max-width: 375px) {
+  header .mast .brand svg {
+    display: none;
+  }
+}

@@ -1,0 +1,249 @@
+.journey,
+.path-panel {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-align: left;
+  font:
+    1.06rem/1.75 Thai,
+    system-ui;
+}
+.journey {
+  width: min(100%, 800px);
+  margin: auto;
+  padding: clamp(22px, 4vw, 48px) 0 1rem;
+}
+.journey.wide {
+  width: 100%;
+}
+.journey h1 {
+  font:
+    680 clamp(1.8rem, 4.5vw, 2.8rem)/1.38 Thai,
+    system-ui;
+  margin: 0.5rem 0 1.4rem;
+}
+.path-panel {
+  border-top: 1px solid var(--line);
+  margin: 2.1rem 0;
+  padding: 1.7rem 0;
+}
+.path-panel h2,
+.journey h2 {
+  font:
+    660 clamp(1.24rem, 3vw, 1.52rem)/1.5 Thai,
+    system-ui;
+  margin: 1.45rem 0 0.64rem;
+}
+.path-panel .path-kicker + h2 {
+  margin-top: 0.25rem;
+}
+.path-kicker {
+  font-weight: 680;
+  color: #973d1e;
+  letter-spacing: 0.025em;
+  font-size: 0.93rem;
+}
+.path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+.path-actions a,
+.path-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #12473b;
+  font:
+    600 1rem/1.4 Thai,
+    system-ui;
+  text-decoration: none;
+  border: 1px solid #b0c6bb;
+  border-radius: 28px;
+  padding: 0.58rem 1rem;
+  background: none;
+  min-height: 42px;
+  cursor: pointer;
+}
+.path-actions .path-primary,
+.path-actions button[aria-pressed='true'],
+.path-actions button:hover,
+.path-actions a:hover {
+  background: #12493e;
+  color: white;
+}
+.path-actions button[hidden] {
+  display: none;
+}
+.path-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.path-minor,
+.path-entry span,
+.map-foot {
+  font:
+    450 0.98rem/1.66 Thai,
+    system-ui;
+  color: #4d685f;
+}
+.path-entry {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.13rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.path-entry:hover {
+  color: #923b1c;
+  text-decoration: none;
+}
+.path-entry small {
+  font:
+    550 0.95rem/1.58 Thai,
+    system-ui;
+  color: #984120;
+}
+.path-entry strong {
+  font:
+    640 1.18rem/1.58 Thai,
+    system-ui;
+}
+.path-entry.current-topic,
+.morning {
+  padding: 1.25rem;
+  background: #e6eee6;
+  border-radius: 16px;
+  margin-top: 1.5rem;
+}
+.morning h2 {
+  margin-top: 0;
+}
+.time-note {
+  border-left: 3px solid #b45730;
+  margin: 1.25rem 0;
+  padding: 0.18rem 1rem;
+  font-size: 1.08rem;
+}
+.locator {
+  background: #103b38;
+  border-radius: 16px;
+  overflow: hidden;
+  color: white;
+  margin: 0.7rem 0 1rem;
+}
+.map-caption,
+.map-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+}
+.map-caption strong {
+  font-weight: 580;
+  line-height: 1.52;
+  color: #fff7e1;
+}
+.map-caption .path-actions {
+  gap: 0.35rem;
+  margin: 0;
+}
+.map-caption button {
+  border-color: #8daaa0;
+  color: white;
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 0.92rem;
+  padding: 0.48rem 0.75rem;
+}
+.map-caption button:hover {
+  background: #f6e3af;
+  color: #153d35;
+}
+.map-foot {
+  font-size: 0.9rem;
+  color: #e6f1e7;
+}
+.map-foot a {
+  color: #fbe0a2;
+  text-decoration: underline;
+}
+.map-window svg {
+  display: block;
+  width: 100%;
+  background: #123e4e;
+}
+.map-window svg a:focus circle,
+.map-window svg a:hover circle {
+  fill: #f29c49;
+}
+.journey label {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.85rem 0;
+  font-weight: 600;
+}
+.journey textarea,
+.journey input {
+  font:
+    400 1.07rem/1.65 Thai,
+    system-ui;
+  width: 100%;
+  color: var(--ink);
+  padding: 0.7rem 1rem;
+  background: #fffefa;
+  border: 1px solid #a6b9aa;
+  border-radius: 12px;
+  resize: vertical;
+  accent-color: #125446;
+}
+.journey input[type='range'] {
+  padding: 0;
+}
+.journey summary {
+  cursor: pointer;
+}
+.finder {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.found {
+  max-height: 60vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 810px) {
+  .finder {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .found {
+    max-height: none;
+  }
+  .map-caption,
+  .map-foot {
+    padding: 0.85rem;
+  }
+  .path-actions a,
+  .path-actions button {
+    font-size: 0.94rem;
+    padding: 0.54rem 0.82rem;
+  }
+  .map-caption button {
+    padding: 0.41rem 0.62rem;
+  }
+  .path-panel {
+    margin-top: 1.1rem;
+  }
+  .journey input,
+  .journey textarea {
+    font-size: 1rem;
+  }
+}

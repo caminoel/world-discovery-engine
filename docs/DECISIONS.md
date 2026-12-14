@@ -207,12 +207,90 @@ The UI loads a static survey before the answer key. The development runner uses 
 
 The six displayable questions cover three places. An opening repeated across two places, and broad prompts about past life offered few clues about where to begin. Test concrete choices and two views of a place in a [separate editorial preview](M11-WATER.md). New sources change what a writer can ask. Mixing these drafts into the blind test would confound the model comparison. Keep the original review intact, require no guesses or scores, and leave the production reader unchanged. A missing model response cannot establish reader preference. Provider selection, independent claim checks and the time saved by any future automation remain open.
 
+## M11 reader review
+
+The founder requested editorial review, a Daily Discovery improvement and criteria before M12. Present the same issue as six manually switchable groups. A date-based rotation could imply fresh acquisition and hide some stories. Keep the full reader directly reachable. The private worksheet takes manual answers, so it can distinguish skipping from absence without click tracking. Optional file transfer leaves retention with the reader. The [review thresholds](M11-READINESS.md) are proposed, independent from AI evaluation and production approval.
+
+## M11.4 · Separate story choice from question writing
+
+The founder approved preparation after PR #28 and requested a cost notice before live requests. A shared shortlist gives all three models the same questions to tackle. Letting each write only its own picks would mix subject preference with writing quality. Pool nominations, retain individual ranks, allow abstentions, freeze both prompt variants and show their names only after the reader confirms. Extra writing calls increase the [proposed budget](M11-ROUND-TWO.md). Different format checks and clues complicate interpretation, so report omissions separately and inspect matched pairs. Keep the old paid run closed. No permanent model, schedule, infrastructure or M12 decision follows.
+
+Keep the paired review for reproducibility. M11.4 accounts for nominations separately, while M11.5 already includes nominations in model totals. Keep both modes outside the production bundle.
+
+## M11.5 editorial relevance
+
+Use relevance and significance to filter the research queue before drafting. Clever phrasing alone leaves the topic unchanged. The [trial](M11-RELEVANCE.md) uses the proposed six weights and experimental minimum scores. Its eight examples and scores are editorial judgements. Showing multiple themes gives a broader first screen at the cost of strict score order. Keep choices ephemeral and visible to the reader. This precludes longitudinal measurement and protects private interests. Hold publication, model selection and automation pending separate evidence and approval.
+
 ## M11 evidence retrieval before writing
 
 The founder approved the water-story direction. Separate the search decision from wording. Use a bounded public index with linked observations, stable topic keys, source locators, distinct publisher checks and an explicit option to abstain. A second publisher may provide only context. Require independent human review of the specific claim before any promotion.
 
 The [rehearsal](M11-INQUIRY.md) uses deterministic selection and authored examples to test the same interface that accepts fresh model replies. It avoids a new paid run and preserves the prior experiment. The cost is limited coverage and no evidence yet of model improvement on unseen material. Continue to treat the two numeric feeds as research signals. Their future titles use ordinary language and their identifiers stay in the source trail. Do not attach local history to a live feed automatically.
 
-## M11.4 · Separate story choice from question writing
+## M11.5 · Shared shortlist for the relevance trial
 
-The founder approved preparation after PR #28 and requested a cost notice before live requests. A shared shortlist gives all three models the same questions to tackle. Letting each write only its own picks would mix subject preference with writing quality. Pool nominations, retain individual ranks, allow abstentions, freeze both prompt variants and show their names only after the reader confirms. Extra writing calls increase the [proposed budget](M11-ROUND-TWO.md). Different format checks and clues complicate interpretation, so report omissions separately and inspect matched pairs. Keep the old paid run closed. No permanent model, schedule, infrastructure or M12 decision follows.
+Use the [same six new briefs](M11-RELEVANCE-TRIAL.md) across providers, pooling nominations before drafting. This caps the experiment at twelve requests and permits comparisons within a topic. It does not isolate prompt effects or measure internet search. Keep the original handwritten examples and the two earlier comparisons separate. The one-off budget confers no permanent access.
+
+## M11.6 · Read three full stories before deciding on M12
+
+The founder approved a private [three-story reading prototype](M11-DEEP.md). Use authored chapters, local attributed photographs and small interactive illustrations. This allows the founder to assess reading depth separately from the existing AI question trial. A simplified water section avoids unsupported flood predictions. The Partition chronology omits disputed map geometry. The Thai food piece keeps the missing local evidence visible. Use static source notes for this review, leaving any Research Lab write, automation or paid generation for a separate decision. No publication or deployment.
+
+## M12.1 · Offline comparison before external research
+
+The founder approved merging #33 and starting M12 with advance cost notice. Start with repeated comparisons across the three reviewed reading drafts. [The offline workflow](M12-RESEARCH.md) locates passages and compares structured observations, retains conflicting evidence, groups source checks and exercises the existing Research Lab policy in memory. Manual scope and source indexing costs time and limits coverage. Measure that work alongside any savings. No live extraction, paid call, production case, publication or scheduler is enabled. Revisit provider choices and costs before live work.
+
+## M12.1 · Separate reading from editorial checks
+
+The founder wants fluid reading on accurate information. Begin with the narrative, offer the brief answer on demand and collect citations and technical notes at the end. Preserve limitations that affect the answer in the text itself. The research tool stays separate with no reader checklist. Retain the original research controls and carry the displacement estimates into a locatable endnote. The three revised story snapshots were rechecked against the twelve indexed passages. Independent review remains pending.
+
+## M12.2 · Searchable names and one grounded story
+
+The founder approved merging #34 and starting M12.2 with advance cost notice. English names in parentheses help readers continue a search. Introduce them at first mention in the article, leave subsequent mentions short and keep the endnotes optional. The first experiment uses one authored story and [selected public evidence](M12-FIELDWORK.md). Local unit extraction and numerical comparison are repeatable, while the selection, interpretation and story remain editorial. This limits coverage but makes mismatches visible before trying a model. A one-call estimate is a proposal only. Live inference, a production provider choice and publication are open decisions.
+
+## M12.2 · One short reading trial
+
+The founder approved merging #35 and a single OpenAI Responses request for the Greenland story, budgeted at USD 0.50 before tax. Keep public notes separate from the existing article. A three-paragraph draft lets us assess a single opening, transition and ending without asking the reader to score anything. Sources remain optional. This scoped writing exercise cannot establish research independence, verify facts automatically or select a production provider. Never retry an uncertain request. Keep transport, reservations, provider output and reader impressions out of version control.
+
+## M12.3 · Research a full article from the question alone
+
+The founder approved merging #36 and a single GPT-6.3 Astra High trial with public web search, up to eight actions, estimated USD 2.15 before tax. Reuse the question for comparison but withhold previous drafts, suggested sources and extracted answers. This tests source selection and storytelling together. It cannot isolate the effect of length or establish a production provider. Show compact inline links in a private proof so readers can follow them without completing a review. Keep the earlier interactive illustration clearly attributed. No production integration, release or retry follows from this trial.
+
+## M12.4 · Three independent research drafts
+
+After approval of #37, keep the M12.3 writing method fixed for three editor-selected questions in one authorized batch. Isolate each context, reserve all attempts once and stop on uncertain transport. Comparing raw citations, editorial changes and reader enjoyment separately helps identify the work that an attractive finished page can hide. Keep the private reading copies outside the Worker and repository. The USD 6.40 trial is closed. Further inference needs a new decision.
+
+## M12.5 · Reusable story preparation
+
+After approval of #38, separate research selection from writing and rendering. Use public notes already available to build a repeatable offline path before considering further paid inference. Keep a paragraph trace behind the reader, group links after chapters and keep necessary qualifiers visible. A soft density warning preserves useful numbers. An exact draft fingerprint detects edits. Neither signal authorizes publication. Keep the original web trials frozen for comparison.
+
+## M12.6 · A manual issue in the development reader
+
+Exercise the whole path on one fixed, authored public example before enabling new model work. Reuse the M11 relevance weights and M12.5 paragraph checks. Keep selection reasons after the story so the reader can follow the narrative without grading it. For a proposed live evaluation, a single bounded request would combine discovery and writing. This reduces calls and also lets the writer influence the shortlist. Recalculate the scores locally and hold mismatches. An editor still needs to compare the prose with the actual sources. Keep the development compiler separate from any transport, the production Worker, the notebook and publication decisions. A new request requires explicit cost approval.
+
+## M13 · Let the reader choose the angle
+
+Following the merges of #39 and #40, skip the proposed paid M12.6 request and proceed with the M13 development comparison. Start with annotated public examples and transparent criteria. This keeps sources shared, avoids transmitting private drafts, and lets the reader reject the recommendation. It requires manual annotation for new subjects and leaves recommendation accuracy on unseen stories open. Keep the edit state in the page, accepting loss on reload to avoid writing into real assignments or altering approvals. Continuing to M13 does not validate the M12 automated workflow, enable scheduled work or authorize a deployment.
+
+## M13.2 · Share the writing form and keep the development revisions separate
+
+After approval and merge of #41, connect selected angles directly to the existing Editorial Bridge writing fields and Story type. The six development stories have no matching private lead IDs. A generic route would open an unrelated lead and risk edits to the wrong story. Use page-memory revisions keyed by story and brand, with explicit preview, save and opening replacement. This gives up persistence on reload and prevents the development reader from writing to private cases. Continue to require separate review of evidence, access, identifiers and cost before a live connection. No provider request or publishing decision is authorized by a draft.
+
+## Online access after M13.2
+
+Keep the reader and temporary writing desk separable from the authenticated owner notebook. Use an owner-only static edition for direct access through ChatGPT and retain the existing Cloudflare Access and JWT checks on the full application. The static edition is a snapshot and has no way to read, write or sync the private database. The Worker package uses a fixed allowlist, compiles the authored example offline and keeps the research comparison tooling in development. Neither publication changes a draft's review status.
+
+## M13.3–M13.5 · One owner entry point, separate research and writing
+
+Use the existing private Site for the library, daily issues and two-brand writing desk. Sites D1 allows cross-device drafts with no new account credentials. Keep the original Cloudflare application isolated because the two identity systems do not provide a verified data migration. The small per-topic revision book trades a bounded document size and conservative cross-brand conflicts for atomic saves and version checks.
+
+Use a linked ChatGPT schedule for discovery, research and writing. This uses existing plan allowances and avoids new metered model calls. Initial timing is 06:00 Bangkok time, with five stories per edition. Explicit interests affect ordering only. A daily task cannot read private preferences or drafts. Research may finish late, skip a day or make mistakes. Preserve dated archives, source links and manual control of publication. Revisit the delivery window and acceptance rate after live operation.
+
+## M13.6 · Keep a single owner Site and preserve the original data
+
+Bring the interactive application and its existing handlers to the reader's origin. Separate the access adapter from the domain logic. A second login or a cross-origin proxy would keep two access sessions and expose more credentials. A single owner-approved, read-only copy of the old database preserves historical revision numbers without granting permanent Cloudflare access. The source remains a separate archive and later changes there can diverge. The reader and explorer share a shelf while retaining separate evidence and approval rules. No additional provider, model call, recurring transfer or public access is required.
+
+## M13.7 through M13.10 · Connect reading by topic
+
+Use the same stable IDs across five sections and retain older tools behind contextual links. A single reading index gives daily stories and prior questions the same entry points without rewriting historical records or equating the new lightweight comparisons with saved research runs. This adds a bounded working set of recent issues and a lookup for older requested topics. Keep place sources visible and distinguish reference points from exact routes.
+
+Keep private research and morning requests as separate actions. Use the existing owner-only task with at most one requested continuation in a five-story issue. This avoids an additional model integration and limits disclosure, with a wait until the next successful edition. Store explicit interest responses only after opt-in and require separate consent to share a broad theme. Do not infer interests from browsing. Revisit the single-owner assignment model before any audience change.

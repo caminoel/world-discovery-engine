@@ -1,7 +1,7 @@
 const root = document.querySelector('main')
-let letters, votes
+let letters
 const marks = ['มุมใหม่', 'เคยเห็นแล้ว', 'สงสัยข้อมูล']
-
+let votes
 let survey
 const load = async (name) => {
   const res = await fetch('./' + name + '.json', {
@@ -33,7 +33,6 @@ function source(parent, r, v) {
   const d = add(parent, 'details', '')
   add(d, 'summary', 'อ่านข้อมูลตั้งต้นและตรวจแหล่งที่มา')
   if (v && survey.paired) {
-    d.hidden = v.choice === null
     add(d, 'p', 'หลังดูหลักฐานแล้ว คุณยังอยากค้นต่อไหม?', 'note')
     const flags = add(d, 'div', '', 'flags')
     for (const label of ['อยากค้นต่อ', 'พอแล้ว']) {
@@ -46,13 +45,14 @@ function source(parent, r, v) {
     }
   }
   add(d, 'p', r.facts)
-  if (r.check) add(d, 'p', 'ควรตรวจต่อ · ' + r.check, 'note')
+  if (r.check) add(d, 'p', 'ขอบเขตหลักฐาน · ' + r.check, 'note')
   for (const ref of r.refs ?? [r]) {
-    const a = add(add(d, 'p', ''), 'a', new URL(ref.source).hostname + ' · ' + ref.locator + ' ↗')
+    const a = add(add(d, 'p', ''), 'a', new URL(ref.source).hostname + ' · ' + ref.locator + ' →')
     a.href = ref.source
     a.target = '_blank'
     a.rel = 'noreferrer noopener'
   }
+  return d
 }
 function show(i) {
   start()
@@ -67,7 +67,7 @@ function show(i) {
       ? 'รอบซ้อมนี้ใช้คำถามที่เขียนไว้ล่วงหน้า ลองเลือกหนึ่งข้อหรือข้ามได้'
       : survey.paired
         ? 'เลือกข้อที่คุณอยากเปิดอ่านที่สุดหรือข้ามได้ หลังยืนยันจึงเห็นชื่อรุ่นและวิธีเขียน'
-        : 'เลือกหนึ่งข้อจากคำถามที่ AI เขียน หรือข้ามได้ ชื่อรุ่นจะเปิดหลังยืนยันครบทุกแห่ง',
+        : 'เลือกหนึ่งข้อจากคำถามที่ AI เขียน หรือข้ามได้ ชื่อรุ่นจะเปิดหลังยืนยันครบทุกเรื่อง',
     'intro',
   )
   const choices = add(root, 'section', '')
@@ -77,7 +77,7 @@ function show(i) {
       .querySelectorAll('.pick')
       .forEach((b, index) => b.setAttribute('aria-pressed', String(k === index)))
     next.disabled = false
-    root.querySelector('details').hidden = false
+    evidence.hidden = false
   }
   r.options.forEach((q, k) => {
     const card = add(choices, 'article', '')
@@ -101,7 +101,8 @@ function show(i) {
   button(choices, 'ยังไม่อยากอ่านสักข้อ', () => select(letters.length), 'pick none')
   add(root, 'p', 'ป้ายใต้คำถามเลือกได้หลายป้าย หรือเว้นไว้ก็ได้', 'note')
   if (survey.paired) add(root, 'p', 'เลือกหรือข้ามก่อน แล้วเปิดดูเบาะแสทั้งสองชิ้นได้', 'note')
-  source(root, r, v)
+  const evidence = source(root, r, v)
+  evidence.hidden = (survey.paired || survey.relevance) && v.choice === null
   const nav = add(root, 'nav', '')
   const back = button(nav, '← ย้อนกลับ', () => show(i - 1))
   back.disabled = !i
@@ -131,20 +132,18 @@ function summary({ scores, order, selection = [] }) {
   add(
     root,
     'h1',
-    'คุณเลือกอ่าน ' +
-      votes.filter((v) => v.choice !== letters.length).length +
-      ' จาก ' +
-      votes.length +
-      ' เรื่อง',
+    'คุณเลือกอ่าน ' + votes.filter((v) => v.choice !== letters.length).length + ' จาก ' + votes.length + ' เรื่อง',
   )
   add(root, 'p', 'จำนวนข้อที่เลือกได้อาจต่างกัน ข้อที่ขาดไปไม่ถือว่าแพ้ และทุกคำถามยังต้องตรวจข้อเท็จจริง', 'intro')
   const money = (n) => 'US$' + (n / 1e6).toFixed(6)
+  // M11.5 includes nomination costs in each model's score already.
+  const costs = survey.paired ? [...scores, ...selection] : scores
   const list = add(root, 'section', '', 'totals')
   scores.forEach(({ name, microUSD, skipped, invalid }, j) => {
     const card = add(list, 'article', '')
     const slots = votes.map((v, i) => order[i].indexOf(j))
     add(card, 'h2', name)
-    const eligible = votes.length - (survey.demo ? 0 : invalid + skipped)
+    const eligible = survey.demo ? votes.length : votes.length - invalid - skipped
     const chosen = votes.filter((v, i) => v.choice === slots[i]).length
     add(card, 'strong', eligible ? 'เลือก ' + chosen + ' จาก ' + eligible + ' ข้อ' : 'ไม่มีข้อให้ประเมิน')
     if (eligible)
@@ -153,10 +152,20 @@ function summary({ scores, order, selection = [] }) {
         'p',
         marks.map((m, k) => m + ' ' + votes.filter((v, i) => v.flags[slots[i]].has(k)).length).join(' · '),
       )
-    if (!survey.demo) add(card, 'p', 'งดตอบ ' + skipped + ' · ผิดรูปแบบ ' + invalid + ' · ' + money(microUSD))
+    if (!survey.demo)
+      add(card, 'p', 'งดตอบ ' + skipped + ' · ไม่ครบหรือไม่ผ่านเกณฑ์ ' + invalid + ' · ' + money(microUSD))
   })
+  if (!survey.demo)
+    add(
+      root,
+      'p',
+      'ประมาณการรอบที่ได้ผลครบ ' +
+        money(costs.reduce((sum, x) => sum + x.microUSD, 0)) +
+        ' จากโทเคนตามราคาปกติ ยอดเรียกเก็บจริงอาจต่างออกไป',
+      'note',
+    )
   if (selection.length) {
-    add(root, 'h2', 'เรื่องที่แต่ละรุ่นเสนอ')
+    add(root, 'h2', 'เรื่องที่แต่ละรุ่นคัดไว้')
     for (const s of selection)
       add(
         root,
@@ -164,19 +173,9 @@ function summary({ scores, order, selection = [] }) {
         s.name +
           ' · ' +
           (s.invalid ? 'ผลคัดเลือกไม่สมบูรณ์' : s.places.join(' → ') || 'งดเสนอ') +
-          ' · ' +
-          money(s.microUSD),
+          (survey.paired ? ' · ' + money(s.microUSD) : ''),
       )
   }
-  if (!survey.demo)
-    add(
-      root,
-      'p',
-      'ประมาณการรอบที่ได้ผลครบ ' +
-        money([...scores, ...selection].reduce((sum, x) => sum + x.microUSD, 0)) +
-        ' จากโทเคนตามราคาปกติ ยอดเรียกเก็บจริงอาจต่างออกไป',
-      'note',
-    )
   survey.rounds.forEach((r, i) => {
     add(root, 'h2', r.place)
     r.options.forEach((q, k) => {
@@ -199,6 +198,7 @@ load('survey')
     if (survey.paired) marks.push('อ่านง่าย', 'เชื่อมสถานที่กับอดีต')
     letters = survey.paired ? ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'] : ['ก', 'ข', 'ค']
     votes = survey.rounds.map(() => ({ choice: null, flags: letters.map(() => new Set()) }))
+    if (survey.relevance) marks.push('ใกล้ตัว', 'ไกลตัวไป')
     document.querySelector('#mode').textContent = survey.demo ? 'ซ้อมเลือก · ไม่มีค่าใช้จ่าย' : 'ทดสอบปิดชื่อรุ่น'
     show(0)
   })

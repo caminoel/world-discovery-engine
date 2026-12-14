@@ -1,3 +1,4 @@
+import { relevant, nominate, compose, focusedCard } from './relevance/pipeline.mjs'
 import { leads } from '../../src/catalog.ts'
 import { seeds, details, sources, covered } from './evidence.mjs'
 
@@ -173,8 +174,8 @@ export function assess(pair, text, prior = []) {
 
 // No default provider, credential access, tools, network or retry. The caller
 // supplies the two model steps. Only catalog IDs can connect those steps.
-export async function discover({ query = '', history = [], respond, stopped = () => false }) {
-  const { pairs, held } = retrieve(query, history)
+export async function discover({ query = '', history = [], respond, stopped = () => false, focus = false }) {
+  const { pairs, held } = focus ? relevant(query, history) : retrieve(query, history)
   const cards = []
   const report = { cards, held }
   if (!pairs.length) return report
@@ -184,7 +185,9 @@ export async function discover({ query = '', history = [], respond, stopped = ()
     if (stopped()) throw Error('Trial stopped')
     return result
   }
-  const choice = object(await ask('search', searchPrompt(pairs)), ['choose'])?.choose
+  const choice = object(await ask('search', focus ? nominate(pairs) : searchPrompt(pairs)), [
+    'choose',
+  ])?.choose
   if (
     !Array.isArray(choice) ||
     choice.length > maxCards ||
@@ -197,14 +200,21 @@ export async function discover({ query = '', history = [], respond, stopped = ()
   for (const id of choice) {
     const pair = pairs.find((p) => p.detail.id === id)
     const { seed, detail } = pair
+    if (focus && used.has(pair.item.theme)) {
+      held.push({ topic: seed.topic, reason: 'repeat_theme' })
+      continue
+    }
     if (used.has(seed.place) || used.has(detail.facet)) {
       held.push({ topic: seed.topic, reason: 'repeat_angle' })
       continue
     }
     used.add(seed.place)
     used.add(detail.facet)
-    const text = await ask('write', questionPrompt(pair, avoid))
-    const { card, reason } = assess(pair, text, [...history, ...cards])
+    if (focus) used.add(pair.item.theme)
+    const text = await ask('write', focus ? compose(pair, avoid) : questionPrompt(pair, avoid))
+    const prior = [...history, ...cards]
+    const draft = focus ? checkDraft(pair, text, prior) : assess(pair, text, prior)
+    const { card, reason } = focus && draft.question ? focusedCard(pair, draft.question) : draft
     if (card) {
       cards.push(card)
       avoid.push(opening(card.title))

@@ -1,8 +1,72 @@
 # Project status
 
-**Current work — M11.4 blind comparison rehearsal**
+**Current work — M13.7 through M13.10**
 
-[PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a` with founder approval. The [second trial](M11-ROUND-TWO.md) freezes four new public pairs, separates nominations from matched writing, and rehearses up to 21 calls without a model connection. Its budget is separate from the first run. Production, M12 and automatic discovery remain unchanged.
+[Reading paths](M13-READING-PATHS.md) connect the five main sections, the existing explorer and daily editions. Each story has a place, historical context, comparisons and a private research file. Explicit follow-ups share the existing five-story edition. Personalization is off by default. [PR #46](https://github.com/caminoel/world-discovery-engine/pull/46) merged via [PR #45](https://github.com/caminoel/world-discovery-engine/pull/45) at `fe355b1`. No changes to Cloudflare production.
+
+## M13.6
+
+[PR #44](https://github.com/caminoel/world-discovery-engine/pull/44) merged at `4e1aaef`. [Platform unification](M13-UNIFIED.md) brings the interactive explorer and research tools to the private reader. The authorized transfer copied all five historical domains and matched the separate database readback digest. The original database was read-only during transfer. The two installations do not sync later edits. The existing scheduled task stays linked to the same Site.
+
+## M13.3 to M13.5
+
+[PR #43](https://github.com/caminoel/world-discovery-engine/pull/43) merged at `65bae81`. [Private Daily Discovery](M13-DAILY.md) adds persistent owner favorites, preferences, brand-specific drafts and a linked ChatGPT research task to the existing private Site. The first five-story issue was written and read back on 14 December 2026. The daily schedule is enabled for 06:00 Asia/Bangkok starting 15 December. Scheduled delivery and a signed-in cross-device walkthrough remain unobserved. The legacy Worker and its private data are unchanged.
+
+## Private reader release
+
+[PR #42](https://github.com/caminoel/world-discovery-engine/pull/42) merged at `1b1674a`. The [private reader](M13-BRAND-MATCHING.md#private-reader-release) is packaged independently of the development server. The Cloudflare build links Daily Discovery to the full library and angle desk. The release does not migrate private data or persist temporary drafts. Confirm the active Worker version separately from this source change.
+
+## M13.2 · Editorial Bridge drafts
+
+[PR #41](https://github.com/caminoel/world-discovery-engine/pull/41) merged at `8e5c20c`. [M13.2](M13-BRAND-MATCHING.md#m132--drafts-in-editorial-bridge) connects selected angles to the M9 writing form at `/deep/angles.html` in the development preview. A preview precedes each manual save. Versions are separate by story and brand and last for the page only. No production API, deployment, live inference, approval or publication.
+
+## M13 editorial intelligence and brand matching
+
+[PR #39](https://github.com/caminoel/world-discovery-engine/pull/39) and [PR #40](https://github.com/caminoel/world-discovery-engine/pull/40) merged into main. The proposed M12.6 live run was skipped. [M13](M13-BRAND-MATCHING.md) opens at `/deep/angles.html` in the development preview. Six public drafts support independent recommendations, overrides and private reading. Changes last for the page only. No live model, production data access, publishing or deployment.
+
+## M12.6 manual discovery and private reading
+
+[Manual edition](M12-MANUAL-EDITION.md) builds one offline reading copy at `/deep/edition.html` from three candidate questions and an authored four-part draft about news entering Japan through Dejima. The private proof includes chapter sources and optional selection notes. Independent review is pending. The single-request experiment remains unrun. No live inference, publishing, deployment or production data access.
+
+## M12.5 Thai reading flow
+
+[PR #38](https://github.com/caminoel/world-discovery-engine/pull/38) merged at `a15090c`. [M12.5](M12-READING-FLOW.md) adds a reusable offline writing brief, paragraph checks and a development reader. Open `/deep/wind.html` for the new editorial example about Saharan dust and the Amazon. The original trial remains separate. No new API calls, database writes, publication or deployment.
+
+## M12.4 three full-length reading trials
+
+[PR #37](https://github.com/caminoel/world-discovery-engine/pull/37) merged at `77ec49b`. [M12.4](M12-THREE-STORIES.md) produced three private reading drafts at `/deep/series.html`. Each used one research request and received editorial corrections. All three still await independent review. The single batch is closed. No deployment or production writes.
+
+## M12.3 web research and full story
+
+[PR #36](https://github.com/caminoel/world-discovery-engine/pull/36) merged at `4bdb1ac`. The [single web research trial](M12-WEB-RESEARCH.md) completed with four searches. A private four-part Greenland and Africa draft at `/deep/field.html` includes editorial corrections, a magnified detail from the 1569 map and a projection comparison. The request budget is closed. Independent review is pending. No deployment, production integration or database changes.
+
+## M12.2 single story trial
+
+[PR #35](https://github.com/caminoel/world-discovery-engine/pull/35) merged at `47cb303`. One authorized [writing trial](M12-FIELDWORK.md) completed with public notes. Its three paragraphs passed the sampled checks and remain a private draft. A separate static proof links back to the illustrated story. No live retry, deployment, new integration or production write. The budget for this experiment is closed.
+
+## M12.2 research and storytelling rehearsal
+
+[PR #34](https://github.com/caminoel/world-discovery-engine/pull/34) merged at `53d6287`. [M12.2](M12-FIELDWORK.md) opens at `/deep/#atlas`. One new authored story compares Greenland and Africa and lets the reader change the projection. All four stories introduce search terms in parentheses. Five new questions connect eight selected fragments from six documents to the research workflow. The four demonstration cases remain unapproved. The separate offline inference rehearsal sends zero requests. No deployment.
+
+## M12.1 offline research comparison
+
+[PR #33](https://github.com/caminoel/world-discovery-engine/pull/33) merged at `16dc3cd` after the founder tried the reader. [M12.1](M12-RESEARCH.md) compares indexed public notes against 12 questions across the three stories. The [reader](M11-DEEP.md) opens on the narrative. Sources are optional endnotes. The separate development tool groups checks by question or source. The M6 gate holds all three demo drafts. No live inference, retrieval, remote write or deployment.
+
+## M11.6 private reading prototype
+
+[PR #32](https://github.com/caminoel/world-discovery-engine/pull/32) merged at `9e6f237`. [Three full-length Thai drafts](M11-DEEP.md) are available in the development reader at `/deep/`. Compare water levels, trace the 1947 division and investigate spices in a Thai curry. Each draft includes an immediate answer, a deeper read, source notes, limitations and two follow-up choices. All await independent review. No model use, remote database access, production changes or M12 work.
+
+## M11.5 private reader review
+
+[PR #31](https://github.com/caminoel/world-discovery-engine/pull/31) merged at `b78b318`. The [one-off relevance trial](M11-RELEVANCE-TRIAL.md) separates the six new research briefs from the eight authored stories. The authorized run completed once. All three nominations and nine writing calls were accounted for, yielding seven displayable drafts. Two failed formatting. Only one subject has all three variants. The private review stays outside Git. No production or scheduling changes.
+
+## M11.5 topic selection
+
+[PR #30](https://github.com/caminoel/world-discovery-engine/pull/30) merged at `e687d77`. The [relevance preview](M11-RELEVANCE.md) adds eight authored research leads, a title-only view and offline nomination and writing checks. The one-off M11.4 comparison was completed separately. Its private packet stays outside Git. No paid requests, deployment or saved votes in this iteration.
+
+## M11.4 comparison archive
+
+[PR #29](https://github.com/caminoel/world-discovery-engine/pull/29) preserves the [offline paired rehearsal](M11-ROUND-TWO.md) alongside M11.5. The six-option review and the later three-option review share the private viewer. The original live round is complete and its authorization is spent. The rehearsal uses synthetic replies only.
 
 ## M11 evidence search and question drafting
 
@@ -29,7 +93,8 @@ All 108 automated tests passed, including checks for three lifts, three descents
 | Stage 1 · M0–M9 | มีระบบส่วนตัวตั้งแต่การสำรวจและบันทึกเรื่องถึงการเตรียมร่างแยกแบรนด์ | ประเมินว่าขั้นตอนเหล่านี้สะดวกเมื่อกลับมาใช้เองหลายครั้งหรือไม่ |
 | Stage 1 · M10 | ทดสอบการส่งและรับคำตอบกับตัวรับจำลอง | ยังรอข้อตกลงและตัวรับทดสอบจริงจาก Social Media Planner |
 | Stage 2 · M11 | ทดลองจำลอง 14 วันและกดค้นจากข้อมูลสาธารณะหนึ่งรอบ ได้ 8 คำถามตั้งต้น รุ่นเว็บส่วนตัวล่าสุดที่บันทึกไว้มี 8 เรื่อง รุ่นที่รวมใน main หลัง PR #25 มี 18 เรื่อง | บรรณาธิการคัดและเรียบเรียงเรื่องเอง ยังไม่มีการตั้งเวลา ต้องประเมินความใหม่และประโยชน์ของรอบค้นหาถัดไป |
-| Stage 2 · M12–M15 | ยังไม่เริ่ม | ทบทวนผลใช้งานและขออนุมัติก่อนเปิดระบบอัตโนมัติ |
+| Stage 2 · M12 | เริ่มทดลองเทียบหลักฐานออฟไลน์ 3 เรื่อง | วัดเวลาตรวจซ้ำและแจ้งค่าใช้จ่ายก่อนเรียก API จริง |
+| Stage 2 · M13–M15 | ยังไม่เริ่ม | ทบทวนผลใช้งานและขออนุมัติก่อนเปิดระบบอัตโนมัติ |
 | Stage 3 · M16–M19 | ทดลองต้นแบบล่วงหน้าเรื่องความสนใจ ความเชื่อมโยง ข้ามศาสตร์ และเปรียบเทียบพื้นที่ | ประเมินต้นแบบแยกจากการส่งมอบเต็มรูปแบบตาม[แผนระยะยาว](FUTURE-ROADMAP.md) |
 
 ## M11 three dates on one call
@@ -219,9 +284,21 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 - Anonymous requests to the root, HTML, JavaScript, stylesheet, sample photo and all three APIs (GET and POST) redirected to Cloudflare Access. Wrangler was logged out after verification. No live restore, rollback or synthetic production write was required.
 - The founder confirmed that a saved Experience ranking reopened after reloading the private site, with the expected first result in the seasonality test.
 
+## M11 reading checkpoint
+
+[PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a`. The [reader review](M11-READINESS.md) covers the existing 18 stories in six groups and an optional private worksheet. It runs separately from the model comparison in [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29). The reading changes leave the held-out prompts untouched. No live results or founder votes are inferred. No production release or M12 transition.
+
 ## Next task
 
-**Next M11 review.** Only with separate cost approval, compare both approaches on the frozen public evidence once. Review the private choices and source checks before considering a longer trial. Check whether the founder voluntarily follows a second story and can identify what remains uncertain. Time the next independent evidence checks manually. Count newly interesting angles, duplicates, abstentions, suspect premises and effort to verify. Keep votes private. Check independent sources and compare the result with the original issue before choosing any provider. Three briefs alone cannot justify automation or M12.
+Check the signed-in reading path from a daily story to its map and back to a saved file. Observe the first unattended edition for geographic sources, link relevance and editorial quality. Review mobile navigation when browser preview is available. Keep publishing approval separate. Paid APIs, Planner acceptance and M14 remain outside this release.
+
+### Earlier open evaluation questions
+
+Review the anonymized questions and check assumptions against the sources before considering a provider. Separate familiarity from relevance and check whether the second question is worth following. Keep votes private. Evaluate any further model trial separately with fresh material and a new cost decision.
+
+Try the reader over seven ordinary days if useful, keeping the results private. Review factual concerns before interpreting the proposed reading criteria. Check repeated verification work and AI quality separately before deciding on M12.
+
+**M11 research review.** Check whether a reader voluntarily follows a second story and can identify what remains uncertain. Time independent evidence checks manually. Count newly interesting angles, duplicates, abstentions, suspect premises and verification effort before choosing a provider. Three briefs alone cannot justify automation or M12.
 
 **Proposed M11 checkpoint.** Compare a later authorized manual batch with the [eight original leads](M11-PUBLIC-EXAMPLE.md) and existing reader. Count genuinely different questions, rewordings and repeats separately. Record missing source locators and the effort of checking each lead. Ask which questions the founder would choose voluntarily. Keep private choices out of the repository. Do not treat the number of authored stories as automatic acquisition throughput. Review the result before deciding about a schedule or M12.
 

@@ -1,0 +1,38 @@
+.wind svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.wind figcaption {
+  line-height: 1.6;
+}
+.chapter-links {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+.field .chapter-links a.ref {
+  vertical-align: middle;
+  padding: 6px 7px;
+  background: transparent;
+}
+.aside-note {
+  margin: 20px 0;
+  border-left: 3px solid #c57836;
+  border-radius: 0 10px 10px 0;
+  background: #f5eddc;
+  font-size: 17px;
+}
+.aside-note summary {
+  font-weight: 650;
+  color: #714220;
+  padding: 14px 20px;
+}
+.aside-note p {
+  padding: 0 20px 18px;
+}
+
+.aside-note[open] summary {
+  margin-bottom: 6px;
+}
