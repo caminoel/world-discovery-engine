@@ -39,6 +39,7 @@ import {
   LockKeyhole,
   type LucideIcon,
 } from 'lucide-react'
+import { index as editions } from './dailyShelf'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
 import { Connections } from './Connections'
 import { World } from './World'
@@ -90,13 +91,14 @@ const Taste = lazy(() =>
     ),
   })),
 )
+const unified = document.documentElement.hasAttribute('data-unified')
 type Destination = [string, string, LucideIcon]
 const groups: [string, Destination[]][] = [
   [
     'Discovery',
     [
       ['discover', 'Discover', Compass],
-      ['daily', 'Daily Discovery', Newspaper],
+      ['daily', unified ? 'เรื่องเล่าบนแผนที่' : 'Daily Discovery', Newspaper],
       ['taste', 'Curiosity Profile', Sparkles],
       ['curiosity', 'Curiosity Engine', Telescope],
       ['experience', 'Experience Engine', Mountain],
@@ -164,23 +166,56 @@ function Modal({ title, close, children }: { title: string; close: () => void; c
   )
 }
 
-function Navigation({
-  page,
-  count,
-  select,
-}: {
-  page: string
-  count: number
-  select: (id: string) => void
-}) {
+function Navigation({ page, count, select }: { page: string; count: number; select: (id: string) => void }) {
   return (
     <nav aria-label="เมนูหลัก">
-      <button className="brand" onClick={() => select('discover')}>
+      <button className="brand" onClick={() => (unified ? location.assign('/') : select('discover'))}>
         <img width="44" src="/mark.svg" alt="" />
         <span>
           World Discovery<small>Engine</small>
         </span>
       </button>
+      {unified && (
+        <section>
+          <a href="/" className="navlink">
+            <Newspaper size={19} />
+            วันนี้
+          </a>
+          <a href="/#explore" className="navlink">
+            <Compass size={19} />
+            สำรวจ
+          </a>
+          <a href="/#saved" className="navlink">
+            <Bookmark size={19} />
+            โลกของฉัน
+          </a>
+          <a href="/#research" className="navlink">
+            <FlaskConical size={19} />
+            วิจัย
+          </a>
+          <a href="/#studio" className="navlink">
+            <BookOpenCheck size={19} />
+            สตูดิโอ
+          </a>
+        </section>
+      )}
+      {unified && (
+        <details className="moreTools">
+          <summary>เครื่องมือทั้งหมด</summary>
+          <ExtraTools page={page} count={count} select={select} />
+        </details>
+      )}
+      {!unified && <ExtraTools page={page} count={count} select={select} />}
+      <button className="about" onClick={() => select('about')}>
+        <CircleHelp size={18} /> เกี่ยวกับต้นแบบ
+      </button>
+    </nav>
+  )
+}
+
+function ExtraTools({ page, count, select }: { page: string; count: number; select: (id: string) => void }) {
+  return (
+    <>
       {groups.map(([name, rows]) => (
         <section key={name}>
           <h2>{name}</h2>
@@ -199,10 +234,7 @@ function Navigation({
           ))}
         </section>
       ))}
-      <button className="about" onClick={() => select('about')}>
-        <CircleHelp size={18} /> เกี่ยวกับต้นแบบ
-      </button>
-    </nav>
+    </>
   )
 }
 
@@ -613,13 +645,7 @@ function App() {
     if (screen === 'discover')
       return (
         <>
-          <Spotlight
-            index={index}
-            setIndex={setIndex}
-            open={open}
-            info={() => select('about')}
-            save={save}
-          />
+          <Spotlight index={index} setIndex={setIndex} open={open} info={() => select('about')} save={save} />
           <button className="crossInvite" onClick={() => go('connections/cross/' + leads[index].id)}>
             <Network size={25} />
             <span>
@@ -632,7 +658,7 @@ function App() {
             <div className="flex gap-3 items-center flex-wrap">
               <h2>เรื่องน่าสำรวจ</h2>
               <button className="chip" onClick={() => go('daily')}>
-                <Newspaper size={16} /> Daily Discovery
+                <Newspaper size={16} /> {unified ? 'เรื่องเล่าบนแผนที่' : 'Daily Discovery'}
               </button>
               <button className="chip" onClick={() => go('taste')}>
                 <Sparkles size={15} /> แนะนำตามความสนใจ
@@ -677,9 +703,7 @@ function App() {
       return (
         <World
           cards={cards}
-          compare={(l) =>
-            go(l ? compareRoute(l.id, crossings[l.id].to) : compareRoute('light', 'waterline'))
-          }
+          compare={(l) => go(l ? compareRoute(l.id, crossings[l.id].to) : compareRoute('light', 'waterline'))}
         />
       )
     if (screen === 'connections') return <Connections key={route} route={route} go={go} />
@@ -689,11 +713,7 @@ function App() {
         <>
           <CaseList go={go} />
           <h2 className="mb-4">คิวค้นคว้า ({queue.length})</h2>
-          {queue.length ? (
-            cards(queue)
-          ) : (
-            <p className="panel">ยังไม่มีรายการในคิว เลือกคำถามแล้วกด “เก็บไว้ค้นคว้า”</p>
-          )}
+          {queue.length ? cards(queue) : <p className="panel">ยังไม่มีรายการในคิว เลือกคำถามแล้วกด “เก็บไว้ค้นคว้า”</p>}
           <h2 className="mb-4 mt-6">คำถามอื่น ๆ</h2>
           {queue.length < leads.length ? (
             cards(leads.filter((l) => !queue.includes(l)))
@@ -732,12 +752,20 @@ function App() {
       </button>
     )
   }
+  const edition = screen === 'daily' ? editions.find((e) => e.route === route) : undefined
+  const subject = screen === 'topic' && item ? 'lead-' + item.id : edition ? 'special-' + edition.id : null
   const nav = <Navigation page={page} count={saved.length} select={select} />
   return (
     <>
       <aside>{nav}</aside>
       <main>
         <header>
+          {unified && (
+            <a className="todayHome" href="/" aria-label="กลับหน้าอ่านวันนี้">
+              <img src="/mark.svg" width="32" alt="" />
+              วันนี้
+            </a>
+          )}
           <button aria-label="เปิดเมนู" className="hamburger square" onClick={() => select('menu')}>
             <Menu />
           </button>
@@ -785,6 +813,43 @@ function App() {
         ) : (
           content()
         )}
+        {unified && subject && (
+          <section className="readerNext">
+            <a href={'/#map/' + subject}>แผนที่และเรื่องที่เกี่ยวข้อง</a>
+            <a href={'/#study/' + subject}>ค้นคว้าต่อ</a>
+            <a href={'/#rank/' + subject}>เทียบกับเรื่องอื่น</a>
+          </section>
+        )}
+        {unified &&
+          [
+            'curiosity',
+            'experience',
+            'lab',
+            'connections',
+            'editorial',
+            'earth',
+            'saved',
+            'discover',
+          ].includes(screen) && (
+            <a
+              className="link readerHome"
+              href={
+                '/#' +
+                {
+                  curiosity: 'rank',
+                  experience: 'visit',
+                  lab: 'research',
+                  connections: 'explore',
+                  editorial: 'studio',
+                  earth: 'explore',
+                  saved: 'saved',
+                  discover: 'explore',
+                }[screen]
+              }
+            >
+              เปิดเรื่องจากฉบับเช้าและคลังเรื่องยาว
+            </a>
+          )}
         <footer>
           <button onClick={() => select('about')}>
             <Info size={15} /> เครดิตภาพและแผนที่
@@ -834,8 +899,8 @@ function App() {
             <>
               <p>{item.title}</p>
               <p>
-                ลบที่คั่นหน้า คิวค้นคว้า ความคิดเห็น การเลือกทั้งสองแบรนด์ และประวัติในสมุดของเรื่องนี้ แฟ้มวิจัยแยกเก็บใน Research
-                Lab ชุดงานยังอยู่แต่ต้องตรวจใหม่ใน Editorial Bridge ย้อนกลับในแอปไม่ได้ สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
+                ลบที่คั่นหน้า คิวค้นคว้า ความคิดเห็น การเลือกทั้งสองแบรนด์ และประวัติในสมุดของเรื่องนี้ แฟ้มวิจัยแยกเก็บใน Research Lab
+                ชุดงานยังอยู่แต่ต้องตรวจใหม่ใน Editorial Bridge ย้อนกลับในแอปไม่ได้ สำเนาสำหรับกู้คืนอาจอยู่ต่อได้ถึง 30 วัน
               </p>
               <div className="flex justify-end gap-3 mt-5">
                 <button className="chip" onClick={close}>
@@ -857,8 +922,8 @@ function App() {
             <>
               {screen === 'daily' ? (
                 <p>
-                  ภาพจาก NASA Earth Observatory และคำถามจาก NASA EONET และ FAOSTAT ผ่าน World Bank ยังรอการตรวจอิสระ
-                  ดูเครดิตภาพและแหล่งข้อมูลในแต่ละเรื่อง
+                  ภาพจาก NASA Earth Observatory และคำถามจาก NASA EONET และ FAOSTAT ผ่าน World Bank
+                  ยังรอการตรวจอิสระ ดูเครดิตภาพและแหล่งข้อมูลในแต่ละเรื่อง
                 </p>
               ) : (
                 <p>{demoNote} ทุกหัวข้อเป็นคำถามที่ยังไม่ยืนยัน</p>
@@ -867,8 +932,9 @@ function App() {
             </>
           ) : modal === 'ai' ? (
             <p>
-              ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI การจัดอันดับใช้เกณฑ์ที่กำหนดไว้และปรับน้ำหนักได้ใน Curiosity Engine
-              และ Experience Engine
+              {unified
+                ? 'ChatGPT ค้นคว้าและเขียนฉบับเช้าจากข้อมูลสาธารณะ การจัดอันดับในสองเครื่องมือนี้ใช้เกณฑ์ที่ปรับน้ำหนักได้ และเก็บข้อมูลส่วนตัวแยกจากงานเขียนรายวัน'
+                : 'ต้นแบบใช้คำถามที่เตรียมไว้ ยังไม่มีการเชื่อมต่อ AI การจัดอันดับใช้เกณฑ์ที่กำหนดไว้และปรับน้ำหนักได้ใน Curiosity Engine และ Experience Engine'}
             </p>
           ) : modal === 'rules' ? (
             <p>

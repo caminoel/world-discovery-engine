@@ -1,3 +1,4 @@
+import { loadPaths, continueStory } from './journey.mjs'
 import { request } from './client.mjs'
 
 // The two special editions render server-side. Other library stories change with the hash.
@@ -8,8 +9,24 @@ function mount() {
   const b = document.createElement('button')
   b.id = 'favorite'
   b.className = 'extra-story'
-  b.textContent = 'เก็บไว้อ่านในสมุดของฉัน'
+  b.textContent = 'เก็บไว้อ่าน'
   a.before(b)
+  const related = document.createElement('div')
+  a.after(related)
+  loadPaths(topic)
+    .then((p) =>
+      continueStory(
+        related,
+        p.items.find((s) => s.id === topic),
+        p,
+      ),
+    )
+    .catch(() => {
+      const resume = document.createElement('a')
+      resume.href = '/#map/' + topic
+      resume.textContent = 'เปิดแผนที่และเรื่องที่เกี่ยวข้อง'
+      related.append(resume)
+    })
   b.onclick = async () => {
     b.disabled = true
     try {
@@ -18,7 +35,7 @@ function mount() {
       link.href = '/#saved'
       link.className = b.className
       link.id = 'favorite'
-      link.textContent = 'เก็บแล้ว · เปิดสมุดของฉัน'
+      link.textContent = 'เก็บแล้ว · เปิดโลกของฉัน'
       b.replaceWith(link)
     } catch {
       b.disabled = false

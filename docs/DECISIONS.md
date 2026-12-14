@@ -278,3 +278,13 @@ Keep the reader and temporary writing desk separable from the authenticated owne
 Use the existing private Site for the library, daily issues and two-brand writing desk. Sites D1 allows cross-device drafts with no new account credentials. Keep the original Cloudflare application isolated because the two identity systems do not provide a verified data migration. The small per-topic revision book trades a bounded document size and conservative cross-brand conflicts for atomic saves and version checks.
 
 Use a linked ChatGPT schedule for discovery, research and writing. This uses existing plan allowances and avoids new metered model calls. Initial timing is 06:00 Bangkok time, with five stories per edition. Explicit interests affect ordering only. A daily task cannot read private preferences or drafts. Research may finish late, skip a day or make mistakes. Preserve dated archives, source links and manual control of publication. Revisit the delivery window and acceptance rate after live operation.
+
+## M13.6 · Keep a single owner Site and preserve the original data
+
+Bring the interactive application and its existing handlers to the reader's origin. Separate the access adapter from the domain logic. A second login or a cross-origin proxy would keep two access sessions and expose more credentials. A single owner-approved, read-only copy of the old database preserves historical revision numbers without granting permanent Cloudflare access. The source remains a separate archive and later changes there can diverge. The reader and explorer share a shelf while retaining separate evidence and approval rules. No additional provider, model call, recurring transfer or public access is required.
+
+## M13.7 through M13.10 · Connect reading by topic
+
+Use the same stable IDs across five sections and retain older tools behind contextual links. A single reading index gives daily stories and prior questions the same entry points without rewriting historical records or equating the new lightweight comparisons with saved research runs. This adds a bounded working set of recent issues and a lookup for older requested topics. Keep place sources visible and distinguish reference points from exact routes.
+
+Keep private research and morning requests as separate actions. Use the existing owner-only task with at most one requested continuation in a five-story issue. This avoids an additional model integration and limits disclosure, with a wait until the next successful edition. Store explicit interest responses only after opt-in and require separate consent to share a broad theme. Do not infer interests from browsing. Revisit the single-owner assignment model before any audience change.

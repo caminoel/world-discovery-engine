@@ -304,3 +304,38 @@ article li a {
       linear-gradient(90deg, #103d39 33%, #103d3988 55%, transparent 98%), url(/images/world-land.svg);
   }
 }
+.paths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  border-block: 1px solid var(--line);
+  padding: 1.4rem 0;
+  margin: 2rem 0;
+}
+.paths a {
+  display: grid;
+  gap: 0.2rem;
+}
+.paths strong {
+  font:
+    bold 1.21rem Georgia,
+    serif;
+}
+.paths span {
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+@media (max-width: 850px) {
+  .paths {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 0.6rem;
+  }
+  .paths strong {
+    font-size: 1.08rem;
+  }
+}
+@media (max-width: 370px) {
+  .paths {
+    grid-template-columns: 1fr;
+  }
+}

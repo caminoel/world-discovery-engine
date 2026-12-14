@@ -63,7 +63,13 @@ export async function readPost(request: Request, headers: HeadersInit, limit = 1
   return input
 }
 
-export async function notebook(request: Request, db: D1Database, owner: string, headers: HeadersInit) {
+export async function notebook(
+  request: Request,
+  db: D1Database,
+  owner: string,
+  headers: HeadersInit,
+  hasTrigger = true,
+) {
   const reject = (status: number) => new Response(null, { status, headers })
   const reply = (body: unknown) => Response.json(body, { headers })
   const url = new URL(request.url)
@@ -112,7 +118,7 @@ export async function notebook(request: Request, db: D1Database, owner: string, 
     const current = row ? entry(row) : blank
     if (current.revision !== revision) return reject(409)
     const next = apply(current, action)
-    const added = await db
+    const insert = db
       .prepare(
         'INSERT INTO notebook_events(owner,lead,action,active,saved,actions) SELECT ?,?,?,?,?,? WHERE ' +
           matches,
@@ -128,7 +134,23 @@ export async function notebook(request: Request, db: D1Database, owner: string, 
         id,
         revision,
       )
-      .run()
+    // Hosted Sites uses schema-only migrations. Mirror the original trigger in the
+    // same transaction, before the append, guarded by the same revision.
+    const flag = !hasTrigger && action === 'Not Credible' && next.active
+    const added = flag
+      ? (
+          await db.batch([
+            db
+              .prepare(
+                `INSERT INTO research_revisions(owner,lead,action,reason,policy,draft)
+        SELECT owner,lead,'flag','',policy,draft FROM research_revisions
+        WHERE owner=? AND lead=? AND ${matches} ORDER BY seq DESC LIMIT 1`,
+              )
+              .bind(owner, id, owner, id, revision),
+            insert,
+          ])
+        )[1]
+      : await insert.run()
     if (!added.meta.changes) return reject(409)
   }
   return reply(await load(db, owner))

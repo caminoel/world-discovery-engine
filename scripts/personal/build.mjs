@@ -1,4 +1,4 @@
-import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync } from 'node:fs'
+import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync, readdirSync } from 'node:fs'
 import { resolve, basename } from 'node:path'
 import { build } from 'vite'
 import catalog from '../../dist/deep/angle-data.mjs'
@@ -8,6 +8,8 @@ const dir = 'scripts/personal/'
 const files = {}
 const mimes = {
   jpg: 'image/jpeg',
+  js: 'text/javascript',
+  webp: 'image/webp',
   svg: 'image/svg+xml',
   woff2: 'font/woff2',
   html: 'text/html',
@@ -16,7 +18,15 @@ const mimes = {
   txt: 'text/plain',
 }
 function add(name, contents) {
-  const type = mimes[name.split('.').at(-1)]
+  const type = name === 'explore' ? mimes.html : mimes[name.split('.').at(-1)]
+  if (type === mimes.html && name !== 'explore') {
+    contents = contents
+      .toString()
+      .replace(
+        '</head>',
+        '<link rel="stylesheet" href="/menu.css"><link rel="stylesheet" href="/journey.css"><script type="module" src="/menu.mjs"></script></head>',
+      )
+  }
   if (!type || !contents.length) throw Error(name)
   files['/' + name] = [
     type + (type.startsWith('text/') ? '; charset=utf-8' : ''),
@@ -24,10 +34,22 @@ function add(name, contents) {
   ]
 }
 const library = Object.fromEntries(
-  catalog.entries.map(({ id, title, hold, href }) => [
-    id,
-    { title, hold, href: href.replace('./#', 'library.html#') },
-  ]),
+  catalog.entries.map(
+    ({ id, title, hold, href, lens, question, encounter, invitation, limit, references }) => [
+      id,
+      {
+        title,
+        hold,
+        lens,
+        question,
+        encounter,
+        invitation,
+        limit,
+        sources: references.filter((r) => r.url),
+        href: href.replace('./#', 'library.html#'),
+      },
+    ],
+  ),
 )
 for (let name of JSON.parse(read('config/reader-assets.json'))) {
   if (basename(name) !== name) throw Error('Unexpected path')
@@ -37,7 +59,7 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
     data = data
       .toString()
       .replace('class="brand" href="#home"', 'class="brand" href="/"')
-      .replace('<span class="edition">ฉบับทดลองอ่าน</span>', '<a class="edition" href="/#saved">สมุดของฉัน</a>')
+      .replace('<span class="edition">ฉบับทดลองอ่าน</span>', '<a class="edition" href="/#saved">โลกของฉัน</a>')
   } else if (name === 'reader.mjs') {
     data =
       "import './library.mjs'\n" +
@@ -62,17 +84,39 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
         'กดบันทึกร่างในโต๊ะเขียนเพื่อเก็บข้ามเครื่อง · การเลือกมุมชั่วคราวจะหายเมื่อรีโหลด',
       )
       .replace('ทั้งหกเรื่องยังรอตรวจทาน', 'ยังรอตรวจทาน')
-      .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">สมุดของฉัน</a>')
+      .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">โลกของฉัน</a>')
   }
   if (['reader.mjs', 'angles.mjs'].includes(name) || name.endsWith('.html'))
     data = data.toString().replace(/[ ←→↗]*[←→↗] */g, '')
   add(name, data)
 }
-for (const name of ['mark.svg', 'third-party.txt', 'images/world-land.svg']) add(name, read('public/' + name))
-for (const name of ['index.html', 'daily.css', 'daily.mjs', 'library.mjs', 'client.mjs', 'guide.txt'])
+for (const name of ['mark.svg', 'third-party.txt']) add(name, read('public/' + name))
+for (const dir of ['assets', 'images']) {
+  for (const file of readdirSync('dist/' + dir, { withFileTypes: true })) {
+    if (!file.isFile() || !/^[\w-]+\.(css|js|woff2|webp|jpg|svg)$/.test(file.name))
+      throw Error('Unexpected asset')
+    add(dir + '/' + file.name, read('dist/' + dir + '/' + file.name))
+  }
+}
+add('explore', read('dist/index.html', 'utf8').replace('<html lang="th">', '<html lang="th" data-unified>'))
+
+for (const name of [
+  'index.html',
+  'daily.css',
+  'daily.mjs',
+  'paths.mjs',
+  'journey.mjs',
+  'journey.css',
+  'library.mjs',
+  'client.mjs',
+  'menu.mjs',
+  'menu.css',
+  'guide.txt',
+])
   add(name, read(dir + name))
 const parts = await build({
   configFile: false,
+  define: { __COPY_WINDOW__: JSON.stringify(process.argv.includes('--transfer')) },
   envFile: false,
   logLevel: 'error',
   publicDir: false,
