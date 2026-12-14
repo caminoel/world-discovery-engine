@@ -1,8 +1,12 @@
 # Project status
 
-**Current work — M12.6 manual discovery and private reading**
+**Current work — M13 editorial intelligence and brand matching**
 
-[Manual edition](M12-MANUAL-EDITION.md) builds one offline reading copy at `/deep/edition.html` from three candidate questions and an authored four-part draft about news entering Japan through Dejima. The private proof includes chapter sources and optional selection notes. Independent review is pending. The planned single-request experiment is separate. No live inference, publishing, deployment or production data access.
+[PR #39](https://github.com/caminoel/world-discovery-engine/pull/39) and [PR #40](https://github.com/caminoel/world-discovery-engine/pull/40) merged into main. The proposed M12.6 live run was skipped. [M13](M13-BRAND-MATCHING.md) opens at `/deep/angles.html` in the development preview. Six public drafts support independent recommendations, overrides and private reading. Changes last for the page only. No live model, production data access, publishing or deployment.
+
+## M12.6 manual discovery and private reading
+
+[Manual edition](M12-MANUAL-EDITION.md) builds one offline reading copy at `/deep/edition.html` from three candidate questions and an authored four-part draft about news entering Japan through Dejima. The private proof includes chapter sources and optional selection notes. Independent review is pending. The single-request experiment remains unrun. No live inference, publishing, deployment or production data access.
 
 ## M12.5 Thai reading flow
 
@@ -262,7 +266,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Try the manual Dejima edition. Check that it reads naturally on its own. Before any live experiment confirm the cost, request fingerprint and one-use authorization. Compare any resulting topic, trace, editorial corrections and reading flow with the offline example. Hold incomplete drafts. Independent review is still required for publication.
+Continue M13 by assessing whether these editing choices should be reusable in Editorial Bridge. Preserve separate brand revisions and carry no changes into private drafts without an explicit choice and a clear preview. M10 acceptance and the operational review remain open. Expense approval is required before live inference.
 
 ### Earlier open evaluation questions
 

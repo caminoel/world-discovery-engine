@@ -108,6 +108,7 @@ function home() {
   el(title, 'p', 'สี่คำถามจากแผนที่ บ้าน พรมแดน และอาหารในจานเรา')
   const grid = el(page, 'div', '', 'covers')
   stories.forEach((s, i) => poster(grid, s, null, i ? '' : 'lead'))
+  link(page, 'โต๊ะบรรณาธิการ · เรื่องเดียว เล่าได้สองแบบ →', 'angles.html', 'extra-story')
   link(page, 'ห้องสร้างเรื่อง · ลองสร้างฉบับอ่านจากสามคำถาม →', 'edition.html', 'extra-story')
   link(page, 'เรื่องพิเศษ · ทะเลทรายซาฮาราช่วยเลี้ยงป่าแอมะซอนได้อย่างไร? →', 'wind.html', 'extra-story')
   const credits = disclosure(page, 'ภาพเปิดเรื่องในฉบับนี้', 'credits')
@@ -219,6 +220,7 @@ function article(s, state) {
     s.sources.map((_, i) => i + 1),
   )
   credit(body, s.cover)
+  link(body, 'ลองเลือกมุมเล่าเรื่องนี้ →', 'angles.html#' + s.id, 'extra-story')
   bound = el(frame, 'div', '', 'wrap related')
   el(bound, 'h2', 'สงสัยอะไรต่อ?')
   const more = el(bound, 'div', '', 'more')

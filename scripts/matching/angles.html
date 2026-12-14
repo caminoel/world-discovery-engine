@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>โต๊ะบรรณาธิการ · World Discovery</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="reader.css" />
+    <link rel="stylesheet" href="angles.css" />
+    <script type="module" src="angles.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="./">World Discovery</a><a class="back" href="./">คลังเรื่อง →</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro-row">
+        <h1>เลือกมุมเล่า</h1>
+        <span>โต๊ะบรรณาธิการ · ฉบับทดลอง</span>
+      </div>
+      <nav id="topics" aria-label="เลือกเรื่อง"></nav>
+      <section id="hero" aria-labelledby="story"></section>
+      <div class="guide">
+        <h2>เล่าให้ใครฟังดี?</h2>
+        <p>เลือกได้ทั้งสองแบรนด์ หรืออ่านเองก็ได้</p>
+      </div>
+      <p id="hold" hidden></p>
+      <div id="panels"></div>
+      <div class="actions">
+        <button id="accept">เลือกตามคำแนะนำ</button>
+        <button id="personal" aria-pressed="false">เก็บไว้อ่านเอง</button>
+        <button id="reset">เริ่มเรื่องนี้ใหม่</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <p class="hint">ใช้เฉพาะหน้านี้ รีโหลดแล้วเริ่มใหม่ · ไม่มีการส่งเข้า Story Bank หรือเผยแพร่</p>
+      <details id="summary">
+        <summary>ดูรายการที่เลือก</summary>
+        <div></div>
+      </details>
+      <details id="sources">
+        <summary>ที่มาร่วมกันของสองมุม</summary>
+        <ol></ol>
+      </details>
+      <p class="hint">คำแนะนำมาจากเกณฑ์ของแต่ละแบรนด์และบันทึกประกอบเรื่อง ทั้งหกเรื่องยังรอตรวจทาน</p>
+    </main>
+  </body>
+</html>

@@ -260,3 +260,7 @@ After approval of #38, separate research selection from writing and rendering. U
 ## M12.6 · A manual issue in the development reader
 
 Exercise the whole path on one fixed, authored public example before enabling new model work. Reuse the M11 relevance weights and M12.5 paragraph checks. Keep selection reasons after the story so the reader can follow the narrative without grading it. For a proposed live evaluation, a single bounded request would combine discovery and writing. This reduces calls and also lets the writer influence the shortlist. Recalculate the scores locally and hold mismatches. An editor still needs to compare the prose with the actual sources. Keep the development compiler separate from any transport, the production Worker, the notebook and publication decisions. A new request requires explicit cost approval.
+
+## M13 · Let the reader choose the angle
+
+Following the merges of #39 and #40, skip the proposed paid M12.6 request and proceed with the M13 development comparison. Start with annotated public examples and transparent criteria. This keeps sources shared, avoids transmitting private drafts, and lets the reader reject the recommendation. It requires manual annotation for new subjects and leaves recommendation accuracy on unseen stories open. Keep the edit state in the page, accepting loss on reload to avoid writing into real assignments or altering approvals. Continuing to M13 does not validate the M12 automated workflow, enable scheduled work or authorize a deployment.
