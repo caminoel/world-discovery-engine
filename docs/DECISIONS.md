@@ -320,3 +320,9 @@ A separate publication queue would require agreement on the external receiver an
 ### M10 · Start with the article
 
 The founder asked for simpler navigation. Reuse the private writing dialog inside the reader so the owner can close it and keep reading. A click chooses one or both angles explicitly. Retain manual angle selection and block writing on held topics. Opening research or writing never queues a follow-up, stores a draft, calls a provider or sends a package. The cost of this choice is that reading pages load the shared angle catalog and editor styles. The editor code and saved revisions load only on demand.
+
+## M10.3–M10.6 · One writing destination
+
+Keep reading and writing separate while putting a direct editor at the end of each eligible story. The selected channel and preview state belong to the editor session. Switching brands changes the text and preserves the channel. Opening the editor afresh starts on Facebook. The owner can change title and angle under a disclosure.
+
+Preserve the owner and topic key. Validate a proposed set of one or two drafts against the final peer versions before updating the book. The existing compare-and-swap write rejects stale edits for the whole set. This avoids partial saves and keeps old history accessible without schema changes. The 110,000-byte request limit applies to the pair as a whole. Large submissions can be edited individually. The existing single-brand request and explicit per-brand deletion remain supported. Reading and writing never submit work for publication.
