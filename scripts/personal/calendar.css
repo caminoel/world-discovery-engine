@@ -76,7 +76,6 @@
 }
 .cal-month h2 {
   font-size: 1.48rem;
-  white-space: nowrap;
 }
 .cal-month a,
 .cal-links a,
@@ -132,6 +131,7 @@
 }
 .cal-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.2rem;
   min-width: 0;
 }
@@ -258,6 +258,7 @@
 }
 .cal-measure progress {
   display: block;
+  appearance: none;
   margin-top: 4px;
   width: 100%;
   height: 7px;
@@ -271,6 +272,9 @@
   background: #cfdbcd;
 }
 .cal-measure progress::-webkit-progress-value {
+  background: #286653;
+}
+.cal-measure progress::-moz-progress-bar {
   background: #286653;
 }
 .cal-note {
