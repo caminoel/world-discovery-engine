@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M13.3 to M13.5**
+**Current work — M13.6**
+
+[PR #44](https://github.com/caminoel/world-discovery-engine/pull/44) merged at `4e1aaef`. [Platform unification](M13-UNIFIED.md) brings the interactive explorer and research tools to the private reader. The authorized transfer copied all five historical domains and matched the separate database readback digest. The original database was read-only during transfer. The two installations do not sync later edits. The existing scheduled task stays linked to the same Site.
+
+## M13.3 to M13.5
 
 [PR #43](https://github.com/caminoel/world-discovery-engine/pull/43) merged at `65bae81`. [Private Daily Discovery](M13-DAILY.md) adds persistent owner favorites, preferences, brand-specific drafts and a linked ChatGPT research task to the existing private Site. The first five-story issue was written and read back on 14 December 2026. The daily schedule is enabled for 06:00 Asia/Bangkok starting 15 December. Scheduled delivery and a signed-in cross-device walkthrough remain unobserved. The legacy Worker and its private data are unchanged.
 
@@ -278,7 +282,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Check the first unattended edition for freshness, source quality, relevance and readable prose. Confirm persistence in an owner session when available. Keep approval and publication separate. Planner acceptance, historical data migration, paid APIs and further milestones remain outside this release.
+Observe the first owner session after cutover and check the first unattended edition for relevance and source quality. Review mobile navigation when browser preview is available. Keep publishing approval separate. Paid APIs, Planner acceptance and M14 remain outside this release.
 
 ### Earlier open evaluation questions
 
