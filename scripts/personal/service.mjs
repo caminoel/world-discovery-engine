@@ -1,3 +1,4 @@
+import { rewrites } from './post-requests.mjs'
 import { calendar } from './calendar.mjs'
 import { journal, assignment, context } from './journal.mjs'
 import { fixedStories } from './catalog.mjs'
@@ -89,7 +90,7 @@ export function validate(stories, day, previous, known = new Set(), follow = nul
   check(parents.length === (follow ? 1 : 0) && (!follow || parents[0].parent === follow.id), 409)
   return result
 }
-export async function api(req, db, library, now = new Date()) {
+export async function api(req, db, library, now = new Date(), articles = {}) {
   try {
     const url = new URL(req.url),
       path = url.pathname.slice(5),
@@ -97,7 +98,7 @@ export async function api(req, db, library, now = new Date()) {
     const owner = req.headers.get('oai-authenticated-user-id')
     const origin = req.headers.get('origin')
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Bangkok' }).format(now)
-    const service = path === 'brief' || path === 'issue'
+    const service = path === 'brief' || path === 'issue' || path === 'rewrite-task'
     if (service) check(!owner && !origin && !req.headers.has('sec-fetch-site'), 403)
     else if (path !== 'daily') check(owner, 403)
     check(post || req.method === 'GET', 405)
@@ -119,6 +120,8 @@ export async function api(req, db, library, now = new Date()) {
     const all = async (...p) => (await q(...p).all()).results
     const mode = async () =>
       (await q("SELECT mode FROM delivery WHERE setting='daily'").first())?.mode || 'on'
+    if (path === 'rewrites' || path === 'rewrite-task')
+      return await rewrites({ service, url, b, db, q, all, owner, library, articles, today, mode, check, reply })
     if (path === 'calendar') return await calendar({ q, all, library, url, b, owner, check, reply, today })
     if (path === 'paths') return await journal({ q, all, library, url, b, owner, check, reply })
     if (service) {

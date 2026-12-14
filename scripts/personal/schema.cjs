@@ -170,3 +170,10 @@ module.exports.sourceVisits = sqliteTable(
   { ...scoped(), checked: text('checked').notNull(), fingerprint: text('fingerprint').notNull() },
   key,
 )
+
+// Only an explicit reader request allows the morning writer to read a public article.
+module.exports.postRequests = sqliteTable(
+  'post_requests',
+  { ...scoped(), ticket: text('ticket').notNull().unique(), result: text('result') },
+  key,
+)

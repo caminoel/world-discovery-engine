@@ -1,6 +1,7 @@
 import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync, readdirSync } from 'node:fs'
 import { resolve, basename } from 'node:path'
 import { build } from 'vite'
+import { readingCopy } from './reading-copy.mjs'
 import catalog from '../../dist/deep/angle-data.mjs'
 
 const output = resolve(process.argv[2] || 'dist/personal')
@@ -109,6 +110,7 @@ for (const name of [
   'daily.mjs',
   'actions.mjs',
   'writing.mjs',
+  'rewrites.mjs',
   'calendar.css',
   'outline.mjs',
   'calendar-model.mjs',
@@ -148,7 +150,7 @@ if (!code.includes('function reader(') || result.output.length !== 1) throw Erro
 mkdirSync(output + '/dist/server', { recursive: true })
 write(
   output + '/dist/server/index.js',
-  code + '\nexport default reader(' + JSON.stringify(files) + ',' + JSON.stringify(library) + ')\n',
+  code + '\nexport default reader(' + JSON.stringify(files) + ',' + JSON.stringify(library) + ',' + JSON.stringify(readingCopy(library)) + ')\n',
 )
 cpSync(dir + 'drizzle', output + '/drizzle', { recursive: true })
 cpSync(dir + 'drizzle', output + '/dist/drizzle', { recursive: true })
