@@ -24,7 +24,7 @@ function add(name, contents) {
       .toString()
       .replace(
         '</head>',
-        '<link rel="stylesheet" href="/menu.css"><script type="module" src="/menu.mjs"></script></head>',
+        '<link rel="stylesheet" href="/menu.css"><link rel="stylesheet" href="/journey.css"><script type="module" src="/menu.mjs"></script></head>',
       )
   }
   if (!type || !contents.length) throw Error(name)
@@ -34,10 +34,22 @@ function add(name, contents) {
   ]
 }
 const library = Object.fromEntries(
-  catalog.entries.map(({ id, title, hold, href }) => [
-    id,
-    { title, hold, href: href.replace('./#', 'library.html#') },
-  ]),
+  catalog.entries.map(
+    ({ id, title, hold, href, lens, question, encounter, invitation, limit, references }) => [
+      id,
+      {
+        title,
+        hold,
+        lens,
+        question,
+        encounter,
+        invitation,
+        limit,
+        sources: references.filter((r) => r.url),
+        href: href.replace('./#', 'library.html#'),
+      },
+    ],
+  ),
 )
 for (let name of JSON.parse(read('config/reader-assets.json'))) {
   if (basename(name) !== name) throw Error('Unexpected path')
@@ -47,7 +59,7 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
     data = data
       .toString()
       .replace('class="brand" href="#home"', 'class="brand" href="/"')
-      .replace('<span class="edition">ฉบับทดลองอ่าน</span>', '<a class="edition" href="/#saved">สมุดของฉัน</a>')
+      .replace('<span class="edition">ฉบับทดลองอ่าน</span>', '<a class="edition" href="/#saved">โลกของฉัน</a>')
   } else if (name === 'reader.mjs') {
     data =
       "import './library.mjs'\n" +
@@ -72,7 +84,7 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
         'กดบันทึกร่างในโต๊ะเขียนเพื่อเก็บข้ามเครื่อง · การเลือกมุมชั่วคราวจะหายเมื่อรีโหลด',
       )
       .replace('ทั้งหกเรื่องยังรอตรวจทาน', 'ยังรอตรวจทาน')
-      .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">สมุดของฉัน</a>')
+      .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">โลกของฉัน</a>')
   }
   if (['reader.mjs', 'angles.mjs'].includes(name) || name.endsWith('.html'))
     data = data.toString().replace(/[ ←→↗]*[←→↗] */g, '')
@@ -92,6 +104,9 @@ for (const name of [
   'index.html',
   'daily.css',
   'daily.mjs',
+  'paths.mjs',
+  'journey.mjs',
+  'journey.css',
   'library.mjs',
   'client.mjs',
   'menu.mjs',

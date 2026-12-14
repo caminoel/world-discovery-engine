@@ -1,117 +1,69 @@
-header .world-menu {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: #173933;
-  background: transparent;
-}
-header .world-menu:hover {
-  background: #e3ebdf;
-}
-.world-menu span {
-  width: 18px;
-  height: 2px;
-  background: currentColor;
-  box-shadow:
-    0 -6px,
-    0 6px;
-}
-header .world-menu + .brand,
-header .world-menu + .logo {
-  margin-right: auto;
+header .bar,
+header .mast {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 header .mast {
-  gap: 14px;
+  padding-block: 0.85rem;
 }
-.world-drawer {
-  margin: 0;
-  width: min(345px, 92vw);
-  height: 100dvh;
-  max-height: 100dvh;
-  max-width: none;
-  padding: 20px 26px 40px;
-  border: 0;
-  color: var(--ink);
-  background: var(--paper);
-  overflow: auto;
-  overscroll-behavior: contain;
+header .mast .brand,
+header .bar .logo {
+  margin-right: auto;
 }
-.world-drawer::backdrop {
-  background: #081f22a6;
-}
-.world-drawer button {
-  display: block;
-  margin-left: auto;
-  padding: 8px 14px;
-  color: var(--ink);
-  border-radius: 20px;
-  background: #e4ece2;
-}
-.world-drawer h2 {
+header .world-tabs {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
   font:
-    650 0.92rem Thai,
+    550 1rem Thai,
     system-ui;
-  color: var(--rust);
-  margin: 18px 0 5px;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
 }
-.world-drawer a {
+.world-tabs a {
   display: block;
-  font-size: 1.07rem;
-  font-weight: 570;
-  line-height: 1.4;
   text-decoration: none;
-  padding: 0.62rem 0;
+  white-space: nowrap;
+  padding: 0.48rem 0;
+  border-bottom: 2px solid transparent;
 }
-.world-drawer a:hover {
-  color: var(--rust);
-  text-decoration: underline;
+.world-tabs a[aria-current],
+.world-tabs a:hover {
+  color: #973d1e;
+  text-decoration: none;
+  border-color: currentColor;
 }
-body:has(.world-drawer[open]) {
-  overflow: hidden;
-}
-@media (max-width: 820px) {
-  header .bar {
-    display: grid;
-    grid-template-columns: 42px 1fr 42px;
-    gap: 0.5rem;
-    align-items: center;
+@media (max-width: 950px) {
+  header .bar,
+  header .mast {
+    gap: 0.2rem;
+    padding-block: 0.55rem 0.1rem;
+    justify-content: space-between;
   }
   header .bar .logo {
     margin: auto;
-    justify-self: center;
-    white-space: nowrap;
-    font-size: clamp(1.12rem, 5vw, 1.4rem);
-  }
-  header .bar nav {
-    grid-column: 1/-1;
-    width: 100%;
-    justify-content: space-between;
-    gap: 0.18rem;
-  }
-  header .mast {
-    gap: 0.5rem;
+    font-size: 1.24rem;
   }
   header .mast .brand {
-    font-size: clamp(1rem, 4.7vw, 1.32rem);
-  }
-  header .mast .brand svg {
-    display: none;
+    font-size: 1.2rem;
   }
   header .mast .back,
   header .mast .edition {
-    font-size: 0.9rem;
-    white-space: nowrap;
+    font-size: 0.92rem;
+  }
+  header .world-tabs {
+    flex: 1 0 100%;
+    gap: 0.25rem;
+    font-size: clamp(0.86rem, 3.85vw, 1rem);
+  }
+  header .world-tabs a {
+    padding: 0.52rem 0;
   }
 }
-@media (max-width: 370px) {
-  header .bar .logo img {
+@media (max-width: 375px) {
+  header .mast .brand svg {
     display: none;
   }
 }

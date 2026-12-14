@@ -11,7 +11,9 @@ const origin = 'https://site.test'
 function setup() {
   const sql = new DatabaseSync(':memory:')
   sql.exec(readFileSync('scripts/personal/drizzle/0000_reader.sql', 'utf8'))
+  sql.exec(readFileSync('scripts/personal/drizzle/0003_paths.sql', 'utf8'))
   const db = {
+    batch: (statements) => statements.map((s) => s.run()),
     prepare(query) {
       const stmt = sql.prepare(query)
       let params = []
@@ -43,6 +45,13 @@ function setup() {
 }
 const day = '2026-12-14'
 const stories = Array.from({ length: 5 }, (_, i) => ({
+  theme: 'sea',
+  pin: 'สถานที่',
+  lat: 0,
+  lon: 1,
+  era: 'เหตุการณ์ในอดีตที่เกี่ยวข้องกับหัวข้อ',
+  geoUrl: 'https://a.org/map',
+  links: ['water', 'atlas'],
   label: 'หัวข้อ',
   title: 'เรื่องทดสอบตัวอย่างที่ ' + i,
   place: 'สถานที่',
@@ -113,4 +122,100 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
   const left = await call('book', 'alice', { ...payload, version: second.version, erase: true })
   assert.equal(left.history.length, 1)
   assert.equal(left.history[0][0], topic.id + '/patourlogy')
+})
+
+test('private research and explicit follow-up are independent, write-once and reversible before delivery', async () => {
+  const call = setup()
+  const topic = 'water',
+    write = (b) => call('paths', 'reader', { topic, ...b })
+  const note = { op: 'study', version: '', question: 'private question', notes: 'private notebook' }
+  assert.equal((await call('paths')).status, 403)
+  assert.equal((await call('paths', 'reader', note, { origin: 'https://other.test' })).status, 403)
+  const first = await write(note)
+  assert.equal(first.status, 200)
+  assert.equal((await write(note)).status, 409)
+  assert.equal((await call('paths?topic=water&view=study', 'other')).study ?? null, null)
+  assert.equal((await call('paths?topic=water&view=study', 'reader')).study.notes, note.notes)
+  assert.equal((await call('brief')).follow, null)
+  assert.equal((await write({ op: 'follow', topic: 'border', on: true })).status, 400)
+  await write({ op: 'follow', on: true })
+  await write({ op: 'follow', on: false })
+  assert.equal((await call('brief')).follow, null)
+  await write({ op: 'follow', on: true })
+  const brief = await call('brief')
+  assert.deepEqual(brief.follow, { id: topic, title: catalog.entries.find((s) => s.id === topic).title })
+  assert(!JSON.stringify(brief).includes('private'))
+  assert.equal((await call('issue', null, { day, stories })).status, 409)
+  const linked = structuredClone(stories)
+  linked[0].parent = topic
+  assert.equal((await call('issue', null, { day, stories: linked })).status, 201)
+  assert.equal((await write({ op: 'follow', on: false })).status, 409)
+  assert.equal((await write({ op: 'study', version: first.version, erase: true })).status, 200)
+  const journal = await call('paths?view=research', 'reader')
+  assert.equal(journal.studies.length, 0)
+  assert.equal(journal.requests[0].result, 'day-20261214-1')
+  assert.equal(journal.items.length, 52)
+  assert.equal(journal.items[0].theme, 'sea')
+  assert.equal(journal.items[0].parent, topic)
+})
+test('learning requires explicit consent, sharing has a second switch, reset keeps notes', async () => {
+  const call = setup()
+  const post = (b) => call('paths', 'reader', b)
+  const signal = { op: 'signal', topic: 'atlas', kind: 'visit' }
+  assert.equal((await call('paths', 'reader')).mode, 'off')
+  assert.equal((await post(signal)).status, 403)
+  await post({ op: 'mode', mode: 'personal' })
+  assert.equal((await post(signal)).status, 200)
+  assert.equal((await call('brief')).theme, null)
+  await post({ op: 'mode', mode: 'morning' })
+  assert.equal((await call('brief')).theme, 'maps')
+  await post({ op: 'mode', mode: 'off' })
+  assert.equal((await call('brief')).theme, null)
+  await post({ op: 'mode', mode: 'morning' })
+  await post({ ...signal, kind: 'less' })
+  assert.equal((await call('brief')).theme, null)
+  await post({ op: 'study', topic: 'atlas', version: '', question: 'example', notes: '' })
+  await post({ op: 'reset' })
+  const state = await call('paths?view=research', 'reader')
+  assert.equal(state.signals.length, 0)
+  assert.equal(state.studies.length, 1)
+})
+test('geographic and story links in new editions must be complete and valid', async () => {
+  const call = setup()
+  for (const patch of [
+    { lat: 91 },
+    { lon: null },
+    { geoUrl: 'javascript:alert(1)' },
+    { links: ['water', 'fake'] },
+    { links: ['water', 'water'] },
+    { era: '' },
+    { theme: 'unknown' },
+  ]) {
+    const broken = structuredClone(stories)
+    Object.assign(broken[0], patch)
+    assert.equal((await call('issue', null, { day, stories: broken })).status, 400)
+  }
+})
+test('all fixed entries have documented pins and reading paths, comparisons respond to explicit choices only', async () => {
+  const { related, ranked } = await import('../scripts/personal/paths.mjs')
+  const call = setup()
+  const p = await call('paths', 'reader')
+  const set = new Set(p.items.map((i) => i.id))
+  assert.equal(set.size, 47)
+  for (const story of p.items) {
+    assert(
+      story.era &&
+        story.pin &&
+        story.geoUrl.startsWith('https://') &&
+        Number.isFinite(story.lat) &&
+        Number.isFinite(story.lon),
+    )
+    assert(related(story, p.items, p).length, story.id)
+    for (const link of story.links) assert(link.startsWith('day-') || set.has(link), link)
+  }
+  const first = ranked(p.items, p, 'visit', 0)[0].s.id
+  p.signals = [{ topic: 'special-locks', theme: 'sea', kind: 'visit' }]
+  assert.equal(ranked(p.items, p, 'visit', 0)[0].s.id, first)
+  p.mode = 'personal'
+  assert.equal(ranked(p.items, p, 'visit', 0)[0].s.id, 'special-locks')
 })

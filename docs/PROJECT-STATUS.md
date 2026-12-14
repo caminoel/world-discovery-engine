@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M13.6**
+**Current work — M13.7 through M13.10**
+
+[Reading paths](M13-READING-PATHS.md) connect the five main sections, the existing explorer and daily editions. Each story has a place, historical context, comparisons and a private research file. Explicit follow-ups share the existing five-story edition. Personalization is off by default. This work is stacked on [PR #45](https://github.com/caminoel/world-discovery-engine/pull/45). No changes to Cloudflare production.
+
+## M13.6
 
 [PR #44](https://github.com/caminoel/world-discovery-engine/pull/44) merged at `4e1aaef`. [Platform unification](M13-UNIFIED.md) brings the interactive explorer and research tools to the private reader. The authorized transfer copied all five historical domains and matched the separate database readback digest. The original database was read-only during transfer. The two installations do not sync later edits. The existing scheduled task stays linked to the same Site.
 
@@ -282,7 +286,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Observe the first owner session after cutover and check the first unattended edition for relevance and source quality. Review mobile navigation when browser preview is available. Keep publishing approval separate. Paid APIs, Planner acceptance and M14 remain outside this release.
+Check the signed-in reading path from a daily story to its map and back to a saved file. Observe the first unattended edition for geographic sources, link relevance and editorial quality. Review mobile navigation when browser preview is available. Keep publishing approval separate. Paid APIs, Planner acceptance and M14 remain outside this release.
 
 ### Earlier open evaluation questions
 

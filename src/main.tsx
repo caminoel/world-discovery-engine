@@ -39,6 +39,7 @@ import {
   LockKeyhole,
   type LucideIcon,
 } from 'lucide-react'
+import { index as editions } from './dailyShelf'
 import { brands, feedback, findLead, leads, places, type Lead } from './catalog'
 import { Connections } from './Connections'
 import { World } from './World'
@@ -176,25 +177,45 @@ function Navigation({ page, count, select }: { page: string; count: number; sele
       </button>
       {unified && (
         <section>
-          <h2>World Discovery</h2>
           <a href="/" className="navlink">
             <Newspaper size={19} />
             วันนี้
           </a>
-          <a href="/library.html" className="navlink">
-            <LibraryBig size={19} />
-            คลังเรื่องยาว
+          <a href="/#explore" className="navlink">
+            <Compass size={19} />
+            สำรวจ
           </a>
           <a href="/#saved" className="navlink">
             <Bookmark size={19} />
-            สมุดของฉัน
+            โลกของฉัน
           </a>
-          <a href="/angles.html" className="navlink">
+          <a href="/#research" className="navlink">
+            <FlaskConical size={19} />
+            วิจัย
+          </a>
+          <a href="/#studio" className="navlink">
             <BookOpenCheck size={19} />
-            มุมเล่าจากบทอ่าน
+            สตูดิโอ
           </a>
         </section>
       )}
+      {unified && (
+        <details className="moreTools">
+          <summary>เครื่องมือทั้งหมด</summary>
+          <ExtraTools page={page} count={count} select={select} />
+        </details>
+      )}
+      {!unified && <ExtraTools page={page} count={count} select={select} />}
+      <button className="about" onClick={() => select('about')}>
+        <CircleHelp size={18} /> เกี่ยวกับต้นแบบ
+      </button>
+    </nav>
+  )
+}
+
+function ExtraTools({ page, count, select }: { page: string; count: number; select: (id: string) => void }) {
+  return (
+    <>
       {groups.map(([name, rows]) => (
         <section key={name}>
           <h2>{name}</h2>
@@ -213,10 +234,7 @@ function Navigation({ page, count, select }: { page: string; count: number; sele
           ))}
         </section>
       ))}
-      <button className="about" onClick={() => select('about')}>
-        <CircleHelp size={18} /> เกี่ยวกับต้นแบบ
-      </button>
-    </nav>
+    </>
   )
 }
 
@@ -734,6 +752,8 @@ function App() {
       </button>
     )
   }
+  const edition = screen === 'daily' ? editions.find((e) => e.route === route) : undefined
+  const subject = screen === 'topic' && item ? 'lead-' + item.id : edition ? 'special-' + edition.id : null
   const nav = <Navigation page={page} count={saved.length} select={select} />
   return (
     <>
@@ -793,6 +813,43 @@ function App() {
         ) : (
           content()
         )}
+        {unified && subject && (
+          <section className="readerNext">
+            <a href={'/#map/' + subject}>แผนที่และเรื่องที่เกี่ยวข้อง</a>
+            <a href={'/#study/' + subject}>ค้นคว้าต่อ</a>
+            <a href={'/#rank/' + subject}>เทียบกับเรื่องอื่น</a>
+          </section>
+        )}
+        {unified &&
+          [
+            'curiosity',
+            'experience',
+            'lab',
+            'connections',
+            'editorial',
+            'earth',
+            'saved',
+            'discover',
+          ].includes(screen) && (
+            <a
+              className="link readerHome"
+              href={
+                '/#' +
+                {
+                  curiosity: 'rank',
+                  experience: 'visit',
+                  lab: 'research',
+                  connections: 'explore',
+                  editorial: 'studio',
+                  earth: 'explore',
+                  saved: 'saved',
+                  discover: 'explore',
+                }[screen]
+              }
+            >
+              เปิดเรื่องจากฉบับเช้าและคลังเรื่องยาว
+            </a>
+          )}
         <footer>
           <button onClick={() => select('about')}>
             <Info size={15} /> เครดิตภาพและแผนที่
