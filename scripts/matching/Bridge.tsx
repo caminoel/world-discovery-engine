@@ -2,11 +2,18 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EditorialWriting } from '../../src/EditorialWriting'
 import { pillars, type Story } from '../../src/editorial'
-import { revisionBook, propose, type Topic, type Proposal } from './transfer'
+import { revisionBook, propose, type Topic, type Proposal, type Revision } from './transfer'
 import '../../src/editorial.css'
 import './bridge.css'
 
-const book = revisionBook()
+type History = [string, Revision[]][]
+type Shelf = {
+  load(id: string): Promise<History>
+  save(id: string, brand: string, draft: Story): Promise<History>
+}
+const shelf = (globalThis as typeof globalThis & { readerShelf?: Shelf }).readerShelf
+let book = revisionBook()
+let initial: History = []
 const differs = (a: Story, b: Story) => JSON.stringify(a) !== JSON.stringify(b)
 function start(topic: Topic, p: Proposal) {
   const rows = book.history(topic.id, p.brand)
@@ -14,6 +21,7 @@ function start(topic: Topic, p: Proposal) {
   return { rows, draft, step: 0, message: '', error: '', changed: false }
 }
 function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; dialog: HTMLDialogElement }) {
+  const [busy, setBusy] = useState(false)
   const [active, activate] = useState(0)
   const [copies, setCopies] = useState(() => items.map((p) => start(topic, p)))
   const item = items[active]
@@ -29,20 +37,30 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
     const next = { ...draft, ...change }
     update({ draft: next, message: '', error: '', changed: differs(next, baseline) })
   }
-  function save() {
+  async function save() {
+    setBusy(true)
     try {
-      const records = book.save(topic.id, brand, rows.length, draft)
+      const candidate = shelf ? revisionBook(initial) : book
+      let records = candidate.save(topic.id, brand, rows.length, draft)
+      if (shelf) {
+        initial = await shelf.save(topic.id, brand, records.at(-1)!.draft)
+        book = revisionBook(initial)
+        records = book.history(topic.id, brand)
+      }
       update({
         rows: records,
         error: '',
         changed: false,
-        message: 'บันทึกร่างรุ่น ' + records.length + ' ในหน้านี้แล้ว',
+        message: 'บันทึกร่างรุ่น ' + records.length + (shelf ? ' ในสมุดแล้ว' : ' ในหน้านี้แล้ว'),
       })
     } catch (e) {
       update({ error: e instanceof Error ? e.message : 'บันทึกไม่ได้', message: '' })
+    } finally {
+      setBusy(false)
     }
   }
   function close() {
+    if (busy) return
     if (!editing || confirm('ทิ้งการแก้ไขที่ยังไม่บันทึกและกลับไปเลือกมุมเล่า?')) dialog.close()
   }
   useEffect(() => {
@@ -59,7 +77,7 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
       dialog.removeEventListener('cancel', cancel)
       window.removeEventListener('beforeunload', leave)
     }
-  }, [editing])
+  }, [editing, busy])
   const switches = ['ดูตัวอย่าง', 'มุมเล่า', 'ต้นฉบับ']
   return (
     <div className="ed">
@@ -71,8 +89,12 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
           กลับไปเลือกมุมเล่า ×
         </button>
       </div>
-      <div className="inside">
-        <p className="note">ร่างทดลอง · บันทึกแยกทีละแบรนด์ในหน้านี้ รีโหลดแล้วร่างจะหาย</p>
+      <div className="inside" inert={busy}>
+        <p className="note">
+          {shelf
+            ? 'ร่างส่วนตัว · บันทึกแยกตามแบรนด์ ยังไม่เผยแพร่'
+            : 'ร่างทดลอง · บันทึกแยกทีละแบรนด์ในหน้านี้ รีโหลดแล้วร่างจะหาย'}
+        </p>
         <div className="brand-row">
           {items.map((p, i) => (
             <button key={p.brand} aria-pressed={i === active} onClick={() => activate(i)}>
@@ -173,7 +195,7 @@ function Workbench({ topic, items, dialog }: { topic: Topic; items: Proposal[]; 
         )}
       </div>
       <div className="save-row">
-        <button className="save" disabled={!!previous && !changed} onClick={save}>
+        <button className="save" disabled={busy || (!!previous && !changed)} onClick={save}>
           บันทึกร่าง
         </button>
         {error ? (
@@ -194,9 +216,13 @@ export function savedLabels(topic: Topic) {
     return count ? [a.name + ' รุ่น ' + count] : []
   })
 }
-export function openBridge(topic: Topic, pick: Parameters<typeof propose>[1], onClose: () => void) {
+export async function openBridge(topic: Topic, pick: Parameters<typeof propose>[1], onClose: () => void) {
   const items = propose(topic, pick)
   if (!items.length) return
+  if (shelf) {
+    initial = await shelf.load(topic.id)
+    book = revisionBook(initial)
+  }
   const dialog = document.createElement('dialog')
   dialog.id = 'bridge'
   dialog.setAttribute('aria-labelledby', 'bridge-name')

@@ -2,7 +2,13 @@ import catalog from './angle-data.mjs'
 import { match, decide, fresh, issue, understand } from './model.mjs'
 
 const $ = (selector) => document.querySelector(selector)
-const stories = catalog.entries.map((t) => match(t, catalog.brands, catalog.pillars))
+const shelf = globalThis.readerShelf
+const entries = [...catalog.entries]
+if (shelf) {
+  const topic = await shelf.topic()
+  if (topic) entries.unshift(topic)
+}
+const stories = entries.map((t) => match(t, catalog.brands, catalog.pillars))
 const drafts = new Map(stories.map((s) => [s.id, fresh(s)]))
 const controls = new Map()
 const current = () => drafts.get(story.id)
@@ -135,7 +141,8 @@ function status() {
   $('#transfer-error').hidden = true
   const saved = bridge?.savedLabels(story) ?? []
   $('#revisions').hidden = !saved.length
-  $('#revisions').textContent = 'ร่างในหน้านี้ · ' + saved.join(' · ') + ' · เลือกแบรนด์เดิมเพื่อเปิดอีกครั้ง'
+  $('#revisions').textContent =
+    (shelf ? 'ร่างในสมุด · ' : 'ร่างในหน้านี้ · ') + saved.join(' · ') + ' · เลือกแบรนด์เดิมเพื่อเปิดอีกครั้ง'
   const list = $('#summary div')
   list.replaceChildren()
   let count = 0
@@ -179,7 +186,7 @@ $('#write').onclick = async () => {
   try {
     bridge = await import('./bridge.mjs')
     if (story === topic && JSON.stringify(snapshot) === JSON.stringify(current()))
-      bridge.openBridge(topic, snapshot, status)
+      await bridge.openBridge(topic, snapshot, status)
   } catch {
     $('#transfer-error').hidden = false
     $('#transfer-error').textContent = 'เปิดโต๊ะเขียนไม่ได้ มุมเล่ายังอยู่ ลองอีกครั้ง'
@@ -188,7 +195,26 @@ $('#write').onclick = async () => {
   }
 }
 $('#accept').onclick = () => apply('suggestion')
-$('#personal').onclick = () => apply('personal')
+$('#personal').onclick = async () => {
+  const id = story.id
+  try {
+    if (shelf) await shelf.favorite(id)
+    if (story.id === id) {
+      apply('personal')
+      if (shelf) $('#status').textContent = 'เก็บในสมุดของฉันแล้ว'
+    }
+  } catch {
+    if (story.id === id) $('#status').textContent = 'เก็บไม่ได้ ลองอีกครั้ง'
+  }
+}
 $('#reset').onclick = () => apply('reset')
 window.addEventListener('hashchange', render)
 render()
+
+if (shelf) {
+  const resume = new URLSearchParams(location.search).get('resume')
+  if (location.hash === '#' + story.id && story.angles.some((a) => a.id === resume) && !story.hold) {
+    apply(resume)
+    $('#write').click()
+  }
+}
