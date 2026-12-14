@@ -50,6 +50,10 @@ test('without Access every path is closed, including known asset paths', async (
   for (const path of [
     '/',
     '/index.html',
+    '/deep/',
+    '/deep/angles.html',
+    '/deep/bridge.mjs',
+    '/deep/edition-story.html',
     '/images/peaks.jpg',
     '/images/orbit-city.jpg',
     '/images/world-land.svg',
@@ -112,6 +116,10 @@ test('verify Access signature and claims before serving the app', async (t) => {
     assert.equal((await worker.fetch(request('/images/peaks.jpg', jwt), config)).status, 403)
   }
   for (const path of [
+    '/deep/check.html',
+    '/deep/note.json',
+    '/deep/work.mjs',
+    '/deep/draft.html',
     '/api/anything',
     '/.env',
     '/not-found',
@@ -132,6 +140,12 @@ test('verify Access signature and claims before serving the app', async (t) => {
   assert.equal(asset.url, 'https://' + host + '/index.html')
   assert.equal([...asset.headers].length, 0)
   assert.equal((await worker.fetch(request('/', valid, 'HEAD'), config)).body, null)
+  const library = await worker.fetch(request('/deep/?test=1', valid), config)
+  assert.equal(library.status, 200)
+  assert.equal(load.mock.calls.at(-1).arguments[0].url, 'https://' + host + '/deep/index.html')
+  assert.match(library.headers.get('content-security-policy'), /connect-src 'none'/)
+  const module = await worker.fetch(request('/deep/bridge.mjs', valid), config)
+  assert.match(module.headers.get('content-type'), /^text\/javascript/)
   assert.equal(fetchKeys.mock.callCount(), 1)
 })
 

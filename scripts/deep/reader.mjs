@@ -109,8 +109,9 @@ function home() {
   const grid = el(page, 'div', '', 'covers')
   stories.forEach((s, i) => poster(grid, s, null, i ? '' : 'lead'))
   link(page, 'โต๊ะบรรณาธิการ · เรื่องเดียว เล่าได้สองแบบ →', 'angles.html', 'extra-story')
-  link(page, 'ห้องสร้างเรื่อง · ลองสร้างฉบับอ่านจากสามคำถาม →', 'edition.html', 'extra-story')
+  link(page, 'สมัยที่ญี่ปุ่นปิดประเทศ ข่าวจากยุโรปเข้ามาได้อย่างไร?', 'edition-story.html', 'extra-story')
   link(page, 'เรื่องพิเศษ · ทะเลทรายซาฮาราช่วยเลี้ยงป่าแอมะซอนได้อย่างไร? →', 'wind.html', 'extra-story')
+  link(page, 'เบื้องหลังการคัดเรื่องเดจิมะ', 'edition.html', 'extra-story')
   const credits = disclosure(page, 'ภาพเปิดเรื่องในฉบับนี้', 'credits')
   for (const s of stories) credit(credits, s.cover)
 }

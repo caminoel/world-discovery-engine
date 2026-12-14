@@ -101,6 +101,13 @@ export default function DailyShelf({ go }: { go: (route: string) => void }) {
           <CalendarDays size={16} />
           <time dateTime={edition}>ฉบับ 13 ธันวาคม 2026</time> · {index.length} เรื่องคัดสรร
         </span>
+        <a className="shelfArchive" href="/deep/">
+          <BookOpen size={17} />
+          คลังเรื่องฉบับเต็ม
+        </a>
+        <a className="shelfArchive" href="/deep/angles.html">
+          โต๊ะบรรณาธิการ
+        </a>
         <button onClick={() => go('daily/atlas')}>
           <Map size={17} />
           แผนที่เรื่องเล่า
