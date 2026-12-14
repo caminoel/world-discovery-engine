@@ -183,19 +183,15 @@ function Navigation({ page, count, select }: { page: string; count: number; sele
           </a>
           <a href="/#explore" className="navlink">
             <Compass size={19} />
-            สำรวจ
+            สำรวจโลก
+          </a>
+          <a href="/#studio" className="navlink">
+            <BookOpenCheck size={19} />
+            งานเขียน
           </a>
           <a href="/#saved" className="navlink">
             <Bookmark size={19} />
             โลกของฉัน
-          </a>
-          <a href="/#research" className="navlink">
-            <FlaskConical size={19} />
-            วิจัย
-          </a>
-          <a href="/#studio" className="navlink">
-            <BookOpenCheck size={19} />
-            สตูดิโอ
           </a>
         </section>
       )}

@@ -7,7 +7,9 @@ import {
   propose,
   type Topic,
   type Proposal,
-  type Revision,
+  stageDrafts,
+  type DraftChange,
+  type History,
   type WritingDraft,
 } from './transfer'
 import '../../src/editorial.css'
@@ -15,10 +17,9 @@ import './bridge.css'
 import { postFor, usePost } from './posts'
 import { PostEditor } from './PostEditor'
 
-type History = [string, Revision[]][]
 type Shelf = {
   load(id: string): Promise<History>
-  save(id: string, brand: string, draft: WritingDraft): Promise<History>
+  save(id: string, changes: DraftChange[]): Promise<History>
 }
 const shelf = (globalThis as typeof globalThis & { readerShelf?: Shelf }).readerShelf
 let book = revisionBook()
@@ -28,7 +29,7 @@ function start(topic: Topic, p: Proposal, posts: boolean) {
   const rows = book.history(topic.id, p.brand)
   const post = posts && postFor(topic, p.brand)
   const draft: WritingDraft = rows.at(-1)?.draft ?? (post ? usePost(p, post) : p.draft)
-  return { rows, draft, baseline: draft, step: posts ? 3 : 0, message: '', error: '', changed: false }
+  return { rows, draft, baseline: draft, step: posts || shelf ? 3 : 0, changed: false }
 }
 function Workbench({
   topic,
@@ -36,19 +37,25 @@ function Workbench({
   dialog,
   posts,
   fromStory,
+  onSave,
 }: {
+  onSave: () => void
   fromStory: boolean
   posts: boolean
   topic: Topic
   items: Proposal[]
   dialog: HTMLDialogElement
 }) {
+  const simple = posts || !!shelf
+  const [channel, switchTo] = useState<'Facebook' | 'Instagram'>('Facebook')
+  const [preview, setPreview] = useState(false)
+  const [notice, tell] = useState({ error: false, text: '' })
   const [busy, setBusy] = useState(false)
   const [active, activate] = useState(0)
   const [copies, setCopies] = useState(() => items.map((p) => start(topic, p, posts)))
   const item = items[active]
   const { brand, warning } = item
-  const { rows, draft, step, message, error, changed } = copies[active]
+  const { rows, draft, step, changed } = copies[active]
   const previous = rows.at(-1)
   const baseline = previous?.draft ?? copies[active].baseline
   const editing = copies.some((c) => c.changed)
@@ -57,33 +64,44 @@ function Workbench({
   }
   function edit(change: Partial<WritingDraft>) {
     const next = { ...draft, ...change }
-    update({ draft: next, message: '', error: '', changed: differs(next, baseline) })
+    tell({ error: false, text: '' })
+    update({ draft: next, changed: differs(next, baseline) })
   }
+  const pending = items.flatMap((item, i) => {
+    const c = copies[i]
+    if ((!simple && i !== active) || (c.rows.length && !c.changed)) return []
+    const value =
+      c.step === 3 ? { ...c.draft, sections: c.draft.sections.filter((s) => s.text.trim()) } : c.draft
+    return [{ brand: item.brand, draft: value }]
+  })
+  const savingBoth = pending.length === 2
+  const pendingName = items.find((p) => p.brand === pending[0]?.brand)?.name
   async function save() {
+    if (busy || !pending.length) return
     setBusy(true)
     try {
-      const candidate = shelf ? revisionBook(initial) : book
-      const value = step === 3 ? { ...draft, sections: draft.sections.filter((s) => s.text.trim()) } : draft
-      let records = candidate.save(topic.id, brand, rows.length, value)
-      if (shelf) {
-        initial = await shelf.save(topic.id, brand, records.at(-1)!.draft)
-        book = revisionBook(initial)
-        records = book.history(topic.id, brand)
-      }
-      update({
-        rows: records,
-        draft: records.at(-1)!.draft,
-        error: '',
-        changed: false,
-        message: 'บันทึกร่างรุ่น ' + records.length + (shelf ? ' ในสมุดแล้ว' : ' ในหน้านี้แล้ว'),
+      const candidate = stageDrafts(topic.id, initial, pending)
+      initial = shelf ? await shelf.save(topic.id, pending) : candidate
+      book = revisionBook(initial)
+      onSave()
+      setCopies((all) =>
+        all.map((c, i) => {
+          if (!pending.some((p) => p.brand === items[i].brand)) return c
+          const records = book.history(topic.id, items[i].brand)
+          return { ...c, rows: records, draft: records.at(-1)!.draft, changed: false }
+        }),
+      )
+      tell({
+        error: false,
+        text: 'บันทึก' + (savingBoth ? 'ทั้ง 2 แบรนด์' : pendingName) + (shelf ? 'แล้ว' : 'ในหน้านี้แล้ว'),
       })
     } catch (e) {
-      update({ error: e instanceof Error ? e.message : 'บันทึกไม่ได้', message: '' })
+      tell({ error: true, text: e instanceof Error ? e.message : 'บันทึกไม่ได้' })
     } finally {
       setBusy(false)
     }
   }
-  const back = fromStory ? 'กลับไปอ่าน' : 'กลับไปเลือกมุมเล่า'
+  const back = fromStory ? (location.hash === '#studio' ? 'กลับไปงานเขียน' : 'กลับไปอ่าน') : 'กลับไปเลือกมุมเล่า'
   function close() {
     if (busy) return
     if (!editing || confirm('ทิ้งการแก้ไขที่ยังไม่บันทึกและ' + back + '?')) dialog.close()
@@ -94,7 +112,7 @@ function Workbench({
       close()
     }
     const leave = (e: BeforeUnloadEvent) => {
-      if (editing) e.preventDefault()
+      if (editing || busy) e.preventDefault()
     }
     dialog.addEventListener('cancel', cancel)
     window.addEventListener('beforeunload', leave)
@@ -107,22 +125,23 @@ function Workbench({
   return (
     <div className="ed">
       <div className="topline">
-        <strong id="bridge-name" lang="en">
-          {step === 3 ? 'Content Studio' : 'Editorial Bridge'}
-        </strong>
+        <strong id="bridge-name">{draft.title || topic.title}</strong>
         <button onClick={close} aria-label={back}>
           {back} ×
         </button>
       </div>
       <div className="inside" inert={busy}>
-        <p className="note">
-          {shelf
-            ? 'ร่างส่วนตัว · บันทึกแยกแบรนด์ ยังไม่อนุมัติหรือส่งไป Planner'
-            : 'ร่างทดลอง · บันทึกแยกทีละแบรนด์ในหน้านี้ รีโหลดแล้วร่างจะหาย'}
-        </p>
+        <p className="note">{shelf ? 'ร่างส่วนตัว · ยังไม่เผยแพร่' : 'ร่างทดลองในหน้านี้ · รีโหลดแล้วร่างจะหาย'}</p>
         <div className="brand-row">
           {items.map((p, i) => (
-            <button key={p.brand} aria-pressed={i === active} onClick={() => activate(i)}>
+            <button
+              key={p.brand}
+              aria-pressed={i === active}
+              onClick={() => {
+                activate(i)
+                tell({ error: false, text: '' })
+              }}
+            >
               {p.name}
               <span>
                 {copies[i].changed
@@ -134,15 +153,17 @@ function Workbench({
             </button>
           ))}
         </div>
-        <div className="edSteps">
-          {switches.map((name, i) => (
-            <button key={name} aria-pressed={step === i} onClick={() => update({ step: i })}>
-              {name}
-            </button>
-          ))}
-        </div>
+        {!simple && (
+          <div className="edSteps">
+            {switches.map((name, i) => (
+              <button key={name} aria-pressed={step === i} onClick={() => update({ step: i })}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
         {warning && <p className="warning">{warning}</p>}
-        {step !== 3 && previous && item.draft.sections[0].text !== draft.sections[0].text && (
+        {!posts && previous && item.draft.sections[0].text !== draft.sections[0].text && (
           <details key={brand + '-incoming'} className="incoming">
             <summary>ประโยคเปิดที่เลือกต่างจากร่างนี้</summary>
             <p>{item.draft.sections[0].text}</p>
@@ -155,7 +176,17 @@ function Workbench({
           </details>
         )}
         {step === 3 ? (
-          <PostEditor key={brand} topic={topic} item={item} draft={draft} edit={edit} />
+          <PostEditor
+            key={brand}
+            topic={topic}
+            item={item}
+            draft={draft}
+            edit={edit}
+            channel={channel}
+            switchTo={switchTo}
+            preview={preview}
+            setPreview={setPreview}
+          />
         ) : step === 0 ? (
           <div className="paper">
             <div className="category">
@@ -179,6 +210,12 @@ function Workbench({
           </div>
         ) : (
           <EditorialWriting draft={draft} brand={brand} edit={edit} step={step - 1} />
+        )}
+        {simple && (
+          <details key={brand + '-meta'}>
+            <summary>แก้ชื่อเรื่องและมุมเล่า</summary>
+            <EditorialWriting draft={draft} brand={brand} edit={edit} step={0} />
+          </details>
         )}
         <details key={brand + '-sources'}>
           <summary>ที่มาจากเรื่องเดิม · ยังรอตรวจทาน</summary>
@@ -221,8 +258,9 @@ function Workbench({
                     disabled={!differs(draft, r.draft)}
                     onClick={() => {
                       if (changed && !confirm('ทิ้งการแก้ไขของแบรนด์นี้แล้วใช้รุ่นที่เลือก?')) return
-                      edit(r.draft)
-                      update({ step: 0 })
+                      edit({ ...r.draft, instagram: r.draft.instagram })
+                      setPreview(false)
+                      update({ step: posts || shelf ? 3 : 0 })
                       dialog.scrollTop = 0
                     }}
                   >
@@ -234,17 +272,18 @@ function Workbench({
         )}
       </div>
       <div className="save-row">
-        <button className="save" disabled={busy || (!!previous && !changed)} onClick={save}>
-          บันทึกร่าง
+        <span role={notice.error ? 'alert' : 'status'}>
+          {busy
+            ? 'กำลังบันทึก…'
+            : notice.text || (pending.length ? 'ยังไม่ได้บันทึก ' + pending.length + ' แบรนด์' : 'บันทึกแล้ว')}
+        </span>
+        <button className="save" disabled={busy || !pending.length} onClick={save}>
+          {savingBoth
+            ? 'บันทึกทั้ง 2 แบรนด์'
+            : pending.length && items.length > 1
+              ? 'บันทึก ' + pendingName
+              : 'บันทึกร่าง'}
         </button>
-        {error ? (
-          <span role="alert">{error}</span>
-        ) : (
-          <span role="status">
-            {message ||
-              (changed ? 'ยังไม่ได้บันทึก' : previous ? 'รุ่น ' + previous.revision + ' · บันทึกแล้ว' : 'ยังไม่บันทึก')}
-          </span>
-        )}
       </div>
     </div>
   )
@@ -258,7 +297,7 @@ export function savedLabels(topic: Topic) {
 export async function openBridge(
   topic: Topic,
   pick: Parameters<typeof propose>[1],
-  onClose: () => void,
+  onClose: (saved: boolean) => void,
   posts = false,
   trigger?: HTMLButtonElement,
 ) {
@@ -274,15 +313,27 @@ export async function openBridge(
   dialog.setAttribute('aria-labelledby', 'bridge-name')
   document.body.append(dialog)
   const root = createRoot(dialog)
+  let saved = false
   dialog.addEventListener(
     'close',
     () => {
       root.unmount()
       dialog.remove()
-      onClose()
+      onClose(saved)
     },
     { once: true },
   )
-  root.render(<Workbench topic={topic} items={items} dialog={dialog} posts={posts} fromStory={!!trigger} />)
+  root.render(
+    <Workbench
+      topic={topic}
+      items={items}
+      dialog={dialog}
+      posts={posts}
+      fromStory={!!trigger}
+      onSave={() => {
+        saved = true
+      }}
+    />,
+  )
   dialog.showModal()
 }

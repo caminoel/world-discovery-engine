@@ -86,6 +86,7 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
         'กดบันทึกร่างในโต๊ะเขียนเพื่อเก็บข้ามเครื่อง · การเลือกมุมชั่วคราวจะหายเมื่อรีโหลด',
       )
       .replace('ทั้งหกเรื่องยังรอตรวจทาน', 'ยังรอตรวจทาน')
+      .replace('เปิดใน Editorial Bridge', 'เปิดร่างโพสต์')
       .replace('โต๊ะบรรณาธิการ · ฉบับทดลอง', '<a href="/#saved">โลกของฉัน</a>')
   }
   if (['reader.mjs', 'angles.mjs'].includes(name) || name.endsWith('.html'))
@@ -107,6 +108,7 @@ for (const name of [
   'daily.css',
   'daily.mjs',
   'actions.mjs',
+  'writing.mjs',
   'calendar.css',
   'outline.mjs',
   'calendar-model.mjs',

@@ -172,3 +172,33 @@ export function revisionBook(seed: [string, Revision[]][] = []) {
   }
   return { history, save }
 }
+
+export type DraftChange = { brand: Brand; draft: WritingDraft }
+export type History = [string, Revision[]][]
+
+// Construct a replacement for one versioned book. No side effects until both drafts pass.
+// Compare two incoming drafts against each other, not against the editions being replaced.
+export function stageDrafts(id: string, history: History, changes: DraftChange[]): History {
+  if (
+    !Array.isArray(changes) ||
+    changes.length < 1 ||
+    changes.length > 2 ||
+    !changes.every((c) => c && typeof c.brand === 'string' && Object.hasOwn(pillars, c.brand) && c.draft) ||
+    new Set(changes.map((c) => c.brand)).size !== changes.length
+  )
+    throw Error('เลือกหนึ่งหรือสองแบรนด์ที่ต่างกัน')
+  const next = history.filter(([key]) => !changes.some((c) => key === id + '/' + c.brand))
+  for (const { brand, draft } of changes) {
+    const key = id + '/' + brand
+    const old = history.find(([k]) => k === key)?.[1] ?? []
+    const candidate = revisionBook([...next, [key, old]])
+    try {
+      const rows = candidate.save(id, brand, old.length, draft)
+      next.push([key, rows])
+    } catch (error) {
+      const name = brands.find((b) => b.id === brand)?.name
+      throw Error(name + ' · ' + (error instanceof Error ? error.message : 'ตรวจร่างอีกครั้ง'))
+    }
+  }
+  return next
+}

@@ -47,14 +47,12 @@ function star(root, id, profile) {
     on,
   )
 }
-const openDesk = (id, brand) => 'angles.html' + (brand ? '?resume=' + brand : '') + '#' + id
 function saved(p, collection, work, profile) {
   const book = add(main, 'section', '', 'notebook')
   add(book, 'h1', 'โลกของฉัน')
-  personalize(book, profile)
   const lists = add(book, 'div', '', 'tools')
   link(lists, '/#research', 'แฟ้มและเรื่องที่ขอให้ค้น', 'action')
-  link(lists, '/#studio', 'เขียนต่อ', 'tag')
+  link(lists, '/#studio', 'ร่างและงานเขียน', 'tag')
   link(lists, '/library.html', 'คลังเรื่องยาว', 'tag')
   const stars = add(book, 'section')
   add(stars, 'h2', 'เรื่องโปรด')
@@ -71,45 +69,26 @@ function saved(p, collection, work, profile) {
     const a = link(row, '/explore#topic/' + item.id, item.title)
     add(a, 'small', 'Discover · อ่านและจัดการประวัติ')
   }
-  const drafts = add(book, 'section')
-  add(drafts, 'h2', 'ร่างที่บันทึก')
-  if (!p.drafts.length) link(drafts, 'angles.html', 'เลือกเรื่องแรกที่อยากเขียนต่อ', 'tag')
-  for (const d of p.drafts) {
-    const row = add(drafts, 'div', '', 'row')
-    const a = link(row, openDesk(d.topic, d.brand), d.title)
-    add(
-      a,
-      'small',
-      (d.brand === 'patourlogy' ? 'Patourlogy' : 'หมอๆ ตะลุยโลก') + ' · รุ่น ' + d.count + ' · เปิดแก้ไข',
-    )
-    button(
-      row,
-      'ลบร่าง',
-      () => confirm('ลบทุกฉบับของร่าง “' + d.title + '” เฉพาะแบรนด์นี้?') && request('book', { ...d, erase: true }),
-    )
-  }
-  if (!work) add(drafts, 'p', 'ยังเปิดรายชื่อแฟ้มวิจัยและร่างจากการสำรวจไม่ได้', 'hint')
-  for (const d of (work || []).filter((d) => d.brand)) {
-    const row = add(drafts, 'div', '', 'row')
-    const a = link(row, '/explore#editorial/' + d.lead + '/' + d.brand, d.title || 'ยังไม่ตั้งชื่อ')
-    add(a, 'small', (d.brand === 'patourlogy' ? 'Patourlogy' : 'หมอๆ ตะลุยโลก') + ' · Editorial Bridge')
-  }
-  const projects = add(book, 'section')
-  add(projects, 'h2', 'แฟ้มวิจัยและรอบที่บันทึก')
+  const projects = add(book, 'details')
+  add(projects, 'summary', 'แฟ้มวิจัยและเครื่องมือเพิ่มเติม')
+  if (!work) add(projects, 'p', 'โหลดแฟ้มวิจัยไม่ได้ กรุณาเปิดใหม่', 'hint')
   for (const d of (work || []).filter((d) => !d.brand)) {
     const row = add(projects, 'div', '', 'row')
     link(row, '/explore#case/' + d.lead, d.title || 'ยังไม่ตั้งชื่อ')
   }
   const shortcuts = add(projects, 'div', '', 'tools')
   for (const [route, text] of [
-    ['lab', 'Research Lab'],
-    ['curiosity', 'Curiosity Engine'],
-    ['experience', 'Experience Engine'],
-    ['editorial', 'Editorial Bridge'],
+    ['lab', 'แฟ้มวิจัยเชิงลึก'],
+    ['curiosity', 'จัดอันดับเรื่องน่าอ่าน'],
+    ['experience', 'จัดอันดับจุดหมาย'],
+    ['editorial', 'ตรวจงานจากแฟ้มวิจัย'],
   ]) {
     link(shortcuts, '/explore#' + route, text, 'action')
   }
-  const settings = add(book, 'section')
+  const prefs = add(book, 'details')
+  add(prefs, 'summary', 'ตั้งค่าความสนใจและฉบับเช้า')
+  personalize(prefs, profile)
+  const settings = add(prefs, 'section')
   add(settings, 'h2', 'อยากอ่านเรื่องแบบไหนก่อน')
   add(
     settings,
@@ -166,9 +145,43 @@ function article(s, issue, p, profile) {
   const node = profile.items.find((t) => t.id === s.id)
   continueStory(page, node, profile, true)
 }
+// Reuse the reader's equirectangular Natural Earth layer. Wrap the date line
+// and keep polar anchors in view without stretching the continents.
+function coverMap(root, point) {
+  if (!point || !Number.isFinite(point.lon) || !Number.isFinite(point.lat)) return
+  const box = add(root, 'div', '', 'cover-locator')
+  const draw = (parent, tag, attrs) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value)
+    parent.append(node)
+    return node
+  }
+  const svg = draw(box, 'svg', { viewBox: '0 0 320 320', 'aria-hidden': 'true' })
+  const center = Math.max(-52, Math.min(52, point.lat))
+  const y = (lat) => 160 + (center - lat) * 3
+  for (const offset of [-360, 0, 360]) {
+    draw(svg, 'image', {
+      href: '/images/world-land.svg',
+      x: 160 + (-180 - point.lon + offset) * 3,
+      y: y(90),
+      width: 1080,
+      height: 540,
+      preserveAspectRatio: 'none',
+    })
+  }
+  for (let i = -180; i < 180; i += 15) {
+    const x = 160 + (((i - point.lon + 540) % 360) - 180) * 3
+    draw(svg, 'path', { d: 'M' + x + ' 0v320', stroke: '#edf9e239' })
+    if (Math.abs(i) <= 90) draw(svg, 'path', { d: 'M0 ' + y(i) + 'h320', stroke: '#edf9e239' })
+  }
+  const pin = { cx: 160, cy: y(point.lat) }
+  draw(svg, 'circle', { ...pin, r: 16, fill: '#ffda8750', stroke: '#ffdc88' })
+  draw(svg, 'circle', { ...pin, r: 7, fill: '#ffdc88', stroke: '#123d37', 'stroke-width': 2 })
+  add(box, 'span', point.pin + ' · Natural Earth')
+}
 function show(issue, p, archive, profile) {
   const bar = add(main, 'div', '', 'mastline')
-  add(bar, 'h1', 'Daily Discovery')
+  add(bar, 'h1', archive ? 'ย้อนอ่านฉบับเช้า' : 'โลกวันนี้')
   if (!issue.stories.length) {
     add(main, 'p', 'ฉบับนี้ยังไม่พร้อมอ่าน')
     link(main, 'library.html', 'เปิดคลังเรื่อง', 'tag')
@@ -195,19 +208,34 @@ function show(issue, p, archive, profile) {
   }
   const rank = (s) => preference(profile.items.find((t) => t.id === s.id) || s, profile)
   const list = [...issue.stories].sort((a, b) => rank(b) - rank(a))
+  const [lead, ...rest] = list
+  const cover = link(main, '#' + lead.id, '', 'issue-cover')
+  const intro = add(cover, 'div', '', 'cover-copy')
+  add(
+    intro,
+    'div',
+    (lead.parent ? 'ค้นต่อจากเรื่องเดิม' : 'เรื่องเด่น') + '  /  ' + lens[lead.lens] + '  ·  ' + lead.place,
+    'cover-line',
+  )
+  add(intro, 'h2', lead.title)
+  add(intro, 'p', lead.paragraphs[0])
+  add(intro, 'b', 'เปิดอ่านเรื่องนี้  →')
+  coverMap(cover, profile.items.find((t) => t.id === lead.id) || lead)
+  add(main, 'h2', 'เรื่องอื่นในฉบับนี้', 'issue-title')
   const grid = add(main, 'div', '', 'grid')
-  for (const [i, s] of list.entries()) {
-    const a = link(i ? grid : main, '#' + s.id, '', i ? 'tile' : 'hero')
-    if (!i) main.insertBefore(a, grid)
-    add(a, 'div', (s.parent ? 'ค้นต่อจากเรื่องเดิม   ·   ' : '') + lens[s.lens] + '   ·   ' + s.place, 'meta')
-    add(a, 'h2', s.title)
-    add(a, 'p', i ? s.connection : s.paragraphs[0])
-    if (!i) add(a, 'b', 'เปิดอ่านเรื่องนี้')
+  for (const [i, s] of rest.entries()) {
+    const a = link(grid, '#' + s.id, '', 'tile')
+    const info = add(a, 'div', '', 'meta')
+    add(info, 'span', String(i + 2).padStart(2, '0'), 'folio')
+    add(info, 'span', (s.parent ? 'ค้นต่อจากเรื่องเดิม · ' : '') + lens[s.lens] + ' · ' + s.place)
+    add(a, 'h3', s.title)
+    add(a, 'p', s.connection)
   }
   const tools = add(main, 'div', '', 'tools')
   if (issue.older) link(tools, '#issue-' + issue.older, 'ฉบับก่อนหน้า', 'action')
   if (archive) link(tools, '/', 'เปิดฉบับล่าสุด', 'tag')
   link(tools, 'library.html', 'อ่านเรื่องยาวในคลัง', 'tag')
+  link(tools, '/#studio', 'เปิดงานเขียนของฉัน', 'tag')
   main.append(paths)
   if (profile.mode !== 'off' && profile.signals.length) {
     const { picks } = readingSet(profile, { exclude: issue.stories.map((s) => s.id) })
@@ -229,8 +257,9 @@ function show(issue, p, archive, profile) {
   )
 }
 let turn = 0
-async function render(scroll = true) {
+async function render(scroll = true, savedId) {
   const seq = ++turn
+  const opened = !scroll ? Array.from(main.querySelectorAll('.notebook > details'), (d) => d.open) : []
   const id = location.hash.slice(1)
   // Preserve the discovery bookmarks when the old fragment is used on this host.
   const route = id.split('/')[0]
@@ -264,6 +293,33 @@ async function render(scroll = true) {
   const topic = /^day-\d{8}-[1-5]$/.test(id)
   const day = archive ? id.slice(6) : topic ? dateOf(id) : ''
   try {
+    if (route === 'studio') {
+      const [{ writing }, shelf, work, daily] = await Promise.all([
+        import('./writing.mjs'),
+        request('shelf'),
+        request('editorial', { op: 'titles' }).catch(() => null),
+        request('daily').catch(() => null),
+      ])
+      if (seq !== turn) return
+      main.replaceChildren()
+      writing(main, shelf, work, daily, (topic) => render(false, topic))
+      document.title = 'งานเขียน · World Discovery'
+      if (scroll) {
+        main.focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+      }
+      if (savedId) {
+        const group = Array.from(main.querySelectorAll('[data-topic]')).find(
+          (el) => el.dataset.topic === savedId,
+        )
+        const target =
+          group?.querySelector('.resume-draft') ||
+          main.querySelector('.writing-tabs button[aria-pressed=true]')
+        target?.focus()
+        target?.scrollIntoView({ block: 'nearest' })
+      }
+      return
+    }
     if (route === 'calendar') {
       const { loadOutline, outline } = await import('./outline.mjs')
       const data = await loadOutline(id)
@@ -278,7 +334,7 @@ async function render(scroll = true) {
       return
     }
     const [, target, peer] = id.split('/')
-    if (['map', 'study', 'research', 'explore', 'studio', 'rank', 'visit', 'feedback', 'pair'].includes(route)) {
+    if (['map', 'study', 'research', 'explore', 'rank', 'visit', 'feedback', 'pair'].includes(route)) {
       const [profile, pair] = await Promise.all([
         loadPaths(target, route, peer),
         route === 'pair' ? import('./pair.mjs') : null,
@@ -305,8 +361,10 @@ async function render(scroll = true) {
     main.replaceChildren()
     profile.lenses = p.lenses
     const s = issue?.stories.find((s) => s.id === id)
-    if (!issue) saved(p, collection, work, profile)
-    else if (s) article(s, issue, p, profile)
+    if (!issue) {
+      saved(p, collection, work, profile)
+      main.querySelectorAll('.notebook > details').forEach((d, i) => (d.open = !!opened[i]))
+    } else if (s) article(s, issue, p, profile)
     else show(issue, p, archive, profile)
     document.title = main.querySelector('h1').textContent + ' · World Discovery'
     if (scroll) {
@@ -317,7 +375,7 @@ async function render(scroll = true) {
     if (seq !== turn) return
     if (route === 'calendar') {
       main.textContent = 'เปิดแผนเดือนนี้ไม่ได้ในขณะนี้ '
-      link(main, '/#studio', 'กลับสตูดิโอ', 'tag')
+      link(main, '/#studio', 'กลับไปงานเขียน', 'tag')
       button(main, 'ลองใหม่', () => {})
       return
     }
