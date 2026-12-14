@@ -1,6 +1,12 @@
 # Project status
 
-**Current work — M14 · Content Calendar Intelligence**
+**Current work — M15 · Performance Feedback and Optimization**
+
+[Internal reading feedback](M15-FEEDBACK.md) gives the owner up to three suggestions from different themes, a comparison without reactions and a way to withdraw individual choices. The release adds no data collection or provider. Planner integration and performance analytics remain out of scope.
+
+## M14 · Content Calendar Intelligence
+
+[PR #48](https://github.com/caminoel/world-discovery-engine/pull/48) fixed desktop overflow. The owner confirmed the fix. [PR #47](https://github.com/caminoel/world-discovery-engine/pull/47) brought both changes to main at `8ae5d6c`.
 
 The [private Studio](M14-CALENDAR.md) proposes monthly stories by brand and channel, shows timing cues and source review reminders, and saves only explicit selections. The scope is editorial advice. The existing morning task and external Planner are unchanged. [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29) merged at `215d177` before this work.
 
@@ -294,7 +300,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, publishing and M15 remain outside this release.
+Compare the M15 personal set and neutral set for relevance and surprise. Confirm undo and opt-out on the private Site. Review a saved monthly outline on a second owner device. Compare two months and check whether the timing and mix suggestions help choose a story. Inspect the mobile layout when preview is available. Observe the first unattended edition separately. Planner acceptance, paid APIs, audience analytics and social publishing remain outside this release.
 
 ### Earlier open evaluation questions
 

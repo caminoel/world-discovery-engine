@@ -247,3 +247,94 @@
     font-size: 1rem;
   }
 }
+
+.thread-head {
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  color: #fffdf5;
+  background:
+    linear-gradient(100deg, #103d39 16%, #103d39eb 49%, #103d398f),
+    url(/images/world-land.svg) 75% center / auto 155% no-repeat #154a43;
+  border-radius: 18px;
+}
+.thread-head a {
+  color: #ffdf97;
+  font-weight: 650;
+  text-decoration: underline;
+}
+.thread-head h1 {
+  max-width: 15em;
+  margin: 0.55rem 0;
+}
+.thread-status:not(:empty) {
+  padding: 0.9rem 1rem;
+  background: #e7efe3;
+  border-radius: 12px;
+  margin-top: 1rem;
+  scroll-margin-top: 9rem;
+}
+.thread-status button,
+.thread-record button {
+  border: 0;
+  color: #873817;
+  padding: 0.4rem 0.65rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.thread-status button:hover,
+.thread-record button:hover {
+  background: #efe4d1;
+}
+.thread-card {
+  margin: 1.1rem 0;
+  border: 1px solid #d8dece;
+  padding: clamp(1.05rem, 3vw, 1.7rem);
+  border-radius: 16px;
+  background: #fffef9;
+}
+.thread-card > a {
+  display: block;
+}
+.thread-card > a:hover {
+  text-decoration: none;
+}
+.thread-card small {
+  color: #93431e;
+  font-weight: 620;
+  font-size: 1rem;
+}
+.thread-card h2 {
+  margin: 0.45rem 0 0.25rem;
+  text-wrap: pretty;
+}
+.thread-why {
+  padding-left: 0.85rem;
+  border-left: 3px solid #c38441;
+  margin-top: 0.82rem;
+  color: #496259;
+  font-size: 1rem;
+}
+.thread-why a {
+  color: #105648;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.thread-card .path-actions {
+  margin-bottom: 0;
+}
+.thread-log {
+  margin-top: 1.1rem;
+}
+.thread-log summary {
+  font-weight: 600;
+  padding-block: 0.55rem;
+}
+.thread-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.thread-record a {
+  border-bottom: 0;
+}

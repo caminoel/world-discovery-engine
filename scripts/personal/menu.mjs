@@ -29,9 +29,11 @@ if (host) {
             ? 'research'
             : ['explore', 'map', 'rank', 'visit'].includes(route)
               ? 'explore'
-              : ['saved', 'studio'].includes(route)
-                ? route
-                : ''
+              : route === 'feedback'
+                ? 'saved'
+                : ['saved', 'studio'].includes(route)
+                  ? route
+                  : ''
     for (const a of nav.children) {
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page')
       else a.removeAttribute('aria-current')

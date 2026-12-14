@@ -1,3 +1,4 @@
+import { readingSet } from './feedback.mjs'
 import { request } from './client.mjs'
 import { themes, related, interests, preference, ranked, isDaily } from './paths.mjs'
 const find = (p, id) => p.items.find((s) => s.id === id)
@@ -169,12 +170,122 @@ function links(root, s, p) {
     listItem(root, other, why + ' · ' + other.pin)
   }
 }
+const labels = { later: 'อยากรู้ต่อ', visit: 'อยากไปสัมผัส', less: 'ลดเรื่องแนวนี้' }
+async function respond(p, s, kind) {
+  await write('signal', s.id, { kind })
+  p.signals = p.signals.filter((v) => v.topic !== s.id)
+  if (kind !== 'clear') p.signals.unshift({ topic: s.id, kind, theme: s.theme })
+}
+
+function feedback(root, p) {
+  const enabled = ['personal', 'morning'].includes(p.mode)
+  let personal = enabled
+  const baseline = readingSet(p, { personal: false }).picks.map(({ s }) => s.id)
+  const head = el(root, 'div', '', 'thread-head')
+  link(head, '/#saved', 'โลกของฉัน')
+  el(head, 'h1', 'อ่านอะไรต่อดี?')
+  el(head, 'p', 'สามเรื่อง สามมุมมอง ลองตามเรื่องที่ชอบไปเจอเรื่องที่คาดไม่ถึง')
+  const controls = group(root)
+  const note = el(root, 'p', '', 'path-minor')
+  const status = el(root, 'div', '', 'thread-status')
+  status.setAttribute('role', 'status')
+  const history = el(root, 'details', '', 'thread-log')
+  const summary = el(history, 'summary')
+  const log = el(history, 'div')
+  const results = el(root, 'div')
+  const footer = group(root)
+  link(footer, '/#explore', 'สำรวจทุกเรื่อง')
+  link(footer, '/#saved', 'ตั้งค่าหรือล้างความเห็น')
+  const tabs = []
+  if (enabled) {
+    for (const [use, text] of [[true, 'จากความเห็นของฉัน'], [false, 'ไม่ใช้ความเห็น']]) {
+      const tab = button(controls, text, () => {
+        personal = use
+        status.replaceChildren()
+        draw()
+      })
+      tabs.push({ tab, use })
+    }
+  } else {
+    link(controls, '/#saved', 'เลือกเปิด “แนะนำในเว็บ”', 'path-primary')
+  }
+
+  async function change(s, kind, previous) {
+    root.inert = true
+    try {
+      await respond(p, s, kind)
+      draw()
+      status.replaceChildren()
+      el(status, 'span', (kind === 'clear' ? 'ยกเลิกความเห็นแล้ว' : 'บันทึก “' + labels[kind] + '”') + ' · ' + s.title)
+      button(status, 'เลิกทำ', () => change(s, previous, kind))
+    } finally {
+      root.inert = false
+    }
+    status.tabIndex = -1
+    status.focus()
+  }
+
+  function draw() {
+    const { picks, signals, scores } = readingSet(p, { personal })
+    for (const { tab, use } of tabs) tab.setAttribute('aria-pressed', String(use === personal))
+    note.textContent = !enabled
+      ? 'คำแนะนำส่วนตัวยังปิดอยู่ ลองอ่านสามหมวดจากคลัง หรือเปิดเพื่อเลือกแนวที่อยากอ่านต่อ'
+      : !personal
+        ? 'ชุดเปรียบเทียบจากคลังเดียวกัน ข้ามความเห็นของคุณเฉพาะหน้านี้ การตั้งค่าเดิมยังอยู่'
+        : !signals.length
+          ? 'เลือกใต้ชื่อเรื่องเพื่อปรับชุดถัดไปได้ทันที โดยไม่ต้องให้คะแนนทุกเรื่อง'
+          : 'เลือกจากเรื่องที่คุณกดไว้ ถ้ามีหมวดที่คุณยังไม่เคยกด เราจะชวนลองอย่างน้อยหนึ่งเรื่อง'
+    if (personal && p.mode === 'morning')
+      note.textContent += ' คุณเปิดให้หมวดที่สนใจที่สุดช่วยเลือกเรื่องเช้าไว้ด้วย'
+    history.hidden = !signals.length
+    if (!signals.length) history.open = false
+    summary.textContent = 'ดูและแก้ความเห็นของฉัน · ' + signals.length + ' เรื่อง'
+    log.replaceChildren()
+    if (signals.length) {
+      const changed = picks.filter(({ s }) => !baseline.includes(s.id)).length
+      const counted = (kind) => signals.filter((v) => v.kind === kind).length
+      el(log, 'p', Object.entries(labels).map(([k, label]) => label + ' ' + counted(k)).join(' · '), 'path-minor')
+      el(log, 'p', changed ? 'มี ' + changed + ' เรื่องที่ไม่อยู่ในชุดเปรียบเทียบ' : 'ยังไม่มีชื่อเรื่องใหม่เมื่อเทียบกับชุดที่ไม่ใช้ความเห็น', 'path-minor')
+      const less = Object.keys(scores).filter((key) => scores[key] < 0)
+      if (less.length) el(log, 'p', 'พักหมวด ' + less.map((key) => themes[key]).join(' · '), 'path-minor')
+      for (const { topic, kind } of signals) {
+        const s = find(p, topic)
+        const row = el(log, 'div', '', 'thread-record')
+        listItem(row, s, labels[kind] + ' · ' + themes[s.theme])
+        button(row, 'ยกเลิก', () => change(s, 'clear', kind)).setAttribute('aria-label', 'ยกเลิกความเห็นเรื่อง ' + s.title)
+      }
+    }
+    results.replaceChildren()
+    if (!picks.length) el(results, 'p', 'ยังไม่มีเรื่องเข้าเงื่อนไข ลองดูชุดที่ไม่ใช้ความเห็นหรือเปิดคลังทั้งหมด')
+    for (const { s, source, kind, reason, fresh } of picks) {
+      const card = el(results, 'section', '', 'thread-card')
+      const intro = fresh ? 'ลองข้ามหมวด' : reason === 'linked' ? 'ตามรอยเรื่องเดิม' : reason === 'theme' ? 'อีกมุมที่คุณสนใจ' : 'จากคลัง'
+      const a = link(card, s.href, '')
+      el(a, 'small', intro + ' · ' + themes[s.theme])
+      el(a, 'h2', s.title)
+      el(a, 'span', s.pin, 'path-minor')
+      if (kind === 'visit' && s.encounter) el(a, 'p', s.encounter, 'path-minor')
+      if (source) {
+        const why = el(card, 'p', '', 'thread-why')
+        el(why, 'span', (reason === 'linked' ? 'เชื่อมกับเรื่อง' : 'อยู่ในหมวดเดียวกับเรื่อง') + 'ที่คุณกด “' + labels[kind] + '” ')
+        link(why, source.href, source.title)
+      }
+      if (personal) {
+        const actions = group(card)
+        actions.setAttribute('role', 'group')
+        actions.setAttribute('aria-label', s.title)
+        for (const [k, label] of Object.entries(labels)) button(actions, label, () => change(s, k, 'clear'))
+      }
+    }
+  }
+  draw()
+}
+
 function choice(root, s, p, onChange) {
   if (p.mode === 'off') {
     link(root, '/#saved', 'เลือกเปิดคำแนะนำจากเรื่องที่สนใจ', 'path-minor')
     return
   }
-  const labels = { later: 'อยากรู้ต่อ', visit: 'อยากไปสัมผัส', less: 'ลดเรื่องแนวนี้' }
   const row = group(root)
   const status = el(root, 'div', '', 'path-minor')
   status.setAttribute('role', 'status')
@@ -187,9 +298,7 @@ function choice(root, s, p, onChange) {
         title,
         async () => {
           const next = value === kind ? 'clear' : kind
-          await write('signal', s.id, { kind: next })
-          p.signals = p.signals.filter((v) => v.topic !== s.id)
-          if (next !== 'clear') p.signals.push({ topic: s.id, kind: next, theme: s.theme })
+          await respond(p, s, next)
           status.textContent = next === 'clear' ? 'ยกเลิกแล้ว' : 'จำไว้แล้ว · แตะซ้ำเพื่อยกเลิก'
           draw()
           onChange?.()
@@ -211,8 +320,14 @@ export function continueStory(root, s, p) {
   link(row, url('study', s.id), 'ค้นคว้าต่อ', 'path-primary')
   link(row, url('rank', s.id), 'เทียบเรื่องน่าอ่าน')
   link(row, url('visit', s.id), 'เทียบจุดหมาย')
-  choice(pane, s, p)
-  links(pane, s, p)
+  const next = document.createElement('div')
+  choice(pane, s, p, () => {
+    next.replaceChildren()
+    links(next, s, p)
+  })
+  link(pane, '/#feedback', 'อ่านอะไรต่อดี?', 'path-minor')
+  pane.append(next)
+  links(next, s, p)
 }
 export function personalize(root, p) {
   const area = el(root, 'section', '', 'path-panel')
@@ -268,6 +383,7 @@ export function personalize(root, p) {
       if (p.mode === 'morning')
         el(summary, 'div', 'งานตอนเช้ารับเฉพาะชื่อหมวดที่ได้คะแนนบวกสูงสุดหนึ่งหมวด', 'path-minor')
     }
+    link(group(summary), '/#feedback', 'อ่านอะไรต่อดี?', 'path-primary')
     if (p.signals.length)
       button(group(summary), 'ล้างความสนใจทั้งหมด', async () => {
         if (!confirm('ล้างเฉพาะความเห็นที่ใช้แนะนำ? เรื่องโปรดและร่างยังอยู่ครบ')) return
@@ -514,6 +630,7 @@ export function hub(main, route, id, p) {
     link(root, '/#explore', 'เลือกเรื่องใหม่')
     return
   }
+  if (route === 'feedback') feedback(root, p)
   if (route === 'explore') explore(root, p)
   if (route === 'map' && s) {
     link(root, s.href, 'เปิดเรื่องเต็ม', 'path-kicker')

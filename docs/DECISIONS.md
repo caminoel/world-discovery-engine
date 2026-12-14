@@ -298,3 +298,7 @@ Keep private research and morning requests as separate actions. Use the existing
 ## M14 · Monthly editorial suggestions
 
 Use monthly shortlists under Studio and leave publication timing to the Social Media Planner. Four ideas keep the selection reversible and small, at the cost of coarse percentages. Compare against the existing per-channel targets without quotas. Apply transparent [timing and balance rules](M14-CALENDAR.md) to the catalog, with no paid inference or outside calendars. Retain the public topic ID and outline pillar only for each choice. A separate personal source-review date prompts a new look after 90 days or when the reference list changes. It cannot certify the underlying facts. Revisit the shortlist size and reminder interval after owner review.
+
+## M15 · Private reading feedback
+
+Reuse existing explicit reactions on the private Site and compare with a deterministic selection from the same catalog. Keep one place for a theme without votes when possible. A list sorted only by existing interests could narrow exploration. The tradeoff is a smaller set when themes run out. Show a route back to the source choice, support removal and keep social analytics with the Planner. This first version tests whether these suggestions help the reader. It neither measures audience performance nor changes the morning writer, consent defaults or monthly editorial plan.
