@@ -531,7 +531,17 @@ test('social layout choices stay inside each brand, channel and revision', async
   }
   assert.equal((await save(first.version, changes)).status, 409)
   assert.equal((await call('book?topic=water', 'another')).history.length, 0)
-  const restored = await save(second.version, pair)
+  const posters = structuredClone(changes)
+  posters[0].draft.layouts = { Facebook: 'Poster 4:5', Instagram: 'Square 1:1' }
+  posters[1].draft.layouts = { Facebook: 'Square 1:1', Instagram: 'Poster 4:5' }
+  const third = await save(second.version, posters)
+  assert.equal(third.status, 200)
+  for (const [key, rows] of third.history) {
+    const i = posters.findIndex((c) => key.endsWith('/' + c.brand))
+    assert.deepEqual(rows.at(-1).draft.layouts, posters[i].draft.layouts)
+    assert.deepEqual(rows.at(-2).draft.layouts, changes[i].draft.layouts)
+  }
+  const restored = await save(third.version, pair)
   assert(restored.history.every(([, rows]) => !rows.at(-1).draft.layouts))
 })
 

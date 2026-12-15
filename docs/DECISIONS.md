@@ -346,3 +346,7 @@ Use the new examples to guide visual hierarchy, keeping the original brand palet
 ### Travel Stories boards
 
 Keep the supplied mock itinerary and fares in a labeled preview with a hide switch. Mapping them to arbitrary stories would risk showing an unverified offer. The board reuses the private brand kit and ships credited, licensed photo thumbnails. Its five-scene player uses browser timing and has no encoder or external service. This lets the owner assess pacing and crops before deciding whether to extend draft formats or build export. Real itinerary terms and publication rights remain separate review items.
+
+### Portrait and square posters
+
+Keep Single Post intact for existing drafts. Add Poster 4:5 and Square 1:1 as explicit single-image layout choices using the same versioned channel fields. Both use the first photo and their own text placement. This avoids migrating prior drafts or changing carousel and album crops. Travel Stories uses a temporary size switch shared by the board and its enlarged poster view. Patagonia uses editorial captions without a fare. The sample itinerary remains limited to the Madagascar and Réunion board.

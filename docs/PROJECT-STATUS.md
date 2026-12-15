@@ -2,7 +2,7 @@
 
 **Current work — M10 · Social Media previews**
 
-The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in three visual formats and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets, a destination or question cover and a Facebook panorama option. The original layout remains available. The connected globe and petrol/lime identity for หมอๆ ตะลุยโลก are proposed for owner review.
+The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in five visual formats, including Poster 4:5 and Square 1:1, and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets, a destination or question cover and a Facebook panorama option. The original layout remains available. The connected globe and petrol/lime identity for หมอๆ ตะลุยโลก are proposed for owner review.
 
 [Travel Stories](M10-PLANNER.md#patourlogy-travel-stories) adds two owner-only boards with credited photography, paired square covers, poster variations and a five-scene playback preview. The displayed trip details are examples from the reference artwork.
 
@@ -322,7 +322,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Review both cover choices and the poster and clip samples with the founder before applying them to selected articles. Confirm offer data and photo rights separately before considering export. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
+Review portrait and square poster crops on selected stories and both Travel Stories boards. Review clip pacing before considering video export. Confirm offer data and photo rights separately before considering export. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 
 ### Parked evaluation work
 

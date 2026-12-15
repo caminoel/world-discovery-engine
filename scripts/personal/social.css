@@ -948,3 +948,105 @@ img.sc-avatar {
     letter-spacing: 0;
   }
 }
+
+/* Size-specific, single-image posters. Keep the original Single Post composition. */
+.sc-card[data-layout='Square 1:1'] :is(.sc-art, .pt-frame) {
+  aspect-ratio: 1;
+}
+.sc-card:is([data-layout='Poster 4:5'], [data-layout='Square 1:1']) {
+  .sc-art {
+    align-items: center;
+  }
+  .sc-lines {
+    text-align: center;
+    justify-items: center;
+    gap: 1.7cqw;
+  }
+  .sc-lines strong {
+    font-size: 7.6cqw;
+    -webkit-line-clamp: 5;
+  }
+  .sc-lines strong.sc-long {
+    font-size: 5.9cqw;
+  }
+  .sc-place {
+    border-top: 1px solid #ffffff70;
+    padding-top: 2cqw;
+    width: 90%;
+  }
+  .sc-kicker {
+    background: transparent;
+    padding: 0;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+  .pt-logo {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .pt-veil {
+    background: linear-gradient(0deg, #021333 0%, #021333d6 36%, transparent 73%, #021333aa);
+  }
+  .pt-head {
+    top: auto;
+    bottom: 15%;
+    gap: 1.4cqw;
+  }
+  .pt-head strong {
+    color: var(--accent);
+    font-size: 8cqw;
+    overflow-wrap: anywhere;
+  }
+  .pt-name .pt-head strong {
+    font-size: 12cqw;
+    letter-spacing: -0.04em;
+    -webkit-line-clamp: 2;
+  }
+  .pt-name.pt-long .pt-head strong {
+    font-size: 8cqw;
+  }
+  .pt-question.pt-long .pt-head strong {
+    font-size: 6.6cqw;
+  }
+  .pt-name .pt-head span:last-child {
+    color: #fff;
+    font-size: 5.6cqw;
+  }
+  .pt-foot {
+    bottom: 5%;
+    border-top: 1px solid #ffffff66;
+    padding-top: 2cqw;
+  }
+  .pt-foot b {
+    font-size: 4cqw;
+    color: white;
+    -webkit-line-clamp: 1;
+  }
+  .pt-foot:has(b:empty) {
+    display: none;
+  }
+}
+.sc-card[data-layout='Square 1:1'] .pt-head {
+  gap: 1cqw;
+}
+.sc-card[data-layout='Square 1:1'] .pt-head span {
+  font-size: 4.2cqw;
+}
+.sc-card[data-layout='Square 1:1'] .pt-logo {
+  top: 6%;
+}
+.sc-inline .sc-formats {
+  flex-wrap: wrap;
+}
+.sc-inline .sc-formats button {
+  flex: 1 1 29%;
+  font-size: 0.9rem;
+}
+@media (max-width: 650px) {
+  .sc-tools .sc-formats {
+    flex-wrap: wrap;
+  }
+  .sc-tools .sc-formats button {
+    flex: 1 1 29%;
+  }
+}

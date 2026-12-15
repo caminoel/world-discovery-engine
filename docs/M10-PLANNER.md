@@ -43,6 +43,7 @@ The [hosted guide](../scripts/personal/guide.txt) defines the service contract. 
 The private reader adds **Social Media** at `/#social`. The default Kinderdijk comparison uses the saved drafts or the two authored starting sets. Choose an eligible library story, current edition, or older daily draft from the selector. Opening **ดูรูปแบบโพสต์** on a reading takes the same story to the comparison. Unsaved suggestions have their own preview in the existing editor.
 
 - Single Post shows a 4:5 cover and the selected caption.
+- Poster 4:5 and Square 1:1 each show a single picture with a centered masthead and a title near the foot. Use the format in the editor and save the draft to keep that choice per brand and channel. Pixel dimensions indicate the design target only. No export is generated.
 - Carousel adds three navigable detail cards. The preview excerpts the opening, middle and ending where possible. A missing caption stays blank.
 - Album shows one wide cover and three details that can be opened individually. For Patourlogy choose **ชื่อสถานที่**, **ชวนสงสัย** or **ปกเดิม**. The first two use a split panorama on Facebook. Its two panels open separately. The Kinderdijk example includes a sixth frame. Instagram uses a swipe sequence for the set. The grid is a planning aid.
 
@@ -52,10 +53,10 @@ Open a brand editor, select **ใช้…กับร่าง** then save the 
 
 ### Patourlogy Travel Stories
 
-Open **Patourlogy · Travel Stories** from a selected Social Media story. Return to the same story with the back link. The boards are fixed examples, independent of its post text and photos. Local, unsaved photo selections are cleared when leaving the comparison.
+Open **Patourlogy · Travel Stories** from a selected Social Media story. Return to the same story with the back link. Select **Poster 4:5** or **Square 1:1** on the board or inside an enlarged poster. Only posters change shape. The boards are fixed examples, independent of its post text and photos. Local, unsaved photo selections are cleared when leaving the comparison.
 
-- `/#social/travel/madagascar` shows a seven-panel album, two 4:5 posters and a silent vertical storyboard. Toggle the reference offer off for editorial use. Select a still to play from its scene or start from the first frame. Each scene lasts three seconds.
-- `/#social/travel/patagonia` compares two eight-panel albums. Choose a square to enlarge it. Use the controls or arrow keys to move across both halves and the rest of the album.
+- `/#social/travel/madagascar` shows a seven-panel album, two poster designs and a silent vertical storyboard. Toggle the reference offer off for editorial use. Select a still to play from its scene or start from the first frame. Each scene lasts three seconds.
+- `/#social/travel/patagonia` compares two eight-panel albums and two full-photo posters. Choose a square to enlarge it. Use the controls or arrow keys to move across both halves and the rest of the album.
 
 Each board includes photographer, original file and license links from [the scene catalog](../scripts/matching/storyScenes.ts). Local WebP thumbnails have been resized and are cropped and overlaid in CSS. Adapted photographs retain their indicated licenses. The comparison creates no files, messages, orders or approved offers.
 

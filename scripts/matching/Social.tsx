@@ -52,8 +52,8 @@ function Mark({ pat, dark = false }: { pat: boolean; dark?: boolean }) {
 
 function FormatBar({ layout, choose }: { layout: Layout; choose: (next: Layout) => void }) {
   return (
-    <div className="sc-tabs" role="group" aria-label="รูปแบบโพสต์">
-      {formats.map((name, i) => (
+    <div className="sc-tabs sc-formats" role="group" aria-label="รูปแบบโพสต์">
+      {formats.map((name) => (
         <button key={name} aria-pressed={layout === name} onClick={() => choose(name)}>
           <svg
             viewBox="0 0 24 24"
@@ -64,16 +64,27 @@ function FormatBar({ layout, choose }: { layout: Layout; choose: (next: Layout) 
             strokeWidth="1.7"
             aria-hidden="true"
           >
-            {i === 0 ? (
+            {name === 'Single Post' ? (
               <>
                 <rect x="4" y="2.5" width="16" height="19" rx="2" />
                 <path d="M4 16l5-5 5 5 2-2 4 4" />
                 <circle cx="15" cy="8" r="1.4" />
               </>
-            ) : i === 1 ? (
+            ) : name === 'Carousel' ? (
               <>
                 <rect x="2" y="4" width="13" height="16" rx="2" />
                 <path d="M18.5 5v14M22 7v10" />
+              </>
+            ) : name === 'Poster 4:5' || name === 'Square 1:1' ? (
+              <>
+                <rect
+                  x={name === 'Poster 4:5' ? 4 : 2}
+                  y="2"
+                  width={name === 'Poster 4:5' ? 16 : 20}
+                  height="20"
+                  rx="2"
+                />
+                <path d="M7 14h10M7 17h7" />
               </>
             ) : (
               <>
@@ -209,6 +220,7 @@ function Card(props: Frame & CoverChoice & { layout: Layout; photos: string[]; s
       className={
         'sc-card ' + (pat ? 'sc-pat' : 'sc-med') + (travel && channel === 'Facebook' ? ' pt-facebook' : '')
       }
+      data-layout={layout}
       aria-label={item.name + ' · ' + channel}
     >
       <div className="sc-meta">
@@ -297,7 +309,11 @@ function Hint({ channel, layout }: { channel: Channel; layout: Layout }) {
             : ' · Patourlogy ใช้ภาพปกต่อกัน 2 ช่อง หรือเลือกปกเดิมได้')
         : layout === 'Carousel'
           ? 'เลื่อนดู 4 ภาพ · ปกและข้อความจากคำบรรยาย'
-          : 'ภาพปกเดียวแนวตั้ง 4:5 พร้อมคำบรรยาย'}
+          : layout === 'Single Post'
+            ? 'ภาพปกเดียวแนวตั้ง 4:5 พร้อมคำบรรยาย'
+            : layout === 'Poster 4:5'
+              ? 'โปสเตอร์แนวตั้ง 4:5 · ตัวอย่างสำหรับภาพ 1080 × 1350 พิกเซล'
+              : 'โปสเตอร์จัตุรัส 1:1 · ตัวอย่างสำหรับภาพ 1080 × 1080 พิกเซล'}
     </div>
   )
 }
@@ -429,7 +445,7 @@ function SocialDesk({
       </div>
       <a className="ts-entry" href={`/#social/travel/madagascar/${topic.id}`}>
         <b>Patourlogy · Travel Stories</b>
-        <span>ดูอัลบั้มปกคู่ โปสเตอร์ และคลิป 15 วินาที ›</span>
+        <span>ดูอัลบั้มปกคู่ โปสเตอร์ 4:5 และ 1:1 และคลิป 15 วินาที ›</span>
       </a>
       <div className="sc-tools">
         <div className="sc-tabs" role="group" aria-label="ช่องทาง">

@@ -1,4 +1,6 @@
-export const formats = ['Single Post', 'Carousel', 'Album'] as const
+export const posterSizes = ['Poster 4:5', 'Square 1:1'] as const
+export type PosterSize = (typeof posterSizes)[number]
+export const formats = ['Single Post', 'Carousel', 'Album', ...posterSizes] as const
 export type Layout = (typeof formats)[number]
 export type Channel = 'Facebook' | 'Instagram'
 export type Layouts = Partial<Record<Channel, Layout>>

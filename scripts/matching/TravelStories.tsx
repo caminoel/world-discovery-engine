@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { travelSequence } from './travel'
+import { posterSizes, type PosterSize } from './formats'
 import {
   islands,
   mountains,
@@ -56,7 +57,20 @@ function Tile({ album, index }: { album: Album; index: number }) {
     </span>
   )
 }
-type Slide = { album: Album; index: number } | { poster: 'strips' | 'full' } | { reel: number }
+type Design = 'strips' | 'full' | 'towers' | 'glacier'
+type Slide = { album: Album; index: number } | { poster: Design } | { reel: number }
+type Sizing = { size: PosterSize; resize: (size: PosterSize) => void }
+function Sizes({ size, resize }: Sizing) {
+  return (
+    <div className="ts-sizes" role="group" aria-label="สัดส่วนโปสเตอร์">
+      {posterSizes.map((value) => (
+        <button key={value} aria-pressed={size === value} onClick={() => resize(value)}>
+          {value}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 function Spread({ album, no, open }: { album: Album; no: number; open: (slide: Slide) => void }) {
   const { frames, extra } = travelSequence(album.shots.length, true)
@@ -109,7 +123,29 @@ function Offer() {
     </span>
   )
 }
-function Poster({ strips, demo }: { strips: boolean; demo: boolean }) {
+function Poster({ design, demo }: { design: Design; demo: boolean }) {
+  if (design === 'towers' || design === 'glacier') {
+    const album = mountains[design === 'towers' ? 0 : 1]
+    return (
+      <span className="ts-poster ts-south">
+        <Photo id={design} />
+        <Mark />
+        <span className="ts-copy">
+          <span>{album.label}</span>
+          <strong>{album.place}</strong>
+          <b>
+            {album.hook[0]}
+            <br />
+            {album.hook[1]}
+          </b>
+        </span>
+        <span className="ts-end">
+          {album.location}　/　{design === 'towers' ? 'Chile' : 'Argentina'}
+        </span>
+      </span>
+    )
+  }
+  const strips = design === 'strips'
   return (
     <span className={'ts-poster ' + (strips ? 'ts-bands' : 'ts-solo')}>
       {strips ? (
@@ -218,7 +254,9 @@ function Viewer({
   demo,
   open,
   close,
+  sizing,
 }: {
+  sizing: Sizing
   slide: Slide
   demo: boolean
   open: (s: Slide) => void
@@ -255,16 +293,19 @@ function Viewer({
             ? slide.album.location
             : 'reel' in slide
               ? 'คลิปแนวตั้ง · 15 วินาที'
-              : 'โปสเตอร์ตัวอย่าง · 4:5'}
+              : 'โปสเตอร์ตัวอย่าง · ' + sizing.size.slice(-3)}
         </b>
         <button onClick={close}>ปิด</button>
       </div>
       {'reel' in slide ? (
         <Player start={slide.reel} />
       ) : 'poster' in slide ? (
-        <div className="ts-big">
-          <Poster strips={slide.poster === 'strips'} demo={demo} />
-        </div>
+        <>
+          <div className="ts-big">
+            <Poster design={slide.poster} demo={demo} />
+          </div>
+          <Sizes {...sizing} />
+        </>
       ) : (
         <>
           <div className={'ts-square ' + (slide.index === 1 ? 'ts-right' : '')}>
@@ -291,18 +332,19 @@ function Stories({ patagonia, back }: { patagonia: boolean; back: string }) {
   const [demo, toggle] = useState(true)
   const albums = patagonia ? mountains : [islands]
   const shots = [...new Set(albums.flatMap((a) => a.shots))]
-  const poster = (type: 'strips' | 'full', label: string) => (
+  const [size, resize] = useState<PosterSize>(posterSizes[0])
+  const poster = (type: Design, label: string, no: number) => (
     <div>
       <button className="ts-art" aria-label={'ขยาย' + label} onClick={() => open({ poster: type })}>
-        <Poster strips={type === 'strips'} demo={demo} />
+        <Poster design={type} demo={demo} />
       </button>
       <h2>
-        {type === 'strips' ? '02' : '03'}　{label}
+        {num(no)}　{label} · {size.slice(-3)}
       </h2>
     </div>
   )
   return (
-    <section className="ts-desk">
+    <section className="ts-desk" data-size={size}>
       <div className="ts-tools">
         <a href={'/#social' + back}>‹ กลับไป Social Media</a>
         <div>
@@ -321,6 +363,7 @@ function Stories({ patagonia, back }: { patagonia: boolean; back: string }) {
         </div>
       </div>
       <div className="ts-note">
+        <Sizes size={size} resize={resize} />
         <span>ตัวอย่างส่วนตัว · แตะภาพเพื่อดูเต็มขนาด</span>
         {!patagonia && (
           <label>
@@ -338,11 +381,16 @@ function Stories({ patagonia, back }: { patagonia: boolean; back: string }) {
           {albums.map((album, i) => (
             <Spread key={album.location} album={album} no={i + 1} open={open} />
           ))}
-          {!patagonia && poster('strips', 'โปสเตอร์ 5 แถบ')}
+          {!patagonia && poster('strips', 'โปสเตอร์ 5 แถบ', 2)}
         </div>
-        {!patagonia && (
+        {patagonia ? (
+          <div className="ts-row ts-equal ts-posters">
+            {poster('towers', 'โปสเตอร์ Base Las Torres', 3)}
+            {poster('glacier', 'โปสเตอร์ Perito Moreno', 4)}
+          </div>
+        ) : (
           <div className="ts-bottom">
-            {poster('full', 'โปสเตอร์ภาพเต็ม')}
+            {poster('full', 'โปสเตอร์ภาพเต็ม', 3)}
             <div>
               <div className="ts-reel">
                 {[1, 2, 4].map((i) => (
@@ -392,7 +440,9 @@ function Stories({ patagonia, back }: { patagonia: boolean; back: string }) {
           })}
         </ul>
       </details>
-      {slide && <Viewer slide={slide} demo={demo} open={open} close={() => open(null)} />}
+      {slide && (
+        <Viewer sizing={{ size, resize }} slide={slide} demo={demo} open={open} close={() => open(null)} />
+      )}
     </section>
   )
 }

@@ -547,3 +547,97 @@
 .ts-poster .ts-copy strong {
   white-space: nowrap;
 }
+
+.ts-sizes {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 12px;
+  background: #e7e4de;
+}
+.ts-sizes button {
+  flex: 1;
+  white-space: nowrap;
+  background: transparent;
+  padding: 0.58rem 0.92rem;
+  border: none;
+  border-radius: 9px;
+  color: var(--night);
+  font:
+    620 0.96rem/1.2 SocialTight,
+    sans-serif;
+}
+.ts-sizes button:hover,
+.ts-sizes button[aria-pressed='true'] {
+  background: var(--night);
+  color: white;
+}
+.ts-viewer .ts-sizes {
+  margin: 0.75rem auto 0;
+  width: fit-content;
+}
+.ts-viewer:has(.ts-poster) .ts-big {
+  width: min(86vw, 56dvh, 680px);
+}
+.ts-posters {
+  margin-top: 2.5cqw;
+}
+.ts-south .ts-towers {
+  object-position: 65% center;
+}
+.ts-south::before {
+  background: linear-gradient(0deg, #021333 0%, #021333d6 31%, transparent 64%, #0213339c);
+}
+.ts-south .ts-copy {
+  inset: auto 4% 13%;
+}
+.ts-south .ts-copy strong {
+  font-size: 15cqw;
+}
+.ts-south .ts-end {
+  bottom: 5%;
+  border-top: 1px solid #ffffff66;
+  padding-top: 2cqw;
+  left: 9%;
+  right: 9%;
+}
+
+.ts-desk[data-size='Square 1:1'] .ts-poster {
+  aspect-ratio: 1;
+}
+.ts-desk[data-size='Square 1:1'] .ts-viewer .ts-big {
+  width: min(86vw, 69dvh, 760px);
+}
+.ts-desk[data-size='Square 1:1'] .ts-bands .ts-copy {
+  top: 31%;
+}
+.ts-desk[data-size='Square 1:1'] .ts-bands:has(.ts-rule) .ts-copy {
+  top: 40%;
+}
+.ts-desk[data-size='Square 1:1'] .ts-bands::before {
+  background: linear-gradient(0deg, #021333 43%, #021333b8 65%, transparent 83%, #02133394);
+}
+.ts-desk[data-size='Square 1:1'] .ts-poster:not(.ts-south) .ts-copy strong {
+  font-size: 12.6cqw;
+  margin: 0.5cqw 0 1cqw;
+}
+.ts-desk[data-size='Square 1:1'] .ts-copy b {
+  font-size: 5.1cqw;
+}
+.ts-desk[data-size='Square 1:1'] .ts-end {
+  font-size: 3.2cqw;
+}
+.ts-desk[data-size='Square 1:1'] .ts-offer {
+  padding-top: 1.35cqw;
+  margin-top: 1.55cqw;
+  gap: 0.45cqw;
+}
+.ts-desk[data-size='Square 1:1'] .ts-offer strong {
+  font-size: 8.7cqw;
+}
+@media (min-width: 801px) {
+  .ts-desk[data-size='Square 1:1'] .ts-bottom {
+    grid-template-columns: 1fr 1.7fr;
+    align-items: start;
+  }
+}

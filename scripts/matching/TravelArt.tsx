@@ -33,6 +33,8 @@ export function TravelArt({ topic, draft, photos, layout, channel, cover }: Prop
   const touch = useRef<number | null>(null)
   const album = layout === 'Album'
   const split = album && channel === 'Facebook'
+  const multiple = album || layout === 'Carousel'
+  const poster = layout === 'Poster 4:5' || layout === 'Square 1:1'
   const grid = album && !open
   const sample = topic.id === 'water' && !photos.length
   const count = sample && album ? millPhotos.length + 1 : 4
@@ -90,8 +92,8 @@ export function TravelArt({ topic, draft, photos, layout, channel, cover }: Prop
             )}
             {(!paired || right) && (
               <div className="pt-foot">
-                <span>{paired ? copy.detail || title : title}</span>
-                <b>{placeFirst ? copy.region : copy.name}</b>
+                {!poster && <span>{paired ? copy.detail || title : title}</span>}
+                <b>{placeFirst || poster ? copy.region : copy.name}</b>
               </div>
             )}
           </>
@@ -135,7 +137,7 @@ export function TravelArt({ topic, draft, photos, layout, channel, cover }: Prop
             touch.current = e.touches[0].clientX
           }}
           onTouchEnd={(e) => {
-            if (touch.current === null || layout === 'Single Post') return
+            if (touch.current === null || !multiple) return
             const delta = e.changedTouches[0].clientX - touch.current
             if (Math.abs(delta) > 48) step(delta < 0 ? 1 : -1)
             touch.current = null
@@ -144,7 +146,7 @@ export function TravelArt({ topic, draft, photos, layout, channel, cover }: Prop
           {frame(index)}
         </div>
       )}
-      {!grid && layout !== 'Single Post' && (
+      {!grid && multiple && (
         <div className="sc-pager">
           <button disabled={!index} onClick={() => step(-1)}>
             ก่อนหน้า
