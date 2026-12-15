@@ -125,6 +125,10 @@ export async function rewrites({
     ).first()
     return reply({ job: row ? { ticket: row.ticket, article: await source(row.topic) } : null })
   }
+  const planDays = () =>
+    Array.from({ length: 7 }, (_, i) =>
+      new Date(Date.parse(today) + (i + 1) * 86400000).toISOString().slice(0, 10),
+    )
   if (!b) {
     if (ticket !== null) {
       const row = await q(
@@ -138,7 +142,7 @@ export async function rewrites({
     const weekly = url.searchParams.get('view') === 'week'
     const items = await all(
       `SELECT topic,ticket,
-      json_extract(result,'$.reviewed') reviewed, json_extract(result,'$.day') done,
+      json_extract(result,'$.connectedDay') connectedDay, json_extract(result,'$.reviewed') reviewed, json_extract(result,'$.day') done,
       CASE WHEN result IS NULL THEN 'pending' WHEN json_type(result,'$.posts')='object' THEN 'ready' ELSE 'skipped' END state,
       json_extract(i.payload, '$[' || (substr(topic,-1)-1) || '].title') title
       FROM post_requests p LEFT JOIN issues i ON topic GLOB 'day-*'
@@ -163,18 +167,61 @@ export async function rewrites({
       const drafts = await all('SELECT topic FROM books WHERE owner=?', owner)
       const used = new Set([...items, ...drafts].map((row) => row.topic))
       const candidates = [...recent, ...fixed].filter((row) => !used.has(row.id))
-      return reply({ items, today, mode: await mode(), candidates })
+      return reply({ items, today, days: planDays(), mode: await mode(), candidates })
     }
     return reply({
-      items: items.map(({ topic, ticket, state, title, reviewed }) => ({
+      items: items.map(({ topic, ticket, state, title, reviewed, connectedDay }) => ({
         topic,
         ticket,
         state,
         title,
         ...(reviewed && { reviewed: true }),
+        ...(connectedDay && { connectedDay }),
       })),
       mode: await mode(),
     })
+  }
+  if (b.op === 'planDays') {
+    const { slots } = b
+    check(exact(b, ['op', 'slots']) && Array.isArray(slots) && slots.length >= 1 && slots.length <= 7)
+    for (const s of slots)
+      check(exact(s, ['day', 'ticket']) && planDays().includes(s.day) && typeof s.ticket === 'string')
+    check(
+      new Set(slots.map((s) => s.day)).size === slots.length &&
+        new Set(slots.map((s) => s.ticket)).size === slots.length,
+    )
+    // Freeze eligibility before changing any row. Concurrent fills either fit in full or do nothing.
+    const result = await q(
+      `WITH choices AS MATERIALIZED (
+         SELECT json_extract(value,'$.day') day, json_extract(value,'$.ticket') ticket FROM json_each(?)
+       ), available AS MATERIALIZED (
+         SELECT p.ticket,c.day FROM choices c JOIN post_requests p ON p.ticket=c.ticket
+         WHERE p.owner=? AND json_type(p.result,'$.posts')='object' AND json_extract(p.result,'$.connectedDay') IS NULL
+         AND NOT EXISTS (SELECT 1 FROM post_requests x WHERE x.owner=? AND json_extract(x.result,'$.connectedDay')=c.day)
+       )
+       UPDATE post_requests SET result=json_set(result,'$.connectedDay',
+         (SELECT day FROM available WHERE ticket=post_requests.ticket))
+       WHERE owner=? AND ticket IN (SELECT ticket FROM available) AND (SELECT count(*) FROM available)=?`,
+      JSON.stringify(slots),
+      owner,
+      owner,
+      owner,
+      slots.length,
+    ).run()
+    check(result.meta.changes === slots.length, 409)
+    return reply({ ok: true })
+  }
+  if (b.op === 'freeDay') {
+    check(exact(b, ['op', 'day', 'ticket']) && planDays().includes(b.day) && typeof ticket === 'string')
+    const result = await q(
+      `UPDATE post_requests SET result=json_remove(result,'$.connectedDay')
+       WHERE owner=? AND ticket=? AND json_extract(result,'$.connectedDay')=?`,
+      owner,
+      ticket,
+      b.day,
+    ).run()
+    check(result.meta.changes === 1, 409)
+    return reply({ ok: true })
   }
   if (b.op === 'review') {
     check(

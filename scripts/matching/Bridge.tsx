@@ -67,7 +67,8 @@ function Workbench({
     items.map((p) => {
       const copy = start(topic, p, posts)
       const post = suggestions?.[p.brand]
-      if (!post) return { ...copy, opened: copy.draft }
+      // Daily plan opens the owner's latest saved version. The comparison still offers both AI originals.
+      if (!post || (items.length === 1 && copy.rows.length)) return { ...copy, opened: copy.draft }
       const draft = { ...copy.draft, sections: paragraphs(post.facebook), instagram: post.instagram }
       return { ...copy, draft, opened: draft, changed: differs(draft, copy.baseline) }
     }),
@@ -160,7 +161,11 @@ function Workbench({
         <p className="note">{shelf ? 'ร่างส่วนตัว · ยังไม่เผยแพร่' : 'ร่างทดลองในหน้านี้ · รีโหลดแล้วร่างจะหาย'}</p>
         {suggestions && (
           <p className="note">
-            ข้อเสนอจาก AI · สลับแบรนด์และช่องทางเพื่ออ่านทั้ง 4 โพสต์ ตรวจที่มาก่อนใช้
+            {items.length === 1
+              ? previous
+                ? 'ร่างที่บันทึกล่าสุด · แผนส่วนตัว ยังไม่มีการเผยแพร่'
+                : 'ข้อเสนอจาก AI · เลือกอ่านฉบับ Facebook หรือ Instagram และตรวจที่มาก่อนใช้'
+              : 'ข้อเสนอจาก AI · สลับแบรนด์และช่องทางเพื่ออ่านทั้ง 4 โพสต์ ตรวจที่มาก่อนใช้'}
             {pending.length > 0 && ' การบันทึกจะเพิ่มรุ่นใหม่ เก็บรุ่นเดิมไว้ในประวัติ'}
           </p>
         )}
