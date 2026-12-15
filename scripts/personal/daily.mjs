@@ -308,6 +308,18 @@ async function render(scroll = true, savedId) {
       if (scroll) window.scrollTo(0, 0)
       return
     }
+    if (id === 'studio/week') {
+      const [{ weekly }, data] = await Promise.all([import('./weekly.mjs'), request('rewrites?view=week')])
+      if (seq !== turn) return
+      main.replaceChildren()
+      weekly(main, data)
+      document.title = 'รอบสัปดาห์ · World Discovery'
+      if (scroll) {
+        main.focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+      }
+      return
+    }
     if (route === 'studio') {
       const [{ writing }, shelf, work, daily] = await Promise.all([
         import('./writing.mjs'),

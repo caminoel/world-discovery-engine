@@ -182,6 +182,7 @@ for (const name of [
   'daily.mjs',
   'actions.mjs',
   'writing.mjs',
+  'weekly.mjs',
   'social.mjs',
   'social.css',
   'stories.css',

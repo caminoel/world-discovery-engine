@@ -113,3 +113,14 @@ A never-sent, rejected or permanently unconfirmed predecessor can leave a correc
 ## Before a real test
 
 Agree on the receiver's sandbox address and owner, allowed data and schema versions, authentication and rotation, timeouts and rate limits, receipt lookup consistency and retention, skipped revisions, corrections and withdrawal acknowledgment. Review field-level privacy, redaction, erasure, costs and failure recovery before connecting. A flag here cannot withdraw an accepted package from a separate system. Obtain authorization for the specific sandbox before testing outside this workspace. Live export requires its own explicit approval and review controls.
+
+## Weekly writing desk
+
+Open งานเขียน → รอบสัปดาห์ (`/#studio/week`). This is a rolling queue with a weekly review routine. The owner chooses the day of the week.
+
+1. For the first pass, choose one to three stories. ลองจัด 3 เรื่องต่างมุม tries different lenses first, then fills in recent order. The pool combines seven Bangkok dates of editions and the existing eligible library. Topics with a saved book or an existing request stay out of this list.
+2. Adjust the selections and check the numbered order before ยืนยันเข้าคิว. Unconfirmed choices are local to the page. One confirmation adds the whole selection or none. There is room for at most seven pending stories through the weekly desk, including prior requests.
+3. Each active morning the existing job can handle one queued article. It prepares Facebook and Instagram copy for each of the two brands, or records a skip for inadequate material. There is no deadline guarantee. Pause in โลกของฉัน or withdraw individual pending choices from the desk.
+4. At the next visit, open อ่านและแก้ 4 โพสต์, check the facts and tone, and save the drafts worth keeping. ตรวจแล้ว moves the suggestion into a collapsible group on both writing screens. ย้ายกลับ on the weekly desk restores it for review. Neither action edits a draft or grants approval. Select the next set in the same visit.
+
+During setup, an optional midweek look after the first result can catch tone issues. Once the rhythm works, reserve one weekly sitting. If reviews spill over, choose fewer next time. The desk never schedules or publishes social posts. A handoff to external tools remains separate.

@@ -78,15 +78,24 @@ export async function queuePanel(root, slots, launch, refresh) {
   if (!data.items.length)
     add(panel, 'p', 'เลือก “' + action + '” ใต้เรื่องที่ชอบ เพื่อรับ Facebook และ Instagram สำหรับทั้งสองแบรนด์', 'hint')
   let position = 0
-  for (const { topic, ticket, title, state } of data.items) {
-    const item = add(panel, 'div', '', 'rewrite-item')
+  const past = document.createElement('details')
+  const count = data.items.filter((row) => row.reviewed).length
+  if (count) add(past, 'summary', 'ตรวจแล้ว ' + count + ' เรื่อง')
+  for (const { topic, ticket, title, state, reviewed } of data.items) {
+    const item = add(reviewed ? past : panel, 'div', '', 'rewrite-item')
     const pending = state === 'pending'
     const ready = state === 'ready'
     const line = add(item, 'div')
     add(
       line,
       'small',
-      pending ? 'คิวที่ ' + ++position : ready ? 'พร้อมอ่าน · ยังไม่เผยแพร่' : 'ข้อมูลไม่พอให้เขียนครบ 4 โพสต์',
+      reviewed
+        ? 'ตรวจแล้ว · ยังไม่เผยแพร่'
+        : pending
+          ? 'คิวที่ ' + ++position
+          : ready
+            ? 'พร้อมอ่าน · ยังไม่เผยแพร่'
+            : 'ข้อมูลไม่พอให้เขียนครบ 4 โพสต์',
     )
     add(line, 'strong', title)
     const controls = add(item, 'div', '', 'path-actions')
@@ -105,5 +114,6 @@ export async function queuePanel(root, slots, launch, refresh) {
       }
     }
   }
+  if (count) panel.append(past)
   for (const slot of slots) selectArticle(...slot, data, refresh)
 }

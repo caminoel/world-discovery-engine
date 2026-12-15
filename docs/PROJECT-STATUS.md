@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M10 · Social Media previews**
+**Current work — M10 · Weekly writing desk**
+
+The [weekly desk](M10-PLANNER.md#weekly-writing-desk) groups unreviewed results, queued work and new choices in one owner view at `/#studio/week`. The owner can confirm several stories together for the existing morning writer. No schedule changes, publishing or paid API calls.
+
+## M10 · Social Media previews
 
 The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in five visual formats, including Poster 4:5 and Square 1:1, and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets, a destination or question cover and a Facebook panorama option. Each card now opens its saved format for the active channel and defaults to Poster 4:5 if none was saved. The original layout remains available. The [หมอๆ ตะลุยโลก proposal](BRAND-DNA.md#social-media-visual-identities) at `/#social/identity` includes a question-mark globe, a five-page guide, two original covers and a downloadable SVG and PNG kit.
 
@@ -321,6 +325,8 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 [PR #28](https://github.com/caminoel/world-discovery-engine/pull/28) merged at `e46884a`. The [reader review](M11-READINESS.md) covers the existing 18 stories in six groups and an optional private worksheet. It runs separately from the model comparison in [PR #29](https://github.com/caminoel/world-discovery-engine/pull/29). The reading changes leave the held-out prompts untouched. No live results or founder votes are inferred. No production release or M12 transition.
 
 ## Next task
+
+Try one weekly cycle with up to three selected stories. See whether reviewing, saving and choosing the next set fits one sitting without a midweek visit. Reduce the selection if reviews accumulate. Check the weekly layout at phone and desktop widths when managed preview is available.
 
 Review the proposed mark at profile size and the two illustrated covers with the owner. Check the Kinderdijk poster switch on a phone. Review clip pacing before considering video export. Confirm offer data and photo rights separately before considering export. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 
