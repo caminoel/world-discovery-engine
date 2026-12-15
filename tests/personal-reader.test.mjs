@@ -680,3 +680,52 @@ test('weekly selection is all-or-nothing, ordered, private and respects the exis
   assert(!(await view()).candidates.some((c) => c.day === day))
   assert.equal((await view()).items.length, 3)
 })
+
+test('Connected World daily lineup uses one finished story per Bangkok date, independently of reviews and Patourlogy', async () => {
+  const call = setup()
+  await call('issue', null, { day, stories })
+  const view = () => call('rewrites?view=week', 'owner')
+  const plan = (slots, owner = 'owner') => call('rewrites', owner, { op: 'planDays', slots })
+  const topics = (await view()).candidates.slice(0, 7).map((i) => i.id)
+  assert.equal((await call('rewrites', 'owner', { op: 'week', topics })).status, 201)
+  const pending = await view()
+  assert.equal(pending.days[0], '2026-12-15')
+  assert.equal((await plan([{ day: pending.days[0], ticket: pending.items[0].ticket }])).status, 409)
+  for (let i = 0; i < 7; i++) {
+    const { job } = await call('rewrite-task')
+    assert.equal((await call('rewrite-task', null, { ticket: job.ticket, posts: four() })).status, 201)
+    call.tomorrow()
+  }
+  const { items, days, today } = await view()
+  const slots = items.map(({ ticket }, i) => ({ ticket, day: days[i] }))
+  const first = slots[0],
+    second = slots[1]
+  assert.equal((await plan([{ ...first, day: today }])).status, 400)
+  assert.equal((await plan([first, { ...second, day: first.day }])).status, 400)
+  assert.equal((await plan([first, { ...second, ticket: first.ticket }])).status, 400)
+  assert.equal((await plan([first], 'other')).status, 409)
+  assert.equal((await plan([first])).status, 200)
+  assert.equal((await plan([second, { ...slots[2], day: first.day }])).status, 409)
+  assert.equal((await view()).items.filter((i) => i.connectedDay).length, 1)
+  assert.equal((await plan(slots.slice(1))).status, 200)
+  assert.deepEqual(
+    (await view()).items.map((i) => i.connectedDay),
+    days,
+  )
+  const clear = (slot, owner = 'owner') => call('rewrites', owner, { op: 'freeDay', ...slot })
+  assert.equal((await clear(first, 'other')).status, 409)
+  assert.equal((await clear(first)).status, 200)
+  assert.equal((await plan([{ ...first, ticket: second.ticket }])).status, 409)
+  assert.equal((await plan([first])).status, 200)
+  assert.equal(
+    (await call('rewrites', 'owner', { op: 'review', ticket: first.ticket, reviewed: true })).status,
+    200,
+  )
+  assert.equal((await view()).items[0].connectedDay, first.day)
+  assert.deepEqual((await call('rewrites?ticket=' + first.ticket, 'owner')).posts, four())
+  assert.equal((await call('rewrite-task')).job, null)
+  call.tomorrow()
+  assert.equal((await clear(first)).status, 400)
+  assert.equal((await view()).days[0], second.day)
+  assert.equal((await view()).items[0].connectedDay, (await view()).today)
+})

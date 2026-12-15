@@ -675,3 +675,66 @@ main .resume-draft:hover {
     gap: 0.15rem;
   }
 }
+.wk-plan {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+.wk-plan > .wk-row h2 {
+  margin: 0.6rem 0;
+}
+.wk-plan > .wk-row strong {
+  color: var(--rust);
+}
+.wk-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 10px);
+  margin: 1rem 0;
+}
+.wk-strip > div {
+  padding: 0.6rem 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  text-align: center;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+.wk-strip strong {
+  font-size: 1.25rem;
+}
+.wk-strip .wk-set {
+  color: white;
+  background: #1d564e;
+}
+.wk-slot {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.wk-slot select {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.35rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (max-width: 660px) {
+  .wk-strip small {
+    font-size: 0.73rem;
+  }
+  .wk-slot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem;
+  }
+  .wk-slot label {
+    grid-column: 1/-1;
+    font-weight: 600;
+  }
+}

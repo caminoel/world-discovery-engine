@@ -1,8 +1,8 @@
 # Project status
 
-**Current work — M10 · Weekly writing desk**
+**Current work — M10 · One daily story for หมอๆ ตะลุยโลก**
 
-The [weekly desk](M10-PLANNER.md#weekly-writing-desk) groups unreviewed results, queued work and new choices in one owner view at `/#studio/week`. The owner can confirm several stories together for the existing morning writer. No schedule changes, publishing or paid API calls.
+The [weekly desk](M10-PLANNER.md#weekly-writing-desk) groups unreviewed results, queued work and new choices in one owner view at `/#studio/week`. The owner can queue seven stories for the existing morning writer and assign completed results to seven Bangkok dates. A single topic counts once across channels. Patourlogy retains its independent plan. No schedule changes, publishing or paid API calls.
 
 ## M10 · Social Media previews
 
@@ -326,7 +326,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Try one weekly cycle with up to three selected stories. See whether reviewing, saving and choosing the next set fits one sitting without a midweek visit. Reduce the selection if reviews accumulate. Check the weekly layout at phone and desktop widths when managed preview is available.
+Try a seven-story cycle for หมอๆ ตะลุยโลก. Check gaps caused by skipped or missed runs and decide whether a reserve of completed stories is useful. See whether reviewing, saving and choosing the next set fits one sitting without a midweek visit. Check the weekly layout at phone and desktop widths when managed preview is available.
 
 Review the proposed mark at profile size and the two illustrated covers with the owner. Check the Kinderdijk poster switch on a phone. Review clip pacing before considering video export. Confirm offer data and photo rights separately before considering export. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 

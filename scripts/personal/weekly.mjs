@@ -48,6 +48,7 @@ export function weekly(main, initial) {
   const progress = add(hero, 'p')
   const info = add(root, 'div', '', 'wk-info')
   info.setAttribute('role', 'status')
+  const plan = add(root, 'section', '', 'wk-plan')
   const review = add(root, 'div', '', 'wk-review')
   const queue = add(root, 'section', '', 'wk-queue')
   const next = add(root, 'section', '', 'wk-next')
@@ -68,7 +69,7 @@ export function weekly(main, initial) {
     busy = true
     info.textContent = 'กำลังบันทึก…'
     root.setAttribute('aria-busy', 'true')
-    for (const area of [review, queue, next]) area.inert = true
+    for (const area of [plan, review, queue, next]) area.inert = true
     let saved = false
     try {
       await request('rewrites', body)
@@ -86,7 +87,7 @@ export function weekly(main, initial) {
     } finally {
       busy = false
       root.removeAttribute('aria-busy')
-      for (const area of [review, queue, next]) area.inert = false
+      for (const area of [plan, review, queue, next]) area.inert = false
       if (root.isConnected) info.scrollIntoView({ block: 'nearest' })
     }
   }
@@ -97,7 +98,108 @@ export function weekly(main, initial) {
     add(txt, 'strong', item.title)
     return { txt, tools: add(line, 'div', '', 'wk-buttons') }
   }
+  function drawPlan() {
+    plan.replaceChildren()
+    const { items, days, today } = data
+    const assigned = new Map(items.filter((i) => i.connectedDay).map((i) => [i.connectedDay, i]))
+    const pool = items.filter((i) => i.state === 'ready' && !i.connectedDay).reverse()
+    const gaps = days.filter((day) => !assigned.has(day))
+    const count = 7 - gaps.length
+    const heading = add(plan, 'div', '', 'wk-row')
+    add(heading, 'h2', 'หมอๆ ตะลุยโลก · วันละ 1 โพสต์')
+    add(heading, 'strong', count === 7 ? 'ครบ 7 วันแล้ว' : 'วางแผนแล้ว ' + count + ' / 7 วัน')
+    add(
+      plan,
+      'p',
+      date(days[0]) +
+        ' – ' +
+        date(days[6]) +
+        ' · หนึ่งเรื่องต่อวัน เลือกใช้ฉบับ Facebook หรือ Instagram ได้ · ไม่มีการโพสต์อัตโนมัติ',
+      'wk-muted',
+    )
+    const strip = add(plan, 'div', '', 'wk-strip')
+    for (const day of days) {
+      const item = assigned.get(day)
+      const cell = add(strip, 'div', '', item ? 'wk-set' : '')
+      const label = new Date(day).toLocaleDateString('th-TH', { weekday: 'short', timeZone: 'Asia/Bangkok' })
+      add(cell, 'small', label)
+      add(cell, 'strong', String(Number(day.slice(-2))))
+      add(cell, 'small', item ? 'จัดแล้ว' : 'ว่าง')
+    }
+    const show = (day, i) => {
+      const { txt, tools } = row(plan, i)
+      txt.prepend(
+        add(
+          document.createDocumentFragment(),
+          'small',
+          (day === today ? 'วันนี้ · ' : '') + date(day) + (i.reviewed ? ' · ตรวจแล้ว' : ' · รอตรวจ'),
+        ),
+      )
+      launch(tools, i.topic, 'connected-world', 'เปิดโพสต์', 'wk-minor', i.ticket)
+      if (day !== today)
+        action(
+          tools,
+          'เอาออก',
+          () => {
+            if (confirm('เอาเรื่องนี้ออกจากแผนวันที่ ' + date(day) + '? ร่างและผล AI จะยังอยู่'))
+              send({ op: 'freeDay', day, ticket: i.ticket }, 'คืนช่องว่างให้วันที่ ' + date(day) + ' แล้ว')
+          },
+          'wk-minor',
+        )
+    }
+    if (assigned.has(today)) show(today, assigned.get(today))
+    const fill = (rows) => {
+      const names = rows.map(([day, item]) => date(day) + ' · ' + item.title)
+      if (confirm(['บันทึกแผนหมอๆ ตะลุยโลก?', ...names, 'ยังไม่มีการเผยแพร่หรือตั้งเวลาโพสต์'].join('\n')))
+        send(
+          { op: 'planDays', slots: rows.map(([day, item]) => ({ day, ticket: item.ticket })) },
+          'บันทึกแผนแล้ว ' + rows.length + ' วัน · ยังไม่ได้เผยแพร่',
+        )
+    }
+    if (gaps.length && pool.length) {
+      const n = Math.min(gaps.length, pool.length)
+      const tools = add(plan, 'div', '', 'wk-buttons')
+      action(
+        tools,
+        'จัด ' + n + ' เรื่องลงวันว่าง',
+        () => fill(gaps.slice(0, n).map((day, i) => [day, pool[i]])),
+        'wk-primary',
+      )
+      add(tools, 'small', 'เริ่มจากผล AI ล่าสุด · ดูรายชื่อก่อนยืนยันได้')
+    }
+    for (const day of days) {
+      const item = assigned.get(day)
+      if (item) show(day, item)
+      else if (pool.length) {
+        const line = add(plan, 'div', '', 'wk-slot')
+        const label = add(line, 'label', date(day))
+        const select = add(line, 'select')
+        label.htmlFor = select.id = 'cw-' + day
+        add(select, 'option', 'เลือกเรื่องสำหรับวันนี้').value = ''
+        for (const r of pool)
+          add(select, 'option', (r.reviewed ? 'ตรวจแล้ว · ' : '') + r.title).value = r.ticket
+        const save = action(
+          line,
+          'ใส่ในแผน',
+          () => fill([[day, pool.find((i) => i.ticket === select.value)]]),
+          'wk-minor',
+        )
+        select.onchange = () => {
+          save.disabled = !select.value
+        }
+        save.disabled = true
+      }
+    }
+    if (gaps.length > pool.length)
+      add(
+        plan,
+        'p',
+        'ยังต้องมีงานเขียนเสร็จเพิ่มอีก ' + (gaps.length - pool.length) + ' เรื่องเพื่อให้ครบ 7 วัน · ดูคิวเขียนด้านล่าง',
+        'wk-muted',
+      )
+  }
   function draw() {
+    drawPlan()
     review.replaceChildren()
     queue.replaceChildren()
     next.replaceChildren()
@@ -107,9 +209,9 @@ export function weekly(main, initial) {
     const remaining = Math.max(0, 7 - pending.length)
     for (const id of picked) if (!data.candidates.some((c) => c.id === id)) picked.delete(id)
     progress.textContent =
-      ready.length || pending.length
+      data.items.some((i) => i.state === 'ready') || pending.length
         ? 'รอตรวจ ' + ready.length + ' เรื่อง　·　รอเขียน ' + pending.length + ' เรื่อง'
-        : 'เริ่มด้วย 3 เรื่อง แล้วกลับมาตรวจพร้อมกันสัปดาห์หน้า'
+        : 'เริ่มจากเลือก 7 เรื่องด้านล่าง แล้วกลับมาจัดวันเมื่อ AI เขียนเสร็จ'
     if (data.mode === 'off')
       add(review, 'p', 'พักฉบับเช้าอยู่ · เลือกเก็บไว้ได้ คิวจะเริ่มเดินเมื่อเปิดรับใน “โลกของฉัน”', 'wk-paused')
     if (ready.length) {
@@ -117,7 +219,14 @@ export function weekly(main, initial) {
       add(review, 'p', 'เปิดอ่านและบันทึกร่างที่ชอบก่อนกด “ตรวจแล้ว” ปุ่มนี้ใช้จัดรายการ ไม่มีการเผยแพร่')
       for (const item of ready) {
         const { txt, tools } = row(review, item)
-        add(txt, 'small', 'เขียนเมื่อ ' + date(item.done) + ' · 4 โพสต์')
+        add(
+          txt,
+          'small',
+          'เขียนเมื่อ ' +
+            date(item.done) +
+            ' · 4 ฉบับ' +
+            (item.connectedDay ? ' · แผนหมอๆ ' + date(item.connectedDay) : ''),
+        )
         launch(tools, item.topic, 'both', 'อ่านและแก้ 4 โพสต์', 'wk-primary', item.ticket)
         task(
           tools,
@@ -162,11 +271,11 @@ export function weekly(main, initial) {
         )
       })
     }
-    add(next, 'h2', 'เลือกเรื่องรอบถัดไป')
+    add(next, 'h2', 'เลือกเรื่องให้ AI เขียน')
     add(
       next,
       'p',
-      'เรื่องละ 4 โพสต์ สำหรับ Facebook และ Instagram ของทั้งสองแบรนด์ · เขียนตามลำดับที่เลือก วันละ 1 เรื่องในรอบ 06.00 น. เวลาไทย',
+      'เตรียม 7 เรื่องสำหรับ 7 วัน · AI เขียนวันละ 1 เรื่องในรอบ 06.00 น. เวลาไทย แต่ละเรื่องมีฉบับ Facebook และ Instagram ของทั้งสองแบรนด์ เลือกใช้ Patourlogy แยกได้',
     )
     if (!remaining) {
       add(next, 'p', 'มีเรื่องรอครบ 7 รอบเช้าแล้ว ไม่ต้องเลือกเพิ่ม', 'wk-paused')
@@ -179,10 +288,10 @@ export function weekly(main, initial) {
     }
     add(next, 'p', 'จากฉบับ 7 วันล่าสุดและคลังเรื่อง · เว้นเรื่องที่มีร่างหรืออยู่ในคิวแล้ว', 'wk-muted')
     const top = add(next, 'div', '', 'wk-buttons')
-    const n = Math.min(remaining, rows.length, 3)
+    const n = Math.min(remaining, rows.length)
     action(
       top,
-      'ลองจัด ' + n + ' เรื่องต่างมุม',
+      n === 7 ? 'เลือกให้ครบ 7 วัน' : 'เลือกเพิ่ม ' + n + ' เรื่อง',
       () => {
         picked.clear()
         for (const r of shortlist(rows, n)) picked.add(r.id)
@@ -228,7 +337,7 @@ export function weekly(main, initial) {
     )
     function update() {
       number.textContent =
-        'เลือก ' + picked.size + ' / ' + remaining + ' เรื่อง · สูงสุด ' + picked.size * 4 + ' โพสต์'
+        'เลือกเพิ่ม ' + picked.size + ' เรื่อง · รวมคิวเดิม ' + (pending.length + picked.size) + ' / 7 เรื่อง'
       submit.disabled = !picked.size || picked.size > remaining
       for (const input of panel.querySelectorAll('input')) {
         const order = [...picked].indexOf(input.value)
@@ -242,7 +351,7 @@ export function weekly(main, initial) {
       panel.replaceChildren()
       const display = full
         ? rows
-        : [...new Set([...shortlist(rows, 6), ...rows.filter((r) => picked.has(r.id))])]
+        : [...new Set([...shortlist(rows, 7), ...rows.filter((r) => picked.has(r.id))])]
       for (const entry of display) {
         const card = add(panel, 'label')
         const input = add(card, 'input')
@@ -260,7 +369,7 @@ export function weekly(main, initial) {
           update()
         }
       }
-      if (rows.length > 6)
+      if (rows.length > 7)
         action(
           panel,
           full ? 'ย่อรายการ' : 'ดูทั้งหมด ' + rows.length + ' เรื่อง',
@@ -273,7 +382,7 @@ export function weekly(main, initial) {
       update()
     }
     paint()
-    add(next, 'p', 'ผล AI รอคุณตรวจเสมอ · ไม่มีการตั้งเวลาโพสต์หรือเผยแพร่', 'wk-muted')
+    add(next, 'p', 'คิวเขียนแยกจากแผนลงโพสต์ · ถ้าข้อมูลไม่พอ AI จะข้ามเรื่องนั้น', 'wk-muted')
   }
   draw()
 }
