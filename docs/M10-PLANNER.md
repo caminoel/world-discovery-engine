@@ -50,6 +50,15 @@ The preview reuses the credited reading image, close crops and an illustrative N
 
 Open a brand editor, select **ใช้…กับร่าง** then save the draft. The new revision records the selected layout by channel, plus the cover choice for Patourlogy. Older saved layouts reopen with the original cover. Comparing layouts alone does not save. The approved brand kit is required for the hosted build. See [visual identities](BRAND-DNA.md#social-media-visual-identities).
 
+### Patourlogy Travel Stories
+
+Open **Patourlogy · Travel Stories** from a selected Social Media story. Return to the same story with the back link. The boards are fixed examples, independent of its post text and photos. Local, unsaved photo selections are cleared when leaving the comparison.
+
+- `/#social/travel/madagascar` shows a seven-panel album, two 4:5 posters and a silent vertical storyboard. Toggle the reference offer off for editorial use. Select a still to play from its scene or start from the first frame. Each scene lasts three seconds.
+- `/#social/travel/patagonia` compares two eight-panel albums. Choose a square to enlarge it. Use the controls or arrow keys to move across both halves and the rest of the album.
+
+Each board includes photographer, original file and license links from [the scene catalog](../scripts/matching/storyScenes.ts). Local WebP thumbnails have been resized and are cropped and overlaid in CSS. Adapted photographs retain their indicated licenses. The comparison creates no files, messages, orders or approved offers.
+
 ## ผลทดสอบในพื้นที่พัฒนา
 
 | สถานการณ์จำลอง | ผลที่ตรวจได้ |

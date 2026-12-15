@@ -581,3 +581,29 @@ test('panorama uses one photo across two panels and counts only actual additiona
   assert.deepEqual(travelSequence(5, true), { frames: [0, 0, 1, 2, 3, 4], tiles: [0, 0, 1, 2, 3], extra: 1 })
   assert.deepEqual(travelSequence(4, false), { frames: [0, 1, 2, 3], tiles: [0, 1, 2, 3], extra: 0 })
 })
+
+test('Travel Stories labels each real frame and gives both Patagonia covers the same photo set', async () => {
+  const { islands, mountains, scenes, reel, sceneAt, duration } =
+    await import('../scripts/matching/storyScenes.ts')
+  const { travelSequence } = await import('../scripts/matching/travel.ts')
+  assert.equal(mountains.length, 2)
+  assert.notEqual(mountains[0].shots[0], mountains[1].shots[0])
+  assert.deepEqual(new Set(mountains[0].shots), new Set(mountains[1].shots))
+  for (const album of [islands, ...mountains]) {
+    assert.equal(new Set(album.shots).size, album.shots.length)
+    const { frames, extra } = travelSequence(album.shots.length, true)
+    assert.equal(frames.length, album === islands ? 7 : 8)
+    assert.equal(extra, frames.length - 5)
+    for (const id of album.shots) {
+      assert.match(scenes[id].license, /^by(-sa)?\/[234]\.0$/)
+      assert(scenes[id].author && scenes[id].file)
+      assert.equal(
+        readFileSync('scripts/personal/photographs/stories/' + id + '.webp').toString('ascii', 8, 12),
+        'WEBP',
+      )
+    }
+  }
+  assert.equal(duration, 15)
+  assert.deepEqual([0, 2.99, 3, 6, 9, 12, 15].map(sceneAt), [0, 0, 1, 2, 3, 4, 4])
+  assert(reel.every((id) => islands.shots.includes(id)))
+})

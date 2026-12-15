@@ -4,6 +4,11 @@ import { request, dateOf } from './client.mjs'
 import { isDaily } from './paths.mjs'
 
 export async function social(id) {
+  const [section, place, source] = id.split('/')
+  if (section === 'travel') {
+    const { renderStories } = await import('./bridge.mjs')
+    return (main) => renderStories(main, place, source)
+  }
   const [{ renderSocial, openBridge }, daily, shelf] = await Promise.all([
     import('./bridge.mjs'),
     request('daily').catch(() => null),

@@ -46,6 +46,8 @@ function add(name, contents) {
         .toString()
         .replace('<html ', '<html data-brand-kit ')
         .replace('</head>', '<link rel="stylesheet" href="/social.css"></head>')
+    if (kit && name === 'index.html')
+      contents = contents.toString().replace('</head>', '<link rel="stylesheet" href="/stories.css"></head>')
     contents = contents
       .toString()
       .replace(
@@ -117,6 +119,13 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
     data = data.toString().replace(/[ ←→↗]*[←→↗] */g, '')
   add(name, data)
 }
+if (kit) {
+  for (const file of readdirSync(dir + 'photographs/stories')) {
+    if (!/^[a-z]+\.webp$/.test(file)) throw Error('Unexpected travel photo')
+    const photo = 'photographs/stories/' + file
+    add(photo, read(dir + photo))
+  }
+}
 for (const scene of ['row', 'archive', 'path', 'canal']) {
   const photo = 'photographs/kinderdijk-' + scene + '.jpg'
   add(photo, read(dir + photo))
@@ -139,6 +148,7 @@ for (const name of [
   'writing.mjs',
   'social.mjs',
   'social.css',
+  'stories.css',
   'rewrites.mjs',
   'calendar.css',
   'outline.mjs',

@@ -342,3 +342,7 @@ Keep the original brand assets in the private Site. Reuse existing reading visua
 ### Patourlogy feed references
 
 Use the new examples to guide visual hierarchy, keeping the original brand palette and typography. Two square crops preserve one wide view across the Facebook album. Keep single-image and carousel covers portrait. Store the optional treatment only for a chosen Patourlogy layout on the same channel. Earlier layout revisions default to the original cover. Local photo previews remain transient. The examples do not authorize copying another brand's material or offering a trip.
+
+### Travel Stories boards
+
+Keep the supplied mock itinerary and fares in a labeled preview with a hide switch. Mapping them to arbitrary stories would risk showing an unverified offer. The board reuses the private brand kit and ships credited, licensed photo thumbnails. Its five-scene player uses browser timing and has no encoder or external service. This lets the owner assess pacing and crops before deciding whether to extend draft formats or build export. Real itinerary terms and publication rights remain separate review items.

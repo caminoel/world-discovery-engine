@@ -300,7 +300,7 @@ async function render(scroll = true, savedId) {
       if (!document.documentElement.hasAttribute('data-brand-kit')) throw Error('Missing brand kit')
       main.textContent = 'กำลังเปิดตัวอย่างโพสต์…'
       const { social } = await import('./social.mjs')
-      const mount = await social(id.split('/')[1] || 'water')
+      const mount = await social(id.slice('social/'.length) || 'water')
       if (seq !== turn) return
       main.replaceChildren()
       document.title = 'Social Media · World Discovery'

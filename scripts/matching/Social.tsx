@@ -427,6 +427,10 @@ function SocialDesk({
           </select>
         </label>
       </div>
+      <a className="ts-entry" href={`/#social/travel/madagascar/${topic.id}`}>
+        <b>Patourlogy · Travel Stories</b>
+        <span>ดูอัลบั้มปกคู่ โปสเตอร์ และคลิป 15 วินาที ›</span>
+      </a>
       <div className="sc-tools">
         <div className="sc-tabs" role="group" aria-label="ช่องทาง">
           {(['Facebook', 'Instagram'] as const).map((c) => (

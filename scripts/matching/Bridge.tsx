@@ -17,6 +17,7 @@ import '../../src/editorial.css'
 import './bridge.css'
 import { paragraphs, postFor, usePost } from './posts'
 import type { Channel, Layout } from './formats'
+export { renderStories } from './TravelStories'
 export { renderSocial } from './Social'
 import { PostEditor } from './PostEditor'
 
