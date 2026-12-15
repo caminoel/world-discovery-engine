@@ -1,12 +1,18 @@
 # Project status
 
-**Current work — M10.7 · Selected articles**
+**Current work — M10 · Social Media previews**
+
+The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in three visual formats and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets. The connected globe and petrol/lime identity for หมอๆ ตะลุยโลก are proposed for owner review.
+
+## M10.7 · Selected articles
+
+[PR #55](https://github.com/caminoel/world-discovery-engine/pull/55) merged at `53671c7`.
 
 The [morning writer](M10-PLANNER.md#m107--selected-articles) can prepare four private posts from a story the owner explicitly selects. Suggestions stay separate from the two existing draft histories. The same ChatGPT task handles at most one selection per Bangkok day. No metered model or external delivery is enabled.
 
 ## M10.3–M10.6 · Reading and writing
 
-The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) now has four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. The manual editor remains independent of scheduled writing.
+The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) introduced four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. The manual editor remains independent of scheduled writing.
 
 ## M16–M19 integration and M20 preparation on hold
 
@@ -314,7 +320,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
+Review the new visual identity and sample album with the founder. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 
 ### Parked evaluation work
 

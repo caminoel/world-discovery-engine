@@ -15,6 +15,8 @@ import {
 import '../../src/editorial.css'
 import './bridge.css'
 import { paragraphs, postFor, usePost } from './posts'
+import type { Channel, Layout } from './formats'
+export { renderSocial } from './Social'
 import { PostEditor } from './PostEditor'
 
 type Suggestions = Record<Proposal['brand'], { facebook: string; instagram: string }>
@@ -41,7 +43,9 @@ function Workbench({
   fromStory,
   onSave,
   suggestions,
+  view,
 }: {
+  view?: { channel: Channel; layout: Layout; photos: string[] }
   suggestions?: Suggestions
   onSave: () => void
   fromStory: boolean
@@ -51,8 +55,8 @@ function Workbench({
   dialog: HTMLDialogElement
 }) {
   const simple = posts || !!shelf
-  const [channel, switchTo] = useState<'Facebook' | 'Instagram'>('Facebook')
-  const [preview, setPreview] = useState(!!suggestions)
+  const [channel, switchTo] = useState<Channel>(view?.channel ?? 'Facebook')
+  const [preview, setPreview] = useState(!!suggestions || !!view)
   const [notice, tell] = useState({ error: false, text: '' })
   const [busy, setBusy] = useState(false)
   const [active, activate] = useState(0)
@@ -114,7 +118,13 @@ function Workbench({
       setBusy(false)
     }
   }
-  const back = fromStory ? (location.hash === '#studio' ? 'กลับไปงานเขียน' : 'กลับไปอ่าน') : 'กลับไปเลือกมุมเล่า'
+  const back = fromStory
+    ? location.hash.startsWith('#social')
+      ? 'กลับไป Social Media'
+      : location.hash === '#studio'
+        ? 'กลับไปงานเขียน'
+        : 'กลับไปอ่าน'
+    : 'กลับไปเลือกมุมเล่า'
   function close() {
     if (busy) return
     if (!editing || confirm('ทิ้งการแก้ไขที่ยังไม่บันทึกและ' + back + '?')) dialog.close()
@@ -164,7 +174,9 @@ function Workbench({
               {p.name}
               <span>
                 {copies[i].changed
-                  ? suggestions && !differs(copies[i].draft, copies[i].opened) ? 'ร่างจาก AI' : 'แก้ไขค้างอยู่'
+                  ? suggestions && !differs(copies[i].draft, copies[i].opened)
+                    ? 'ร่างจาก AI'
+                    : 'แก้ไขค้างอยู่'
                   : copies[i].rows.length
                     ? 'รุ่น ' + copies[i].rows.length
                     : 'ร่างใหม่'}
@@ -197,6 +209,8 @@ function Workbench({
         {step === 3 ? (
           <PostEditor
             key={brand}
+            photos={view?.photos}
+            initialLayout={view?.channel === channel ? view.layout : undefined}
             topic={topic}
             item={item}
             draft={draft}
@@ -277,7 +291,7 @@ function Workbench({
                     disabled={!differs(draft, r.draft)}
                     onClick={() => {
                       if (changed && !confirm('ทิ้งการแก้ไขของแบรนด์นี้แล้วใช้รุ่นที่เลือก?')) return
-                      edit({ ...r.draft, instagram: r.draft.instagram })
+                      edit({ ...r.draft, instagram: r.draft.instagram, layouts: r.draft.layouts })
                       setPreview(false)
                       update({ step: posts || shelf ? 3 : 0 })
                       dialog.scrollTop = 0
@@ -320,6 +334,7 @@ export async function openBridge(
   posts = false,
   trigger?: HTMLButtonElement,
   suggestions?: Suggestions,
+  view?: { channel: Channel; layout: Layout; photos: string[] },
 ) {
   const items = propose(topic, pick)
   if (!items.length) return
@@ -350,6 +365,7 @@ export async function openBridge(
       dialog={dialog}
       posts={posts}
       suggestions={suggestions}
+      view={view}
       fromStory={!!trigger}
       onSave={() => {
         saved = true

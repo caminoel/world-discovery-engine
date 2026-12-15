@@ -1,3 +1,4 @@
+import { checkedLayouts, type Layouts } from './formats.ts'
 import { story, pillars, type Story, type Brand } from '../../src/editorial.ts'
 import { brands } from '../../src/catalog.ts'
 
@@ -57,6 +58,11 @@ const copy: Record<string, Record<Brand, [string, string]>> = {
 
 export interface Topic {
   id: string
+  image?: string
+  alt?: string
+  place?: string
+  label?: string
+  credit?: { author: string; file: string; v: string; license: string } | null
   title: string
   paragraphs?: string[]
   encounter?: string
@@ -121,7 +127,7 @@ export function propose(topic: Topic, pick: PickState): Proposal[] {
   })
 }
 
-export type WritingDraft = Story & { instagram?: string }
+export type WritingDraft = Story & { instagram?: string; layouts?: Layouts }
 export type Revision = { revision: number; draft: WritingDraft }
 export function revisionBook(seed: [string, Revision[]][] = []) {
   const editions = new Map<string, Revision[]>(structuredClone(seed))
@@ -142,6 +148,7 @@ export function revisionBook(seed: [string, Revision[]][] = []) {
     )
       throw Error('ตรวจหมวดเนื้อหาและย่อหน้าของร่างทดลอง')
     const { title, question, angle, pillar, sections, instagram } = value
+    const layouts = checkedLayouts(value.layouts)
     if (
       instagram !== undefined &&
       (typeof instagram !== 'string' || instagram.length > 2200 || (instagram && !norm(instagram)))
@@ -160,6 +167,7 @@ export function revisionBook(seed: [string, Revision[]][] = []) {
       angle,
       pillar,
       ...(instagram ? { instagram } : {}),
+      ...(layouts ? { layouts } : {}),
       sections: sections.map(({ text }) => ({ text, claimIds: [] })),
     }
     const peer = history(id, brand === 'connected-world' ? 'patourlogy' : 'connected-world').at(-1)

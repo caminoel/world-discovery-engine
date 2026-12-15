@@ -1,3 +1,4 @@
+import { excerpts } from '../scripts/matching/formats.ts'
 import { readingCopy } from '../scripts/personal/reading-copy.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -490,4 +491,54 @@ test('complete paired posts only, atomic pause, no implicit draft save or duplic
   assert.equal(next.ticket, items[1].ticket)
   assert.equal((await call('rewrite-task', null, { ticket: next.ticket, skip: true })).status, 201)
   assert.equal((await call('rewrites', 'a')).items[0].state, 'skipped')
+})
+
+test('social layout choices stay inside each brand, channel and revision', async () => {
+  const call = setup()
+  const topic = match(
+    catalog.entries.find((t) => t.id === 'water'),
+    catalog.brands,
+    catalog.pillars,
+  )
+  const pair = propose(topic, decide(topic, fresh(topic), 'suggestion')).map(({ brand, draft }) => ({
+    brand,
+    draft,
+  }))
+  const save = (version, changes) => call('book', 'owner', { topic: topic.id, version, changes })
+  const first = await save('', pair)
+  assert.equal(first.status, 200)
+  for (const layouts of [
+    null,
+    [],
+    42,
+    { Facebook: 'Video' },
+    { instagram: 'Album' },
+    { other: 'Single Post' },
+    { Facebook: ['Album'] },
+  ]) {
+    const bad = structuredClone(pair)
+    bad[1].draft.layouts = layouts
+    assert.equal((await save(first.version, bad)).status, 400)
+  }
+  const changes = structuredClone(pair)
+  changes[0].draft.layouts = { Facebook: 'Single Post', Instagram: 'Carousel' }
+  changes[1].draft.layouts = { Facebook: 'Album' }
+  const second = await save(first.version, changes)
+  assert.equal(second.status, 200)
+  for (const [key, rows] of second.history) {
+    assert.equal(rows[0].draft.layouts, undefined)
+    assert.deepEqual(rows[1].draft.layouts, changes.find((c) => key.endsWith('/' + c.brand)).draft.layouts)
+  }
+  assert.equal((await save(first.version, changes)).status, 409)
+  assert.equal((await call('book?topic=water', 'another')).history.length, 0)
+  const restored = await save(second.version, pair)
+  assert(restored.history.every(([, rows]) => !rows.at(-1).draft.layouts))
+})
+
+test('gallery excerpt selection keeps paragraph order and leaves missing copy empty', () => {
+  assert.deepEqual(excerpts('  '), [])
+  assert.deepEqual(excerpts('เปิดเรื่อง\n\nคำถาม'), ['เปิดเรื่อง', 'คำถาม'])
+  assert.deepEqual(excerpts('หนึ่ง\nสอง\nสาม\nสี่\nห้า'), ['หนึ่ง', 'สาม', 'ห้า'])
+  const [clip] = excerpts('ประวัติศาสตร์ภูมิศาสตร์'.repeat(20))
+  assert(clip.length <= 118 && clip.endsWith('…'))
 })

@@ -6,7 +6,7 @@
 
 ### M10.3 and M10.4 · Read
 
-The owner reader keeps four primary destinations. **วันนี้** opens the latest available edition. The magazine lead follows the existing preference order and locates the story on the local Natural Earth layer. The other four stories remain visible. **สำรวจโลก** includes the map, long reads and research files. **โลกของฉัน** leads with favorites and retains opt-in settings. Existing research, calendar and explorer URLs remain valid.
+The owner reader started with four primary destinations. **วันนี้** opens the latest available edition. The magazine lead follows the existing preference order and locates the story on the local Natural Earth layer. The other four stories remain visible. **สำรวจโลก** includes the map, long reads and research files. **โลกของฉัน** leads with favorites and retains opt-in settings. Existing research, calendar and explorer URLs remain valid.
 
 At the end of a morning article or library story, choose **เก็บไว้อ่าน**, **อยากรู้ลึกกว่านี้** or a brand. Research opens a file and requires a separate action to queue a request. A held story still blocks writing. **เลือกมุมเล่าเอง** retains manual selection.
 
@@ -37,6 +37,18 @@ At the end of an eligible daily or library article, or under **งานเข�
 **งานเขียน** shows pending, ready or insufficient material. Choose **เช็กคิว** for updates. Open **อ่านและแก้ 4 โพสต์** to preview Facebook and Instagram for each brand. The editor preserves local title and angle metadata and loads proposed channel text into unsaved copies. Check accuracy and attribution before use. Saving appends changed brand revisions together. Normal draft opening still shows the saved copy. The result remains until explicitly removed, including after saving or deleting a book. Removing the result leaves saved revisions untouched. A canceled request can no longer accept a reply, although work already started may finish. Re-selecting creates a new ticket.
 
 The [hosted guide](../scripts/personal/guide.txt) defines the service contract. GET `/api/rewrite-task` returns a random ticket and one public reading copy with source notes, or no job. It excludes private notes, drafts, identity and the rest of the queue. POST accepts a complete set of distinct Thai texts or an explicit skip. It checks the head ticket, pause and Bangkok day at commit. GET with that ticket verifies status without returning the text. Invalid or interrupted writes leave the request pending for another morning. Avoid retries within the run. Reader access to the queue and results requires owner identity. Keep the Site owner-only and its service authorization at the trusted edge. Migration 0005 adds only the separate request table and unique ticket index.
+
+### Social Media previews
+
+The private reader adds **Social Media** at `/#social`. The default Kinderdijk comparison uses the saved drafts or the two authored starting sets. Choose an eligible library story, current edition, or older daily draft from the selector. Opening **ดูรูปแบบโพสต์** on a reading takes the same story to the comparison. Unsaved suggestions have their own preview in the existing editor.
+
+- Single Post shows a 4:5 cover and the selected caption.
+- Carousel adds three navigable detail cards. The preview excerpts the opening, middle and ending where possible. A missing caption stays blank.
+- Album shows one wide cover and three details that can be opened individually. Instagram uses a swipe sequence for the set. The grid is a planning aid.
+
+The preview reuses the credited reading image, close crops and an illustrative Natural Earth map. Review accuracy, attribution and rights separately. Up to four local images replace the previews until navigation or reload. The files stay in the page and never enter the saved book, AI or outbound packages.
+
+Open a brand editor, select **ใช้…กับร่าง** then save the draft. Only the channel and layout name are added to the existing revision. Comparing layouts alone does not save. The approved brand kit is required for the hosted build. See [visual identities](BRAND-DNA.md#social-media-visual-identities).
 
 ## ผลทดสอบในพื้นที่พัฒนา
 

@@ -28,6 +28,8 @@ export function storyActions(root, story, favorite) {
     add(panel, 'div', 'พักการเขียนเรื่องนี้ไว้ก่อน · ' + topic.hold, 'story-hint')
     return
   }
+  if (document.documentElement.hasAttribute('data-brand-kit'))
+    add(row, 'a', 'ดูรูปแบบโพสต์').href = '/#social/' + topic.id
   articleChoice(panel, topic.id, entry.title)
   add(panel, 'h3', 'เขียนโพสต์เอง')
   add(

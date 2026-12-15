@@ -21,6 +21,8 @@ export function writing(main, shelf, work, daily, refresh) {
   const root = el(main, 'section', '', 'writing')
   const head = el(root, 'div', '', 'writing-head')
   el(head, 'h1', 'งานเขียน')
+  const social = document.documentElement.hasAttribute('data-brand-kit')
+  if (social) link(head, '/#social', 'Social Media', 'writing-link')
   link(head, '/#calendar', 'ปฏิทินรายเดือน', 'writing-link')
   const queue = el(root, 'div')
   const slots = []
@@ -111,6 +113,7 @@ export function writing(main, shelf, work, daily, refresh) {
     const header = el(group, 'div', '', 'writing-head')
     el(header, 'h2', shelf.titles[id]?.title || rows[0].title)
     launch(header, id, 'both', rows.length === 2 ? 'แก้ทั้งสองแบรนด์' : 'เปิดคู่กับอีกแบรนด์')
+    if (social) link(header, '/#social/' + id, 'ดูรูปแบบโพสต์', 'writing-link')
     slots.push([group, id, shelf.titles[id]?.title || rows[0].title])
     for (const row of rows) {
       const slot = el(group, 'div', '', 'draft-slot')

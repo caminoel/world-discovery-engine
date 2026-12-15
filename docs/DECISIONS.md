@@ -332,3 +332,9 @@ Preserve the owner and topic key. Validate a proposed set of one or two drafts a
 The founder wants four posts based solely on articles they choose. Reuse the existing ChatGPT task and its private guide. This preserves the current schedule and avoids a second inference service or API key. The tradeoff is waiting for an active morning and sharing the plan allowance with the daily edition. Pausing the edition pauses both. A once-per-day marker in delivery survives dismissal of a finished set.
 
 Keep pending selections and results in a separate owner-scoped table. Repeated selection is idempotent. An opaque ticket binds the service reply to the pending selection even if the reader cancels and selects the same article again. Only the public article and source context pass to the writer. The application checks format and distinct openings, while the reader retains editorial judgment. Existing version checks and explicit saves protect prior work. No result conveys approval or initiates publication.
+
+## M10 · Visual comparison before publication
+
+The owner requested Single Post, Carousel and Album previews with Patourlogy's existing identity and a related, distinct identity for หมอๆ ตะลุยโลก. Use a side-by-side comparison with a shared layout selector and preserve the existing per-brand writing workflow. Store an optional channel layout map only on explicit draft save. Older revisions remain readable. No migration or new provider is needed.
+
+Keep the original brand assets in the private Site. Reuse existing reading visuals with attribution and local photo previews in memory. This keeps the owner in control of image rights and avoids uploading files or generating synthetic destination photography. The tradeoff is that choosing photos again is necessary after reloading. Layout previews are private planning aids. Export, publication, Planner integration and M20 remain outside scope.

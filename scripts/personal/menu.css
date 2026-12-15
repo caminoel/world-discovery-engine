@@ -69,3 +69,13 @@ header .world-tabs {
     display: none;
   }
 }
+@media (max-width: 590px) {
+  header .world-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    text-align: center;
+  }
+  header .world-tabs a { grid-column: span 2; }
+  header .world-tabs a:nth-child(n+4) { grid-column: span 3; }
+}
