@@ -1,6 +1,10 @@
 # Project status
 
-**Current work — M10 · One daily story for หมอๆ ตะลุยโลก**
+**Current work — M10 · Seven spare stories for หมอๆ ตะลุยโลก**
+
+PRs #58, #57 and #56 reached main at `811da2e`. The [private reserve](M10-PLANNER.md#seven-story-reserve) now lets the owner put aside undated results or explicitly queue extra stories. The existing morning run can handle one extra story for this brand per active Bangkok day. Only reviewed reserves can fill calendar gaps. Publication and paid services remain off.
+
+## M10 · One daily story for หมอๆ ตะลุยโลก
 
 The [weekly desk](M10-PLANNER.md#weekly-writing-desk) groups unreviewed results, queued work and new choices in one owner view at `/#studio/week`. The owner can queue seven stories for the existing morning writer and assign completed results to seven Bangkok dates. A single topic counts once across channels. Patourlogy retains its independent plan. No schedule changes, publishing or paid API calls.
 
@@ -326,7 +330,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Try a seven-story cycle for หมอๆ ตะลุยโลก. Check gaps caused by skipped or missed runs and decide whether a reserve of completed stories is useful. See whether reviewing, saving and choosing the next set fits one sitting without a midweek visit. Check the weekly layout at phone and desktop widths when managed preview is available.
+Verify the first owner-selected reserve result alongside a regular morning result. Check whether seven daily stories plus the initial reserve reviews fit one weekly visit. Confirm that a used slot opens for replenishment. See whether reviewing, saving and choosing the next set fits one sitting without a midweek visit. Check the weekly layout at phone and desktop widths when managed preview is available.
 
 Review the proposed mark at profile size and the two illustrated covers with the owner. Check the Kinderdijk poster switch on a phone. Review clip pacing before considering video export. Confirm offer data and photo rights separately before considering export. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 

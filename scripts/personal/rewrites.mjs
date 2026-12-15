@@ -8,7 +8,7 @@ function add(parent, tag, label, cls) {
   return node
 }
 
-const timing = 'ฉบับเช้าเริ่ม 06.00 น. เวลาไทย · วันละ 1 เรื่องตามลำดับที่เลือก'
+const timing = 'ฉบับเช้าเริ่ม 06.00 น. เวลาไทย · คิวหลักและคิวสำรองเขียนได้คิวละ 1 เรื่องต่อวัน'
 const paused = 'พักคิวพร้อมฉบับเช้า · เปิดรับอีกครั้งใน “โลกของฉัน”'
 const action = 'ให้ AI เขียน 4 โพสต์'
 
@@ -17,9 +17,16 @@ export function selectArticle(parent, topic, title, data, update) {
   const existing = data.items.find((item) => item.topic === topic)
   if (existing) {
     if (!update) {
-      const label =
-        existing.state === 'ready' ? 'ดู 4 โพสต์จาก AI' : existing.state === 'pending' ? 'ดูคิว AI' : 'ดูสถานะ AI'
-      add(row, 'a', label + ' ในงานเขียน').href = '/#studio'
+      const label = existing.reserve
+        ? 'ดูคลังสำรอง'
+        : existing.state === 'ready'
+          ? existing.connectedOnly
+            ? 'ดูโพสต์หมอๆ'
+            : 'ดู 4 โพสต์จาก AI'
+          : existing.state === 'pending'
+            ? 'ดูคิว AI'
+            : 'ดูสถานะ AI'
+      add(row, 'a', label + ' ในงานเขียน').href = existing.reserve ? '/#studio/week' : '/#studio'
     } else row.remove()
     return
   }
@@ -62,7 +69,7 @@ export async function articleChoice(panel, topic, title) {
 export async function queuePanel(root, slots, launch, refresh) {
   const panel = add(root, 'section', '', 'rewrite-panel')
   const header = add(panel, 'div', '', 'writing-head')
-  add(header, 'h2', '4 โพสต์จาก AI')
+  add(header, 'h2', 'โพสต์จาก AI')
   const reload = add(header, 'button', 'เช็กคิว', 'writing-link')
   reload.onclick = () => refresh()
   const note = add(panel, 'div', 'กำลังเช็กคิว…', 'hint')
@@ -77,11 +84,20 @@ export async function queuePanel(root, slots, launch, refresh) {
   note.textContent = data.mode === 'off' ? paused : timing
   if (!data.items.length)
     add(panel, 'p', 'เลือก “' + action + '” ใต้เรื่องที่ชอบ เพื่อรับ Facebook และ Instagram สำหรับทั้งสองแบรนด์', 'hint')
+  const stock = data.items.filter((i) => i.reserve)
+  if (stock.length)
+    add(
+      panel,
+      'a',
+      'คลังสำรองหมอๆ ตะลุยโลก · พร้อมใช้ ' + stock.filter((i) => i.reviewed).length + ' / 7 เรื่อง →',
+      'writing-link',
+    ).href = '/#studio/week'
   let position = 0
   const past = document.createElement('details')
-  const count = data.items.filter((row) => row.reviewed).length
+  const count = data.items.filter((row) => row.reviewed && !row.reserve).length
   if (count) add(past, 'summary', 'ตรวจแล้ว ' + count + ' เรื่อง')
-  for (const { topic, ticket, title, state, reviewed, connectedDay } of data.items) {
+  for (const { topic, ticket, title, state, reviewed, connectedDay, connectedOnly, reserve } of data.items) {
+    if (reserve) continue
     const item = add(reviewed ? past : panel, 'div', '', 'rewrite-item')
     const pending = state === 'pending'
     const ready = state === 'ready'
@@ -95,12 +111,22 @@ export async function queuePanel(root, slots, launch, refresh) {
           ? 'คิวที่ ' + ++position
           : ready
             ? 'พร้อมอ่าน · ยังไม่เผยแพร่'
-            : 'ข้อมูลไม่พอให้เขียนครบ 4 โพสต์',
+            : connectedOnly
+              ? 'ข้อมูลไม่พอสำหรับโพสต์สำรอง'
+              : 'ข้อมูลไม่พอให้เขียนครบ 4 โพสต์',
     )
     add(line, 'strong', title)
     if (connectedDay) add(line, 'small', 'แผนหมอๆ ตะลุยโลก · ' + connectedDay)
     const controls = add(item, 'div', '', 'path-actions')
-    if (ready) launch(controls, topic, 'both', 'อ่านและแก้ 4 โพสต์', 'path-primary', ticket)
+    if (ready)
+      launch(
+        controls,
+        topic,
+        connectedOnly ? 'connected-world' : 'both',
+        connectedOnly ? 'เปิดโพสต์หมอๆ' : 'อ่านและแก้ 4 โพสต์',
+        'path-primary',
+        ticket,
+      )
     const remove = add(controls, 'button', pending ? 'ยกเลิกคิว' : 'ลบออกจากคิว')
     remove.onclick = async () => {
       const warn = connectedDay ? ' รายการในแผนวันที่ ' + connectedDay + ' จะถูกลบด้วย' : ''

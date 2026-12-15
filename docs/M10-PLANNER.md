@@ -32,7 +32,7 @@ Internal copy includes the brand, channel, draft warning and visible text only. 
 
 ### M10.7 · Selected articles
 
-At the end of an eligible daily or library article, or under **งานเขียน**, confirm **ให้ AI เขียน 4 โพสต์**. Reading, starring, asking for further research, creating a calendar entry and opening a draft never select a story. When paused, resume the morning issue in **โลกของฉัน** to resume the queue. The linked task starts at 06:00 Bangkok time and takes one pending story in order per active day. The five-story edition and the four-post set have separate readbacks. This uses the existing ChatGPT allowance and no metered AI API.
+At the end of an eligible daily or library article, or under **งานเขียน**, confirm **ให้ AI เขียน 4 โพสต์**. Reading, starring, asking for further research, creating a calendar entry and opening a draft never select a story. When paused, resume the morning issue in **โลกของฉัน** to resume the queue. The linked task starts at 06:00 Bangkok time and takes one pending regular story in order per active day, plus one separately requested reserve story when available. The five-story edition and the four-post set have separate readbacks. This uses the existing ChatGPT allowance and no metered AI API.
 
 **งานเขียน** shows pending, ready or insufficient material. Choose **เช็กคิว** for updates. Open **อ่านและแก้ 4 โพสต์** to preview Facebook and Instagram for each brand. The editor preserves local title and angle metadata and loads proposed channel text into unsaved copies. Check accuracy and attribution before use. Saving appends changed brand revisions together. Normal draft opening still shows the saved copy. The result remains until explicitly removed, including after saving or deleting a book. Removing the result leaves saved revisions untouched. A canceled request can no longer accept a reply, although work already started may finish. Re-selecting creates a new ticket.
 
@@ -120,7 +120,7 @@ Open งานเขียน → รอบสัปดาห์ (`/#studio/week
 
 1. For หมอๆ ตะลุยโลก, plan one distinct story each day. เลือกให้ครบ 7 วัน fills the available queue slots, preferring different lenses before recent order. Selecting fewer stories is fine. The pool combines seven Bangkok dates of editions and the existing eligible library. Topics with a saved book or an existing request stay out of this list.
 2. Adjust the selections and check the numbered order before ยืนยันเข้าคิว. Unconfirmed choices are local to the page. One confirmation adds the whole selection or none. There is room for at most seven pending stories through the weekly desk, including prior requests.
-3. Each active morning the existing job can handle one queued article. It prepares Facebook and Instagram copy for each of the two brands, or records a skip for inadequate material. There is no deadline guarantee. Pause in โลกของฉัน or withdraw individual pending choices from the desk.
+3. Each active morning the regular queue can handle one article. It prepares Facebook and Instagram copy for each of the two brands, or records a skip for inadequate material. There is no deadline guarantee. Pause in โลกของฉัน or withdraw individual pending choices from the desk.
 4. At the next visit, open อ่านและแก้ 4 โพสต์, check the facts and tone, and save the drafts worth keeping. ตรวจแล้ว moves the suggestion into a collapsible group on both writing screens. ย้ายกลับ on the weekly desk restores it for review. Neither action edits a draft or grants approval. Use จัด … เรื่องลงวันว่าง to preview a dated list of written stories, starting with the latest. Confirm once or select a specific story for each empty day. Then select the next set for the writer in the same visit.
 
 The date strip covers tomorrow through seven days ahead in Bangkok. Today’s existing pick stays visible separately. A story counts once whether the owner uses the Facebook copy or the Instagram copy. Only completed AI results, including reviewed ones, enter this plan. Pending or skipped stories leave gaps. เปิดโพสต์ shows the latest saved draft for this brand when one exists. Removing a future assignment preserves the AI result and drafts. Deleting the AI result also removes its assignment.
@@ -128,3 +128,14 @@ The date strip covers tomorrow through seven days ahead in Bangkok. Today’s ex
 Patourlogy has no daily requirement. Its variations remain available separately. The monthly outline still holds four highlights per brand and channel, independently of these daily choices.
 
 During setup, an optional midweek look after the first result can catch tone issues. Once the rhythm works, reserve one weekly sitting. If reviews spill over, choose fewer next time. The desk never schedules or publishes social posts. A handoff to external tools remains separate.
+
+## Seven-story reserve
+
+Under งานเขียน → รอบสัปดาห์ → คลังสำรอง, count one story across its Facebook and Instagram versions. The owner controls which stories enter the reserve.
+
+- Use เก็บสำรอง on any unplanned regular result, including previously reviewed items. Patourlogy copy and saved drafts stay intact. Use ย้ายออกจากคลัง to return it to ordinary results.
+- Alternatively use เลือกเรื่องสำรอง, check the titles and confirm ยืนยันคิวสำรอง. The two selection lists are separate. Pending requests, results awaiting review and reviewed reserves together occupy at most seven slots. A cancelled or skipped request frees its slot.
+- Open the work, save any edits and mark ตรวจแล้ว. Only these reviewed stories count as พร้อมใช้. The ordinary automatic arrangement excludes the reserve. Choose เติม … วันจากคลังสำรอง to preview the oldest ready results on unfilled dates, or choose an individual one for a specific date. Confirm to move them out of the reserve. Removing a planned date later returns that story to the ordinary undated pool.
+- Refill available places at the next weekly visit. There is no automatic selection or social publishing.
+
+The existing 06:00 Asia/Bangkok task reads guide v4. After the regular job, the same authenticated service can check `/api/rewrite-task?reserve=1` once. It receives only a ticket and public article. A valid result contains only the two connected-world variants, or an explicit skip. The regular and reserve limits are independent. Both honor daily pause. The extra work uses the existing ChatGPT allowance. Seven successful mornings can build a full set from scratch. Missed runs, skips and pending owner reviews extend that time.
