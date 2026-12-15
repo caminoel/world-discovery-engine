@@ -542,3 +542,42 @@ test('gallery excerpt selection keeps paragraph order and leaves missing copy em
   const [clip] = excerpts('ประวัติศาสตร์ภูมิศาสตร์'.repeat(20))
   assert(clip.length <= 118 && clip.endsWith('…'))
 })
+
+test('Patourlogy stores each cover with the chosen layout, scoped to the brand and channel', async () => {
+  const call = setup()
+  const topic = match(
+    catalog.entries.find((t) => t.id === 'water'),
+    catalog.brands,
+    catalog.pillars,
+  )
+  const pair = propose(topic, decide(topic, fresh(topic), 'suggestion')).map(({ brand, draft }) => ({
+    brand,
+    draft,
+  }))
+  const save = (changes) => call('book', 'owner', { topic: 'water', version: '', changes })
+  const layouts = { Facebook: 'Album', Instagram: 'Single Post' }
+  const covers = { Facebook: 'place', Instagram: 'question' }
+  const [other, pat] = pair
+  for (const wrong of [
+    null,
+    [],
+    { Facebook: 'unknown' },
+    { TikTok: 'classic' },
+    { Facebook: ['question'] },
+  ]) {
+    assert.equal((await save([{ ...pat, draft: { ...pat.draft, layouts, covers: wrong } }])).status, 400)
+  }
+  assert.equal((await save([{ ...pat, draft: { ...pat.draft, covers } }])).status, 400)
+  assert.equal((await save([{ ...other, draft: { ...other.draft, layouts, covers } }])).status, 400)
+  const result = await save([other, { ...pat, draft: { ...pat.draft, layouts, covers } }])
+  assert.equal(result.status, 200)
+  assert.deepEqual(result.history[1][1][0].draft.covers, covers)
+  assert.equal(result.history[0][1][0].draft.covers, undefined)
+})
+
+test('panorama uses one photo across two panels and counts only actual additional frames', async () => {
+  const { travelSequence } = await import('../scripts/matching/travel.ts')
+  assert.deepEqual(travelSequence(4, true), { frames: [0, 0, 1, 2, 3], tiles: [0, 0, 1, 2, 3], extra: 0 })
+  assert.deepEqual(travelSequence(5, true), { frames: [0, 0, 1, 2, 3, 4], tiles: [0, 0, 1, 2, 3], extra: 1 })
+  assert.deepEqual(travelSequence(4, false), { frames: [0, 1, 2, 3], tiles: [0, 1, 2, 3], extra: 0 })
+})

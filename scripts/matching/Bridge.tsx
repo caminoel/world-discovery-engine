@@ -1,3 +1,4 @@
+import type { Treatment } from './travel'
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EditorialWriting } from '../../src/EditorialWriting'
@@ -45,7 +46,7 @@ function Workbench({
   suggestions,
   view,
 }: {
-  view?: { channel: Channel; layout: Layout; photos: string[] }
+  view?: { channel: Channel; layout: Layout; photos: string[]; cover?: Treatment }
   suggestions?: Suggestions
   onSave: () => void
   fromStory: boolean
@@ -210,6 +211,7 @@ function Workbench({
           <PostEditor
             key={brand}
             photos={view?.photos}
+            initialCover={view?.channel === channel ? view.cover : undefined}
             initialLayout={view?.channel === channel ? view.layout : undefined}
             topic={topic}
             item={item}
@@ -291,7 +293,12 @@ function Workbench({
                     disabled={!differs(draft, r.draft)}
                     onClick={() => {
                       if (changed && !confirm('ทิ้งการแก้ไขของแบรนด์นี้แล้วใช้รุ่นที่เลือก?')) return
-                      edit({ ...r.draft, instagram: r.draft.instagram, layouts: r.draft.layouts })
+                      edit({
+                        ...r.draft,
+                        instagram: r.draft.instagram,
+                        layouts: r.draft.layouts,
+                        covers: r.draft.covers,
+                      })
                       setPreview(false)
                       update({ step: posts || shelf ? 3 : 0 })
                       dialog.scrollTop = 0
@@ -334,7 +341,7 @@ export async function openBridge(
   posts = false,
   trigger?: HTMLButtonElement,
   suggestions?: Suggestions,
-  view?: { channel: Channel; layout: Layout; photos: string[] },
+  view?: { channel: Channel; layout: Layout; photos: string[]; cover?: Treatment },
 ) {
   const items = propose(topic, pick)
   if (!items.length) return

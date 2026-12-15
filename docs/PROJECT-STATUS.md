@@ -2,7 +2,7 @@
 
 **Current work — M10 · Social Media previews**
 
-The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in three visual formats and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets. The connected globe and petrol/lime identity for หมอๆ ตะลุยโลก are proposed for owner review.
+The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in three visual formats and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets, a destination or question cover and a Facebook panorama option. The original layout remains available. The connected globe and petrol/lime identity for หมอๆ ตะลุยโลก are proposed for owner review.
 
 ## M10.7 · Selected articles
 

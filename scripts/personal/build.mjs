@@ -117,6 +117,10 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
     data = data.toString().replace(/[ ←→↗]*[←→↗] */g, '')
   add(name, data)
 }
+for (const scene of ['row', 'archive', 'path', 'canal']) {
+  const photo = 'photographs/kinderdijk-' + scene + '.jpg'
+  add(photo, read(dir + photo))
+}
 for (const name of ['mark.svg', 'third-party.txt']) add(name, read('public/' + name))
 for (const dir of ['assets', 'images']) {
   for (const file of readdirSync('dist/' + dir, { withFileTypes: true })) {

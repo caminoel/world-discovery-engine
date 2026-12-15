@@ -338,3 +338,7 @@ Keep pending selections and results in a separate owner-scoped table. Repeated s
 The owner requested Single Post, Carousel and Album previews with Patourlogy's existing identity and a related, distinct identity for หมอๆ ตะลุยโลก. Use a side-by-side comparison with a shared layout selector and preserve the existing per-brand writing workflow. Store an optional channel layout map only on explicit draft save. Older revisions remain readable. No migration or new provider is needed.
 
 Keep the original brand assets in the private Site. Reuse existing reading visuals with attribution and local photo previews in memory. This keeps the owner in control of image rights and avoids uploading files or generating synthetic destination photography. The tradeoff is that choosing photos again is necessary after reloading. Layout previews are private planning aids. Export, publication, Planner integration and M20 remain outside scope.
+
+### Patourlogy feed references
+
+Use the new examples to guide visual hierarchy, keeping the original brand palette and typography. Two square crops preserve one wide view across the Facebook album. Keep single-image and carousel covers portrait. Store the optional treatment only for a chosen Patourlogy layout on the same channel. Earlier layout revisions default to the original cover. Local photo previews remain transient. The examples do not authorize copying another brand's material or offering a trip.

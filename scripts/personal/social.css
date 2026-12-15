@@ -406,8 +406,8 @@ img.sc-avatar {
   width: fit-content;
   max-width: 100%;
   background: var(--night);
-  border-radius: .4em;
-  padding: .22em .5em;
+  border-radius: 0.4em;
+  padding: 0.22em 0.5em;
   font:
     700 max(14px, 3.25cqw)/1.25 SocialTight,
     SocialPlex,
@@ -595,5 +595,356 @@ img.sc-avatar {
   }
   .sc-hint {
     font-size: 0.88rem;
+  }
+}
+
+/* The travel feed uses a single continuous landscape across its two square covers. */
+.pt-choices {
+  display: flex;
+  gap: 4px;
+  background: #e9e8e3;
+  border-radius: 12px;
+  margin: 0 1rem 0.85rem;
+  padding: 4px;
+}
+.sc-card .pt-choices button,
+#bridge .pt-choices button {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.1rem;
+  min-height: 42px;
+  font:
+    600 0.92rem/1.35 SocialPlex,
+    Thai,
+    sans-serif;
+  color: var(--night);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+}
+.sc-card .pt-choices button:hover,
+#bridge .pt-choices button:hover {
+  background: #fff;
+}
+.sc-card .pt-choices button[aria-pressed='true'],
+#bridge .pt-choices button[aria-pressed='true'] {
+  background: var(--night);
+  color: white;
+}
+.pt-facebook {
+  display: flex;
+  flex-direction: column;
+}
+.pt-facebook .pt-art {
+  order: 1;
+}
+.pt-facebook .sc-caption {
+  padding: 0.1rem 1.1rem 0.45rem;
+}
+.pt-facebook .sc-caption button {
+  padding: 0.2rem 0;
+  font-size: 0.9rem;
+}
+.pt-facebook .sc-fold {
+  min-height: 0;
+  -webkit-line-clamp: 2;
+}
+.pt-album {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--night);
+  gap: 2px;
+}
+.sc-card .pt-album button,
+#bridge .pt-album button {
+  grid-column: span 2;
+  display: block;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0;
+  border: none;
+  background: var(--night);
+  text-align: left;
+}
+.sc-card .pt-album:not(.pt-split) button:first-child,
+#bridge .pt-album:not(.pt-split) button:first-child {
+  grid-column: 1/-1;
+}
+.sc-card .pt-split button:nth-child(-n + 2),
+#bridge .pt-split button:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.sc-card .pt-album button:focus-visible,
+#bridge .pt-album button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+  z-index: 1;
+}
+.pt-frame {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--night);
+  color: white;
+  aspect-ratio: 1;
+  font-family: SocialPlex, Thai, sans-serif;
+}
+.pt-album:not(.pt-split) .pt-cover {
+  aspect-ratio: 2;
+}
+.pt-slide .pt-frame {
+  aspect-ratio: 4/5;
+}
+.pt-slide :is(.pt-left, .pt-right) {
+  aspect-ratio: 1;
+}
+.pt-image,
+.pt-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+  max-width: none;
+  z-index: -2;
+}
+.pt-frame:is(.pt-left, .pt-right) .pt-image {
+  width: 200%;
+  max-width: none;
+}
+.pt-right .pt-image {
+  left: -100%;
+}
+.pt-veil {
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    #021333fa,
+    #021333a8 17%,
+    transparent 38%,
+    transparent 55%,
+    #021333a6 76%,
+    #021333db
+  );
+}
+.pt-left .pt-veil {
+  background: linear-gradient(125deg, #021333f5, #02133398 48%, transparent 85%);
+}
+.pt-right .pt-veil,
+.pt-detail .pt-veil {
+  background: linear-gradient(0deg, #021333f7, #021333a6 28%, transparent 58%);
+}
+.pt-slide .pt-veil {
+  background: linear-gradient(
+    0deg,
+    #021333f7,
+    #021333b5 19%,
+    transparent 44%,
+    transparent 57%,
+    #021333bf 84%,
+    #021333e5
+  );
+}
+.pt-slide .pt-cover:not(.pt-left, .pt-right) .pt-image[src='/mills.jpg'] {
+  object-position: 22% center;
+}
+.pt-album button:hover .pt-image {
+  filter: brightness(1.1);
+}
+.pt-frame .pt-logo {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  display: block;
+  width: clamp(120px, 27cqw, 150px);
+  height: auto;
+  margin: 0;
+}
+.pt-left .pt-logo {
+  top: 7%;
+  left: 8%;
+}
+.pt-head,
+.pt-foot {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 1.4cqw;
+  line-height: 1.3;
+  text-align: center;
+  left: 6%;
+  right: 6%;
+  text-wrap: balance;
+}
+.pt-head {
+  top: 15%;
+}
+.pt-head strong,
+.pt-foot b,
+.pt-head span,
+.pt-foot span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+}
+.pt-head strong {
+  font-size: 8cqw;
+  line-height: 1.24;
+  font-weight: 600;
+  color: var(--accent);
+  -webkit-line-clamp: 3;
+}
+.pt-head span {
+  font-size: max(15px, 4.4cqw);
+  font-weight: 600;
+}
+.pt-name .pt-head strong {
+  color: white;
+  font:
+    800 10cqw/1.08 SocialTight,
+    SocialPlex,
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.pt-name .pt-head span:last-child {
+  color: var(--accent);
+  font-size: 5.4cqw;
+}
+.pt-head strong,
+.pt-head span,
+.pt-foot {
+  text-shadow: 0 1px 5px #021333b3;
+}
+.pt-foot {
+  bottom: 6%;
+  gap: 1.25cqw;
+}
+.pt-foot span {
+  font-weight: 400;
+  font-size: max(16px, 4cqw);
+  line-height: 1.42;
+  -webkit-line-clamp: 4;
+}
+.pt-foot b {
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  font:
+    700 max(16px, 4.3cqw)/1.2 SocialTight,
+    SocialPlex,
+    sans-serif;
+  color: var(--accent);
+}
+.pt-detail .pt-foot {
+  justify-items: start;
+  text-align: left;
+  bottom: 7%;
+}
+.pt-detail .pt-foot b {
+  font:
+    600 max(18px, 5cqw)/1.35 SocialPlex,
+    Thai,
+    sans-serif;
+}
+.pt-slide .pt-detail .pt-foot span {
+  -webkit-line-clamp: 8;
+}
+.pt-slide .pt-long .pt-head strong {
+  font-size: 5.8cqw;
+}
+.pt-album .pt-head {
+  gap: 1cqw;
+  top: 23%;
+}
+.pt-album .pt-left .pt-head {
+  left: 8%;
+  right: 4%;
+  text-align: left;
+  justify-items: start;
+}
+.pt-album .pt-head strong {
+  font-size: 4.9cqw;
+}
+.pt-album .pt-name .pt-head strong {
+  font-size: 6.35cqw;
+}
+.pt-album .pt-long .pt-head strong {
+  font-size: 4cqw;
+}
+.pt-album .pt-head span {
+  font-size: max(13px, 3.1cqw);
+}
+.pt-album .pt-name .pt-head span:last-child {
+  font-size: max(14px, 3.6cqw);
+}
+.pt-album .pt-cover .pt-foot {
+  gap: 0.65cqw;
+  bottom: 7%;
+}
+.pt-album .pt-cover .pt-foot span {
+  font-size: max(13px, 3.2cqw);
+  -webkit-line-clamp: 3;
+}
+.pt-album .pt-cover .pt-foot b {
+  font-size: max(14px, 3.5cqw);
+}
+.pt-album:not(.pt-split) .pt-cover .pt-foot span {
+  display: none;
+}
+.pt-album .pt-detail .pt-foot {
+  gap: 0.7cqw;
+}
+.pt-album .pt-detail .pt-foot b {
+  font-size: max(14px, 3cqw);
+}
+.pt-album .pt-detail .pt-foot span {
+  font-size: max(13px, 2.6cqw);
+  -webkit-line-clamp: 2;
+}
+.pt-more {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  background: #02133366;
+  font:
+    600 7cqw/1 SocialPlex,
+    sans-serif;
+}
+.pt-credit {
+  margin: 0.6rem 0;
+}
+.pt-credit summary {
+  font-weight: 600;
+}
+.pt-credit div,
+.pt-credit p {
+  margin: 0.5rem 0;
+}
+@container (max-width:390px) {
+  .pt-choices {
+    margin-inline: 0.45rem;
+  }
+  .pt-album .pt-detail .pt-foot span {
+    display: none;
+  }
+  .pt-album .pt-left .pt-head {
+    top: 27%;
+  }
+  .pt-album .pt-left .pt-logo {
+    max-width: 84%;
+  }
+  .pt-album .pt-long .pt-head span:first-child {
+    display: none;
+  }
+  .pt-album .pt-detail .pt-foot b {
+    font-size: 14px;
+    letter-spacing: 0;
   }
 }

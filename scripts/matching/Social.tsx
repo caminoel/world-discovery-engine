@@ -1,3 +1,5 @@
+import { TravelArt, CoverPicker, TravelCredit, type CoverChoice } from './TravelArt'
+import type { Treatment, Covers } from './travel'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { excerpts, formats, type Channel, type Layout } from './formats'
@@ -11,6 +13,7 @@ type Edit = (
   channel: Channel,
   layout: Layout,
   photos: string[],
+  cover: Treatment,
   trigger: HTMLButtonElement,
   replace: (history: History | null) => void,
 ) => Promise<void>
@@ -195,13 +198,19 @@ function Artwork({
   )
 }
 
-function Card(props: Frame & { layout: Layout; photos: string[]; source?: string }) {
+function Card(props: Frame & CoverChoice & { layout: Layout; photos: string[]; source?: string }) {
   const { topic, item, draft, channel, layout, source, photos } = props
   const value = channel === 'Facebook' ? facebookText(draft) : (draft.instagram ?? '')
   const [more, toggle] = useState(false)
   const pat = item.brand === 'patourlogy'
+  const travel = pat && props.cover !== 'classic'
   return (
-    <article className={'sc-card ' + (pat ? 'sc-pat' : 'sc-med')} aria-label={item.name + ' · ' + channel}>
+    <article
+      className={
+        'sc-card ' + (pat ? 'sc-pat' : 'sc-med') + (travel && channel === 'Facebook' ? ' pt-facebook' : '')
+      }
+      aria-label={item.name + ' · ' + channel}
+    >
       <div className="sc-meta">
         {pat ? (
           <img className="sc-avatar" src="/brand/patourlogy-icon.png" alt="" />
@@ -217,15 +226,20 @@ function Card(props: Frame & { layout: Layout; photos: string[]; source?: string
           </small>
         </div>
       </div>
-      <Artwork
-        key={layout + channel}
-        topic={topic}
-        item={item}
-        draft={draft}
-        channel={channel}
-        layout={layout}
-        photos={photos}
-      />
+      {pat && <CoverPicker cover={props.cover} choose={props.choose} />}
+      {travel ? (
+        <TravelArt key={layout + channel + props.cover + photos.length} {...props} />
+      ) : (
+        <Artwork
+          key={layout + channel}
+          topic={topic}
+          item={item}
+          draft={draft}
+          channel={channel}
+          layout={layout}
+          photos={photos}
+        />
+      )}
       <div className="sc-caption">
         <div className={more ? '' : 'sc-fold'}>{value.trim() || 'ยังไม่มีคำบรรยายสำหรับ ' + channel}</div>
         {value && (
@@ -268,6 +282,7 @@ function Credit({ topic }: { topic: Topic }) {
         'ใช้แผนที่โลกแทนภาพสถานที่'
       )}
       {' · แผนที่ Natural Earth · ตรวจสิทธิ์ภาพก่อนเผยแพร่'}
+      {topic.id === 'water' && <TravelCredit />}
     </div>
   )
 }
@@ -276,8 +291,10 @@ function Hint({ channel, layout }: { channel: Channel; layout: Layout }) {
   return (
     <div className="sc-hint">
       {layout === 'Album'
-        ? 'แตะภาพเพื่อขยาย · ปก 1 ภาพและภาพย่อย 3 ภาพ' +
-          (channel === 'Instagram' ? ' · ลง Instagram เป็นชุดเลื่อนภาพ' : '')
+        ? 'แตะภาพเพื่อขยาย' +
+          (channel === 'Instagram'
+            ? ' · ลง Instagram เป็นชุดเลื่อนภาพ'
+            : ' · Patourlogy ใช้ภาพปกต่อกัน 2 ช่อง หรือเลือกปกเดิมได้')
         : layout === 'Carousel'
           ? 'เลื่อนดู 4 ภาพ · ปกและข้อความจากคำบรรยาย'
           : 'ภาพปกเดียวแนวตั้ง 4:5 พร้อมคำบรรยาย'}
@@ -286,10 +303,18 @@ function Hint({ channel, layout }: { channel: Channel; layout: Layout }) {
 }
 
 export function PostPreview(
-  props: Frame & { photos: string[]; edit: (change: Partial<WritingDraft>) => void; initialLayout?: Layout },
+  props: Frame & {
+    photos: string[]
+    edit: (change: Partial<WritingDraft>) => void
+    initialLayout?: Layout
+    initialCover?: Treatment
+  },
 ) {
   const { draft, channel, edit, topic } = props
   const saved = draft.layouts?.[channel]
+  const pat = props.item.brand === 'patourlogy'
+  const current = draft.covers?.[channel] ?? (saved ? 'classic' : 'place')
+  const [cover, choose] = useState<Treatment>(props.initialCover ?? current)
   const [layout, select] = useState<Layout>(
     props.initialLayout || saved || (channel === 'Facebook' ? 'Album' : 'Carousel'),
   )
@@ -297,14 +322,21 @@ export function PostPreview(
     <section className="channel-preview sc-inline" aria-label={'ตัวอย่าง ' + channel}>
       <FormatBar layout={layout} choose={select} />
       <Hint layout={layout} channel={channel} />
-      <Card {...props} layout={layout} />
+      <Card {...props} layout={layout} cover={cover} choose={choose} />
       {props.photos.length > 0 && <div className="sc-hint">ภาพทดลองจะไม่บันทึกไปกับร่าง</div>}
       <button
         className="sc-use"
-        disabled={saved === layout}
-        onClick={() => edit({ layouts: { ...draft.layouts, [channel]: layout } })}
+        disabled={saved === layout && (!pat || cover === current)}
+        onClick={() =>
+          edit({
+            layouts: { ...draft.layouts, [channel]: layout },
+            ...(pat ? { covers: { ...draft.covers, [channel]: cover } } : {}),
+          })
+        }
       >
-        {saved === layout ? 'เลือก ' + layout + ' ในร่างนี้แล้ว' : 'ใช้ ' + layout + ' กับร่าง ' + channel}
+        {saved === layout && (!pat || cover === current)
+          ? 'เลือก ' + layout + ' ในร่างนี้แล้ว'
+          : 'ใช้ ' + layout + ' กับร่าง ' + channel}
       </button>
       <Credit topic={topic} />
     </section>
@@ -328,6 +360,7 @@ function SocialDesk({
   const [layout, select] = useState<Layout>('Album')
   const [history, replace] = useState(initial)
   const [photos, update] = useState<string[]>([])
+  const [covers, change] = useState<Covers>({})
   const [message, tell] = useState('')
   const [busy, setBusy] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -411,12 +444,15 @@ function SocialDesk({
           const seed = postFor(topic, item.brand)
           const draft: WritingDraft = last?.draft ?? (seed ? usePost(item, seed) : item.draft)
           const chosen = draft.layouts?.[channel]
+          const cover = covers[channel] ?? draft.covers?.[channel] ?? (chosen ? 'classic' : 'place')
           const source =
             (last ? 'ร่างรุ่น ' + last.revision : 'ข้อความตั้งต้น') + (chosen ? ' · เลือกไว้ ' + chosen : '')
           return (
             <section key={item.brand}>
               <Card
                 key={channel + source}
+                cover={cover}
+                choose={(choice) => change({ ...covers, [channel]: choice })}
                 topic={topic}
                 item={item}
                 draft={draft}
@@ -433,9 +469,11 @@ function SocialDesk({
                   setBusy(true)
                   tell('')
                   try {
-                    await open(item.brand, channel, layout, photos, e.currentTarget, (result) => {
-                      if (result) replace(result)
-                      else tell('บันทึกแล้ว กรุณาโหลดหน้าใหม่เพื่อดูร่างล่าสุด')
+                    await open(item.brand, channel, layout, photos, cover, e.currentTarget, (result) => {
+                      if (result) {
+                        replace(result)
+                        if (item.brand === 'patourlogy') change({})
+                      } else tell('บันทึกแล้ว กรุณาโหลดหน้าใหม่เพื่อดูร่างล่าสุด')
                     })
                   } catch {
                     tell('เปิดร่างไม่ได้ กรุณาลองใหม่')

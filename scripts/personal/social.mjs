@@ -35,7 +35,7 @@ export async function social(id) {
       [...options],
       pair.pick,
       history,
-      async (brand, channel, layout, photos, trigger, replace) => {
+      async (brand, channel, layout, photos, cover, trigger, replace) => {
         const pick = choices.find((c) => c.pick.choices.length === 1 && c.pick.choices[0] === brand)?.pick
         if (!pick) throw Error('No angle')
         await openBridge(
@@ -49,7 +49,7 @@ export async function social(id) {
           true,
           trigger,
           undefined,
-          { channel, layout, photos },
+          { channel, layout, photos, cover },
         )
       },
     )

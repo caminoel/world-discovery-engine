@@ -44,11 +44,11 @@ The private reader adds **Social Media** at `/#social`. The default Kinderdijk c
 
 - Single Post shows a 4:5 cover and the selected caption.
 - Carousel adds three navigable detail cards. The preview excerpts the opening, middle and ending where possible. A missing caption stays blank.
-- Album shows one wide cover and three details that can be opened individually. Instagram uses a swipe sequence for the set. The grid is a planning aid.
+- Album shows one wide cover and three details that can be opened individually. For Patourlogy choose **ชื่อสถานที่**, **ชวนสงสัย** or **ปกเดิม**. The first two use a split panorama on Facebook. Its two panels open separately. The Kinderdijk example includes a sixth frame. Instagram uses a swipe sequence for the set. The grid is a planning aid.
 
 The preview reuses the credited reading image, close crops and an illustrative Natural Earth map. Review accuracy, attribution and rights separately. Up to four local images replace the previews until navigation or reload. The files stay in the page and never enter the saved book, AI or outbound packages.
 
-Open a brand editor, select **ใช้…กับร่าง** then save the draft. Only the channel and layout name are added to the existing revision. Comparing layouts alone does not save. The approved brand kit is required for the hosted build. See [visual identities](BRAND-DNA.md#social-media-visual-identities).
+Open a brand editor, select **ใช้…กับร่าง** then save the draft. The new revision records the selected layout by channel, plus the cover choice for Patourlogy. Older saved layouts reopen with the original cover. Comparing layouts alone does not save. The approved brand kit is required for the hosted build. See [visual identities](BRAND-DNA.md#social-media-visual-identities).
 
 ## ผลทดสอบในพื้นที่พัฒนา
 

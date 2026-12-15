@@ -1,3 +1,4 @@
+import type { Treatment } from './travel'
 import { PostPreview } from './Social'
 import type { Layout } from './formats'
 import { useState } from 'react'
@@ -6,6 +7,7 @@ import type { Proposal, Topic, WritingDraft } from './transfer'
 
 export function PostEditor({
   photos = [],
+  initialCover,
   initialLayout,
   topic,
   item,
@@ -17,6 +19,7 @@ export function PostEditor({
   setPreview,
 }: {
   photos?: string[]
+  initialCover?: Treatment
   initialLayout?: Layout
   channel: 'Facebook' | 'Instagram'
   switchTo: (channel: 'Facebook' | 'Instagram') => void
@@ -71,6 +74,7 @@ export function PostEditor({
           channel={channel}
           edit={edit}
           photos={photos}
+          initialCover={initialCover}
           initialLayout={initialLayout}
         />
       ) : preview ? (
