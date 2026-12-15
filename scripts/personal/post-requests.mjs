@@ -11,16 +11,19 @@ const normalized = (s) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\p{P}\p{Z}\p{C}\s]/gu, '')
-const first = 'SELECT ticket FROM post_requests WHERE result IS NULL ORDER BY rowid LIMIT 1'
+// Null still means the original four-copy queue. The extra queue is opt-in and brand-specific.
+const reserveWaiting = JSON.stringify({ reserve: true, pending: true })
+const inReserve = "json_extract(result,'$.reserve')=1"
+const pending = "(result IS NULL OR json_extract(result,'$.pending')=1)"
 const active =
-  "NOT EXISTS (SELECT 1 FROM delivery WHERE (setting='daily' AND mode='off') OR (setting='posts-day' AND mode=?))"
+  "NOT EXISTS (SELECT 1 FROM delivery WHERE (setting='daily' AND mode='off') OR (setting=? AND mode=?))"
 
-function validate(b, check) {
+function validate(b, check, targets) {
   if (exact(b, ['ticket', 'skip']) && b.skip === true) return null
-  check(exact(b, ['ticket', 'posts']) && exact(b.posts, brands))
+  check(exact(b, ['ticket', 'posts']) && exact(b.posts, targets))
   const seen = new Set()
   const openings = new Set()
-  for (const brand of brands) {
+  for (const brand of targets) {
     const pair = b.posts[brand]
     check(exact(pair, ['facebook', 'instagram']))
     for (const [channel, value] of Object.entries(pair)) {
@@ -85,6 +88,13 @@ export async function rewrites({
     return { title, paragraphs, encounter, limit, references: sources ?? references }
   }
   if (service) {
+    const reserve = url.searchParams.get('reserve') === '1'
+    const limitKey = reserve ? 'reserve-day' : 'posts-day'
+    const first =
+      'SELECT ticket FROM post_requests WHERE ' +
+      (reserve ? "json_extract(result,'$.pending')=1" : 'result IS NULL') +
+      ' ORDER BY rowid LIMIT 1'
+
     if (b || ticket !== null) {
       check(typeof ticket === 'string' && /^[a-f0-9-]{36}$/.test(ticket))
       if (!b) {
@@ -92,25 +102,32 @@ export async function rewrites({
         return reply({
           state: !saved
             ? 'missing'
-            : !saved.result
+            : !saved.result || JSON.parse(saved.result).pending
               ? 'pending'
               : JSON.parse(saved.result).posts
                 ? 'ready'
                 : 'skipped',
         })
       }
-      const payload = JSON.stringify({ day: today, posts: validate(b, check) })
+      const posts = validate(b, check, reserve ? ['connected-world'] : brands)
+      const payload = JSON.stringify({
+        day: today,
+        posts,
+        ...(reserve && { connectedOnly: true, reserve: !!posts }),
+      })
       // Both the FIFO check and pause check run in the same transaction as the daily limit.
       const [write] = await db.batch([
         q(
           `UPDATE post_requests SET result=? WHERE ticket=? AND ticket=(${first}) AND ${active}`,
           payload,
           ticket,
+          limitKey,
           today,
         ),
         q(
-          `INSERT OR REPLACE INTO delivery(setting,mode) SELECT 'posts-day',?
+          `INSERT OR REPLACE INTO delivery(setting,mode) SELECT ?,?
           WHERE EXISTS (SELECT 1 FROM post_requests WHERE ticket=? AND result=?)`,
+          limitKey,
           today,
           ticket,
           payload,
@@ -121,6 +138,7 @@ export async function rewrites({
     }
     const row = await q(
       `SELECT topic,ticket FROM post_requests WHERE ticket=(${first}) AND ${active}`,
+      limitKey,
       today,
     ).first()
     return reply({ job: row ? { ticket: row.ticket, article: await source(row.topic) } : null })
@@ -136,14 +154,15 @@ export async function rewrites({
         owner,
         ticket,
       ).first()
-      check(row?.result, 404)
+      check(row?.result && !JSON.parse(row.result).pending, 404)
       return reply(JSON.parse(row.result))
     }
     const weekly = url.searchParams.get('view') === 'week'
     const items = await all(
       `SELECT topic,ticket,
       json_extract(result,'$.connectedDay') connectedDay, json_extract(result,'$.reviewed') reviewed, json_extract(result,'$.day') done,
-      CASE WHEN result IS NULL THEN 'pending' WHEN json_type(result,'$.posts')='object' THEN 'ready' ELSE 'skipped' END state,
+      json_extract(result,'$.reserve') reserve, json_extract(result,'$.connectedOnly') connectedOnly,
+      CASE WHEN ${pending} THEN 'pending' WHEN json_type(result,'$.posts')='object' THEN 'ready' ELSE 'skipped' END state,
       json_extract(i.payload, '$[' || (substr(topic,-1)-1) || '].title') title
       FROM post_requests p LEFT JOIN issues i ON topic GLOB 'day-*'
       AND i.day=substr(topic,5,4)||'-'||substr(topic,9,2)||'-'||substr(topic,11,2)
@@ -170,18 +189,40 @@ export async function rewrites({
       return reply({ items, today, days: planDays(), mode: await mode(), candidates })
     }
     return reply({
-      items: items.map(({ topic, ticket, state, title, reviewed, connectedDay }) => ({
+      items: items.map(({ topic, ticket, state, title, reviewed, connectedDay, reserve, connectedOnly }) => ({
         topic,
         ticket,
         state,
         title,
         ...(reviewed && { reviewed: true }),
         ...(connectedDay && { connectedDay }),
+        ...(reserve && { reserve: true }),
+        ...(connectedOnly && { connectedOnly: true }),
       })),
       mode: await mode(),
     })
   }
-  if (b.op === 'planDays') {
+  if (b.op === 'store' || b.op === 'release') {
+    check(exact(b, ['op', 'ticket']) && typeof ticket === 'string')
+    const store = b.op === 'store'
+    const changed = await q(
+      `UPDATE post_requests SET result=json_set(result,'$.reserve',?)
+       WHERE owner=? AND ticket=? AND json_type(result,'$.posts')='object'
+       AND json_extract(result,'$.connectedDay') IS NULL
+       AND COALESCE(json_extract(result,'$.reserve'),0)=?
+       AND (?=0 OR (SELECT count(*) FROM post_requests WHERE owner=? AND ${inReserve})<7)`,
+      Number(store),
+      owner,
+      ticket,
+      Number(!store),
+      Number(store),
+      owner,
+    ).run()
+    check(changed.meta.changes === 1, 409)
+    return reply({ ok: true })
+  }
+  if (b.op === 'planDays' || b.op === 'useReserve') {
+    const useReserve = b.op === 'useReserve'
     const { slots } = b
     check(exact(b, ['op', 'slots']) && Array.isArray(slots) && slots.length >= 1 && slots.length <= 7)
     for (const s of slots)
@@ -197,13 +238,17 @@ export async function rewrites({
        ), available AS MATERIALIZED (
          SELECT p.ticket,c.day FROM choices c JOIN post_requests p ON p.ticket=c.ticket
          WHERE p.owner=? AND json_type(p.result,'$.posts')='object' AND json_extract(p.result,'$.connectedDay') IS NULL
+         AND COALESCE(json_extract(p.result,'$.reserve'),0)=?
+         AND (?=0 OR json_extract(p.result,'$.reviewed') IS NOT NULL)
          AND NOT EXISTS (SELECT 1 FROM post_requests x WHERE x.owner=? AND json_extract(x.result,'$.connectedDay')=c.day)
        )
-       UPDATE post_requests SET result=json_set(result,'$.connectedDay',
+       UPDATE post_requests SET result=json_set(json_remove(result,'$.reserve'),'$.connectedDay',
          (SELECT day FROM available WHERE ticket=post_requests.ticket))
        WHERE owner=? AND ticket IN (SELECT ticket FROM available) AND (SELECT count(*) FROM available)=?`,
       JSON.stringify(slots),
       owner,
+      Number(useReserve),
+      Number(useReserve),
       owner,
       owner,
       slots.length,
@@ -237,7 +282,8 @@ export async function rewrites({
     check(result.meta.changes === 1, 409)
     return reply({ ok: true })
   }
-  if (b.op === 'week') {
+  if (b.op === 'week' || b.op === 'reserveWeek') {
+    const reserve = b.op === 'reserveWeek'
     check(
       exact(b, ['op', 'topics']) &&
         Array.isArray(b.topics) &&
@@ -251,14 +297,15 @@ export async function rewrites({
     const inserted = await q(
       `WITH chosen AS (SELECT j.key idx, json_extract(j.value,'$.topic') topic,
        json_extract(j.value,'$.ticket') ticket FROM json_each(?) j)
-       INSERT INTO post_requests(owner,topic,ticket)
-       SELECT ?,topic,ticket FROM chosen
-       WHERE (SELECT count(*) FROM post_requests WHERE owner=? AND result IS NULL) <= ?
+       INSERT INTO post_requests(owner,topic,ticket,result)
+       SELECT ?,topic,ticket,? FROM chosen
+       WHERE (SELECT count(*) FROM post_requests WHERE owner=? AND ${reserve ? inReserve : 'result IS NULL'}) <= ?
        AND NOT EXISTS (SELECT 1 FROM post_requests p JOIN chosen c ON p.topic=c.topic WHERE p.owner=?)
        AND NOT EXISTS (SELECT 1 FROM books b JOIN chosen c ON b.topic=c.topic WHERE b.owner=?)
        ORDER BY idx`,
       selection,
       owner,
+      reserve ? reserveWaiting : null,
       owner,
       7 - b.topics.length,
       owner,
@@ -279,9 +326,9 @@ export async function rewrites({
     return reply({ ok: true, mode: await mode() })
   }
   check(['cancel', 'dismiss'].includes(b.op) && typeof ticket === 'string')
-  const action = b.op === 'cancel' ? 'IS NULL' : 'IS NOT NULL'
+  const action = b.op === 'cancel' ? pending : "json_extract(result,'$.day') IS NOT NULL"
   const deleted = await q(
-    'DELETE FROM post_requests WHERE owner=? AND ticket=? AND result ' + action,
+    'DELETE FROM post_requests WHERE owner=? AND ticket=? AND ' + action,
     owner,
     ticket,
   ).run()

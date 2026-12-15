@@ -729,3 +729,89 @@ test('Connected World daily lineup uses one finished story per Bangkok date, ind
   assert.equal((await view()).days[0], second.day)
   assert.equal((await view()).items[0].connectedDay, (await view()).today)
 })
+
+test('reserve builds alongside the regular queue, stops at seven, and only reviewed stories fill an empty day', async () => {
+  const call = setup()
+  for (let i = 0; i < 3; i++) {
+    const d = '2026-12-' + (14 + i)
+    assert.equal(
+      (
+        await call('issue', null, {
+          day: d,
+          stories: stories.map((s) => ({ ...s, title: s.title + ' รอบ ' + i })),
+        })
+      ).status,
+      201,
+    )
+    if (i < 2) call.tomorrow()
+  }
+  const view = () => call('rewrites?view=week', 'owner')
+  const post = (op, changes = {}, owner = 'owner') => call('rewrites', owner, { op, ...changes })
+  const selected = (await view()).candidates.map((i) => i.id)
+  const reserve = 'rewrite-task?reserve=1'
+  const read = async () => (await call(reserve)).job
+  const pair = { 'connected-world': four()['connected-world'] }
+  const queue = (topics) => post('reserveWeek', { topics })
+  assert.equal((await queue(selected.slice(0, 7))).status, 201)
+  assert.equal((await queue(selected.slice(7, 8))).status, 409)
+  assert.equal((await post('week', { topics: selected.slice(7, 14) })).status, 201)
+  const pending = (await view()).items
+  assert.equal(pending.filter((i) => i.reserve).length, 7)
+  assert.equal((await call(reserve, 'owner')).status, 403)
+  await call('settings', 'owner', { mode: 'off' })
+  assert.equal(await read(), null)
+  await call('settings', 'owner', { mode: 'on' })
+  const first = await read()
+  assert.deepEqual(Object.keys(first), ['ticket', 'article'])
+  assert.equal(first.ticket, pending[0].ticket)
+  assert.equal((await call('rewrites?ticket=' + first.ticket, 'owner')).status, 404)
+  assert.equal((await call(reserve + '&ticket=' + first.ticket)).state, 'pending')
+  assert.equal((await call(reserve, null, { ticket: first.ticket, posts: four() })).status, 400)
+  assert.equal((await call('rewrite-task', null, { ticket: first.ticket, posts: four() })).status, 409)
+  assert.equal((await call(reserve, null, { ticket: pending[1].ticket, posts: pair })).status, 409)
+  for (let i = 0; i < 7; i++) {
+    const job = await read()
+    assert.equal(job.ticket, pending[i].ticket)
+    const main = (await call('rewrite-task')).job
+    assert.equal(main.ticket, pending[7 + i].ticket)
+    assert.equal((await call('rewrite-task', null, { ticket: main.ticket, posts: four() })).status, 201)
+    assert.equal((await call(reserve, null, { ticket: job.ticket, posts: pair })).status, 201)
+    assert.equal(await read(), null)
+    assert.equal((await call('rewrite-task')).job, null)
+    if (i < 6) call.tomorrow()
+  }
+  const { items, days } = await view()
+  const saved = items.filter((i) => i.reserve)
+  assert.equal(saved.length, 7)
+  assert(saved.every((i) => i.state === 'ready' && i.connectedOnly && !i.reviewed))
+  const slots = saved.map((i, n) => ({ ticket: i.ticket, day: days[n] }))
+  assert.equal((await post('planDays', { slots })).status, 409)
+  assert.equal((await post('useReserve', { slots })).status, 409)
+  assert.equal((await post('store', { ticket: items[7].ticket })).status, 409)
+  for (const i of saved)
+    assert.equal((await post('review', { ticket: i.ticket, reviewed: true })).status, 200)
+  assert.equal((await post('useReserve', { slots }, 'other')).status, 409)
+  assert.equal((await post('planDays', { slots: [{ ticket: items[7].ticket, day: days[1] }] })).status, 200)
+  assert.equal((await post('useReserve', { slots })).status, 409)
+  assert.equal((await view()).items.filter((i) => i.reserve).length, 7)
+  assert.equal((await post('useReserve', { slots: [slots[0]] })).status, 200)
+  assert.equal((await post('store', { ticket: first.ticket })).status, 409)
+  assert.deepEqual((await call('rewrites?ticket=' + first.ticket, 'owner')).posts, pair)
+  assert.equal((await view()).items.filter((i) => i.reserve).length, 6)
+  const spare = { ticket: items[8].ticket }
+  assert.equal((await post('store', spare)).status, 200)
+  assert.equal((await post('release', spare, 'other')).status, 409)
+  assert.equal((await post('release', spare)).status, 200)
+  assert.deepEqual((await call('rewrites?ticket=' + spare.ticket, 'owner')).posts, four())
+  assert.equal((await queue([selected[14]])).status, 201)
+  assert.equal(await read(), null)
+  call.tomorrow()
+  const last = await read()
+  assert.equal((await call(reserve, null, { ticket: last.ticket, skip: true })).status, 201)
+  assert.equal((await view()).items.filter((i) => i.reserve).length, 6)
+  assert.equal((await queue([selected[15]])).status, 201)
+  const cancel = (await view()).items.at(-1)
+  assert.equal((await post('dismiss', { ticket: cancel.ticket })).status, 409)
+  assert.equal((await post('cancel', { ticket: cancel.ticket })).status, 200)
+  assert.equal((await call(reserve + '&ticket=' + cancel.ticket)).state, 'missing')
+})

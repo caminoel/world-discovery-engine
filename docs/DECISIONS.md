@@ -370,3 +370,9 @@ Keep the review date on the private result and allow undo. Saved drafts, approva
 The owner's daily goal supersedes the trial suggestion of three stories a week for this brand. Count one topic across its two channel variants. Keep the four-copy writer and existing Patourlogy workflow intact. Selecting seven topics requires explicit confirmation, uses the existing daily quota and may take a week to build the first set.
 
 Use a rolling seven-day private plan beginning tomorrow in Bangkok. Store the optional date on the owner's completed result. A guarded update rejects an entire conflicting fill and never reuses a prior assignment. Dates do not indicate approval or publication. Removing the AI result removes the assignment, while removing only the future date preserves all writing. An unattended writer can skip a story or miss a day, so show gaps rather than promising seven completed posts. A reserve of reviewed results may help after the initial week.
+
+### M10 · Seven-story reserve
+
+One regular result per day cannot grow a buffer at the same rate as daily use. Keep the current morning task and add an independent, explicitly selected queue for up to one extra หมอๆ ตะลุยโลก story per active day. The extra request produces two channel texts without a Patourlogy requirement. Reuse the existing owner-scoped request and JSON result. A pending reserve has a pending marker, while the original queue continues to use a null result. This requires no migration or extra scheduled task.
+
+Limit the combined reserve to seven places including unfinished requests. Require review and explicit date selection before using reserve copy. Keep reviewed items out of routine date fills until the owner explicitly draws from the reserve. Saving a date releases capacity atomically. Approval, external posting, paid calls and the selection of real stories remain separate decisions.

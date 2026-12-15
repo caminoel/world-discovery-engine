@@ -738,3 +738,57 @@ main .resume-draft:hover {
     font-weight: 600;
   }
 }
+
+.wk-reserve {
+  margin: 1.25rem 0;
+  padding: clamp(0.85rem, 2.4vw, 1.5rem);
+  border-radius: 16px;
+  background: #eaf1ea;
+  border: 1px solid #c0d3c4;
+}
+.wk-reserve h2,
+.wk-reserve p {
+  margin: 0;
+}
+.wk-reserve > .wk-row strong {
+  color: #145246;
+}
+.wk-reserve details {
+  margin-bottom: 0;
+}
+.wk-reserve summary {
+  cursor: pointer;
+}
+.wk-reserve > button,
+.wk-use-reserve {
+  margin-top: 0.8rem;
+}
+.wk-meter {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0.9rem 0;
+}
+.wk-meter span {
+  height: 10px;
+  border-radius: 5px;
+  background: #fff;
+  border: 1px solid #c0d3c4;
+}
+.wk-meter .checked {
+  background: #1e584d;
+  border-color: #1e584d;
+}
+.wk-meter .written {
+  background: #e3b05f;
+  border-color: #c39853;
+}
+.wk-meter .waiting {
+  background: repeating-linear-gradient(120deg, #a7baac, #a7baac 3px, #ebf1ed 3px, #ebf1ed 6px);
+}
+.wk-next {
+  scroll-margin-top: 13rem;
+}
+.wk-modes button {
+  flex: 1 1 10rem;
+}
