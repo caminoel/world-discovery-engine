@@ -2,7 +2,15 @@ import { TravelArt, CoverPicker, TravelCredit, type CoverChoice } from './Travel
 import type { Treatment, Covers } from './travel'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { excerpts, formats, type Channel, type Layout } from './formats'
+import {
+  excerpts,
+  formats,
+  posterSizes,
+  previewLayout,
+  type Channel,
+  type Layout,
+  type Layouts,
+} from './formats'
 import { facebookText, postFor, usePost } from './posts'
 import { propose, revisionBook, type History, type Proposal, type Topic, type WritingDraft } from './transfer'
 
@@ -50,7 +58,7 @@ function Mark({ pat, dark = false }: { pat: boolean; dark?: boolean }) {
   )
 }
 
-function FormatBar({ layout, choose }: { layout: Layout; choose: (next: Layout) => void }) {
+function FormatBar({ layout, choose }: { layout?: Layout; choose: (next: Layout) => void }) {
   return (
     <div className="sc-tabs sc-formats" role="group" aria-label="รูปแบบโพสต์">
       {formats.map((name) => (
@@ -209,7 +217,36 @@ function Artwork({
   )
 }
 
-function Card(props: Frame & CoverChoice & { layout: Layout; photos: string[]; source?: string }) {
+function CardFormats({ layout, select }: { layout: Layout; select: (value: Layout) => void }) {
+  const other = layout !== 'Square 1:1' && layout !== 'Poster 4:5'
+  return (
+    <div className="sc-local-formats" role="group" aria-label="รูปแบบเฉพาะแบรนด์นี้">
+      {posterSizes.map((size, i) => (
+        <button key={size} aria-pressed={layout === size} onClick={() => select(size)}>
+          <span aria-hidden="true" />
+          {i === 0 ? 'โปสเตอร์ 4:5' : 'จัตุรัส 1:1'}
+        </button>
+      ))}
+      <select
+        aria-label="รูปแบบอื่นของแบรนด์นี้"
+        value={other ? layout : ''}
+        onChange={(e) => select(e.target.value as Layout)}
+      >
+        <option value="" disabled>
+          แบบอื่น
+        </option>
+        <option value="Album">อัลบั้ม</option>
+        <option value="Carousel">Carousel</option>
+        <option value="Single Post">Single Post</option>
+      </select>
+    </div>
+  )
+}
+
+function Card(
+  props: Frame &
+    CoverChoice & { layout: Layout; photos: string[]; source?: string; select?: (value: Layout) => void },
+) {
   const { topic, item, draft, channel, layout, source, photos } = props
   const value = channel === 'Facebook' ? facebookText(draft) : (draft.instagram ?? '')
   const [more, toggle] = useState(false)
@@ -238,6 +275,7 @@ function Card(props: Frame & CoverChoice & { layout: Layout; photos: string[]; s
           </small>
         </div>
       </div>
+      {props.select && <CardFormats layout={layout} select={props.select} />}
       {pat && <CoverPicker cover={props.cover} choose={props.choose} />}
       {travel ? (
         <TravelArt key={layout + channel + props.cover + photos.length} {...props} />
@@ -331,9 +369,7 @@ export function PostPreview(
   const pat = props.item.brand === 'patourlogy'
   const current = draft.covers?.[channel] ?? (saved ? 'classic' : 'place')
   const [cover, choose] = useState<Treatment>(props.initialCover ?? current)
-  const [layout, select] = useState<Layout>(
-    props.initialLayout || saved || (channel === 'Facebook' ? 'Album' : 'Carousel'),
-  )
+  const [layout, select] = useState<Layout>(props.initialLayout ?? previewLayout(channel, draft.layouts))
   return (
     <section className="channel-preview sc-inline" aria-label={'ตัวอย่าง ' + channel}>
       <FormatBar layout={layout} choose={select} />
@@ -373,7 +409,7 @@ function SocialDesk({
   open: Edit
 }) {
   const [channel, setChannel] = useState<Channel>('Facebook')
-  const [layout, select] = useState<Layout>('Album')
+  const [previews, setPreviews] = useState<Partial<Record<Brand, Layouts>>>({})
   const [history, replace] = useState(initial)
   const [photos, update] = useState<string[]>([])
   const [covers, change] = useState<Covers>({})
@@ -381,6 +417,22 @@ function SocialDesk({
   const [busy, setBusy] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const book = revisionBook(history)
+  const cards = items.map((item) => {
+    const last = book.history(topic.id, item.brand).at(-1)
+    const seed = postFor(topic, item.brand)
+    const draft: WritingDraft = last?.draft ?? (seed ? usePost(item, seed) : item.draft)
+    return { item, last, draft, layout: previewLayout(channel, draft.layouts, previews[item.brand]) }
+  })
+  const shared = cards.every((card) => card.layout === cards[0]?.layout) ? cards[0]?.layout : undefined
+  function selectFor(layout: Layout, brand?: Brand) {
+    setPreviews((current) => {
+      const next = { ...current }
+      for (const { item } of cards) {
+        if (!brand || item.brand === brand) next[item.brand] = { ...current[item.brand], [channel]: layout }
+      }
+      return next
+    })
+  }
   async function chooseFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? [])
     event.target.value = ''
@@ -455,14 +507,16 @@ function SocialDesk({
             </button>
           ))}
         </div>
-        <FormatBar layout={layout} choose={select} />
+        <FormatBar layout={shared} choose={(value) => selectFor(value)} />
       </div>
-      <Hint layout={layout} channel={channel} />
+      <div className="sc-scope">แถบด้านบนเปลี่ยนทั้งสองแบรนด์ · เลือกแยกได้ที่แต่ละการ์ด</div>
+      {shared ? (
+        <Hint layout={shared} channel={channel} />
+      ) : (
+        <div className="sc-hint">กำลังแสดงรูปแบบแยกตามแบรนด์</div>
+      )}
       <div className="sc-comparison">
-        {items.map((item) => {
-          const last = book.history(topic.id, item.brand).at(-1)
-          const seed = postFor(topic, item.brand)
-          const draft: WritingDraft = last?.draft ?? (seed ? usePost(item, seed) : item.draft)
+        {cards.map(({ item, last, draft, layout }) => {
           const chosen = draft.layouts?.[channel]
           const cover = covers[channel] ?? draft.covers?.[channel] ?? (chosen ? 'classic' : 'place')
           const source =
@@ -471,6 +525,7 @@ function SocialDesk({
             <section key={item.brand}>
               <Card
                 key={channel + source}
+                select={(value) => selectFor(value, item.brand)}
                 cover={cover}
                 choose={(choice) => change({ ...covers, [channel]: choice })}
                 topic={topic}
@@ -492,6 +547,7 @@ function SocialDesk({
                     await open(item.brand, channel, layout, photos, cover, e.currentTarget, (result) => {
                       if (result) {
                         replace(result)
+                        setPreviews((current) => ({ ...current, [item.brand]: undefined }))
                         if (item.brand === 'patourlogy') change({})
                       } else tell('บันทึกแล้ว กรุณาโหลดหน้าใหม่เพื่อดูร่างล่าสุด')
                     })

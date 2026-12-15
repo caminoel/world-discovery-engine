@@ -1,4 +1,4 @@
-import { excerpts } from '../scripts/matching/formats.ts'
+import { excerpts, previewLayout } from '../scripts/matching/formats.ts'
 import { readingCopy } from '../scripts/personal/reading-copy.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -616,4 +616,14 @@ test('Travel Stories labels each real frame and gives both Patagonia covers the 
   assert.equal(duration, 15)
   assert.deepEqual([0, 2.99, 3, 6, 9, 12, 15].map(sceneAt), [0, 0, 1, 2, 3, 4, 4])
   assert(reel.every((id) => islands.shots.includes(id)))
+})
+
+test('social cards prefer a channel preview, then its saved layout and finally a portrait poster', () => {
+  const saved = { Facebook: 'Square 1:1', Instagram: 'Album' }
+  const temporary = { Facebook: 'Carousel' }
+  assert.equal(previewLayout('Facebook'), 'Poster 4:5')
+  assert.equal(previewLayout('Instagram', { Facebook: 'Album' }), 'Poster 4:5')
+  assert.equal(previewLayout('Facebook', saved, temporary), 'Carousel')
+  assert.equal(previewLayout('Instagram', saved, temporary), 'Album')
+  assert.equal(previewLayout('Facebook', saved), 'Square 1:1')
 })

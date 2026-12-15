@@ -42,6 +42,8 @@ The [hosted guide](../scripts/personal/guide.txt) defines the service contract. 
 
 The private reader adds **Social Media** at `/#social`. The default Kinderdijk comparison uses the saved drafts or the two authored starting sets. Choose an eligible library story, current edition, or older daily draft from the selector. Opening **ดูรูปแบบโพสต์** on a reading takes the same story to the comparison. Unsaved suggestions have their own preview in the existing editor.
 
+The top format bar applies a preview to both brands. Each comparison card also has **โปสเตอร์ 4:5**, **จัตุรัส 1:1** and an additional format menu. The Patourlogy controls below these change the heading treatment. Each channel starts with its saved layout on that card, falling back to Poster 4:5. Changing one card leaves the other card in place. To keep a change when reopening, use the editor’s format action and save the draft.
+
 - Single Post shows a 4:5 cover and the selected caption.
 - Poster 4:5 and Square 1:1 each show a single picture with a centered masthead and a title near the foot. Use the format in the editor and save the draft to keep that choice per brand and channel. Pixel dimensions indicate the design target only. No export is generated.
 - Carousel adds three navigable detail cards. The preview excerpts the opening, middle and ending where possible. A missing caption stays blank.

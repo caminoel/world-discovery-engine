@@ -5,6 +5,11 @@ export type Layout = (typeof formats)[number]
 export type Channel = 'Facebook' | 'Instagram'
 export type Layouts = Partial<Record<Channel, Layout>>
 
+// Only an explicit preview choice overrides a channel's saved draft.
+export function previewLayout(channel: Channel, saved?: Layouts, preview?: Layouts): Layout {
+  return preview?.[channel] ?? saved?.[channel] ?? posterSizes[0]
+}
+
 export function checkedLayouts(value: unknown): Layouts | undefined {
   if (value === undefined) return
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('ตรวจรูปแบบโพสต์')

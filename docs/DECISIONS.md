@@ -350,3 +350,7 @@ Keep the supplied mock itinerary and fares in a labeled preview with a hide swit
 ### Portrait and square posters
 
 Keep Single Post intact for existing drafts. Add Poster 4:5 and Square 1:1 as explicit single-image layout choices using the same versioned channel fields. Both use the first photo and their own text placement. This avoids migrating prior drafts or changing carousel and album crops. Travel Stories uses a temporary size switch shared by the board and its enlarged poster view. Patagonia uses editorial captions without a fare. The sample itinerary remains limited to the Madagascar and Réunion board.
+
+### Mobile format selection
+
+Opening every comparison in Album obscured the saved layout. On narrow screens the global selector also scrolled out of view before reaching the Patourlogy card. Use the saved brand and channel selection first, with a portrait poster for unset layouts. Provide local format controls within each card and keep the top selector for comparing both brands together. Preview changes stay in the tab until the owner applies and saves a draft. No existing layout records are rewritten.

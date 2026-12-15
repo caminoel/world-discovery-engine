@@ -1050,3 +1050,117 @@ img.sc-avatar {
     flex: 1 1 29%;
   }
 }
+
+.sc-scope {
+  color: var(--muted);
+  font-size: 0.89rem;
+  margin: 0.6rem 0 1rem;
+}
+.sc-scope:has(+ .sc-hint) {
+  margin-bottom: 0;
+}
+.sc-local-formats {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr 1fr;
+  margin: 0 0.9rem 0.9rem;
+  gap: 0.35rem;
+}
+.sc-local-formats button,
+.sc-local-formats select {
+  color: var(--night);
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ced5da;
+  border-radius: 0.65rem;
+  min-height: 44px;
+  padding: 0.34rem 0.1rem;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+  font:
+    600 clamp(0.78rem, 3.5cqw, 0.98rem)/1.28 SocialPlex,
+    Thai,
+    sans-serif;
+}
+.sc-local-formats button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.sc-local-formats button span {
+  border: 1.6px solid;
+  width: 13px;
+  aspect-ratio: 4/5;
+  border-radius: 2px;
+}
+.sc-local-formats button + button span {
+  aspect-ratio: 1;
+}
+.sc-local-formats button:hover,
+.sc-local-formats button[aria-pressed='true'],
+.sc-local-formats select:has(option:checked:not(:disabled)) {
+  color: white;
+  background: var(--night);
+  border-color: var(--night);
+}
+.sc-local-formats option {
+  background: white;
+  color: var(--night);
+}
+.sc-local-formats + .pt-choices {
+  margin-top: 0;
+  background: transparent;
+  border-top: 1px solid #e1e4e7;
+  padding: 0.4rem 0 0;
+  border-radius: 0;
+}
+.sc-local-formats + .pt-choices button[aria-pressed='true'] {
+  background: #fff1e4;
+  color: #9b4000;
+}
+.sc-local-formats + .pt-choices button:hover {
+  background: #f7eee6;
+}
+@container (max-width:390px) {
+  .sc-local-formats {
+    margin-inline: 0.45rem;
+    gap: 0.25rem;
+  }
+  .sc-local-formats button span {
+    display: none;
+  }
+}
+.pt-split .pt-name.pt-left .pt-head strong {
+  color: var(--accent);
+  font-size: 6.2cqw;
+  letter-spacing: -0.04em;
+}
+.pt-split .pt-name.pt-long.pt-left .pt-head strong {
+  font-size: 4.1cqw;
+}
+.pt-split .pt-name.pt-left .pt-head span:last-child {
+  color: white;
+}
+.pt-split .pt-name.pt-left .pt-head::before {
+  content: '';
+  background: var(--accent);
+  width: 5cqw;
+  height: 2px;
+}
+.pt-split .pt-right .pt-foot {
+  text-align: right;
+  justify-items: end;
+  gap: 0;
+}
+.pt-split .pt-right .pt-foot b {
+  color: white;
+  font-weight: 600;
+  text-transform: none;
+  font-size: max(13px, 3.2cqw);
+}
+.pt-split .pt-right .pt-foot span {
+  font-size: max(12px, 2.9cqw);
+  line-height: 1.27;
+  margin-bottom: 0.3rem;
+}
