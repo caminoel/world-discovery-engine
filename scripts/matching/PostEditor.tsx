@@ -1,8 +1,14 @@
+import type { Treatment } from './travel'
+import { PostPreview } from './Social'
+import type { Layout } from './formats'
 import { useState } from 'react'
 import { facebookText, internalCopy, paragraphs, postFor, usePost } from './posts'
 import type { Proposal, Topic, WritingDraft } from './transfer'
 
 export function PostEditor({
+  photos = [],
+  initialCover,
+  initialLayout,
   topic,
   item,
   draft,
@@ -12,6 +18,9 @@ export function PostEditor({
   preview,
   setPreview,
 }: {
+  photos?: string[]
+  initialCover?: Treatment
+  initialLayout?: Layout
   channel: 'Facebook' | 'Instagram'
   switchTo: (channel: 'Facebook' | 'Instagram') => void
   preview: boolean
@@ -56,7 +65,19 @@ export function PostEditor({
           {preview ? 'แก้ข้อความ' : 'ดูตัวอย่าง'}
         </button>
       </div>
-      {preview ? (
+      {preview && document.documentElement.hasAttribute('data-brand-kit') ? (
+        <PostPreview
+          key={channel}
+          topic={topic}
+          item={item}
+          draft={draft}
+          channel={channel}
+          edit={edit}
+          photos={photos}
+          initialCover={initialCover}
+          initialLayout={initialLayout}
+        />
+      ) : preview ? (
         <section className="paper channel-preview" aria-label={'ตัวอย่าง ' + channel}>
           <b>
             {item.name} · {channel}

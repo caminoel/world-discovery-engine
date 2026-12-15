@@ -78,22 +78,37 @@ export async function queuePanel(root, slots, launch, refresh) {
   if (!data.items.length)
     add(panel, 'p', 'เลือก “' + action + '” ใต้เรื่องที่ชอบ เพื่อรับ Facebook และ Instagram สำหรับทั้งสองแบรนด์', 'hint')
   let position = 0
-  for (const { topic, ticket, title, state } of data.items) {
-    const item = add(panel, 'div', '', 'rewrite-item')
+  const past = document.createElement('details')
+  const count = data.items.filter((row) => row.reviewed).length
+  if (count) add(past, 'summary', 'ตรวจแล้ว ' + count + ' เรื่อง')
+  for (const { topic, ticket, title, state, reviewed, connectedDay } of data.items) {
+    const item = add(reviewed ? past : panel, 'div', '', 'rewrite-item')
     const pending = state === 'pending'
     const ready = state === 'ready'
     const line = add(item, 'div')
     add(
       line,
       'small',
-      pending ? 'คิวที่ ' + ++position : ready ? 'พร้อมอ่าน · ยังไม่เผยแพร่' : 'ข้อมูลไม่พอให้เขียนครบ 4 โพสต์',
+      reviewed
+        ? 'ตรวจแล้ว · ยังไม่เผยแพร่'
+        : pending
+          ? 'คิวที่ ' + ++position
+          : ready
+            ? 'พร้อมอ่าน · ยังไม่เผยแพร่'
+            : 'ข้อมูลไม่พอให้เขียนครบ 4 โพสต์',
     )
     add(line, 'strong', title)
+    if (connectedDay) add(line, 'small', 'แผนหมอๆ ตะลุยโลก · ' + connectedDay)
     const controls = add(item, 'div', '', 'path-actions')
     if (ready) launch(controls, topic, 'both', 'อ่านและแก้ 4 โพสต์', 'path-primary', ticket)
     const remove = add(controls, 'button', pending ? 'ยกเลิกคิว' : 'ลบออกจากคิว')
     remove.onclick = async () => {
-      if (!confirm((pending ? 'ยกเลิกการเรียบเรียง' : 'ลบผล AI ของ') + ' “' + title + '”? ร่างในสมุดจะยังอยู่ครบ'))
+      const warn = connectedDay ? ' รายการในแผนวันที่ ' + connectedDay + ' จะถูกลบด้วย' : ''
+      if (
+        !confirm(
+          (pending ? 'ยกเลิกการเรียบเรียง' : 'ลบผล AI ของ') + ' “' + title + '”? ร่างในสมุดจะยังอยู่ครบ' + warn,
+        )
+      )
         return
       remove.disabled = true
       try {
@@ -105,5 +120,6 @@ export async function queuePanel(root, slots, launch, refresh) {
       }
     }
   }
+  if (count) panel.append(past)
   for (const slot of slots) selectArticle(...slot, data, refresh)
 }

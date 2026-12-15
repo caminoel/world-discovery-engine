@@ -6,7 +6,7 @@
 
 ### M10.3 and M10.4 · Read
 
-The owner reader keeps four primary destinations. **วันนี้** opens the latest available edition. The magazine lead follows the existing preference order and locates the story on the local Natural Earth layer. The other four stories remain visible. **สำรวจโลก** includes the map, long reads and research files. **โลกของฉัน** leads with favorites and retains opt-in settings. Existing research, calendar and explorer URLs remain valid.
+The owner reader started with four primary destinations. **วันนี้** opens the latest available edition. The magazine lead follows the existing preference order and locates the story on the local Natural Earth layer. The other four stories remain visible. **สำรวจโลก** includes the map, long reads and research files. **โลกของฉัน** leads with favorites and retains opt-in settings. Existing research, calendar and explorer URLs remain valid.
 
 At the end of a morning article or library story, choose **เก็บไว้อ่าน**, **อยากรู้ลึกกว่านี้** or a brand. Research opens a file and requires a separate action to queue a request. A held story still blocks writing. **เลือกมุมเล่าเอง** retains manual selection.
 
@@ -37,6 +37,30 @@ At the end of an eligible daily or library article, or under **งานเข�
 **งานเขียน** shows pending, ready or insufficient material. Choose **เช็กคิว** for updates. Open **อ่านและแก้ 4 โพสต์** to preview Facebook and Instagram for each brand. The editor preserves local title and angle metadata and loads proposed channel text into unsaved copies. Check accuracy and attribution before use. Saving appends changed brand revisions together. Normal draft opening still shows the saved copy. The result remains until explicitly removed, including after saving or deleting a book. Removing the result leaves saved revisions untouched. A canceled request can no longer accept a reply, although work already started may finish. Re-selecting creates a new ticket.
 
 The [hosted guide](../scripts/personal/guide.txt) defines the service contract. GET `/api/rewrite-task` returns a random ticket and one public reading copy with source notes, or no job. It excludes private notes, drafts, identity and the rest of the queue. POST accepts a complete set of distinct Thai texts or an explicit skip. It checks the head ticket, pause and Bangkok day at commit. GET with that ticket verifies status without returning the text. Invalid or interrupted writes leave the request pending for another morning. Avoid retries within the run. Reader access to the queue and results requires owner identity. Keep the Site owner-only and its service authorization at the trusted edge. Migration 0005 adds only the separate request table and unique ticket index.
+
+### Social Media previews
+
+The private reader adds **Social Media** at `/#social`. The default Kinderdijk comparison uses the saved drafts or the two authored starting sets. Choose an eligible library story, current edition, or older daily draft from the selector. Opening **ดูรูปแบบโพสต์** on a reading takes the same story to the comparison. Unsaved suggestions have their own preview in the existing editor.
+
+The top format bar applies a preview to both brands. Each comparison card also has **โปสเตอร์ 4:5**, **จัตุรัส 1:1** and an additional format menu. The Patourlogy controls below these change the heading treatment. Each channel starts with its saved layout on that card, falling back to Poster 4:5. Changing one card leaves the other card in place. To keep a change when reopening, use the editor’s format action and save the draft.
+
+- Single Post shows a 4:5 cover and the selected caption.
+- Poster 4:5 and Square 1:1 each show a single picture with a centered masthead and a title near the foot. Use the format in the editor and save the draft to keep that choice per brand and channel. Pixel dimensions indicate the design target only. No export is generated.
+- Carousel adds three navigable detail cards. The preview excerpts the opening, middle and ending where possible. A missing caption stays blank.
+- Album shows one wide cover and three details that can be opened individually. For Patourlogy choose **ชื่อสถานที่**, **ชวนสงสัย** or **ปกเดิม**. The first two use a split panorama on Facebook. Its two panels open separately. The Kinderdijk example includes a sixth frame. Instagram uses a swipe sequence for the set. The grid is a planning aid.
+
+The preview reuses the credited reading image, close crops and an illustrative Natural Earth map. Review accuracy, attribution and rights separately. Up to four local images replace the previews until navigation or reload. The files stay in the page and never enter the saved book, AI or outbound packages.
+
+Open a brand editor, select **ใช้…กับร่าง** then save the draft. The new revision records the selected layout by channel, plus the cover choice for Patourlogy. Older saved layouts reopen with the original cover. Comparing layouts alone does not save. The approved brand kit is required for the hosted build. See [visual identities](BRAND-DNA.md#social-media-visual-identities).
+
+### Patourlogy Travel Stories
+
+Open **Patourlogy · Travel Stories** from a selected Social Media story. Return to the same story with the back link. Select **Poster 4:5** or **Square 1:1** on the board or inside an enlarged poster. Only posters change shape. The boards are fixed examples, independent of its post text and photos. Local, unsaved photo selections are cleared when leaving the comparison.
+
+- `/#social/travel/madagascar` shows a seven-panel album, two poster designs and a silent vertical storyboard. Toggle the reference offer off for editorial use. Select a still to play from its scene or start from the first frame. Each scene lasts three seconds.
+- `/#social/travel/patagonia` compares two eight-panel albums and two full-photo posters. Choose a square to enlarge it. Use the controls or arrow keys to move across both halves and the rest of the album.
+
+Each board includes photographer, original file and license links from [the scene catalog](../scripts/matching/storyScenes.ts). Local WebP thumbnails have been resized and are cropped and overlaid in CSS. Adapted photographs retain their indicated licenses. The comparison creates no files, messages, orders or approved offers.
 
 ## ผลทดสอบในพื้นที่พัฒนา
 
@@ -89,3 +113,18 @@ A never-sent, rejected or permanently unconfirmed predecessor can leave a correc
 ## Before a real test
 
 Agree on the receiver's sandbox address and owner, allowed data and schema versions, authentication and rotation, timeouts and rate limits, receipt lookup consistency and retention, skipped revisions, corrections and withdrawal acknowledgment. Review field-level privacy, redaction, erasure, costs and failure recovery before connecting. A flag here cannot withdraw an accepted package from a separate system. Obtain authorization for the specific sandbox before testing outside this workspace. Live export requires its own explicit approval and review controls.
+
+## Weekly writing desk
+
+Open งานเขียน → รอบสัปดาห์ (`/#studio/week`). This is a rolling queue with a weekly review routine. The owner chooses the day of the week.
+
+1. For หมอๆ ตะลุยโลก, plan one distinct story each day. เลือกให้ครบ 7 วัน fills the available queue slots, preferring different lenses before recent order. Selecting fewer stories is fine. The pool combines seven Bangkok dates of editions and the existing eligible library. Topics with a saved book or an existing request stay out of this list.
+2. Adjust the selections and check the numbered order before ยืนยันเข้าคิว. Unconfirmed choices are local to the page. One confirmation adds the whole selection or none. There is room for at most seven pending stories through the weekly desk, including prior requests.
+3. Each active morning the existing job can handle one queued article. It prepares Facebook and Instagram copy for each of the two brands, or records a skip for inadequate material. There is no deadline guarantee. Pause in โลกของฉัน or withdraw individual pending choices from the desk.
+4. At the next visit, open อ่านและแก้ 4 โพสต์, check the facts and tone, and save the drafts worth keeping. ตรวจแล้ว moves the suggestion into a collapsible group on both writing screens. ย้ายกลับ on the weekly desk restores it for review. Neither action edits a draft or grants approval. Use จัด … เรื่องลงวันว่าง to preview a dated list of written stories, starting with the latest. Confirm once or select a specific story for each empty day. Then select the next set for the writer in the same visit.
+
+The date strip covers tomorrow through seven days ahead in Bangkok. Today’s existing pick stays visible separately. A story counts once whether the owner uses the Facebook copy or the Instagram copy. Only completed AI results, including reviewed ones, enter this plan. Pending or skipped stories leave gaps. เปิดโพสต์ shows the latest saved draft for this brand when one exists. Removing a future assignment preserves the AI result and drafts. Deleting the AI result also removes its assignment.
+
+Patourlogy has no daily requirement. Its variations remain available separately. The monthly outline still holds four highlights per brand and channel, independently of these daily choices.
+
+During setup, an optional midweek look after the first result can catch tone issues. Once the rhythm works, reserve one weekly sitting. If reviews spill over, choose fewer next time. The desk never schedules or publishes social posts. A handoff to external tools remains separate.

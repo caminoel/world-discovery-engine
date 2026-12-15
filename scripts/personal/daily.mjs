@@ -256,9 +256,12 @@ function show(issue, p, archive, profile) {
     'hint',
   )
 }
+let unmountSocial
 let turn = 0
 async function render(scroll = true, savedId) {
   const seq = ++turn
+  unmountSocial?.()
+  unmountSocial = undefined
   const opened = !scroll ? Array.from(main.querySelectorAll('.notebook > details'), (d) => d.open) : []
   const id = location.hash.slice(1)
   // Preserve the discovery bookmarks when the old fragment is used on this host.
@@ -293,6 +296,30 @@ async function render(scroll = true, savedId) {
   const topic = /^day-\d{8}-[1-5]$/.test(id)
   const day = archive ? id.slice(6) : topic ? dateOf(id) : ''
   try {
+    if (route === 'social') {
+      if (!document.documentElement.hasAttribute('data-brand-kit')) throw Error('Missing brand kit')
+      main.textContent = 'กำลังเปิดตัวอย่างโพสต์…'
+      const { social } = await import('./social.mjs')
+      const mount = await social(id.slice('social/'.length) || 'water')
+      if (seq !== turn) return
+      main.replaceChildren()
+      document.title = 'Social Media · World Discovery'
+      unmountSocial = mount(main)
+      if (scroll) window.scrollTo(0, 0)
+      return
+    }
+    if (id === 'studio/week') {
+      const [{ weekly }, data] = await Promise.all([import('./weekly.mjs'), request('rewrites?view=week')])
+      if (seq !== turn) return
+      main.replaceChildren()
+      weekly(main, data)
+      document.title = 'รอบสัปดาห์ · World Discovery'
+      if (scroll) {
+        main.focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+      }
+      return
+    }
     if (route === 'studio') {
       const [{ writing }, shelf, work, daily] = await Promise.all([
         import('./writing.mjs'),
@@ -377,6 +404,12 @@ async function render(scroll = true, savedId) {
       main.textContent = 'เปิดแผนเดือนนี้ไม่ได้ในขณะนี้ '
       link(main, '/#studio', 'กลับไปงานเขียน', 'tag')
       button(main, 'ลองใหม่', () => {})
+      return
+    }
+    if (route === 'social') {
+      main.textContent = 'เรื่องนี้ยังเปิดเป็นโพสต์ไม่ได้ '
+      link(main, '/#social', 'ดูเรื่องตัวอย่าง', 'tag')
+      link(main, '/#studio', 'กลับไปงานเขียน', 'tag')
       return
     }
     main.textContent = 'เปิดสมุดไม่ได้ในขณะนี้ '

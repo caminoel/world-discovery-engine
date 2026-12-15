@@ -1,12 +1,24 @@
 # Project status
 
-**Current work — M10.7 · Selected articles**
+**Current work — M10 · One daily story for หมอๆ ตะลุยโลก**
+
+The [weekly desk](M10-PLANNER.md#weekly-writing-desk) groups unreviewed results, queued work and new choices in one owner view at `/#studio/week`. The owner can queue seven stories for the existing morning writer and assign completed results to seven Bangkok dates. A single topic counts once across channels. Patourlogy retains its independent plan. No schedule changes, publishing or paid API calls.
+
+## M10 · Social Media previews
+
+The owner can [compare two brands](M10-PLANNER.md#social-media-previews) in five visual formats, including Poster 4:5 and Square 1:1, and save a format for each channel in the existing draft history. Patourlogy uses the supplied brand assets, a destination or question cover and a Facebook panorama option. Each card now opens its saved format for the active channel and defaults to Poster 4:5 if none was saved. The original layout remains available. The [หมอๆ ตะลุยโลก proposal](BRAND-DNA.md#social-media-visual-identities) at `/#social/identity` includes a question-mark globe, a five-page guide, two original covers and a downloadable SVG and PNG kit.
+
+[Travel Stories](M10-PLANNER.md#patourlogy-travel-stories) adds two owner-only boards with credited photography, paired square covers, poster variations and a five-scene playback preview. The displayed trip details are examples from the reference artwork.
+
+## M10.7 · Selected articles
+
+[PR #55](https://github.com/caminoel/world-discovery-engine/pull/55) merged at `53671c7`.
 
 The [morning writer](M10-PLANNER.md#m107--selected-articles) can prepare four private posts from a story the owner explicitly selects. Suggestions stay separate from the two existing draft histories. The same ChatGPT task handles at most one selection per Bangkok day. No metered model or external delivery is enabled.
 
 ## M10.3–M10.6 · Reading and writing
 
-The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) now has four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. The manual editor remains independent of scheduled writing.
+The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) introduced four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. The manual editor remains independent of scheduled writing.
 
 ## M16–M19 integration and M20 preparation on hold
 
@@ -314,7 +326,9 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
+Try a seven-story cycle for หมอๆ ตะลุยโลก. Check gaps caused by skipped or missed runs and decide whether a reserve of completed stories is useful. See whether reviewing, saving and choosing the next set fits one sitting without a midweek visit. Check the weekly layout at phone and desktop widths when managed preview is available.
+
+Review the proposed mark at profile size and the two illustrated covers with the owner. Check the Kinderdijk poster switch on a phone. Review clip pacing before considering video export. Confirm offer data and photo rights separately before considering export. Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 
 ### Parked evaluation work
 

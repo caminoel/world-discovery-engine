@@ -332,3 +332,41 @@ Preserve the owner and topic key. Validate a proposed set of one or two drafts a
 The founder wants four posts based solely on articles they choose. Reuse the existing ChatGPT task and its private guide. This preserves the current schedule and avoids a second inference service or API key. The tradeoff is waiting for an active morning and sharing the plan allowance with the daily edition. Pausing the edition pauses both. A once-per-day marker in delivery survives dismissal of a finished set.
 
 Keep pending selections and results in a separate owner-scoped table. Repeated selection is idempotent. An opaque ticket binds the service reply to the pending selection even if the reader cancels and selects the same article again. Only the public article and source context pass to the writer. The application checks format and distinct openings, while the reader retains editorial judgment. Existing version checks and explicit saves protect prior work. No result conveys approval or initiates publication.
+
+## M10 · Visual comparison before publication
+
+The owner requested Single Post, Carousel and Album previews with Patourlogy's existing identity and a related, distinct identity for หมอๆ ตะลุยโลก. Use a side-by-side comparison with a shared layout selector and preserve the existing per-brand writing workflow. Store an optional channel layout map only on explicit draft save. Older revisions remain readable. No migration or new provider is needed.
+
+Keep the original brand assets in the private Site. Reuse existing reading visuals with attribution and local photo previews in memory. This keeps the owner in control of image rights and avoids uploading files or generating synthetic destination photography. The tradeoff is that choosing photos again is necessary after reloading. Layout previews are private planning aids. Export, publication, Planner integration and M20 remain outside scope.
+
+### Patourlogy feed references
+
+Use the new examples to guide visual hierarchy, keeping the original brand palette and typography. Two square crops preserve one wide view across the Facebook album. Keep single-image and carousel covers portrait. Store the optional treatment only for a chosen Patourlogy layout on the same channel. Earlier layout revisions default to the original cover. Local photo previews remain transient. The examples do not authorize copying another brand's material or offering a trip.
+
+### Travel Stories boards
+
+Keep the supplied mock itinerary and fares in a labeled preview with a hide switch. Mapping them to arbitrary stories would risk showing an unverified offer. The board reuses the private brand kit and ships credited, licensed photo thumbnails. Its five-scene player uses browser timing and has no encoder or external service. This lets the owner assess pacing and crops before deciding whether to extend draft formats or build export. Real itinerary terms and publication rights remain separate review items.
+
+### Portrait and square posters
+
+Keep Single Post intact for existing drafts. Add Poster 4:5 and Square 1:1 as explicit single-image layout choices using the same versioned channel fields. Both use the first photo and their own text placement. This avoids migrating prior drafts or changing carousel and album crops. Travel Stories uses a temporary size switch shared by the board and its enlarged poster view. Patagonia uses editorial captions without a fare. The sample itinerary remains limited to the Madagascar and Réunion board.
+
+### Mobile format selection
+
+Opening every comparison in Album obscured the saved layout. On narrow screens the global selector also scrolled out of view before reaching the Patourlogy card. Use the saved brand and channel selection first, with a portrait poster for unset layouts. Provide local format controls within each card and keep the top selector for comparing both brands together. Preview changes stay in the tab until the owner applies and saves a draft. No existing layout records are rewritten.
+
+### หมอๆ ตะลุยโลก identity proposal
+
+Keep the confirmed Connected World concept and English line. Replace the provisional orbit icon with a question set into a globe so the curiosity lens is visible at avatar scale. Reuse the two-brand type system and keep a separate petrol and lime palette with mint and ivory support. The downloadable kit uses outlined lettering to preserve Thai shaping. Its covers are original vector illustrations for review, independent of live draft text. The design has no new image service, paid model, social account connection or external publication.
+
+### M10 · One owner visit per week
+
+Reuse the existing daily writer and FIFO queue. The owner can select several public articles in one sitting and review results together at the next visit. A rolling queue allows extra setup visits and missed weeks without resetting unfinished work. The three-story suggestion favors varied lenses and remains optional. Ranking alone never authorizes a rewrite.
+
+Keep the review date on the private result and allow undo. Saved drafts, approval and delivery remain independent. A single guarded insert rejects the full proposed list when another tab creates a conflicting draft or fills the available slots. There is no new scheduler, provider, migration or telemetry. Whether three topics fit the owner's weekly time budget remains open.
+
+### M10 · One daily story for หมอๆ ตะลุยโลก
+
+The owner's daily goal supersedes the trial suggestion of three stories a week for this brand. Count one topic across its two channel variants. Keep the four-copy writer and existing Patourlogy workflow intact. Selecting seven topics requires explicit confirmation, uses the existing daily quota and may take a week to build the first set.
+
+Use a rolling seven-day private plan beginning tomorrow in Bangkok. Store the optional date on the owner's completed result. A guarded update rejects an entire conflicting fill and never reuses a prior assignment. Dates do not indicate approval or publication. Removing the AI result removes the assignment, while removing only the future date preserves all writing. An unattended writer can skip a story or miss a day, so show gaps rather than promising seven completed posts. A reserve of reviewed results may help after the initial week.

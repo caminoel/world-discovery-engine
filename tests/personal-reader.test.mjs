@@ -1,3 +1,4 @@
+import { excerpts, previewLayout } from '../scripts/matching/formats.ts'
 import { readingCopy } from '../scripts/personal/reading-copy.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -109,6 +110,13 @@ test('daily writing, owner isolation, conflict, brand-specific deletion and priv
   assert.equal((await call('book', 'alice', { ...payload, topic: 'border' })).status, 404)
   const first = await call('book', 'alice', payload)
   assert.equal(first.status, 200)
+  const weekly = await call('rewrites?view=week', 'alice')
+  assert(!weekly.candidates.some((row) => row.id === topic.id))
+  assert(!JSON.stringify(weekly).includes(payload.draft.instagram))
+  assert((await call('rewrites?view=week', 'bob')).candidates.some((row) => row.id === topic.id))
+  const overlap = await call('rewrites', 'alice', { op: 'week', topics: ['water', topic.id] })
+  assert.equal(overlap.status, 409)
+  assert.equal((await call('rewrites', 'alice')).items.length, 0)
   assert.equal((await call('book', 'alice', payload)).status, 409)
   const second = await call('book', 'alice', {
     ...payload,
@@ -490,4 +498,234 @@ test('complete paired posts only, atomic pause, no implicit draft save or duplic
   assert.equal(next.ticket, items[1].ticket)
   assert.equal((await call('rewrite-task', null, { ticket: next.ticket, skip: true })).status, 201)
   assert.equal((await call('rewrites', 'a')).items[0].state, 'skipped')
+})
+
+test('social layout choices stay inside each brand, channel and revision', async () => {
+  const call = setup()
+  const topic = match(
+    catalog.entries.find((t) => t.id === 'water'),
+    catalog.brands,
+    catalog.pillars,
+  )
+  const pair = propose(topic, decide(topic, fresh(topic), 'suggestion')).map(({ brand, draft }) => ({
+    brand,
+    draft,
+  }))
+  const save = (version, changes) => call('book', 'owner', { topic: topic.id, version, changes })
+  const first = await save('', pair)
+  assert.equal(first.status, 200)
+  for (const layouts of [
+    null,
+    [],
+    42,
+    { Facebook: 'Video' },
+    { instagram: 'Album' },
+    { other: 'Single Post' },
+    { Facebook: ['Album'] },
+  ]) {
+    const bad = structuredClone(pair)
+    bad[1].draft.layouts = layouts
+    assert.equal((await save(first.version, bad)).status, 400)
+  }
+  const changes = structuredClone(pair)
+  changes[0].draft.layouts = { Facebook: 'Single Post', Instagram: 'Carousel' }
+  changes[1].draft.layouts = { Facebook: 'Album' }
+  const second = await save(first.version, changes)
+  assert.equal(second.status, 200)
+  for (const [key, rows] of second.history) {
+    assert.equal(rows[0].draft.layouts, undefined)
+    assert.deepEqual(rows[1].draft.layouts, changes.find((c) => key.endsWith('/' + c.brand)).draft.layouts)
+  }
+  assert.equal((await save(first.version, changes)).status, 409)
+  assert.equal((await call('book?topic=water', 'another')).history.length, 0)
+  const posters = structuredClone(changes)
+  posters[0].draft.layouts = { Facebook: 'Poster 4:5', Instagram: 'Square 1:1' }
+  posters[1].draft.layouts = { Facebook: 'Square 1:1', Instagram: 'Poster 4:5' }
+  const third = await save(second.version, posters)
+  assert.equal(third.status, 200)
+  for (const [key, rows] of third.history) {
+    const i = posters.findIndex((c) => key.endsWith('/' + c.brand))
+    assert.deepEqual(rows.at(-1).draft.layouts, posters[i].draft.layouts)
+    assert.deepEqual(rows.at(-2).draft.layouts, changes[i].draft.layouts)
+  }
+  const restored = await save(third.version, pair)
+  assert(restored.history.every(([, rows]) => !rows.at(-1).draft.layouts))
+})
+
+test('gallery excerpt selection keeps paragraph order and leaves missing copy empty', () => {
+  assert.deepEqual(excerpts('  '), [])
+  assert.deepEqual(excerpts('เปิดเรื่อง\n\nคำถาม'), ['เปิดเรื่อง', 'คำถาม'])
+  assert.deepEqual(excerpts('หนึ่ง\nสอง\nสาม\nสี่\nห้า'), ['หนึ่ง', 'สาม', 'ห้า'])
+  const [clip] = excerpts('ประวัติศาสตร์ภูมิศาสตร์'.repeat(20))
+  assert(clip.length <= 118 && clip.endsWith('…'))
+})
+
+test('Patourlogy stores each cover with the chosen layout, scoped to the brand and channel', async () => {
+  const call = setup()
+  const topic = match(
+    catalog.entries.find((t) => t.id === 'water'),
+    catalog.brands,
+    catalog.pillars,
+  )
+  const pair = propose(topic, decide(topic, fresh(topic), 'suggestion')).map(({ brand, draft }) => ({
+    brand,
+    draft,
+  }))
+  const save = (changes) => call('book', 'owner', { topic: 'water', version: '', changes })
+  const layouts = { Facebook: 'Album', Instagram: 'Single Post' }
+  const covers = { Facebook: 'place', Instagram: 'question' }
+  const [other, pat] = pair
+  for (const wrong of [
+    null,
+    [],
+    { Facebook: 'unknown' },
+    { TikTok: 'classic' },
+    { Facebook: ['question'] },
+  ]) {
+    assert.equal((await save([{ ...pat, draft: { ...pat.draft, layouts, covers: wrong } }])).status, 400)
+  }
+  assert.equal((await save([{ ...pat, draft: { ...pat.draft, covers } }])).status, 400)
+  assert.equal((await save([{ ...other, draft: { ...other.draft, layouts, covers } }])).status, 400)
+  const result = await save([other, { ...pat, draft: { ...pat.draft, layouts, covers } }])
+  assert.equal(result.status, 200)
+  assert.deepEqual(result.history[1][1][0].draft.covers, covers)
+  assert.equal(result.history[0][1][0].draft.covers, undefined)
+})
+
+test('panorama uses one photo across two panels and counts only actual additional frames', async () => {
+  const { travelSequence } = await import('../scripts/matching/travel.ts')
+  assert.deepEqual(travelSequence(4, true), { frames: [0, 0, 1, 2, 3], tiles: [0, 0, 1, 2, 3], extra: 0 })
+  assert.deepEqual(travelSequence(5, true), { frames: [0, 0, 1, 2, 3, 4], tiles: [0, 0, 1, 2, 3], extra: 1 })
+  assert.deepEqual(travelSequence(4, false), { frames: [0, 1, 2, 3], tiles: [0, 1, 2, 3], extra: 0 })
+})
+
+test('Travel Stories labels each real frame and gives both Patagonia covers the same photo set', async () => {
+  const { islands, mountains, scenes, reel, sceneAt, duration } =
+    await import('../scripts/matching/storyScenes.ts')
+  const { travelSequence } = await import('../scripts/matching/travel.ts')
+  assert.equal(mountains.length, 2)
+  assert.notEqual(mountains[0].shots[0], mountains[1].shots[0])
+  assert.deepEqual(new Set(mountains[0].shots), new Set(mountains[1].shots))
+  for (const album of [islands, ...mountains]) {
+    assert.equal(new Set(album.shots).size, album.shots.length)
+    const { frames, extra } = travelSequence(album.shots.length, true)
+    assert.equal(frames.length, album === islands ? 7 : 8)
+    assert.equal(extra, frames.length - 5)
+    for (const id of album.shots) {
+      assert.match(scenes[id].license, /^by(-sa)?\/[234]\.0$/)
+      assert(scenes[id].author && scenes[id].file)
+      assert.equal(
+        readFileSync('scripts/personal/photographs/stories/' + id + '.webp').toString('ascii', 8, 12),
+        'WEBP',
+      )
+    }
+  }
+  assert.equal(duration, 15)
+  assert.deepEqual([0, 2.99, 3, 6, 9, 12, 15].map(sceneAt), [0, 0, 1, 2, 3, 4, 4])
+  assert(reel.every((id) => islands.shots.includes(id)))
+})
+
+test('social cards prefer a channel preview, then its saved layout and finally a portrait poster', () => {
+  const saved = { Facebook: 'Square 1:1', Instagram: 'Album' }
+  const temporary = { Facebook: 'Carousel' }
+  assert.equal(previewLayout('Facebook'), 'Poster 4:5')
+  assert.equal(previewLayout('Instagram', { Facebook: 'Album' }), 'Poster 4:5')
+  assert.equal(previewLayout('Facebook', saved, temporary), 'Carousel')
+  assert.equal(previewLayout('Instagram', saved, temporary), 'Album')
+  assert.equal(previewLayout('Facebook', saved), 'Square 1:1')
+})
+
+test('weekly selection is all-or-nothing, ordered, private and respects the existing daily pause', async () => {
+  const call = setup()
+  await call('issue', null, { day, stories })
+  const view = () => call('rewrites?view=week', 'owner')
+  const queue = (topics) => call('rewrites', 'owner', { op: 'week', topics })
+  const first = await view()
+  assert.equal(first.candidates.filter((c) => c.day === day).length, 5)
+  assert.equal((await call('rewrites?view=week')).status, 403)
+  assert.equal((await queue(['water', 'border'])).status, 404)
+  for (const bad of [[], ['water', 'water'], first.candidates.slice(0, 8).map((c) => c.id)])
+    assert.equal((await queue(bad)).status, 400)
+  assert.equal((await view()).items.length, 0)
+  await call('settings', 'owner', { mode: 'off' })
+  const ids = ['dust', 'day-20261214-2', 'water']
+  assert.equal((await queue(ids)).status, 201)
+  assert.equal((await queue(['chilli', 'dust'])).status, 409)
+  assert.equal((await queue(['atlas', 'chilli', 'dejima', 'day-20261214-1', 'day-20261214-3'])).status, 409)
+  const { items, candidates } = await view()
+  assert.deepEqual(
+    items.map((i) => i.topic),
+    ids,
+  )
+  assert(!candidates.some((i) => ids.includes(i.id)))
+  assert.equal((await call('rewrite-task')).job, null)
+  await call('settings', 'owner', { mode: 'on' })
+  const { job } = await call('rewrite-task')
+  assert.equal(job.ticket, items[0].ticket)
+  const review = (owner, reviewed) => call('rewrites', owner, { op: 'review', ticket: job.ticket, reviewed })
+  assert.equal((await review('owner', true)).status, 409)
+  assert.equal((await call('rewrite-task', null, { ticket: job.ticket, posts: four() })).status, 201)
+  assert.equal((await review('other', true)).status, 409)
+  assert.equal((await review('owner', true)).status, 200)
+  assert.equal((await view()).items[0].reviewed, day)
+  assert.equal((await call('rewrites', 'owner')).items[0].reviewed, true)
+  assert.equal((await call('rewrite-task')).job, null)
+  assert.equal((await review('owner', false)).status, 200)
+  assert.equal((await view()).items[0].reviewed, null)
+  assert.deepEqual((await call('rewrites?ticket=' + job.ticket, 'owner')).posts, four())
+  assert.equal((await call('shelf', 'owner')).drafts.length, 0)
+  call.tomorrow()
+  assert.equal((await call('rewrite-task')).job.ticket, items[1].ticket)
+  for (let i = 1; i < 7; i++) call.tomorrow()
+  assert(!(await view()).candidates.some((c) => c.day === day))
+  assert.equal((await view()).items.length, 3)
+})
+
+test('Connected World daily lineup uses one finished story per Bangkok date, independently of reviews and Patourlogy', async () => {
+  const call = setup()
+  await call('issue', null, { day, stories })
+  const view = () => call('rewrites?view=week', 'owner')
+  const plan = (slots, owner = 'owner') => call('rewrites', owner, { op: 'planDays', slots })
+  const topics = (await view()).candidates.slice(0, 7).map((i) => i.id)
+  assert.equal((await call('rewrites', 'owner', { op: 'week', topics })).status, 201)
+  const pending = await view()
+  assert.equal(pending.days[0], '2026-12-15')
+  assert.equal((await plan([{ day: pending.days[0], ticket: pending.items[0].ticket }])).status, 409)
+  for (let i = 0; i < 7; i++) {
+    const { job } = await call('rewrite-task')
+    assert.equal((await call('rewrite-task', null, { ticket: job.ticket, posts: four() })).status, 201)
+    call.tomorrow()
+  }
+  const { items, days, today } = await view()
+  const slots = items.map(({ ticket }, i) => ({ ticket, day: days[i] }))
+  const first = slots[0],
+    second = slots[1]
+  assert.equal((await plan([{ ...first, day: today }])).status, 400)
+  assert.equal((await plan([first, { ...second, day: first.day }])).status, 400)
+  assert.equal((await plan([first, { ...second, ticket: first.ticket }])).status, 400)
+  assert.equal((await plan([first], 'other')).status, 409)
+  assert.equal((await plan([first])).status, 200)
+  assert.equal((await plan([second, { ...slots[2], day: first.day }])).status, 409)
+  assert.equal((await view()).items.filter((i) => i.connectedDay).length, 1)
+  assert.equal((await plan(slots.slice(1))).status, 200)
+  assert.deepEqual(
+    (await view()).items.map((i) => i.connectedDay),
+    days,
+  )
+  const clear = (slot, owner = 'owner') => call('rewrites', owner, { op: 'freeDay', ...slot })
+  assert.equal((await clear(first, 'other')).status, 409)
+  assert.equal((await clear(first)).status, 200)
+  assert.equal((await plan([{ ...first, ticket: second.ticket }])).status, 409)
+  assert.equal((await plan([first])).status, 200)
+  assert.equal(
+    (await call('rewrites', 'owner', { op: 'review', ticket: first.ticket, reviewed: true })).status,
+    200,
+  )
+  assert.equal((await view()).items[0].connectedDay, first.day)
+  assert.deepEqual((await call('rewrites?ticket=' + first.ticket, 'owner')).posts, four())
+  assert.equal((await call('rewrite-task')).job, null)
+  call.tomorrow()
+  assert.equal((await clear(first)).status, 400)
+  assert.equal((await view()).days[0], second.day)
+  assert.equal((await view()).items[0].connectedDay, (await view()).today)
 })

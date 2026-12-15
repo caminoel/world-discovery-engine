@@ -3,6 +3,7 @@ const entries = [
   ['', 'วันนี้'],
   ['explore', 'สำรวจโลก'],
   ['studio', 'งานเขียน'],
+  ...(document.documentElement.hasAttribute('data-brand-kit') ? [['social', 'Social Media']] : []),
   ['saved', 'โลกของฉัน'],
 ]
 if (host) {
@@ -25,9 +26,11 @@ if (host) {
         : host.classList.contains('mast') ||
             ['study', 'research', 'explore', 'map', 'rank', 'visit', 'pair'].includes(route)
           ? 'explore'
-          : ['saved', 'feedback'].includes(route)
-            ? 'saved'
-            : ''
+          : route === 'social'
+            ? 'social'
+            : ['saved', 'feedback'].includes(route)
+              ? 'saved'
+              : ''
     for (const a of nav.children) {
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page')
       else a.removeAttribute('aria-current')

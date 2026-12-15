@@ -1,3 +1,4 @@
+import type { Treatment } from './travel'
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EditorialWriting } from '../../src/EditorialWriting'
@@ -15,6 +16,10 @@ import {
 import '../../src/editorial.css'
 import './bridge.css'
 import { paragraphs, postFor, usePost } from './posts'
+import type { Channel, Layout } from './formats'
+export { renderIdentity } from './ConnectedIdentity'
+export { renderStories } from './TravelStories'
+export { renderSocial } from './Social'
 import { PostEditor } from './PostEditor'
 
 type Suggestions = Record<Proposal['brand'], { facebook: string; instagram: string }>
@@ -41,7 +46,9 @@ function Workbench({
   fromStory,
   onSave,
   suggestions,
+  view,
 }: {
+  view?: { channel: Channel; layout: Layout; photos: string[]; cover?: Treatment }
   suggestions?: Suggestions
   onSave: () => void
   fromStory: boolean
@@ -51,8 +58,8 @@ function Workbench({
   dialog: HTMLDialogElement
 }) {
   const simple = posts || !!shelf
-  const [channel, switchTo] = useState<'Facebook' | 'Instagram'>('Facebook')
-  const [preview, setPreview] = useState(!!suggestions)
+  const [channel, switchTo] = useState<Channel>(view?.channel ?? 'Facebook')
+  const [preview, setPreview] = useState(!!suggestions || !!view)
   const [notice, tell] = useState({ error: false, text: '' })
   const [busy, setBusy] = useState(false)
   const [active, activate] = useState(0)
@@ -60,7 +67,8 @@ function Workbench({
     items.map((p) => {
       const copy = start(topic, p, posts)
       const post = suggestions?.[p.brand]
-      if (!post) return { ...copy, opened: copy.draft }
+      // Daily plan opens the owner's latest saved version. The comparison still offers both AI originals.
+      if (!post || (items.length === 1 && copy.rows.length)) return { ...copy, opened: copy.draft }
       const draft = { ...copy.draft, sections: paragraphs(post.facebook), instagram: post.instagram }
       return { ...copy, draft, opened: draft, changed: differs(draft, copy.baseline) }
     }),
@@ -114,7 +122,13 @@ function Workbench({
       setBusy(false)
     }
   }
-  const back = fromStory ? (location.hash === '#studio' ? 'กลับไปงานเขียน' : 'กลับไปอ่าน') : 'กลับไปเลือกมุมเล่า'
+  const back = fromStory
+    ? location.hash.startsWith('#social')
+      ? 'กลับไป Social Media'
+      : location.hash === '#studio'
+        ? 'กลับไปงานเขียน'
+        : 'กลับไปอ่าน'
+    : 'กลับไปเลือกมุมเล่า'
   function close() {
     if (busy) return
     if (!editing || confirm('ทิ้งการแก้ไขที่ยังไม่บันทึกและ' + back + '?')) dialog.close()
@@ -147,7 +161,11 @@ function Workbench({
         <p className="note">{shelf ? 'ร่างส่วนตัว · ยังไม่เผยแพร่' : 'ร่างทดลองในหน้านี้ · รีโหลดแล้วร่างจะหาย'}</p>
         {suggestions && (
           <p className="note">
-            ข้อเสนอจาก AI · สลับแบรนด์และช่องทางเพื่ออ่านทั้ง 4 โพสต์ ตรวจที่มาก่อนใช้
+            {items.length === 1
+              ? previous
+                ? 'ร่างที่บันทึกล่าสุด · แผนส่วนตัว ยังไม่มีการเผยแพร่'
+                : 'ข้อเสนอจาก AI · เลือกอ่านฉบับ Facebook หรือ Instagram และตรวจที่มาก่อนใช้'
+              : 'ข้อเสนอจาก AI · สลับแบรนด์และช่องทางเพื่ออ่านทั้ง 4 โพสต์ ตรวจที่มาก่อนใช้'}
             {pending.length > 0 && ' การบันทึกจะเพิ่มรุ่นใหม่ เก็บรุ่นเดิมไว้ในประวัติ'}
           </p>
         )}
@@ -164,7 +182,9 @@ function Workbench({
               {p.name}
               <span>
                 {copies[i].changed
-                  ? suggestions && !differs(copies[i].draft, copies[i].opened) ? 'ร่างจาก AI' : 'แก้ไขค้างอยู่'
+                  ? suggestions && !differs(copies[i].draft, copies[i].opened)
+                    ? 'ร่างจาก AI'
+                    : 'แก้ไขค้างอยู่'
                   : copies[i].rows.length
                     ? 'รุ่น ' + copies[i].rows.length
                     : 'ร่างใหม่'}
@@ -197,6 +217,9 @@ function Workbench({
         {step === 3 ? (
           <PostEditor
             key={brand}
+            photos={view?.photos}
+            initialCover={view?.channel === channel ? view.cover : undefined}
+            initialLayout={view?.channel === channel ? view.layout : undefined}
             topic={topic}
             item={item}
             draft={draft}
@@ -277,7 +300,12 @@ function Workbench({
                     disabled={!differs(draft, r.draft)}
                     onClick={() => {
                       if (changed && !confirm('ทิ้งการแก้ไขของแบรนด์นี้แล้วใช้รุ่นที่เลือก?')) return
-                      edit({ ...r.draft, instagram: r.draft.instagram })
+                      edit({
+                        ...r.draft,
+                        instagram: r.draft.instagram,
+                        layouts: r.draft.layouts,
+                        covers: r.draft.covers,
+                      })
                       setPreview(false)
                       update({ step: posts || shelf ? 3 : 0 })
                       dialog.scrollTop = 0
@@ -320,6 +348,7 @@ export async function openBridge(
   posts = false,
   trigger?: HTMLButtonElement,
   suggestions?: Suggestions,
+  view?: { channel: Channel; layout: Layout; photos: string[]; cover?: Treatment },
 ) {
   const items = propose(topic, pick)
   if (!items.length) return
@@ -350,6 +379,7 @@ export async function openBridge(
       dialog={dialog}
       posts={posts}
       suggestions={suggestions}
+      view={view}
       fromStory={!!trigger}
       onSave={() => {
         saved = true
