@@ -358,3 +358,15 @@ Opening every comparison in Album obscured the saved layout. On narrow screens t
 ### หมอๆ ตะลุยโลก identity proposal
 
 Keep the confirmed Connected World concept and English line. Replace the provisional orbit icon with a question set into a globe so the curiosity lens is visible at avatar scale. Reuse the two-brand type system and keep a separate petrol and lime palette with mint and ivory support. The downloadable kit uses outlined lettering to preserve Thai shaping. Its covers are original vector illustrations for review, independent of live draft text. The design has no new image service, paid model, social account connection or external publication.
+
+### M10 · One owner visit per week
+
+Reuse the existing daily writer and FIFO queue. The owner can select several public articles in one sitting and review results together at the next visit. A rolling queue allows extra setup visits and missed weeks without resetting unfinished work. The three-story suggestion favors varied lenses and remains optional. Ranking alone never authorizes a rewrite.
+
+Keep the review date on the private result and allow undo. Saved drafts, approval and delivery remain independent. A single guarded insert rejects the full proposed list when another tab creates a conflicting draft or fills the available slots. There is no new scheduler, provider, migration or telemetry. Whether three topics fit the owner's weekly time budget remains open.
+
+### M10 · One daily story for หมอๆ ตะลุยโลก
+
+The owner's daily goal supersedes the trial suggestion of three stories a week for this brand. Count one topic across its two channel variants. Keep the four-copy writer and existing Patourlogy workflow intact. Selecting seven topics requires explicit confirmation, uses the existing daily quota and may take a week to build the first set.
+
+Use a rolling seven-day private plan beginning tomorrow in Bangkok. Store the optional date on the owner's completed result. A guarded update rejects an entire conflicting fill and never reuses a prior assignment. Dates do not indicate approval or publication. Removing the AI result removes the assignment, while removing only the future date preserves all writing. An unattended writer can skip a story or miss a day, so show gaps rather than promising seven completed posts. A reserve of reviewed results may help after the initial week.

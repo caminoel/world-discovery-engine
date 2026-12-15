@@ -22,6 +22,7 @@ export function writing(main, shelf, work, daily, refresh) {
   const head = el(root, 'div', '', 'writing-head')
   el(head, 'h1', 'งานเขียน')
   const social = document.documentElement.hasAttribute('data-brand-kit')
+  link(head, '/#studio/week', 'รอบสัปดาห์', 'writing-link week-link')
   if (social) link(head, '/#social', 'Social Media', 'writing-link')
   link(head, '/#calendar', 'ปฏิทินรายเดือน', 'writing-link')
   const queue = el(root, 'div')
@@ -31,64 +32,7 @@ export function writing(main, shelf, work, daily, refresh) {
     if (!grouped.has(row.topic)) grouped.set(row.topic, [])
     grouped.get(row.topic).push(row)
   }
-  const status = el(root, 'div', '', 'writing-status')
-  status.setAttribute('role', 'status')
-  let pending = false
-  function launch(parent, id, target, label, cls = 'writing-link', ticket) {
-    const b = el(parent, 'button', label, cls)
-    b.type = 'button'
-    b.setAttribute('aria-haspopup', 'dialog')
-    b.onclick = async () => {
-      if (pending || document.getElementById('bridge')) return
-      pending = true
-      b.disabled = true
-      const old = Array.from(b.childNodes)
-      b.textContent = 'กำลังเปิด…'
-      status.textContent = ''
-      try {
-        let entry
-        if (isDaily(id)) {
-          const issue = daily?.stories.some((s) => s.id === id)
-            ? daily
-            : await request('daily?day=' + dateOf(id))
-          const story = issue.stories.find((s) => s.id === id)
-          if (story) entry = { ...story, care: 'ต้นฉบับจาก AI · ตรวจทานก่อนเผยแพร่' }
-        } else entry = catalog.entries.find((s) => s.id === id)
-        if (!entry) throw Error()
-        const topic = match(entry, catalog.brands, catalog.pillars)
-        const selected = postChoices(topic).find(({ pick }) =>
-          target === 'both'
-            ? pick.choices.length === 2
-            : pick.choices.length === 1 && pick.choices[0] === target,
-        )
-        if (!selected) throw Error()
-        const { openBridge } = await import('./bridge.mjs')
-        const result = ticket ? await request('rewrites?ticket=' + encodeURIComponent(ticket)) : null
-        if (ticket && !result?.posts) throw Error()
-        if (!b.isConnected) return
-        await openBridge(
-          topic,
-          selected.pick,
-          (changed) => {
-            if (!root.isConnected) return
-            if (changed) refresh(id)
-            else b.focus({ preventScroll: true })
-          },
-          true,
-          b,
-          result?.posts,
-        )
-      } catch {
-        status.textContent = 'เปิดร่างไม่ได้ กรุณาลองอีกครั้ง'
-        b.after(status)
-      } finally {
-        b.disabled = false
-        b.replaceChildren(...old)
-        pending = false
-      }
-    }
-    return b
-  }
+  const { status, launch } = launcher(root, daily, refresh)
   const tabs = el(root, 'div', '', 'writing-tabs')
   const saved = el(root, 'div')
   const starters = el(root, 'div')
@@ -179,11 +123,73 @@ export function writing(main, shelf, work, daily, refresh) {
   queuePanel(queue, slots, launch, () => {
     if (root.isConnected && !document.getElementById('bridge')) {
       refresh()
-      window.scrollTo(0,0)
+      window.scrollTo(0, 0)
     }
   })
   const links = el(root, 'div', '', 'path-actions')
   link(links, '/angles.html', 'เลือกมุมเล่าเอง')
   link(links, '/explore#bank', 'คลังไอเดีย')
   link(links, '/explore#editorial', 'เขียนและตรวจจากแฟ้มวิจัย')
+}
+
+export function launcher(root, daily, refresh) {
+  const status = el(root, 'div', '', 'writing-status')
+  status.setAttribute('role', 'status')
+  let pending = false
+  function launch(parent, id, target, label, cls = 'writing-link', ticket) {
+    const b = el(parent, 'button', label, cls)
+    b.type = 'button'
+    b.setAttribute('aria-haspopup', 'dialog')
+    b.onclick = async () => {
+      if (pending || document.getElementById('bridge')) return
+      pending = true
+      b.disabled = true
+      const old = Array.from(b.childNodes)
+      b.textContent = 'กำลังเปิด…'
+      status.textContent = ''
+      try {
+        let entry
+        if (isDaily(id)) {
+          const issue = daily?.stories.some((s) => s.id === id)
+            ? daily
+            : await request('daily?day=' + dateOf(id))
+          const story = issue.stories.find((s) => s.id === id)
+          if (story) entry = { ...story, care: 'ต้นฉบับจาก AI · ตรวจทานก่อนเผยแพร่' }
+        } else entry = catalog.entries.find((s) => s.id === id)
+        if (!entry) throw Error()
+        const topic = match(entry, catalog.brands, catalog.pillars)
+        const selected = postChoices(topic).find(({ pick }) =>
+          target === 'both'
+            ? pick.choices.length === 2
+            : pick.choices.length === 1 && pick.choices[0] === target,
+        )
+        if (!selected) throw Error()
+        const { openBridge } = await import('./bridge.mjs')
+        const result = ticket ? await request('rewrites?ticket=' + encodeURIComponent(ticket)) : null
+        if (ticket && !result?.posts) throw Error()
+        if (!b.isConnected) return
+        await openBridge(
+          topic,
+          selected.pick,
+          (changed) => {
+            if (!root.isConnected) return
+            if (changed) refresh(id)
+            else b.focus({ preventScroll: true })
+          },
+          true,
+          b,
+          result?.posts,
+        )
+      } catch {
+        status.textContent = 'เปิดร่างไม่ได้ กรุณาลองอีกครั้ง'
+        b.after(status)
+      } finally {
+        b.disabled = false
+        b.replaceChildren(...old)
+        pending = false
+      }
+    }
+    return b
+  }
+  return { status, launch }
 }

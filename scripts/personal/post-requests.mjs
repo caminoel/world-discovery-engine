@@ -125,6 +125,10 @@ export async function rewrites({
     ).first()
     return reply({ job: row ? { ticket: row.ticket, article: await source(row.topic) } : null })
   }
+  const planDays = () =>
+    Array.from({ length: 7 }, (_, i) =>
+      new Date(Date.parse(today) + (i + 1) * 86400000).toISOString().slice(0, 10),
+    )
   if (!b) {
     if (ticket !== null) {
       const row = await q(
@@ -135,8 +139,10 @@ export async function rewrites({
       check(row?.result, 404)
       return reply(JSON.parse(row.result))
     }
+    const weekly = url.searchParams.get('view') === 'week'
     const items = await all(
       `SELECT topic,ticket,
+      json_extract(result,'$.connectedDay') connectedDay, json_extract(result,'$.reviewed') reviewed, json_extract(result,'$.day') done,
       CASE WHEN result IS NULL THEN 'pending' WHEN json_type(result,'$.posts')='object' THEN 'ready' ELSE 'skipped' END state,
       json_extract(i.payload, '$[' || (substr(topic,-1)-1) || '].title') title
       FROM post_requests p LEFT JOIN issues i ON topic GLOB 'day-*'
@@ -145,7 +151,121 @@ export async function rewrites({
       owner,
     )
     for (const item of items) item.title ||= library[item.topic]?.title
-    return reply({ items, mode: await mode() })
+    if (weekly) {
+      const rows = await all(
+        `SELECT day, json_extract(j.value,'$.id') id, json_extract(j.value,'$.title') title,
+        json_extract(j.value,'$.encounter') encounter, json_extract(j.value,'$.lens') lens
+        FROM issues i, json_each(i.payload) j WHERE day BETWEEN date(?, '-6 days') AND ?
+        ORDER BY day DESC, j.key`,
+        today,
+        today,
+      )
+      const recent = rows.map(({ id, title, encounter, lens, day }) => ({ id, title, encounter, lens, day }))
+      const fixed = Object.entries(library)
+        .filter(([id, s]) => !s.hold && articles[id]?.length)
+        .map(([id, { title, lens, encounter }]) => ({ id, title, lens, encounter }))
+      const drafts = await all('SELECT topic FROM books WHERE owner=?', owner)
+      const used = new Set([...items, ...drafts].map((row) => row.topic))
+      const candidates = [...recent, ...fixed].filter((row) => !used.has(row.id))
+      return reply({ items, today, days: planDays(), mode: await mode(), candidates })
+    }
+    return reply({
+      items: items.map(({ topic, ticket, state, title, reviewed, connectedDay }) => ({
+        topic,
+        ticket,
+        state,
+        title,
+        ...(reviewed && { reviewed: true }),
+        ...(connectedDay && { connectedDay }),
+      })),
+      mode: await mode(),
+    })
+  }
+  if (b.op === 'planDays') {
+    const { slots } = b
+    check(exact(b, ['op', 'slots']) && Array.isArray(slots) && slots.length >= 1 && slots.length <= 7)
+    for (const s of slots)
+      check(exact(s, ['day', 'ticket']) && planDays().includes(s.day) && typeof s.ticket === 'string')
+    check(
+      new Set(slots.map((s) => s.day)).size === slots.length &&
+        new Set(slots.map((s) => s.ticket)).size === slots.length,
+    )
+    // Freeze eligibility before changing any row. Concurrent fills either fit in full or do nothing.
+    const result = await q(
+      `WITH choices AS MATERIALIZED (
+         SELECT json_extract(value,'$.day') day, json_extract(value,'$.ticket') ticket FROM json_each(?)
+       ), available AS MATERIALIZED (
+         SELECT p.ticket,c.day FROM choices c JOIN post_requests p ON p.ticket=c.ticket
+         WHERE p.owner=? AND json_type(p.result,'$.posts')='object' AND json_extract(p.result,'$.connectedDay') IS NULL
+         AND NOT EXISTS (SELECT 1 FROM post_requests x WHERE x.owner=? AND json_extract(x.result,'$.connectedDay')=c.day)
+       )
+       UPDATE post_requests SET result=json_set(result,'$.connectedDay',
+         (SELECT day FROM available WHERE ticket=post_requests.ticket))
+       WHERE owner=? AND ticket IN (SELECT ticket FROM available) AND (SELECT count(*) FROM available)=?`,
+      JSON.stringify(slots),
+      owner,
+      owner,
+      owner,
+      slots.length,
+    ).run()
+    check(result.meta.changes === slots.length, 409)
+    return reply({ ok: true })
+  }
+  if (b.op === 'freeDay') {
+    check(exact(b, ['op', 'day', 'ticket']) && planDays().includes(b.day) && typeof ticket === 'string')
+    const result = await q(
+      `UPDATE post_requests SET result=json_remove(result,'$.connectedDay')
+       WHERE owner=? AND ticket=? AND json_extract(result,'$.connectedDay')=?`,
+      owner,
+      ticket,
+      b.day,
+    ).run()
+    check(result.meta.changes === 1, 409)
+    return reply({ ok: true })
+  }
+  if (b.op === 'review') {
+    check(
+      exact(b, ['op', 'ticket', 'reviewed']) && typeof ticket === 'string' && typeof b.reviewed === 'boolean',
+    )
+    const result = await q(
+      `UPDATE post_requests SET result=json_set(result,'$.reviewed',?)
+      WHERE owner=? AND ticket=? AND json_type(result,'$.posts')='object'`,
+      b.reviewed ? today : null,
+      owner,
+      ticket,
+    ).run()
+    check(result.meta.changes === 1, 409)
+    return reply({ ok: true })
+  }
+  if (b.op === 'week') {
+    check(
+      exact(b, ['op', 'topics']) &&
+        Array.isArray(b.topics) &&
+        b.topics.length >= 1 &&
+        b.topics.length <= 7 &&
+        new Set(b.topics).size === b.topics.length,
+    )
+    for (const id of b.topics) await source(id)
+    // One ordered statement. If another tab took a slot or a topic, enqueue nothing.
+    const selection = JSON.stringify(b.topics.map((topic) => ({ topic, ticket: crypto.randomUUID() })))
+    const inserted = await q(
+      `WITH chosen AS (SELECT j.key idx, json_extract(j.value,'$.topic') topic,
+       json_extract(j.value,'$.ticket') ticket FROM json_each(?) j)
+       INSERT INTO post_requests(owner,topic,ticket)
+       SELECT ?,topic,ticket FROM chosen
+       WHERE (SELECT count(*) FROM post_requests WHERE owner=? AND result IS NULL) <= ?
+       AND NOT EXISTS (SELECT 1 FROM post_requests p JOIN chosen c ON p.topic=c.topic WHERE p.owner=?)
+       AND NOT EXISTS (SELECT 1 FROM books b JOIN chosen c ON b.topic=c.topic WHERE b.owner=?)
+       ORDER BY idx`,
+      selection,
+      owner,
+      owner,
+      7 - b.topics.length,
+      owner,
+      owner,
+    ).run()
+    check(inserted.meta.changes === b.topics.length, 409)
+    return reply({ ok: true, count: b.topics.length }, 201)
   }
   if (b.op === 'queue') {
     check(exact(b, ['op', 'topic']))
