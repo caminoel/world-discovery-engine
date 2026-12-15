@@ -522,3 +522,46 @@
     flex: 1 1 10rem;
   }
 }
+.story-actions .path-actions .rewrite-request,
+.path-actions .rewrite-request {
+  background: #e4f1e9;
+  border-color: #80aa99;
+  color: #12493e;
+}
+.path-actions .rewrite-request:hover {
+  background: #12493e;
+  color: white;
+}
+.path-actions.rewrite-choice {
+  margin: .6rem 0;
+}
+.rewrite-panel {
+  border: 1px solid #c6dacc;
+  padding: clamp(14px, 3vw, 24px);
+  border-radius: 16px;
+  background: #eef5ef;
+  margin: 1rem 0;
+}
+.rewrite-panel p {
+  margin-bottom: 0;
+}
+.rewrite-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid #c6dacc;
+}
+.rewrite-item > div:first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.rewrite-item small {
+  display: block;
+  color: #27624f;
+}
+.rewrite-item .path-actions {
+  margin: 0;
+}

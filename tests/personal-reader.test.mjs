@@ -1,3 +1,4 @@
+import { readingCopy } from '../scripts/personal/reading-copy.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
@@ -9,10 +10,12 @@ import catalog from '../dist/deep/angle-data.mjs'
 
 const origin = 'https://site.test'
 function setup() {
+  let now = new Date('2026-12-13T17:01:00Z')
   const sql = new DatabaseSync(':memory:')
   sql.exec(readFileSync('scripts/personal/drizzle/0000_reader.sql', 'utf8'))
   sql.exec(readFileSync('scripts/personal/drizzle/0003_paths.sql', 'utf8'))
   sql.exec(readFileSync('scripts/personal/drizzle/0004_calendar.sql', 'utf8'))
+  sql.exec(readFileSync('scripts/personal/drizzle/0005_post_requests.sql', 'utf8'))
   const db = {
     batch: (statements) => statements.map((s) => s.run()),
     prepare(query) {
@@ -30,7 +33,8 @@ function setup() {
     },
   }
   const library = Object.fromEntries(catalog.entries.map((s) => [s.id, s]))
-  return async (path, owner, body, extra = {}) => {
+  const articles = readingCopy(library)
+  const call = async (path, owner, body, extra = {}) => {
     const headers = {
       'Content-Type': 'application/json',
       ...(owner ? { 'oai-authenticated-user-id': owner, origin } : {}),
@@ -40,9 +44,13 @@ function setup() {
       headers,
       ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}),
     })
-    const res = await api(request, db, library, new Date('2026-12-13T17:01:00Z'))
+    const res = await api(request, db, library, now, articles)
     return { ...(await res.json()), status: res.status }
   }
+  call.tomorrow = () => {
+    now = new Date(now.getTime() + 86400000)
+  }
+  return call
 }
 const day = '2026-12-14'
 const stories = Array.from({ length: 5 }, (_, i) => ({
@@ -384,4 +392,102 @@ test('a paired save checks both drafts before committing one version of the owne
   }
   assert.equal((await save({ ...payload, version })).status, 409)
   assert.deepEqual(await read(), second)
+})
+
+function four() {
+  const sample = 'ตัวอย่างข้อความภาษาไทยสำหรับทดสอบในระบบเท่านั้น'.repeat(3)
+  return Object.fromEntries(
+    ['connected-world', 'patourlogy'].map((brand, i) => [
+      brand,
+      {
+        facebook: 'เปิดเรื่องที่ ' + i + '\n\n' + sample,
+        instagram: 'ภาพที่ ' + i + '\n\n' + sample,
+      },
+    ]),
+  )
+}
+test('morning rewrites only a selected public article, never a favorite, draft or reader note', async () => {
+  const call = setup()
+  const topic = 'day-20261214-3'
+  await call('issue', null, { day, stories })
+  await call('favorite', 'owner', { topic, on: true })
+  await call('paths', 'owner', { op: 'study', topic, version: '', notes: 'secret', question: 'private' })
+  assert.equal((await call('rewrite-task')).job, null)
+  assert.equal((await call('rewrite-task', 'owner')).status, 403)
+  assert.equal((await call('rewrite-task', null, null, { 'sec-fetch-site': 'same-origin' })).status, 403)
+  assert.equal((await call('rewrites')).status, 403)
+  assert.equal(
+    (await call('rewrites', 'owner', { op: 'queue', topic }, { origin: 'https://other.test' })).status,
+    403,
+  )
+  for (const id of ['day-20261213-1', 'day-20261214-6', 'border', 'toString', 'lead-ports'])
+    assert.equal((await call('rewrites', 'owner', { op: 'queue', topic: id })).status, 404)
+  assert.equal((await call('rewrites', 'owner', { op: 'queue', topic, notes: 'private' })).status, 400)
+  for (let i = 0; i < 2; i++)
+    assert.equal((await call('rewrites', 'owner', { op: 'queue', topic })).status, 200)
+  const { items } = await call('rewrites', 'owner')
+  assert.equal(items.length, 1)
+  assert.equal(items[0].title, stories[2].title)
+  assert.equal(items[0].state, 'pending')
+  const { job } = await call('rewrite-task')
+  assert.deepEqual(Object.keys(job), ['ticket', 'article'])
+  const { title, paragraphs, encounter, limit, references } = stories[2]
+  assert.deepEqual(job.article, { title, paragraphs, encounter, limit, references })
+  const { ticket } = job
+  assert.equal((await call('rewrites', 'other')).items.length, 0)
+  assert.equal((await call('rewrites', 'other', { op: 'cancel', ticket })).status, 409)
+  assert.equal((await call('rewrite-task', 'owner', { ticket, posts: four() })).status, 403)
+  assert.equal((await call('rewrites', 'owner', { op: 'cancel', ticket })).status, 200)
+  await call('rewrites', 'owner', { op: 'queue', topic })
+  assert.equal((await call('rewrite-task', null, { ticket, posts: four() })).status, 409)
+  assert.notEqual((await call('rewrite-task')).job.ticket, ticket)
+})
+test('complete paired posts only, atomic pause, no implicit draft save or duplicate morning delivery', async () => {
+  const call = setup()
+  for (const topic of ['water', 'dejima', 'chilli', 'atlas', 'dust'])
+    await call('rewrites', 'a', { op: 'queue', topic })
+  const { items } = await call('rewrites', 'a')
+  assert.equal(items.length, 5)
+  const { ticket, article } = (await call('rewrite-task')).job
+  assert.equal(article.title, items[0].title)
+  assert(article.paragraphs.length > 10 && article.references.length)
+  const read = 'rewrite-task?ticket=' + ticket
+  assert.equal((await call('rewrite-task', null, { ticket: items[1].ticket, posts: four() })).status, 409)
+  for (const mutate of [
+    (p) => delete p.patourlogy.instagram,
+    (p) => delete p.patourlogy,
+    (p) => (p.patourlogy.extra = 'yes'),
+    (p) => (p.patourlogy.instagram = 'สั้น'),
+    (p) => (p.patourlogy.instagram = 'ก'.repeat(2201)),
+    (p) => (p.patourlogy.instagram = 'ก'.repeat(2198) + '\nข'),
+    (p) => (p.patourlogy.facebook += '<script>'),
+    (p) => (p.patourlogy.facebook += 'https://example.org/'),
+    (p) => (p.patourlogy.instagram = p['connected-world'].instagram),
+    (p) => (p.patourlogy.facebook = p['connected-world'].facebook + ' อีกนิด'),
+  ]) {
+    const posts = four()
+    mutate(posts)
+    assert.equal((await call('rewrite-task', null, { ticket, posts })).status, 400)
+  }
+  const post = () => call('rewrite-task', null, { ticket, posts: four() })
+  await call('settings', 'a', { mode: 'off' })
+  assert.equal((await call('rewrite-task')).job, null)
+  assert.equal((await post()).status, 409)
+  await call('settings', 'a', { mode: 'on' })
+  assert.equal((await call(read)).state, 'pending')
+  assert.equal((await post()).status, 201)
+  assert.equal((await post()).status, 409)
+  assert.deepEqual(await call(read), { state: 'ready', status: 200 })
+  assert.deepEqual((await call('rewrites?ticket=' + ticket, 'a')).posts, four())
+  assert.equal((await call('rewrites?ticket=' + ticket, 'b')).status, 404)
+  assert.deepEqual((await call('shelf', 'a')).drafts, [])
+  assert.equal((await call('rewrites', 'a', { op: 'cancel', ticket })).status, 409)
+  assert.equal((await call('rewrites', 'a', { op: 'dismiss', ticket })).status, 200)
+  assert.equal((await call(read)).state, 'missing')
+  assert.equal((await call('rewrite-task')).job, null)
+  call.tomorrow()
+  const next = (await call('rewrite-task')).job
+  assert.equal(next.ticket, items[1].ticket)
+  assert.equal((await call('rewrite-task', null, { ticket: next.ticket, skip: true })).status, 201)
+  assert.equal((await call('rewrites', 'a')).items[0].state, 'skipped')
 })

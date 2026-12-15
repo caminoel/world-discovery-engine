@@ -326,3 +326,9 @@ The founder asked for simpler navigation. Reuse the private writing dialog insid
 Keep reading and writing separate while putting a direct editor at the end of each eligible story. The selected channel and preview state belong to the editor session. Switching brands changes the text and preserves the channel. Opening the editor afresh starts on Facebook. The owner can change title and angle under a disclosure.
 
 Preserve the owner and topic key. Validate a proposed set of one or two drafts against the final peer versions before updating the book. The existing compare-and-swap write rejects stale edits for the whole set. This avoids partial saves and keeps old history accessible without schema changes. The 110,000-byte request limit applies to the pair as a whole. Large submissions can be edited individually. The existing single-brand request and explicit per-brand deletion remain supported. Reading and writing never submit work for publication.
+
+## M10.7 · One selected story per morning
+
+The founder wants four posts based solely on articles they choose. Reuse the existing ChatGPT task and its private guide. This preserves the current schedule and avoids a second inference service or API key. The tradeoff is waiting for an active morning and sharing the plan allowance with the daily edition. Pausing the edition pauses both. A once-per-day marker in delivery survives dismissal of a finished set.
+
+Keep pending selections and results in a separate owner-scoped table. Repeated selection is idempotent. An opaque ticket binds the service reply to the pending selection even if the reader cancels and selects the same article again. Only the public article and source context pass to the writer. The application checks format and distinct openings, while the reader retains editorial judgment. Existing version checks and explicit saves protect prior work. No result conveys approval or initiates publication.

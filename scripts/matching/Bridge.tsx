@@ -14,8 +14,10 @@ import {
 } from './transfer'
 import '../../src/editorial.css'
 import './bridge.css'
-import { postFor, usePost } from './posts'
+import { paragraphs, postFor, usePost } from './posts'
 import { PostEditor } from './PostEditor'
+
+type Suggestions = Record<Proposal['brand'], { facebook: string; instagram: string }>
 
 type Shelf = {
   load(id: string): Promise<History>
@@ -38,7 +40,9 @@ function Workbench({
   posts,
   fromStory,
   onSave,
+  suggestions,
 }: {
+  suggestions?: Suggestions
   onSave: () => void
   fromStory: boolean
   posts: boolean
@@ -48,17 +52,25 @@ function Workbench({
 }) {
   const simple = posts || !!shelf
   const [channel, switchTo] = useState<'Facebook' | 'Instagram'>('Facebook')
-  const [preview, setPreview] = useState(false)
+  const [preview, setPreview] = useState(!!suggestions)
   const [notice, tell] = useState({ error: false, text: '' })
   const [busy, setBusy] = useState(false)
   const [active, activate] = useState(0)
-  const [copies, setCopies] = useState(() => items.map((p) => start(topic, p, posts)))
+  const [copies, setCopies] = useState(() =>
+    items.map((p) => {
+      const copy = start(topic, p, posts)
+      const post = suggestions?.[p.brand]
+      if (!post) return { ...copy, opened: copy.draft }
+      const draft = { ...copy.draft, sections: paragraphs(post.facebook), instagram: post.instagram }
+      return { ...copy, draft, opened: draft, changed: differs(draft, copy.baseline) }
+    }),
+  )
   const item = items[active]
   const { brand, warning } = item
   const { rows, draft, step, changed } = copies[active]
   const previous = rows.at(-1)
   const baseline = previous?.draft ?? copies[active].baseline
-  const editing = copies.some((c) => c.changed)
+  const editing = copies.some((c) => c.changed && differs(c.draft, c.opened))
   function update(patch: Partial<ReturnType<typeof start>>) {
     setCopies((all) => all.map((current, i) => (i === active ? { ...current, ...patch } : current)))
   }
@@ -88,7 +100,8 @@ function Workbench({
         all.map((c, i) => {
           if (!pending.some((p) => p.brand === items[i].brand)) return c
           const records = book.history(topic.id, items[i].brand)
-          return { ...c, rows: records, draft: records.at(-1)!.draft, changed: false }
+          const saved = records.at(-1)!.draft
+          return { ...c, rows: records, draft: saved, opened: saved, changed: false }
         }),
       )
       tell({
@@ -132,6 +145,12 @@ function Workbench({
       </div>
       <div className="inside" inert={busy}>
         <p className="note">{shelf ? 'ร่างส่วนตัว · ยังไม่เผยแพร่' : 'ร่างทดลองในหน้านี้ · รีโหลดแล้วร่างจะหาย'}</p>
+        {suggestions && (
+          <p className="note">
+            ข้อเสนอจาก AI · สลับแบรนด์และช่องทางเพื่ออ่านทั้ง 4 โพสต์ ตรวจที่มาก่อนใช้
+            {pending.length > 0 && ' การบันทึกจะเพิ่มรุ่นใหม่ เก็บรุ่นเดิมไว้ในประวัติ'}
+          </p>
+        )}
         <div className="brand-row">
           {items.map((p, i) => (
             <button
@@ -145,7 +164,7 @@ function Workbench({
               {p.name}
               <span>
                 {copies[i].changed
-                  ? 'แก้ไขค้างอยู่'
+                  ? suggestions && !differs(copies[i].draft, copies[i].opened) ? 'ร่างจาก AI' : 'แก้ไขค้างอยู่'
                   : copies[i].rows.length
                     ? 'รุ่น ' + copies[i].rows.length
                     : 'ร่างใหม่'}
@@ -300,6 +319,7 @@ export async function openBridge(
   onClose: (saved: boolean) => void,
   posts = false,
   trigger?: HTMLButtonElement,
+  suggestions?: Suggestions,
 ) {
   const items = propose(topic, pick)
   if (!items.length) return
@@ -329,6 +349,7 @@ export async function openBridge(
       items={items}
       dialog={dialog}
       posts={posts}
+      suggestions={suggestions}
       fromStory={!!trigger}
       onSave={() => {
         saved = true

@@ -1,3 +1,4 @@
+import { queuePanel } from './rewrites.mjs'
 import { request, dateOf } from './client.mjs'
 import catalog from './angle-data.mjs'
 import { match, postChoices } from './model.mjs'
@@ -21,6 +22,8 @@ export function writing(main, shelf, work, daily, refresh) {
   const head = el(root, 'div', '', 'writing-head')
   el(head, 'h1', 'งานเขียน')
   link(head, '/#calendar', 'ปฏิทินรายเดือน', 'writing-link')
+  const queue = el(root, 'div')
+  const slots = []
   const grouped = new Map()
   for (const row of shelf.drafts) {
     if (!grouped.has(row.topic)) grouped.set(row.topic, [])
@@ -29,7 +32,7 @@ export function writing(main, shelf, work, daily, refresh) {
   const status = el(root, 'div', '', 'writing-status')
   status.setAttribute('role', 'status')
   let pending = false
-  function launch(parent, id, target, label, cls = 'writing-link') {
+  function launch(parent, id, target, label, cls = 'writing-link', ticket) {
     const b = el(parent, 'button', label, cls)
     b.type = 'button'
     b.setAttribute('aria-haspopup', 'dialog')
@@ -58,6 +61,8 @@ export function writing(main, shelf, work, daily, refresh) {
         )
         if (!selected) throw Error()
         const { openBridge } = await import('./bridge.mjs')
+        const result = ticket ? await request('rewrites?ticket=' + encodeURIComponent(ticket)) : null
+        if (ticket && !result?.posts) throw Error()
         if (!b.isConnected) return
         await openBridge(
           topic,
@@ -69,6 +74,7 @@ export function writing(main, shelf, work, daily, refresh) {
           },
           true,
           b,
+          result?.posts,
         )
       } catch {
         status.textContent = 'เปิดร่างไม่ได้ กรุณาลองอีกครั้ง'
@@ -105,6 +111,7 @@ export function writing(main, shelf, work, daily, refresh) {
     const header = el(group, 'div', '', 'writing-head')
     el(header, 'h2', shelf.titles[id]?.title || rows[0].title)
     launch(header, id, 'both', rows.length === 2 ? 'แก้ทั้งสองแบรนด์' : 'เปิดคู่กับอีกแบรนด์')
+    slots.push([group, id, shelf.titles[id]?.title || rows[0].title])
     for (const row of rows) {
       const slot = el(group, 'div', '', 'draft-slot')
       const open = launch(slot, id, row.brand, row.title, 'resume-draft')
@@ -148,6 +155,7 @@ export function writing(main, shelf, work, daily, refresh) {
     const row = el(group, 'div', '', 'path-actions')
     for (const brand of catalog.brands) launch(row, id, brand.id, brand.name, '')
     launch(row, id, 'both', 'ทั้งสองแบรนด์', 'path-primary')
+    slots.push([group, id, title])
   }
   el(starters, 'h2', 'จากฉบับเช้า')
   if (!daily?.stories.length) el(starters, 'p', 'ฉบับเช้ายังไม่พร้อม เลือกเรื่องจากคลังได้เลย', 'hint')
@@ -165,6 +173,12 @@ export function writing(main, shelf, work, daily, refresh) {
             ? ' · มีร่างตั้งต้นทั้งสองช่องทาง'
             : ' · มีประโยคเปิด'),
     )
+  queuePanel(queue, slots, launch, () => {
+    if (root.isConnected && !document.getElementById('bridge')) {
+      refresh()
+      window.scrollTo(0,0)
+    }
+  })
   const links = el(root, 'div', '', 'path-actions')
   link(links, '/angles.html', 'เลือกมุมเล่าเอง')
   link(links, '/explore#bank', 'คลังไอเดีย')

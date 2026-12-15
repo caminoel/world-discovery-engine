@@ -3,7 +3,7 @@ import { transfer } from './transfer.mjs'
 import { api } from './service.mjs'
 
 // The builder supplies an explicit asset allowlist and public topic metadata.
-export function reader(files, library) {
+export function reader(files, library, articles) {
   return {
     async fetch(req, env) {
       const path = new URL(req.url).pathname
@@ -22,7 +22,7 @@ export function reader(files, library) {
           )
             return new Response(null, { status: 503 })
         }
-        return (await workspace(req, env, path)) ?? api(req, env.DB, library)
+        return (await workspace(req, env, path)) ?? api(req, env.DB, library, new Date(), articles)
       }
       if (path === '/deep/' || path === '/deep/angles.html')
         return Response.redirect(new URL(path === '/deep/' ? '/library.html' : '/angles.html', req.url), 302)

@@ -1,3 +1,4 @@
+import { articleChoice } from './rewrites.mjs'
 // This module runs only in the owner reader, alongside the compiled matching assets.
 import catalog from './angle-data.mjs'
 import { match, postChoices } from './model.mjs'
@@ -27,7 +28,8 @@ export function storyActions(root, story, favorite) {
     add(panel, 'div', 'พักการเขียนเรื่องนี้ไว้ก่อน · ' + topic.hold, 'story-hint')
     return
   }
-  add(panel, 'h3', 'เขียนโพสต์')
+  articleChoice(panel, topic.id, entry.title)
+  add(panel, 'h3', 'เขียนโพสต์เอง')
   add(
     panel,
     'div',

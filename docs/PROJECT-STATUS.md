@@ -1,8 +1,12 @@
 # Project status
 
-**Current work — M10.3–M10.6 · Reading and writing**
+**Current work — M10.7 · Selected articles**
 
-The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) now has four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. No automatic inference, publication or Planner delivery is enabled.
+The [morning writer](M10-PLANNER.md#m107--selected-articles) can prepare four private posts from a story the owner explicitly selects. Suggestions stay separate from the two existing draft histories. The same ChatGPT task handles at most one selection per Bangkok day. No metered model or external delivery is enabled.
+
+## M10.3–M10.6 · Reading and writing
+
+The founder paused M20. [Private content preparation](M10-PLANNER.md#private-content-preparation) now has four destinations, a daily magazine cover, a writing list grouped by story and a channel-specific preview. Two brands can be saved in one versioned book write. The manual editor remains independent of scheduled writing.
 
 ## M16–M19 integration and M20 preparation on hold
 
@@ -310,7 +314,7 @@ The [implementation roadmap](ROADMAP.md) still places this project in Stage 1 �
 
 ## Next task
 
-Review the reading and writing flow with the owner. Verify the desktop and mobile layout when managed preview is available. M10.7 writing assistance and M10.8 external delivery remain proposals. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
+Verify the first owner-selected result and its four posts after an active morning run. Verify the desktop and mobile layout when managed preview is available. M10.8 external delivery remains a proposal. Agree on privacy and cost before calling a provider. External handoff still requires a receiver contract and explicit approval. M20 remains paused.
 
 ### Parked evaluation work
 
