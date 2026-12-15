@@ -30,7 +30,15 @@ Keep a shared claim record and independent selections, scores, pillars and angle
 
 Use the official Patourlogy wordmark. The supplied Patourlogy Brand Identity Guidelines (pages 8–12, 16–22 and 39) establish Navy `#021333`, Orange `#EF6500`, full color on white, the reverse artwork on dark imagery and a white backing for the A icon. Preserve aspect ratios, keep the horizontal logo at least 120 px wide and the icon at least 36 px wide. Keep image detail away from the marks. The original album preview follows the wide cover and three detail arrangement.
 
-The proposed หมอๆ ตะลุยโลก identity uses deep petrol `#063C3C`, lime `#D3F658`, a globe with a connecting arc, and the existing curious voice. The two identities share IBM Plex Sans Thai, Inter Tight, image proportions and hierarchy. The globe and colors are a working proposal for the reader.
+The proposed หมอๆ ตะลุยโลก mark puts a question mark between curved lines of latitude and longitude. The two identities share IBM Plex Sans Thai, Inter Tight, image proportions and hierarchy. The reader uses the new artwork as a proposal, pending the owner’s review.
+
+### หมอๆ ตะลุยโลก · Everything is Connected.
+
+Start with an everyday puzzle. Show the reader one detail to look for, then use geography and history to explain it. The Kinderdijk example follows the water level beside a windmill. The ice example starts with transporting ice before household refrigeration. The drawings are editorial illustrations. The line linking Boston and Calcutta indicates endpoints, with no claim to chart a voyage.
+
+- Use deep petrol `#063C3C` for type or backgrounds, lime `#D3F658` for a focal question, mint `#6CD6BF` for lines and supporting illustrations and ivory `#FAF7EB` for reading surfaces. Keep bright type on dark grounds.
+- Use a standalone symbol inside the square profile and the complete horizontal mark on artwork. Keep the full mark at least 144 px wide with half the globe diameter clear around it. Use the reverse version on dark photos. The outlined lettering is based on IBM Plex Sans Thai Bold.
+- The [original vector files and five-page guide](../scripts/personal/connected/) are available in the private reader at `/#social/identity`. The build creates a ZIP from an explicit list of seven vectors and three PNGs with the existing Python standard library. These files contain no personal drafts, purchased trip details or Patourlogy artwork. The illustrative covers remain separate from user-edited text.
 
 The private Site keeps logo PNGs in its own `brand/` directory, alongside the OFL fonts and license notices. GitHub tracks only the [asset manifest](../scripts/personal/brand-assets.json) with SHA-256 digests. The personal builder reads this directory next to the Site's `.openai/` or uses `READER_BRAND_DIR` in a local build without a hosting manifest. Fonts come from @fontsource/ibm-plex-sans-thai and @fontsource-variable/inter-tight version 5.3.1. A hosted build stops on a missing or changed asset. The unbranded development build keeps the original text previews.
 

@@ -26,23 +26,6 @@ type Edit = (
   replace: (history: History | null) => void,
 ) => Promise<void>
 
-function Globe() {
-  return (
-    <svg className="sc-globe" width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="2.2">
-        <circle cx="24" cy="24" r="18" />
-        <ellipse cx="24" cy="24" rx="8.5" ry="18" transform="rotate(26 24 24)" />
-        <path d="M7 18Q22 31 39 32M13 10Q25 21 42 22" />
-      </g>
-      <path stroke="var(--accent)" strokeWidth="3" d="M5 37Q22 39 43 11" />
-      <g fill="var(--accent)">
-        <circle cx="6" cy="37" r="4" />
-        <circle cx="41" cy="13" r="4" />
-      </g>
-    </svg>
-  )
-}
-
 function Mark({ pat, dark = false }: { pat: boolean; dark?: boolean }) {
   return pat ? (
     <img
@@ -52,8 +35,8 @@ function Mark({ pat, dark = false }: { pat: boolean; dark?: boolean }) {
     />
   ) : (
     <span className="sc-word sc-doctor">
-      <Globe />
-      หมอๆ ตะลุยโลก
+      <img src={dark ? '/connected/reverse.svg' : '/connected/word.svg'} alt="" />
+      <span className="cw-reader">หมอๆ ตะลุยโลก</span>
     </span>
   )
 }
@@ -153,7 +136,7 @@ function Artwork({
         {(cover || !gallery) && <Mark pat={pat} dark />}
         <div className="sc-lines">
           <span className="sc-kicker">
-            {cover ? (pat ? 'Destinations Beyond Ordinary' : 'Everything is Connected') : names[n]}
+            {cover ? (pat ? 'Destinations Beyond Ordinary' : 'Everything is Connected.') : names[n]}
           </span>
           {cover ? (
             <>
@@ -265,7 +248,7 @@ function Card(
           <img className="sc-avatar" src="/brand/patourlogy-icon.png" alt="" />
         ) : (
           <span className="sc-avatar">
-            <Globe />
+            <img src="/connected/symbol.svg" alt="" className="sc-globe" />
           </span>
         )}
         <div>
@@ -495,6 +478,10 @@ function SocialDesk({
           </select>
         </label>
       </div>
+      <a className="cw-entry" href={`/#social/identity/${topic.id}`}>
+        <img src="/connected/logo.svg" alt="หมอๆ ตะลุยโลก" />
+        <span>ดูคู่มือ โลโก้ และปกตัวอย่าง ›</span>
+      </a>
       <a className="ts-entry" href={`/#social/travel/madagascar/${topic.id}`}>
         <b>Patourlogy · Travel Stories</b>
         <span>ดูอัลบั้มปกคู่ โปสเตอร์ 4:5 และ 1:1 และคลิป 15 วินาที ›</span>
@@ -585,12 +572,12 @@ function SocialDesk({
         <summary>ดูสีและแนวทางของทั้งสองแบรนด์</summary>
         <div className="sc-comparison">
           <section className="sc-med">
-            <Mark pat={false} />
+            <img className="cw-guide-logo" alt="หมอๆ ตะลุยโลก" src="/connected/logo.svg" />
             <div className="sc-colors">
               <span>#063C3C</span>
               <span>#D3F658</span>
             </div>
-            <p>ชวนสงสัยจากเรื่องใกล้ตัว แล้วเชื่อมโยงไปยังแผนที่และประวัติศาสตร์ ใช้ลูกโลกกับเส้นเชื่อมเป็นสัญลักษณ์</p>
+            <p>ชวนสงสัยจากเรื่องใกล้ตัว แล้วเชื่อมโยงไปยังแผนที่และประวัติศาสตร์ ใช้เครื่องหมายคำถามบนลูกโลกเป็นสัญลักษณ์</p>
           </section>
           <section className="sc-pat">
             <Mark pat />

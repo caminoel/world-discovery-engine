@@ -354,3 +354,7 @@ Keep Single Post intact for existing drafts. Add Poster 4:5 and Square 1:1 as ex
 ### Mobile format selection
 
 Opening every comparison in Album obscured the saved layout. On narrow screens the global selector also scrolled out of view before reaching the Patourlogy card. Use the saved brand and channel selection first, with a portrait poster for unset layouts. Provide local format controls within each card and keep the top selector for comparing both brands together. Preview changes stay in the tab until the owner applies and saves a draft. No existing layout records are rewritten.
+
+### หมอๆ ตะลุยโลก identity proposal
+
+Keep the confirmed Connected World concept and English line. Replace the provisional orbit icon with a question set into a globe so the curiosity lens is visible at avatar scale. Reuse the two-brand type system and keep a separate petrol and lime palette with mint and ivory support. The downloadable kit uses outlined lettering to preserve Thai shaping. Its covers are original vector illustrations for review, independent of live draft text. The design has no new image service, paid model, social account connection or external publication.

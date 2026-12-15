@@ -1,4 +1,5 @@
 import { readFileSync as read, writeFileSync as write, mkdirSync, cpSync, readdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { resolve, basename, dirname } from 'node:path'
 import { build } from 'vite'
@@ -26,6 +27,8 @@ if (kit) {
   }
 }
 const mimes = {
+  pdf: 'application/pdf',
+  zip: 'application/zip',
   jpg: 'image/jpeg',
   js: 'text/javascript',
   webp: 'image/webp',
@@ -120,6 +123,39 @@ for (let name of JSON.parse(read('config/reader-assets.json'))) {
   add(name, data)
 }
 if (kit) {
+  const artwork = [
+    'logo.svg',
+    'reverse.svg',
+    'symbol.svg',
+    'profile.svg',
+    'word.svg',
+    'kinderdijk.svg',
+    'ice.svg',
+  ]
+  const connected = dir + 'connected/'
+  for (const file of [...artwork, 'guide.pdf']) add('connected/' + file, read(connected + file))
+  // Store the large raster versions once, inside the owner's download.
+  const pack = execFileSync(
+    'python3',
+    [
+      '-c',
+      `
+from pathlib import Path
+import sys, io, zipfile
+out = io.BytesIO()
+with zipfile.ZipFile(out, 'w') as bundle:
+    for name in sys.argv[1:]:
+        bundle.writestr(zipfile.ZipInfo(name), Path(name).read_bytes(), zipfile.ZIP_DEFLATED)
+sys.stdout.buffer.write(out.getvalue())
+`,
+      ...artwork,
+      'profile.png',
+      'logo.png',
+      'reverse.png',
+    ],
+    { cwd: connected },
+  )
+  add('connected/identity.zip', pack)
   for (const file of readdirSync(dir + 'photographs/stories')) {
     if (!/^[a-z]+\.webp$/.test(file)) throw Error('Unexpected travel photo')
     const photo = 'photographs/stories/' + file

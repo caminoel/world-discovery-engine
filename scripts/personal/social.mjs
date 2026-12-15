@@ -5,6 +5,10 @@ import { isDaily } from './paths.mjs'
 
 export async function social(id) {
   const [section, place, source] = id.split('/')
+  if (section === 'identity') {
+    const { renderIdentity } = await import('./bridge.mjs')
+    return (main) => renderIdentity(main, place)
+  }
   if (section === 'travel') {
     const { renderStories } = await import('./bridge.mjs')
     return (main) => renderStories(main, place, source)
